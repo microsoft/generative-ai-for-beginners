@@ -263,7 +263,6 @@ GPT 模型經過大量資料訓練，在提供提示時能產生與人類語言�
 
 ![create a prompt](../../../translated_images/zh-MO/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 若要學習如何在 Power Automate 中使用此 AI 模型，請瀏覽[使用 AI Builder 和 GPT 增強智能](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) 模組。
 
 ## 做得好！繼續學習

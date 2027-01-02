@@ -2,13 +2,13 @@
 
 * Seleccionar idioma
 
-    * [English](../../..)
-    * [Simplified Chinese](../../zh-CN)
-    * [Traditional Chinese (Taiwan)](../../zh-TW)
-    * [Portuguese (Brazil)](../../pt-BR)
-    * [Portuguese (Portugal)](../../pt-PT)
-    * [Japanese](../../ja)
-    * [Korean](../../ko)
+    * [Inglés](../../..)
+    * [Chino simplificado](../../zh-CN)
+    * [Chino tradicional (Taiwán)](../../zh-TW)
+    * [Portugués (Brasil)](../../pt-BR)
+    * [Portugués (Portugal)](../../pt-PT)
+    * [Japonés](../../ja)
+    * [Coreano](../../ko)
 
 ---
 

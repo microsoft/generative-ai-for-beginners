@@ -1,13 +1,13 @@
-# ভাঙ্গা URL গুলি পরীক্ষা করুন
+# ভাঙা URL পরীক্ষা করুন
 
-আমরা আপনার ফাইলসমূহে স্বয়ংক্রিয়ভাবে নিম্নলিখিত ভাঙ্গা URL গুলি সনাক্ত করেছি। এই সমস্যা সমাধানের জন্য পাথগুলি পর্যালোচনা করুন এবং ঠিক করুন।
+আপনার ফাইলগুলিতে আমরা স্বয়ংক্রিয়ভাবে নিম্নলিখিত ভাঙা URL-গুলি শনাক্ত করেছি। এই সমস্যাটি সমাধান করতে পাথগুলি পর্যালোচনা করে ঠিক করুন।
 
-ফাইলের পাথ এবং সেগুলোর সাথে সংশ্লিষ্ট ভাঙ্গা URL গুলি পরীক্ষা করুন।
- আরও বিস্তারিত তথ্যের জন্য, আমাদের কন্ট্রিবিউটিং গাইড দেখুন।
+ফাইলের পাথ এবং সেগুলির মধ্যে থাকা সংশ্লিষ্ট ভাঙা URL-গুলি পরীক্ষা করুন।
+ আরও বিস্তারিত জানতে, আমাদের অবদান রাখার নির্দেশিকা দেখুন।
 
-| ফাইল সম্পূর্ণ পাথ | সমস্যা সমূহ |
+| ফাইলের সম্পূর্ণ পাথ | সমস্যা |
 |--------|--------|
-| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>লিঙ্ক</th><th>লাইন নম্বর</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
+| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>লিংক</th><th>লাইন নম্বর</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 
 ---
 

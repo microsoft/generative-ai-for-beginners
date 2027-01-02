@@ -1,38 +1,38 @@
-# Feuille de route des fonctionnalités améliorées et des améliorations
+# Feuille de route des fonctionnalités et améliorations
 
-Ce document décrit les améliorations recommandées pour le programme d'initiation à l'IA générative, basées sur une revue complète du code et une analyse des meilleures pratiques de l'industrie.
+Ce document présente les améliorations recommandées pour le programme Generative AI for Beginners, sur la base d’une analyse approfondie du code et des meilleures pratiques du secteur.
 
-## Résumé Exécutif
+## Résumé exécutif
 
-La base de code a été analysée pour la sécurité, la qualité du code et l'efficacité pédagogique. Ce document fournit des recommandations pour les corrections immédiates, les améliorations à court terme et les améliorations futures.
+La base de code a été analysée sous l’angle de la sécurité, de la qualité du code et de l’efficacité pédagogique. Ce document formule des recommandations pour des corrections immédiates, des améliorations à court terme et des évolutions futures.
 
 ---
 
-## 1. Améliorations de la sécurité (Priorité : Critique)
+## 1. Améliorations de la sécurité (Priorité : critique)
 
-### 1.1 Correctifs immédiats (Complétés)
+### 1.1 Corrections immédiates (Terminées)
 
-| Problème | Fichiers concernés | Statut |
-|---------|--------------------|--------|
-| SECRET_KEY codé en dur | `05-advanced-prompts/python/aoai-solution.py` | Corrigé |
-| Validation des variables d'environnement manquante | Plusieurs fichiers JS/TS | Corrigé |
+| Problème | Fichiers concernés | État |
+|-------|----------------|--------|
+| Codée en dur SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Corrigé |
+| Validation des variables d’environnement manquante | Plusieurs fichiers JS/et TS | Corrigé |
 | Appels de fonctions non sécurisés | `11-integrating-with-function-calling/js-githubmodels/app.js` | Corrigé |
-| Fuites de gestionnaires de fichiers | `08-building-search-applications/scripts/` | Corrigé |
-| Timeout des requêtes manquants | `09-building-image-applications/python/` | Corrigé |
+| Fuites de descripteurs de fichiers | `08-building-search-applications/scripts/` | Corrigé |
+| Délais d’expiration des requêtes manquants | `09-building-image-applications/python/` | Corrigé |
 
-### 1.2 Fonctionnalités de sécurité supplémentaires recommandées
+### 1.2 Autres fonctionnalités de sécurité recommandées
 
-1. **Exemples de limitation de débit**
-   - Ajouter du code d'exemple montrant comment implémenter la limitation de débit pour les appels API
-   - Démontrer les schémas de temporisation exponentielle (exponential backoff)
+1. **Exemples de limitation du débit**
+   - Ajouter un exemple de code montrant comment limiter le débit des appels d’API
+   - Présenter les stratégies de temporisation exponentielle
 
-2. **Rotation des clés API**
-   - Ajouter une documentation sur les bonnes pratiques de rotation des clés API
-   - Inclure des exemples d'utilisation d'Azure Key Vault ou de services similaires
+2. **Rotation des clés d’API**
+   - Ajouter de la documentation sur les bonnes pratiques de rotation des clés d’API
+   - Inclure des exemples d’utilisation d’Azure Key Vault ou de services similaires
 
 3. **Intégration de la sécurité du contenu**
-   - Ajouter des exemples utilisant l'API Azure Content Safety
-   - Démontrer des schémas de modération des entrées/sorties
+   - Ajouter des exemples utilisant l’API Azure Content Safety
+   - Présenter des modèles de modération des entrées/et des sorties
 
 ---
 
@@ -41,107 +41,107 @@ La base de code a été analysée pour la sécurité, la qualité du code et l'e
 ### 2.1 Fichiers de configuration ajoutés
 
 | Fichier | Objectif |
-|--------|----------|
-| `.eslintrc.json` | Règles de linting JavaScript/TypeScript |
+|------|---------|
+| `.eslintrc.json` | JavaScript/Règles de lint pour TypeScript |
 | `.prettierrc` | Normes de formatage du code |
 | `pyproject.toml` | Configuration des outils Python (Black, Ruff, mypy) |
 
 ### 2.2 Utilitaires partagés créés
 
-Nouveau module `shared/python/` avec :
-- `env_utils.py` - Gestion des variables d'environnement
+Nouveau `shared/python/` module avec :
+- `env_utils.py` - Gestion des variables d’environnement
 - `input_validation.py` - Validation et assainissement des entrées
-- `api_utils.py` - Wrappers sécurisés pour les requêtes API
+- `api_utils.py` - Fonctions d’encapsulation sécurisées pour les requêtes d’API
 
-### 2.3 Améliorations de code recommandées
+### 2.3 Améliorations du code recommandées
 
-1. **Couverture des annotations de type**
-   - Ajouter des annotations de type dans tous les fichiers Python
-   - Activer le mode strict TypeScript dans tous les projets TS
+1. **Couverture des annotations de types**
+   - Ajouter des annotations de types à tous les fichiers Python
+   - Activer le mode TypeScript strict dans tous les projets TS
 
 2. **Normes de documentation**
    - Ajouter des docstrings à toutes les fonctions Python
-   - Ajouter des commentaires JSDoc à toutes les fonctions JavaScript/TypeScript
+   - Ajouter des commentaires JSDoc à toutes les fonctions JavaScript/et TypeScript
 
-3. **Framework de test**
-   - Ajouter la configuration pytest et des tests exemples _(fait : configuration pytest dans `pyproject.toml` ; tests exemples pour les utilitaires partagés dans [`tests/`](../../../tests) exécutés en CI)_
-   - Ajouter la configuration Jest pour JavaScript/TypeScript
+3. **Infrastructure de tests**
+   - Ajouter une configuration pytest et des exemples de tests _(terminée : la configuration pytest se trouve dans `pyproject.toml`; les exemples de tests pour les utilitaires partagés se trouvent dans [`tests/`](../../../tests) et sont exécutés dans CI)_
+   - Ajouter une configuration Jest pour JavaScript/et TypeScript
 
 ---
 
 ## 3. Améliorations pédagogiques
 
-### 3.1 Nouveaux thèmes de leçon
+### 3.1 Nouveaux sujets de leçon
 
-1. **Sécurité dans les applications d'IA** (Proposition de leçon 22)
+1. **Sécurité des applications d’IA** (Leçon 22 proposée)
    - Attaques par injection de prompt et défenses
-   - Gestion des clés API
-   - Modération de contenu
-   - Limitation de débit et prévention des abus
+   - Gestion des clés d’API
+   - Modération du contenu
+   - Limitation du débit et prévention des abus
 
-2. **Déploiement en production** (Proposition de leçon 23)
+2. **Déploiement en production** (Leçon 23 proposée)
    - Conteneurisation avec Docker
-   - Pipelines CI/CD
+   - Pipelines CI/et CD
    - Surveillance et journalisation
    - Gestion des coûts
 
-3. **Techniques avancées de RAG** (Proposition de leçon 24)
-   - Recherche hybride (mot-clé + sémantique)
-   - Stratégies de re-ranking
+3. **Techniques avancées de RAG** (Leçon 24 proposée)
+   - Recherche hybride (par mots-clés et sémantique)
+   - Stratégies de reclassement
    - RAG multimodal
-   - Métriques d'évaluation
+   - Métriques d’évaluation
 
 ### 3.2 Améliorations des leçons existantes
 
 | Leçon | Amélioration recommandée |
-|-------|------------------------|
-| 06 - Génération de texte | Ajouter des exemples de réponses en streaming |
-| 07 - Applications de chat | Ajouter des schémas de mémoire de conversation |
+|--------|------------------------|
+| 06 - Génération de texte | Ajouter des exemples de réponse en continu |
+| 07 - Applications de clavardage | Ajouter des modèles de mémoire conversationnelle |
 | 08 - Applications de recherche | Ajouter une comparaison des bases de données vectorielles |
-| 09 - Génération d'images | Ajouter des exemples d'édition/variation d’images |
-| 11 - Appels de fonctions | Ajouter les appels de fonctions parallèles |
-| 15 - RAG | Ajouter une comparaison de stratégies de découpage |
-| 17 - Agents IA | Ajouter l'orchestration multi-agents |
+| 09 - Génération d’images | Ajouter des exemples de retouche/et de variation d’images |
+| 11 - Appel de fonctions | Ajouter des appels de fonctions parallèles |
+| 15 - RAG | Ajouter une comparaison des stratégies de segmentation |
+| 17 - Agents d’IA | Ajouter l’orchestration multi-agents |
 
 ---
 
-## 4. Modernisation de l'API
+## 4. Modernisation des API
 
-### 4.1 Modèles d'API dépréciés (Migration terminée)
+### 4.1 Modèles d’API obsolètes (Migration terminée)
 
-Tous les exemples Python et TypeScript **chat** ont été migrés de l'API Chat Completions vers l'**API Responses** (`client.responses.create(...)` → `response.output_text`).
+Tous les exemples Python et TypeScript **chat** ont été migrés de l’API Chat Completions vers l’API **Responses** (`client.responses.create(...)` → `response.output_text`).
 
-| Ancien modèle | Nouveau modèle | Statut |
-|--------------|---------------|--------|
+| Ancien modèle | Nouveau modèle | État |
+|-------------|-------------|--------|
 | `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (API Responses) | Terminé |
 | `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Terminé |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | Package `openai` `client.responses.create()` → `response.output_text` | Terminé |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` package `client.responses.create()` → `response.output_text` | Terminé |
 | `df.append()` (pandas) | `pd.concat()` | Terminé |
 
-> **Note :** Le SDK beta `azure-ai-inference` / `@azure-rest/ai-inference` (`client.complete()`) a été retiré le 26-08-2026. Les exemples des modèles Microsoft Foundry utilisent désormais le SDK `openai` avec le point de terminaison Foundry `/openai/v1/` : `client.responses.create()` pour les modèles OpenAI tels que `gpt-5-mini`, et `client.chat.completions.create()` pour les modèles non-OpenAI (ex. Llama) et les démos `temperature`. `AzureOpenAI()` est volontairement conservé là où il reste valide (embeddings et génération d'images).
+> **Remarque:** La version bêta du `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) a été retirée le 2026-08-26. Les exemples Microsoft Foundry Models utilisent désormais le `openai` SDK avec le point de terminaison Foundry `/openai/v1/` : `client.responses.create()` pour les modèles OpenAI comme `gpt-5-mini`, et `client.chat.completions.create()` pour les modèles non-OpenAI (par exemple Llama) et les `temperature` démos. `AzureOpenAI()` est volontairement conservé lorsqu’il reste valide (pour les embeddings et la génération d’images).
 
-### 4.2 Nouvelles fonctionnalités API à démontrer
+### 4.2 Nouvelles fonctionnalités d’API à présenter
 
 1. **Sorties structurées** (OpenAI)
    - Mode JSON
-   - Appels de fonction avec schémas stricts
+   - Appel de fonctions avec des schémas stricts
 
-2. **Capacités vision**
-   - Analyse d'images avec GPT-4o (vision)
-   - Prompts multimodaux
+2. **Fonctionnalités de vision**
+   - Analyse d’images avec GPT-4o (vision)
+   - Invites multimodales
 
-3. **Outils intégrés de l'API Responses** (remplace l'ancienne API Assistants)
+3. **Outils intégrés de l’API Responses** (remplace l’ancienne API Assistants)
    - Interpréteur de code
    - Recherche de fichiers
    - Recherche Web et outils personnalisés
 
 ---
 
-## 5. Améliorations de l'infrastructure
+## 5. Améliorations de l’infrastructure
 
-### 5.1 Améliorations CI/CD
+### 5.1 CI/et améliorations du CD
 
-Mis en œuvre dans [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml) : Le linting/formatage Python (Ruff + Black) est **exigé** sur le module d'utilitaires maintenu `shared/` et fonctionne **de manière consultative** sur le reste du programme, avec un passage ESLint consultatif pour JavaScript/TypeScript. La base illustrative était :
+Mis en œuvre dans [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): lint Python/et formatage (Ruff + Black) est **appliqué** aux utilitaires maintenus `shared/` et s’exécute à titre indicatif sur le reste du programme, avec également une passe ESLint indicative pour JavaScript **à titre indicatif** dans l’ensemble du programme, ainsi qu’une passe ESLint indicative pour JavaScript et/TypeScript. La configuration de référence illustrative était la suivante :
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -174,7 +174,7 @@ jobs:
 
 ### 5.2 Analyse de sécurité
 
-Mis en œuvre dans [`.github/workflows/security.yml`](../../../.github/workflows/security.yml) : analyse CodeQL pour Python et JavaScript/TypeScript (au push, pull request, et selon un planning hebdomadaire) plus une revue des dépendances sur les pull requests. La base illustrative était :
+Mis en œuvre dans [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): analyse CodeQL pour Python et JavaScript/et TypeScript (à chaque push, pull request et selon un calendrier hebdomadaire) ainsi qu’un examen des dépendances lors des pull requests. La configuration de référence illustrative était la suivante :
 
 ```yaml
 # .github/workflows/security.yml
@@ -201,11 +201,11 @@ jobs:
 
 ---
 
-## 6. Améliorations de l'expérience développeur
+## 6. Amélioration de l’expérience des développeurs
 
 ### 6.1 Améliorations du DevContainer
 
-Mis en œuvre dans [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) et [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh) : le conteneur intègre désormais Pylance, le formateur Black, Ruff, ESLint, Prettier, et les extensions Copilot, active le formatage à la sauvegarde configuré selon Black/Prettier du dépôt, et installe les outils de développement (`ruff`, `black`, `mypy`, `pytest`) afin que le [workflow de qualité de code](../../../.github/workflows/code-quality.yml) puisse être reproduit localement. L’image de base `mcr.microsoft.com/devcontainers/universal` inclut déjà Python et Node, donc aucune fonctionnalité supplémentaire n’est requise. La base illustrative était :
+Mis en œuvre dans [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) et [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): le conteneur inclut désormais les extensions Pylance, Black Formatter, Ruff, ESLint, Prettier et Copilot, active le formatage à l’enregistrement conformément à la configuration Black/et Prettier du dépôt, et installe les outils de développement (`ruff`, `black`, `mypy`, `pytest`) afin que le [flux de travail de qualité du code](../../../.github/workflows/code-quality.yml) puisse être reproduit localement. L’image de base `mcr.microsoft.com/devcontainers/universal` inclut déjà Python et Node ; aucune fonctionnalité supplémentaire n’est donc nécessaire. La configuration de référence illustrative était la suivante :
 
 ```json
 {
@@ -239,113 +239,113 @@ Mis en œuvre dans [`.devcontainer/devcontainer.json`](../../../.devcontainer/de
 }
 ```
 
-### 6.2 Terrain de jeu interactif
+### 6.2 Environnement interactif
 
-Envisagez d’ajouter :
-- Des notebooks Jupyter avec clés API préremplies (via l’environnement)
-- Des démos Gradio/Streamlit pour les apprenants visuels
-- Des quiz interactifs pour l’évaluation des connaissances
+Envisager d’ajouter :
+- Des notebooks Jupyter avec des clés d’API préremplies (par l’intermédiaire de l’environnement)
+- Des démos Gradio/et Streamlit pour les personnes qui apprennent de manière visuelle
+- Des quiz interactifs pour évaluer les connaissances
 
 ---
 
-## 7. Support Multilingue
+## 7. Prise en charge de plusieurs langages
 
 ### 7.1 Couverture actuelle des langages
 
-| Technologie | Leçons couvertes | Statut |
+| Technologie | Leçons couvertes | État |
 |------------|-----------------|--------|
-| Python | Toutes | Complète |
-| TypeScript | 06-09, 11 | Partielle |
-| JavaScript | 06-08, 11 | Partielle |
-| .NET/C# | Certaines | Partielle |
+| Python | Toutes | Complet |
+| TypeScript | 06-09, 11 | Partiel |
+| JavaScript | 06-08, 11 | Partiel |
+| .NET/C# | Quelques-unes | Partiel |
 
 ### 7.2 Ajouts recommandés
 
-1. **Go** - Croissance des outils AI/ML
-2. **Rust** - Applications à haute performance
+1. **Go** - Écosystème croissant d’outils d’IA/et de ML
+2. **Rust** - Applications exigeant des performances élevées
 3. **Java/Kotlin** - Applications d’entreprise
 
 ---
 
-## 8. Optimisations de performances
+## 8. Optimisations des performances
 
 ### 8.1 Optimisations au niveau du code
 
-1. **Patterns Async/Await**
+1. **Modèles async/et await**
    - Ajouter des exemples asynchrones pour le traitement par lots
-   - Démontrer des appels API concurrents
+   - Présenter les appels d’API concurrents
 
 2. **Stratégies de mise en cache**
    - Ajouter des exemples de mise en cache des embeddings
-   - Démontrer des schémas de mise en cache des réponses
+   - Présenter des modèles de mise en cache des réponses
 
-3. **Optimisation des tokens**
+3. **Optimisation des jetons**
    - Ajouter des exemples d’utilisation de tiktoken
-   - Démontrer des techniques de compression de prompt
+   - Présenter des techniques de compression des prompts
 
 ### 8.2 Exemples d’optimisation des coûts
 
-Ajouter des exemples démontrant :
-- Sélection de modèle selon la complexité de la tâche
-- Ingénierie des prompts pour l’efficacité en tokens
-- Traitement par lots pour opérations en masse
+Ajouter des exemples présentant :
+- La sélection du modèle en fonction de la complexité de la tâche
+- L’ingénierie des prompts pour optimiser l’utilisation des jetons
+- Le traitement par lots pour les opérations en masse
 
 ---
 
-## 9. Accessibilité et Internationalisation
+## 9. Accessibilité et internationalisation
 
-### 9.1 État actuel de la traduction
+### 9.1 État actuel des traductions
 
-Toutes les traductions sont **complètes** et générées automatiquement par le [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), qui produit et maintient plus de 50 versions linguistiques du curriculum synchronisées avec la source anglaise. Le contenu traduit est situé sous `translations/` et les images localisées sous `translated_images/` ; la liste complète des langues disponibles est publiée en haut du README du dépôt.
+Toutes les traductions sont **terminées** et générées automatiquement par le [traducteur Azure Co-op](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), qui produit et maintient synchronisées avec la source anglaise plus de 50 versions linguistiques du programme. Le contenu traduit se trouve dans `translations/` et les images localisées dans `translated_images/`; la liste complète des langues disponibles est publiée en haut du fichier README du dépôt.
 
-| Aspect | Statut |
+| Aspect | État |
 |--------|--------|
-| Couverture de la traduction | Complète — plus de 50 langues, toutes les leçons |
-| Méthode de traduction | Automatisée via [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| Maintien synchronisé avec la source anglaise | Oui — régénérée automatiquement |
+| Couverture des traductions | Complète — plus de 50 langues, toutes les leçons |
+| Méthode de traduction | Automatisée par [le traducteur Azure Co-op](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Synchronisées avec la source anglaise | Oui — régénérées automatiquement |
 
-### 9.2 Améliorations d’accessibilité
+### 9.2 Améliorations de l’accessibilité
 
-1. Ajouter des textes alternatifs à toutes les images
-2. Assurer une coloration syntaxique correcte des exemples de code
-3. Ajouter des transcriptions aux vidéos
-4. Assurer un contraste de couleurs conforme aux directives WCAG
+1. Ajouter un texte de remplacement à toutes les images
+2. Veiller à ce que les exemples de code bénéficient d’une coloration syntaxique appropriée
+3. Ajouter des transcriptions pour toutes les vidéos
+4. Veiller à ce que le contraste des couleurs respecte les recommandations WCAG
 
 ---
 
 ## 10. Priorités de mise en œuvre
 
-### Phase 1 : Immédiat (Semaine 1-2)
+### Phase 1 : immédiat (Semaines 1 à 2)
 - [x] Corriger les problèmes de sécurité critiques
-- [x] Ajouter la configuration qualité du code
+- [x] Ajouter une configuration de qualité du code
 - [x] Créer des utilitaires partagés
-- [x] Documenter les lignes directrices de sécurité
+- [x] Documenter les consignes de sécurité
 
-### Phase 2 : Court terme (Semaine 3-4)
-- [x] Mettre à jour les patterns API dépréciés (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Ajouter les annotations de type à tous les fichiers Python (fait pour le module `shared/` maintenu ; les exemples des leçons restent simples)
-- [x] Ajouter des workflows CI/CD pour la qualité du code
-- [x] Créer un workflow d’analyse de sécurité
+### Phase 2 : court terme (Semaines 3 à 4)
+- [x] Mettre à jour les modèles d’API obsolètes (Chat Completions → Responses API, Python + TypeScript)
+- [ ] Ajouter des annotations de types à tous les fichiers Python (terminé pour le module `shared/` maintenu ; les exemples de leçons restent simples)
+- [x] Ajouter des flux de travail CI/et CD pour la qualité du code
+- [x] Créer un flux de travail d’analyse de sécurité
 
-### Phase 3 : Moyen terme (Mois 2-3)
+### Phase 3 : moyen terme (Mois 2 à 3)
 - [ ] Ajouter une nouvelle leçon sur la sécurité
 - [ ] Ajouter une leçon sur le déploiement en production
 - [x] Améliorer la configuration du DevContainer
 - [ ] Ajouter des démonstrations interactives
 
-### Phase 4 : Long terme (Mois 4+)
-- [ ] Ajouter une leçon avancée sur RAG
-- [ ] Étendre la couverture des langages
-- [ ] Ajouter une suite de tests complète
+### Phase 4 : long terme (À partir du quatrième mois)
+- [ ] Ajouter une leçon avancée sur le RAG
+- [ ] Élargir la couverture des langages
+- [ ] Ajouter une suite complète de tests
 - [ ] Créer un programme de certification
 
 ---
 
 ## Conclusion
 
-Cette feuille de route fournit une approche structurée pour améliorer le curriculum Generative AI for Beginners. En traitant les problèmes de sécurité, en modernisant les API, et en ajoutant du contenu pédagogique, le cours préparera mieux les étudiants au développement d’applications IA en conditions réelles.
+Cette feuille de route propose une approche structurée pour améliorer le programme Generative AI for Beginners. En répondant aux préoccupations de sécurité, en modernisant les API et en ajoutant du contenu pédagogique, le cours préparera mieux les étudiants au développement d’applications d’IA dans le monde réel.
 
-Pour toute question ou contribution, veuillez ouvrir un issue sur le dépôt GitHub.
+Pour toute question ou contribution, veuillez ouvrir une issue dans le dépôt GitHub.
 
 ---
 

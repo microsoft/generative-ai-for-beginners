@@ -1,13 +1,13 @@
-# ٹوٹے ہوئے یو آر ایل چیک کریں
+# ٹوٹے ہوئے URLs چیک کریں
 
-ہم نے آپ کی فائلوں میں درج ذیل ٹوٹے ہوئے یو آر ایل خودکار طور پر دریافت کیے ہیں۔ اس مسئلے کو حل کرنے کے لیے راستوں کا جائزہ لیں اور انہیں درست کریں۔
+ہم نے آپ کی فائلوں میں درج ذیل ٹوٹے ہوئے URLs خودکار طور پر دریافت کیے ہیں۔ اس مسئلے کو حل کرنے کے لیے راستوں کا جائزہ لیں اور انہیں درست کریں۔
 
-فائل کے راستوں اور ان کے اندر موجود متعلقہ ٹوٹے ہوئے یو آر ایل چیک کریں۔
- مزید تفصیلات کے لیے، ہماری تعاون کی رہنمائی دیکھیں۔
+فائل کے راستے اور ان میں موجود متعلقہ ٹوٹے ہوئے URLs چیک کریں۔
+ مزید تفصیلات کے لیے، ہماری Contributing Guide دیکھیں۔
 
 | فائل کا مکمل راستہ | مسائل |
 |--------|--------|
-| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>لنک</th><th>سطر نمبر</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
+| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>لنک</th><th>لائن نمبر</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 
 ---
 

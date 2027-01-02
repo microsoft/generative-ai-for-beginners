@@ -263,7 +263,6 @@ GPT 模型經過大量數據密集訓練，使其在給定提示時能生成與�
 
 ![建立提示](../../../translated_images/zh-HK/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 若要了解如何在 Power Automate 中使用此 AI 模型，請參閱 [利用 AI Builder 與 GPT 增強智能](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) 課程。
 
 ## 做得好！繼續你的學習旅程

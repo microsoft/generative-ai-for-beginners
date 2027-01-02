@@ -1,85 +1,91 @@
-# Sissejuhatus tehisnärvivõrkudesse. Mitmekihiline perceptron
+# Sissejuhatus närvivõrkudesse. Mitmekihiline perceptron
 
-Eelmises osas õppisite tundma kõige lihtsamat tehisnärvivõrgu mudelit – ühekihilist perceptronit, mis on lineaarne kahe klassi klassifitseerimise mudel.
+Eelmises jaotises õppisite tundma lihtsaimat närvivõrgu mudelit – ühekihilist perceptroni, lineaarset kahe klassi klassifitseerimise mudelit.
 
-Selles osas laiendame seda mudelit paindlikumaks raamistikuks, mis võimaldab:
+Selles jaotises laiendame seda mudelit paindlikumaks raamistikuks, mis võimaldab meil:
 
-* teha **mitme klassi klassifitseerimist** lisaks kahe klassi klassifitseerimisele
-* lahendada **regressiooniprobleeme** lisaks klassifitseerimisele
-* eristada klasse, mis ei ole lineaarselt eristatavad
+* teostada **mitmeklassilist klassifitseerimist** lisaks kaheklassilisele
+* lahendada **regressiooniülesandeid** lisaks klassifitseerimisele
+* eraldada klasse, mis ei ole lineaarselt eraldatavad
 
-Samuti arendame välja oma modulaarse raamistiku Pythonis, mis võimaldab meil luua erinevaid tehisnärvivõrgu arhitektuure.
+Loome ka Pythonis oma modulaarse raamistiku, mis võimaldab meil luua erinevaid närvivõrgu arhitektuure.
 
 ## Masinõppe formaliseerimine
 
-Alustame masinõppe probleemi formaliseerimisest. Oletame, et meil on treeningandmestik **X** koos siltidega **Y**, ja peame looma mudeli *f*, mis teeb kõige täpsemad ennustused. Ennustuste kvaliteeti mõõdetakse **kaofunktsiooni** &lagran; abil. Sageli kasutatakse järgmisi kaofunktsioone:
+Alustame Masinõppe probleemi formaliseerimisest. Oletame, et meil on treeningandmestik **X** koos siltidega **Y**, ning peame looma mudeli *f* mis teeb võimalikult täpseid ennustusi. Ennustuste kvaliteeti mõõdab **kaofunktsioon** &lagran;. Sageli kasutatakse järgmisi kaofunktsioone:
 
-* Regressiooniprobleemi puhul, kui peame ennustama arvu, võime kasutada **absoluutset viga** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>| või **ruutviga** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Klassifitseerimise puhul kasutame **0-1 kadu** (mis sisuliselt on sama mis mudeli **täpsus**) või **logistilist kadu**.
+* Regressiooniülesande korral, kui peame ennustama arvu, võime kasutada **absoluutviga** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, või **ruutviga** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Klassifitseerimisel kasutame **0-1 kadu** (mis on sisuliselt sama mis **täpsus** mudeli), või **logistiline kadu**.
 
-Ühekihilise perceptroni puhul oli funktsioon *f* defineeritud lineaarse funktsioonina *f(x)=wx+b* (kus *w* on kaalude maatriks, *x* on sisendite tunnuste vektor ja *b* on nihkevektor). Erinevate tehisnärvivõrgu arhitektuuride puhul võib see funktsioon olla keerukama kujuga.
+Ühekihilise perceptroni korral defineeriti funktsioon *f* lineaarfunktsioonina *f(x)=wx+b* (siin *w* on kaalumaatriks, *x* on sisendtunnuste vektor ja *b* on nihkevektor). Erinevate närvivõrgu arhitektuuride korral võib see funktsioon olla keerukama kujuga.
 
-> Klassifitseerimise puhul on sageli soovitav saada võrgu väljundina klasside tõenäosused. Arvude teisendamiseks tõenäosusteks (nt väljundi normaliseerimiseks) kasutame sageli **softmax** funktsiooni &sigma;, ja funktsioon *f* muutub *f(x)=&sigma;(wx+b)*
+> Klassifitseerimise korral on sageli soovitav, et võrgu väljundiks oleksid vastavate klasside tõenäosused. Suvaliste arvude tõenäosusteks teisendamiseks (nt väljundi normaliseerimiseks), kasutame sageli **softmax** funktsiooni &sigma;, ja funktsioon *f* muutub *f(x)=&sigma;(wx+b)*
 
-Ülaltoodud *f* definitsioonis nimetatakse *w* ja *b* **parameetriteks** &theta;=⟨*w,b*⟩. Arvestades andmestikku ⟨**X**,**Y**⟩, saame arvutada kogu andmestiku vea parameetrite &theta; funktsioonina.
+Funktsiooni *f* ülal, *w* ja *b* nimetatakse **parameetriteks** &theta;=⟨*w,b*⟩. Antud andmestiku ⟨**X**,**Y**⟩, saame kogu andmestiku üldise vea arvutada parameetrite funktsioonina &theta;.
 
-> ✅ **Tehisnärvivõrgu treenimise eesmärk on minimeerida viga, muutes parameetreid &theta;**
+> ✅ **Närvivõrgu treenimise eesmärk on vähendada viga parameetreid muutes &theta;**
 
-## Gradientlanguse optimeerimine
+## Gradientlaskumise optimeerimine
 
-On olemas tuntud funktsiooni optimeerimise meetod, mida nimetatakse **gradientlanguseks**. Idee seisneb selles, et saame arvutada kaofunktsiooni tuletise (mitmemõõtmelisel juhul nimetatakse seda **gradiendiks**) parameetrite suhtes ja muuta parameetreid nii, et viga väheneks. Seda saab formaliseerida järgmiselt:
+On tuntud funktsiooni optimeerimise meetod, mida nimetatakse **gradientlaskumiseks**. Idee seisneb selles, et saame arvutada tuletise (mitmemõõtmelisel juhul nimetatakse seda **gradiendiks**) kaofunktsiooni parameetrite järgi ning muuta parameetreid nii, et viga väheneks. Seda saab vormistada järgmiselt:
 
-* Algväärtusta parameetrid juhuslike väärtustega w<sup>(0)</sup>, b<sup>(0)</sup>
+* Initsialiseeri parameetrid juhuslike väärtustega w<sup>(0)</sup>, b<sup>(0)</sup>
 * Korda järgmist sammu mitu korda:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Treeningu ajal arvutatakse optimeerimissammud kogu andmestikku arvesse võttes (pidage meeles, et kadu arvutatakse kõigi treeningnäidete summa põhjal). Kuid reaalses elus võtame andmestikust väikeseid osi, mida nimetatakse **minipartiideks**, ja arvutame gradiendid andmealamkogumi põhjal. Kuna alamkogum valitakse iga kord juhuslikult, nimetatakse sellist meetodit **stohhastiliseks gradientlanguseks** (SGD).
+Treenimise ajal tuleks optimeerimissammud arvutada kogu andmestikku arvestades (pea meeles, et kadu arvutatakse kõigi treeningnäidete summana). Praktikas võtame siiski andmestikust väikesed osad, mida nimetatakse **minipakkideks**, ja arvutame gradiendid andmete alamhulga põhjal. Kuna alamhulk valitakse iga kord juhuslikult, nimetatakse seda meetodit **stohhastiliseks gradientlaskumiseks** (SGD).
 
-## Mitmekihilised perceptronid ja tagasilevik
+## Mitmekihilised perceptronid ja tagasilev
 
-Ühekihiline võrk, nagu me eespool nägime, suudab klassifitseerida lineaarselt eristatavaid klasse. Rikkalikuma mudeli loomiseks saame kombineerida mitu võrgu kihti. Matemaatiliselt tähendaks see, et funktsioon *f* oleks keerukama kujuga ja arvutataks mitmes etapis:
+Nagu eespool nägime, suudab ühekihiline võrk klassifitseerida lineaarselt eraldatavaid klasse. Rikkalikuma mudeli loomiseks võime ühendada mitu võrgukihti. Matemaatiliselt tähendab see, et funktsioon *f* oleks keerukama kujuga ja arvutataks mitmes etapis:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Siin on &alpha; **mittelineaarne aktivatsioonifunktsioon**, &sigma; on softmax-funktsioon ja parameetrid &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Siin, &alpha; on **mittelineaarne aktiveerimisfunktsioon**, &sigma; on softmax-funktsioon ning parameetrid &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Gradientlanguse algoritm jääb samaks, kuid gradientide arvutamine muutub keerulisemaks. Arvestades ahel-diferentseerimise reeglit, saame tuletised arvutada järgmiselt:
+Gradientlaskumise algoritm jääb samaks, kuid gradientide arvutamine on keerulisem. Ahela diferentseerimise reegli põhjal saame tuletised arvutada järgmiselt:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Ahel-diferentseerimise reeglit kasutatakse kaofunktsiooni tuletiste arvutamiseks parameetrite suhtes.
+> ✅ Ahela diferentseerimise reeglit kasutatakse kaofunktsiooni parameetrite järgi tuletiste arvutamiseks.
 
-Pange tähele, et kõigi nende avaldiste vasakpoolne osa on sama, ja seega saame tuletised tõhusalt arvutada, alustades kaofunktsioonist ja liikudes "tagasi" läbi arvutusgraafi. Seetõttu nimetatakse mitmekihilise perceptroni treenimise meetodit **tagasilevikuks** või 'backprop'.
+Pange tähele, et kõigi nende avaldiste vasakpoolseim osa on sama, seega saame tuletisi tõhusalt arvutada, alustades kaofunktsioonist ja liikudes arvutusgraafikus „tagasi”. Seetõttu nimetatakse mitmekihilise perceptroni treenimise meetodit **tagasileviks**, või „backpropiks”.
+
+
 
 > TODO: pildi viide
 
-> ✅ Tagasilevikku käsitleme palju üksikasjalikumalt meie näidisnotebookis.  
+> ✅ Käsitleme tagasilevi oma märkmiku näites palju üksikasjalikumalt.  
 
 ## Kokkuvõte
 
-Selles õppetunnis ehitasime oma tehisnärvivõrgu raamistiku ja kasutasime seda lihtsa kahemõõtmelise klassifitseerimisülesande lahendamiseks.
+Selles õppetunnis lõime oma närvivõrguteegi ning kasutasime seda lihtsa kahemõõtmelise klassifitseerimisülesande lahendamiseks.
 
 ## 🚀 Väljakutse
 
-Kaasasolevas notebookis rakendate oma raamistiku mitmekihiliste perceptronite loomiseks ja treenimiseks. Näete üksikasjalikult, kuidas kaasaegsed tehisnärvivõrgud töötavad.
+Kaasasolevas märkmikus rakendate ise raamistiku mitmekihiliste perceptronite loomiseks ja treenimiseks. Näete üksikasjalikult, kuidas tänapäevased närvivõrgud töötavad.
 
-Jätkake OwnFramework notebookiga ja töötage see läbi.
+Jätkake märkmikuga OwnFramework ja töötage see läbi.
 
-## Ülevaade ja iseseisev õppimine
 
-Tagasilevik on tehisintellekti ja masinõppe valdkonnas levinud algoritm, mida tasub põhjalikumalt uurida.
+
+## Kordamine ja iseseisev õppimine
+
+Tagasilevi on tehisintellektis ja masinõppes levinud algoritm, mida tasub põhjalikumalt uurida
 
 ## Ülesanne
 
-Selles laboris palutakse teil kasutada selles õppetunnis loodud raamistikku MNIST käsitsi kirjutatud numbrite klassifitseerimise lahendamiseks.
+Selles laboris palutakse teil kasutada selles õppetunnis loodud raamistikku käsitsi kirjutatud MNIST-numbrite klassifitseerimiseks.
 
 * Juhised
-* Notebook
+* Märkmik
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

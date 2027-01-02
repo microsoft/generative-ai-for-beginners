@@ -1,67 +1,73 @@
-# Építés a Meta család modelljeivel 
+# Fejlesztés a Meta modellcsalád modelljeivel 
 
 ## Bevezetés 
 
-Ez a lecke a következőket tárgyalja: 
+Ebben a leckében a következőkről lesz szó: 
 
-- A Meta család két fő modelljének – a Llama 3.1-nek és a Llama 3.2-nek –, valamint a kódmintákban használt, jelenleg elérhető alternatíváknak (Llama 3.3 és Llama 4) a megismerése 
-- Az egyes modellek felhasználási eseteinek és forgatókönyveinek megértése 
-- Kódminta az egyes modellek egyedi jellemzőinek bemutatására 
+- A két fő Meta-modell, a Llama 3.1 és a Llama 3.2, valamint a kódmintákban használt, jelenleg elérhető alternatívák bemutatása (Llama 3.3 és Llama 4) 
+- Az egyes modellek felhasználási módjainak és alkalmazási eseteinek megismerése 
+- Kódminta, amely bemutatja az egyes modellek egyedi jellemzőit 
 
 
-## A Meta modellek családja 
+## A Meta modellcsalád 
 
-Ebben a leckében a Meta család, vagyis a „Llama-csorda” két modelljét vizsgáljuk meg: a Llama 3.1-et és a Llama 3.2-t. A futtatható kódpéldák a Llama 3.3-at és a Llama 4-et használják, amelyek jelenleg elérhető alternatívák a Microsoft Foundry Models katalógusában.
+Ebben a leckében a Meta modellcsalád, vagyis a „Llama-nyáj” két modelljét mutatjuk be: a Llama 3.1-et és a Llama 3.2-t. A meglévő kódpéldákban a Llama 3.3 és a Llama 4 üzemeltetett változatai szerepelnek, de ezek az alábbiakban ismertetett hat hónapos tanulási időszak alatt már nem érhetők el.
 
 Ezek a modellek különböző változatokban érhetők el a [Microsoft Foundry Models katalógusában](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Megjegyzés:** A GitHub Models 2026. július végén megszűnt. További részleteket arról, hogyan készíthet prototípusokat MI-modellekkel a [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) használatával, itt talál.
+> **Megjegyzés:** A GitHub Models 2026. július végén megszűnt. További részletek a következő használatáról: [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) AI-modellekkel való prototípuskészítéshez.
 
-> **Megjegyzés:** Azok a konkrét modellverziók, amelyekhez eredetileg ezt a leckét írtuk (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct), azóta kikerültek a Microsoft Foundry Models katalógusából. Az alábbi kódpéldák a `Llama-3.3-70B-Instruct` és a `Llama-4-Scout-17B-16E-Instruct` modelleket használják, amelyek jelenleg elérhető alternatívák a Microsoft Foundry Models katalógusában, így ma is futtathatók.
+> **Életciklus miatti akadály (2026. december 11-i ellenőrzés):** Az alább használt üzemeltetett `Llama-3.3-70B-Instruct` és `Llama-4-Scout-17B-16E-Instruct` ajánlatok kivezetésre kerülnek **2027. február 3-án**, a **2027. június 11-i** határidő előtt. A generálási beállításaik változatlanok maradnak, mivel nem sikerült igazolni, hogy van olyan kompatibilis Meta-alternatíva, amely a szükséges időtávon elérhető. Lásd a [szolgáltatói életciklus áttekintését](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review). Ez nem jelenti a letölthető Llama-súlyok kivezetését, és azt sem, hogy egy másik kiadó terméke a Meta leckéjének egyenértékű helyettesítője lenne.
 
-Modellváltozatok (ahogyan ez a lecke eredetileg bemutatta őket): 
-- Llama 3.1 - 70B Instruct (kivezetve) 
-- Llama 3.1 - 405B Instruct (kivezetve) 
-- Llama 3.2 - 11B Vision Instruct (kivezetve) 
-- Llama 3.2 - 90B Vision Instruct (kivezetve) 
+Az üzemeltetett labor használatának feloldásához egy karbantartónak olyan, azonos kiadótól származó üzemeltetési megoldást kell választania, amelynek dokumentált az életciklusa: jóváhagyott felügyelt számítási környezetben történő üzembe helyezést vagy külön támogatott helyi futtatókörnyezetet. A kód módosítása előtt ellenőrizze a Llama licencét, a gyorsító- vagy helyi hardverkövetelményeket, a költségeket, valamint az alább használt eszközhívási és képbemeneti viselkedést. Az ellenőrzött ütemterv nem sorol fel helyettesítőt ezekhez az üzemeltetett ajánlatokhoz; ne váltson másik kiadó termékére, és ne feltételezze, hogy a súlyok letöltése bizonyítja az üzemeltetett labor további működőképességét.
+
+A Foundry Local katalógusában nem szerepelt Meta/Llama-bejegyzés az ehhez az
+áttekintéshez ellenőrzött katalógusban. Nem állítjuk, hogy létezik Foundry Local-helyettesítő vagy működő helyi eszköz-/és látásalapú labor.
+Lásd a [helyi kompatibilitási mátrixot](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers).
+
+Modellváltozatok (az eredetileg ebben a leckében tárgyaltak szerint): 
+- Llama 3.1 – 70B Instruct (kivezetve) 
+- Llama 3.1 – 405B Instruct (kivezetve) 
+- Llama 3.2 – 11B Vision Instruct (kivezetve) 
+- Llama 3.2 – 90B Vision Instruct (kivezetve) 
 
 A kódpéldákban használt, jelenleg elérhető alternatívák: 
-- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
-- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+- Llama 3.3 – 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout – 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
 
-*Megjegyzés: A fent tárgyalt Llama 3 változatok történeti összefüggésben szerepelnek, és már nem érhetők el a Microsoft Foundry Models szolgáltatásban.*
+*Megjegyzés: A fent tárgyalt Llama 3-változatok történeti kontextus miatt szerepelnek itt; a Microsoft Foundry Models szolgáltatásban már nem érhetők el.*
 
 ## Llama 3.1 
 
-A 405 milliárd paraméteres Llama 3.1 a nyílt forráskódú LLM-ek kategóriájába tartozik. 
+A 405 milliárd paraméterével a Llama 3.1 a nyílt forráskódú LLM-ek kategóriájába tartozik. 
 
 A modell a korábbi Llama 3 kiadás továbbfejlesztett változata, amely a következőket kínálja: 
 
-- Nagyobb kontextusablak – 128 ezer token a 8 ezer tokennel szemben 
+- Nagyobb kontextusablak – 128 ezer token a 8 ezerrel szemben 
 - Nagyobb maximális kimeneti tokenszám – 4096 a 2048-cal szemben 
-- Jobb többnyelvű támogatás – a betanításhoz használt tokenek számának növekedése miatt 
+- Jobb többnyelvű támogatás – a betanításhoz használt tokenszám növelésének köszönhetően 
 
-Ezek lehetővé teszik, hogy a Llama 3.1 összetettebb felhasználási eseteket kezeljen a generatív MI-alkalmazások fejlesztésekor, többek között: 
-- Natív függvényhívás – külső eszközök és függvények meghívásának lehetősége az LLM munkafolyamatán kívül
+Ezek révén a Llama 3.1 összetettebb felhasználási eseteket is képes kezelni a GenAI-alkalmazások készítésekor, például: 
+- Natív függvényhívás – külső eszközök és függvények meghívásának lehetősége az LLM-munkafolyamaton kívül
 - Jobb RAG-teljesítmény – a nagyobb kontextusablaknak köszönhetően 
-- Szintetikus adatok generálása – hatékony adatok létrehozásának lehetősége olyan feladatokhoz, mint például a finomhangolás 
+- Szintetikus adatok generálása – felhasználható adatok létrehozásának lehetősége olyan feladatokhoz, mint a finomhangolás 
 
 ### Natív függvényhívás 
 
-A Llama 3.1-et finomhangolták, hogy hatékonyabban hajtson végre függvény- vagy eszközhívásokat. Két beépített eszközzel is rendelkezik, amelyeket a modell a felhasználói prompt alapján szükségesnek ítélhet. Ezek az eszközök: 
+A Llama 3.1-et úgy hangolták finomra, hogy hatékonyabban hajtson végre függvény- vagy eszközhívásokat. Emellett két beépített eszközzel is rendelkezik, amelyeket a modell a felhasználói prompt alapján szükségesnek ítélhet. Ezek az eszközök: 
 
-- **Brave Search** – használható naprakész információk, például az időjárás lekérésére webes kereséssel 
-- **Wolfram Alpha** – összetettebb matematikai számításokhoz használható, így nincs szükség saját függvények írására. 
+- **Brave Search** - Webes kereséssel naprakész információk, például időjárási adatok lekérésére használható 
+- **Wolfram Alpha** - Összetettebb matematikai számításokhoz használható, így nincs szükség saját függvények írására. 
 
 Saját egyéni eszközöket is létrehozhat, amelyeket az LLM meghívhat. 
 
 Az alábbi kódpéldában: 
 
-- A rendszerpromptban definiáljuk az elérhető eszközöket (brave_search, wolfram_alpha). 
+- Meghatározzuk az elérhető eszközöket (brave_search, wolfram_alpha) a rendszerpromptban. 
 - Olyan felhasználói promptot küldünk, amely egy adott város időjárásáról kérdez. 
-- Az LLM a Brave Search eszköz meghívásával válaszol, így: `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+- Az LLM egy eszközhívással válaszol a Brave Search eszközhöz, amely így fog kinézni `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Megjegyzés: Ez a példa csak az eszközhívást hajtja végre. Ha szeretné megkapni az eredményeket is, hozzon létre egy ingyenes fiókot a Brave API oldalán, és definiálja magát a függvényt.
+*Megjegyzés: Ez a példa csak az eszközhívást hajtja végre. Az eredmények lekéréséhez hozzon létre egy ingyenes fiókot a Brave API oldalán, és definiálja magát a függvényt.
 
 ```python 
 import os
@@ -106,16 +112,16 @@ print(response.choices[0].message.content)
 
 ## Llama 3.2 
 
-Annak ellenére, hogy LLM, a Llama 3.1 egyik korlátja a multimodalitás hiánya. Ez azt jelenti, hogy nem képes különböző típusú bemeneteket, például képeket promptként használni és válaszokat adni rájuk. Ez a képesség a Llama 3.2 egyik fő jellemzője. További jellemzői: 
+Bár LLM, a Llama 3.1 egyik korlátozása a multimodalitás hiánya. Vagyis nem képes különböző típusú bemeneteket, például képeket promptként használni, és ezekre választ adni. Ez a képesség a Llama 3.2 egyik fő jellemzője. További jellemzői: 
 
-- Multimodalitás – képes a szöveges és képi promptok együttes értékelésére 
-- Kis és közepes méretű változatok (11B és 90B) – rugalmas telepítési lehetőségeket biztosítanak, 
-- Csak szöveges változatok (1B és 3B) – lehetővé teszik a modell perem- és mobileszközökön való telepítését, és alacsony késleltetést biztosítanak 
+- Multimodalitás – szöveges és képi promptok értelmezésére is képes 
+- Kis és közepes méretű változatok (11B és 90B) – ez rugalmas üzembe helyezési lehetőségeket kínál, 
+- Csak szöveges változatok (1B és 3B) – ezek lehetővé teszik a modell peremeszközökön való üzembe helyezését / és mobileszközökön való használatát, alacsony késleltetés mellett 
 
-A multimodális támogatás jelentős előrelépést képvisel a nyílt forráskódú modellek világában. Az alábbi kódpélda kép és szöveges prompt együttes használatával elemzi a képet. Mivel a Llama 3.2 90B Vision Instruct kikerült a kínálatból, a példa a `Llama-4-Scout-17B-16E-Instruct` modellt használja, amely jelenleg elérhető, natívan multimodális alternatíva. 
+A multimodális támogatás jelentős előrelépést jelent a nyílt forráskódú modellek világában. Az alábbi kódpélda egy képet és egy szöveges promptot is felhasznál a kép elemzéséhez. Mivel a Llama 3.2 90B Vision Instruct kivezetésre került, a példa ezt használja: `Llama-4-Scout-17B-16E-Instruct`, egy jelenleg elérhető, natív multimodális alternatívát. 
 
 
-### Multimodális támogatás (a Llama 3.2 koncepciója; a példa a `Llama-4-Scout-17B-16E-Instruct` modellt használja)
+### Multimodális támogatás (Llama 3.2-koncepció; a példa ezt használja: `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
 import base64
@@ -168,7 +174,7 @@ print(response.choices[0].message.content)
 
 ## A tanulás itt nem ér véget, folytassa az utat
 
-A lecke elvégzése után tekintse meg a [Generatív MI-tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább bővítse generatív MI-ismereteit!
+A lecke elvégzése után tekintse meg a [Generatív AI-tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) hogy tovább bővítse a generatív AI-val kapcsolatos ismereteit!!
 
 ---
 

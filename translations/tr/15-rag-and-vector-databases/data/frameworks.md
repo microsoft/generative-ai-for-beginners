@@ -1,103 +1,105 @@
 # Sinir Ağı Çerçeveleri
 
-Zaten öğrendiğimiz gibi, sinir ağlarını verimli bir şekilde eğitebilmek için iki şey yapmamız gerekiyor:
+Daha önce öğrendiğimiz gibi, sinir ağlarını verimli bir şekilde eğitebilmek için iki şey yapmamız gerekir:
 
-* Tensörler üzerinde işlem yapmak, örneğin çarpmak, toplamak ve sigmoid veya softmax gibi bazı fonksiyonları hesaplamak
-* Tüm ifadelerin gradyanlarını hesaplamak, böylece gradyan inişi optimizasyonu yapabilmek
+* Tensörler üzerinde işlem yapmak; ör. çarpma, toplama ve sigmoid veya softmax gibi bazı fonksiyonları hesaplamak
+* Gradyan inişi optimizasyonunu gerçekleştirmek için tüm ifadelerin gradyanlarını hesaplamak
 
-`numpy` kütüphanesi ilk kısmı yapabilirken, gradyanları hesaplamak için bir mekanizmaya ihtiyacımız var. Önceki bölümde geliştirdiğimiz çerçevede, geri yayılım yapan `backward` metodunun içinde tüm türev fonksiyonlarını manuel olarak programlamak zorundaydık. İdeal olarak, bir çerçeve bize tanımlayabileceğimiz *herhangi bir ifadenin* gradyanlarını hesaplama imkanı vermelidir.
 
-Bir diğer önemli konu ise GPU veya TPU gibi özel hesaplama birimleri üzerinde işlem yapabilmektir. Derin sinir ağı eğitimi *çok fazla* hesaplama gerektirir ve bu hesaplamaları GPU’larda paralel olarak yapabilmek çok önemlidir.
 
-> ✅ 'Paralelleştirmek' terimi, hesaplamaların birden fazla cihaz arasında dağıtılması anlamına gelir.
+İlk kısmı `numpy` kütüphanesi yapabilse de gradyanları hesaplamak için bir mekanizmaya ihtiyacımız var. Önceki bölümde geliştirdiğimiz çerçevemizde, geri yayılımı gerçekleştiren `backward` yönteminin içindeki tüm türev fonksiyonlarını elle programlamamız gerekiyordu. İdeal olarak bir çerçeve, tanımlayabileceğimiz *herhangi bir ifadenin* gradyanlarını hesaplama olanağı sunmalıdır.
 
-Şu anda en popüler iki sinir ağı çerçevesi TensorFlow ve PyTorch’tur. Her ikisi de CPU ve GPU üzerinde tensörlerle çalışmak için düşük seviyeli API sağlar. Düşük seviyeli API’nin üzerinde ise sırasıyla Keras ve PyTorch Lightning adında yüksek seviyeli API’ler bulunur.
+Bir diğer önemli nokta, GPU'da veya TPU gibi başka özel hesaplama birimlerinde hesaplamalar yapabilmektir. Derin sinir ağı eğitimi *çok fazla* hesaplama gerektirir ve bu hesaplamaları GPU'larda paralelleştirebilmek çok önemlidir.
 
-Düşük Seviyeli API | TensorFlow | PyTorch
-------------------|------------|---------
-Yüksek Seviyeli API | Keras | PyTorch
+> ✅ 'Paralelleştirmek' terimi, hesaplamaları birden fazla cihaza dağıtmak anlamına gelir.
 
-Her iki çerçevedeki **düşük seviyeli API’ler**, sözde **hesaplama grafikleri** oluşturmanıza olanak tanır. Bu grafik, verilen giriş parametreleriyle çıktının (genellikle kayıp fonksiyonu) nasıl hesaplanacağını tanımlar ve eğer varsa GPU’da hesaplama için gönderilebilir. Bu hesaplama grafiğini türev alma ve gradyanları hesaplama fonksiyonları vardır; bu gradyanlar model parametrelerini optimize etmek için kullanılır.
+Günümüzde en popüler iki sinir ağı çerçevesi TensorFlow ve PyTorch'tur. Her ikisi de hem CPU hem de GPU'da tensörlerle çalışmak için düşük seviyeli bir API sunar. Düşük seviyeli API'nin yanı sıra, sırasıyla Keras ve PyTorch Lightning olarak adlandırılan daha yüksek seviyeli API'ler de vardır.
 
-**Yüksek seviyeli API’ler** ise sinir ağlarını çoğunlukla **katmanlar dizisi** olarak ele alır ve sinir ağlarının çoğunu çok daha kolay kurmanızı sağlar. Model eğitimi genellikle veriyi hazırlamayı ve ardından işi yapmak için `fit` fonksiyonunu çağırmayı gerektirir.
+Düşük Seviyeli API | TensorFlow| PyTorch
+--------------|-------------------------------------|--------------------------------
+Yüksek Seviyeli API| Keras| PyTorch
 
-Yüksek seviyeli API, tipik sinir ağlarını çok hızlı bir şekilde, birçok detayı düşünmeden oluşturmanıza olanak tanır. Aynı zamanda düşük seviyeli API, eğitim süreci üzerinde çok daha fazla kontrol sunar ve bu yüzden yeni sinir ağı mimarileriyle uğraşırken araştırmalarda sıkça kullanılır.
+**Her iki çerçevenin de düşük seviyeli API'leri** "hesaplama grafikleri" olarak adlandırılan yapıları oluşturmanıza olanak tanır **hesaplama grafikleri**. Bu grafik, çıktının nasıl hesaplanacağını tanımlar (genellikle kayıp fonksiyonu) verilen giriş parametreleriyle ve kullanılabilir olması durumunda GPU'da hesaplanmak üzere gönderilebilir. Bu hesaplama grafiğini türetmek ve gradyanları hesaplamak için kullanılabilecek fonksiyonlar vardır; bu gradyanlar daha sonra model parametrelerini optimize etmek için kullanılabilir.
 
-Ayrıca her iki API’yi birlikte kullanabileceğinizi anlamak önemlidir; örneğin, düşük seviyeli API ile kendi ağ katman mimarinizi geliştirebilir ve bunu yüksek seviyeli API ile oluşturulup eğitilen daha büyük ağ içinde kullanabilirsiniz. Ya da yüksek seviyeli API ile katmanlar dizisi olarak bir ağ tanımlayıp, optimizasyonu gerçekleştirmek için kendi düşük seviyeli eğitim döngünüzü kullanabilirsiniz. Her iki API aynı temel kavramları kullanır ve birlikte iyi çalışacak şekilde tasarlanmıştır.
+**Yüksek seviyeli API'ler** sinir ağlarını büyük ölçüde **katmanlar dizisi**, olarak ele alır ve çoğu sinir ağının oluşturulmasını çok daha kolaylaştırır. Modeli eğitmek için genellikle verileri hazırlamak ve ardından işi yapacak bir `fit` fonksiyonu çağırmak gerekir.
+
+Yüksek seviyeli API, birçok ayrıntıyla uğraşmadan tipik sinir ağlarını çok hızlı bir şekilde oluşturmanıza olanak tanır. Aynı zamanda düşük seviyeli API, eğitim süreci üzerinde çok daha fazla kontrol sağlar; bu nedenle yeni sinir ağı mimarileriyle uğraşırken araştırmalarda sıkça kullanılır.
+
+Her iki API'yi birlikte kullanabileceğinizi anlamak da önemlidir; ör. düşük seviyeli API'yi kullanarak kendi ağ katmanı mimarinizi geliştirebilir, ardından bunu yüksek seviyeli API ile oluşturulup eğitilen daha büyük bir ağın içinde kullanabilirsiniz. Ya da yüksek seviyeli API'yi kullanarak katmanlar dizisi biçiminde bir ağ tanımlayabilir ve optimizasyonu gerçekleştirmek için kendi düşük seviyeli eğitim döngünüzü kullanabilirsiniz. Her iki API de aynı temel kavramları kullanır ve birlikte iyi çalışacak şekilde tasarlanmıştır.
 
 ## Öğrenme
 
-Bu kursta, içeriğin çoğunu hem PyTorch hem de TensorFlow için sunuyoruz. Tercih ettiğiniz çerçeveyi seçip sadece ilgili not defterlerini inceleyebilirsiniz. Hangi çerçeveyi seçeceğinizden emin değilseniz, internet üzerindeki **PyTorch vs. TensorFlow** tartışmalarını okuyabilirsiniz. Ayrıca her iki çerçeveyi de inceleyerek daha iyi anlayabilirsiniz.
+Bu kursta içeriğin büyük bölümünü hem PyTorch hem de TensorFlow için sunuyoruz. Tercih ettiğiniz çerçeveyi seçip yalnızca ilgili not defterlerini inceleyebilirsiniz. Hangi çerçeveyi seçeceğinizden emin değilseniz, internette şu konudaki tartışmaları okuyun: **PyTorch ve TensorFlow karşılaştırması**. Daha iyi anlamak için her iki çerçeveyi de inceleyebilirsiniz.
 
-Mümkün olduğunda, basitlik için Yüksek Seviyeli API’leri kullanacağız. Ancak sinir ağlarının temelden nasıl çalıştığını anlamanın önemli olduğunu düşünüyoruz, bu yüzden başlangıçta düşük seviyeli API ve tensörlerle çalışarak başlıyoruz. Yine de hızlı başlamak ve bu detaylara çok zaman harcamak istemiyorsanız, bunları atlayıp doğrudan yüksek seviyeli API not defterlerine geçebilirsiniz.
+Mümkün olduğunda basitlik için yüksek seviyeli API'leri kullanacağız. Ancak sinir ağlarının nasıl çalıştığını temelden anlamanın önemli olduğuna inanıyoruz; bu nedenle başlangıçta düşük seviyeli API ve tensörlerle çalışmaya başlıyoruz. Bununla birlikte, hızlıca başlamak istiyorsanız ve bu ayrıntıları öğrenmeye çok zaman ayırmak istemiyorsanız, bunları atlayıp doğrudan yüksek seviyeli API not defterlerine geçebilirsiniz.
 
 ## ✍️ Alıştırmalar: Çerçeveler
 
-Öğrenmenize aşağıdaki not defterlerinde devam edin:
+Öğrenmeye şu not defterlerinde devam edin:
 
 Düşük Seviyeli API | TensorFlow+Keras Not Defteri | PyTorch
--------------------|------------------------------|---------
-Yüksek Seviyeli API | Keras | *PyTorch Lightning*
+--------------|-------------------------------------|--------------------------------
+Yüksek Seviyeli API| Keras | *PyTorch Lightning*
 
-Çerçevelerde ustalaştıktan sonra, aşırı öğrenme kavramını tekrar gözden geçirelim.
+Çerçevelerde ustalaştıktan sonra, aşırı öğrenme kavramını gözden geçirelim.
 
-# Aşırı Öğrenme (Overfitting)
+# Aşırı Öğrenme
 
-Aşırı öğrenme, makine öğreniminde son derece önemli bir kavramdır ve doğru anlaşılması çok önemlidir!
+Aşırı öğrenme, makine öğrenmesinde son derece önemli bir kavramdır ve bunu doğru anlamak çok önemlidir!
 
-Aşağıdaki 5 noktayı (grafiklerde `x` ile gösterilmiştir) yaklaşık olarak modelleme problemini düşünelim:
+Aşağıdaki grafiklerde gösterilen 5 noktanın yaklaştırılmasıyla ilgili şu problemi ele alalım (ile gösterilen `x` aşağıdaki grafiklerde):
 
-!linear | overfit
+!doğrusal | aşırı uyum
 -------------------------|--------------------------
 **Doğrusal model, 2 parametre** | **Doğrusal olmayan model, 7 parametre**
 Eğitim hatası = 5.3 | Eğitim hatası = 0
 Doğrulama hatası = 5.1 | Doğrulama hatası = 20
 
-* Solda, iyi bir doğru çizgi yaklaşımı görüyoruz. Parametre sayısı yeterli olduğu için model, nokta dağılımının arkasındaki mantığı doğru anlıyor.
-* Sağda ise model çok güçlü. Sadece 5 nokta varken modelin 7 parametresi var, bu yüzden tüm noktalardan geçecek şekilde ayarlanabiliyor ve eğitim hatası 0 oluyor. Ancak bu, modelin verinin arkasındaki doğru deseni anlamasını engelliyor, bu yüzden doğrulama hatası çok yüksek.
+* Solda, iyi bir düz çizgi yaklaşımı görüyoruz. Parametre sayısı yeterli olduğundan model, noktaların dağılımının ardındaki fikri doğru kavrıyor.
+* Sağda ise model çok güçlü. Yalnızca 5 noktamız, modelde de 7 parametremiz olduğundan model, tüm noktalardan geçecek şekilde ayarlanabilir ve böylece eğitim hatası 0 olur. Ancak bu, modelin verilerin ardındaki doğru örüntüyü anlamasını engeller; dolayısıyla doğrulama hatası çok yüksektir.
 
-Modelin karmaşıklığı (parametre sayısı) ile eğitim örneklerinin sayısı arasında doğru dengeyi kurmak çok önemlidir.
+Modelin karmaşıklığı (parametre sayısı) ile eğitim örneği sayısı arasında doğru bir denge kurmak çok önemlidir.
 
-## Aşırı öğrenme neden olur?
+## Aşırı öğrenme neden oluşur?
 
   * Yeterli eğitim verisi olmaması
-  * Çok güçlü model
-  * Giriş verisinde çok fazla gürültü olması
+  * Aşırı güçlü model
+  * Giriş verilerinde çok fazla gürültü olması
 
 ## Aşırı öğrenme nasıl tespit edilir?
 
-Yukarıdaki grafikten görebileceğiniz gibi, aşırı öğrenme çok düşük eğitim hatası ve yüksek doğrulama hatası ile tespit edilir. Normalde eğitim sırasında hem eğitim hem doğrulama hataları azalmaya başlar, ancak bir noktada doğrulama hatası azalmayı durdurup artmaya başlayabilir. Bu aşırı öğrenmenin işaretidir ve muhtemelen bu noktada eğitimi durdurmamız gerektiğinin göstergesidir (ya da en azından modelin bir anlık görüntüsünü almalıyız).
+Yukarıdaki grafikten de görebileceğiniz gibi, aşırı öğrenme eğitim hatasının çok düşük, doğrulama hatasının ise yüksek olmasıyla tespit edilebilir. Normalde eğitim sırasında hem eğitim hem de doğrulama hatalarının azalmaya başladığını görürüz; ardından bir noktada doğrulama hatası azalmayı bırakıp yükselmeye başlayabilir. Bu, aşırı öğrenmenin işareti ve muhtemelen bu noktada eğitimi durdurmamız gerektiğinin göstergesidir (ya da en azından modelin bir anlık görüntüsünü almamız gerekir).
 
 aşırı öğrenme
 
 ## Aşırı öğrenme nasıl önlenir?
 
-Aşırı öğrenme olduğunu görürseniz, aşağıdakilerden birini yapabilirsiniz:
+Aşırı öğrenmenin oluştuğunu görüyorsanız aşağıdakilerden birini yapabilirsiniz:
 
- * Eğitim verisi miktarını artırmak
- * Modelin karmaşıklığını azaltmak
- * Daha sonra ele alacağımız Dropout gibi bazı düzenleme (regularization) teknikleri kullanmak
+ * Eğitim verisi miktarını artırın
+ * Modelin karmaşıklığını azaltın
+ * Daha sonra ele alacağımız Dropout gibi bir düzenlileştirme tekniği kullanın.
 
-## Aşırı öğrenme ve Bias-Variance Dengesi
+## Aşırı Öğrenme ve Yanlılık-Varyans Dengesi
 
-Aşırı öğrenme, istatistikte Bias-Variance Dengesi olarak adlandırılan daha genel bir problemin özel bir durumudur. Modelimizdeki hata kaynaklarını düşündüğümüzde iki tür hata görürüz:
+Aşırı öğrenme, aslında istatistikte Yanlılık-Varyans Dengesi adı verilen daha genel bir sorunun özel bir durumudur. Modelimizdeki olası hata kaynaklarını ele alırsak iki tür hata görebiliriz:
 
-* **Bias hataları**, algoritmamızın eğitim verisi ile ilişkiyi doğru yakalayamamasından kaynaklanır. Bu, modelimizin yeterince güçlü olmamasından kaynaklanabilir (**az öğrenme, underfitting**).
-* **Variance hataları**, modelin anlamlı ilişki yerine giriş verisindeki gürültüyü yakalamasından kaynaklanır (**aşırı öğrenme, overfitting**).
+* **Yanlılık hataları** algoritmamızın eğitim verileri arasındaki ilişkiyi doğru şekilde yakalayamamasından kaynaklanır. Bunun nedeni modelimizin yeterince güçlü olmaması olabilir (**yetersiz öğrenme**).
+* **Varyans hataları**, modelin anlamlı ilişki yerine giriş verilerindeki gürültüyü yaklaştırmasından kaynaklanır (**aşırı öğrenme**).
 
-Eğitim sırasında bias hatası azalırken (model veriyi öğrenirken), variance hatası artar. Aşırı öğrenmeyi önlemek için eğitimi durdurmak önemlidir - ya manuel olarak (aşırı öğrenme tespit edildiğinde) ya da otomatik olarak (düzenleme teknikleri ile).
+Eğitim sırasında yanlılık hatası azalırken (modelimiz veriye yaklaşmayı öğrendikçe)varyans hatası artar. Aşırı öğrenmeyi tespit ettiğimizde (eğitimi elle durdurarak) ya da otomatik olarak (düzenlileştirme uygulayarak) aşırı öğrenmeyi önlemek için eğitimi durdurmak önemlidir.
 
 ## Sonuç
 
-Bu derste, en popüler iki yapay zeka çerçevesi olan TensorFlow ve PyTorch için farklı API türleri arasındaki farkları öğrendiniz. Ayrıca çok önemli bir konu olan aşırı öğrenme hakkında bilgi edindiniz.
+Bu derste, en popüler iki yapay zekâ çerçevesi olan TensorFlow ve PyTorch'un çeşitli API'leri arasındaki farkları öğrendiniz. Ayrıca çok önemli bir konu olan aşırı öğrenmeyi de öğrendiniz.
 
-## 🚀 Görev
+## 🚀 Meydan Okuma
 
-Eşlik eden not defterlerinde, en altta 'görevler' bulacaksınız; not defterlerini inceleyip görevleri tamamlayın.
+Eşlik eden not defterlerinin alt kısmında 'görevler' bulacaksınız; not defterlerini inceleyin ve görevleri tamamlayın.
 
-## Gözden Geçirme & Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-Aşağıdaki konularda araştırma yapın:
+Şu konular hakkında araştırma yapın:
 
 - TensorFlow
 - PyTorch
@@ -106,11 +108,15 @@ Aşağıdaki konularda araştırma yapın:
 Kendinize şu soruları sorun:
 
 - TensorFlow ve PyTorch arasındaki fark nedir?
-- Aşırı öğrenme ile az öğrenme arasındaki fark nedir?
+- Aşırı öğrenme ile yetersiz öğrenme arasındaki fark nedir?
 
 ## Ödev
 
-Bu laboratuvarda, PyTorch veya TensorFlow kullanarak tek katmanlı ve çok katmanlı tam bağlı ağlarla iki sınıflandırma problemi çözmeniz istenmektedir.
+Bu laboratuvarda, PyTorch veya TensorFlow kullanarak tek ve çok katmanlı tam bağlantılı ağlarla iki sınıflandırma problemini çözmeniz isteniyor.
 
-**Feragatname**:  
-Bu belge, AI çeviri servisi [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba gösterilse de, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu oluşabilecek yanlış anlamalar veya yorum hatalarından sorumlu değiliz.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

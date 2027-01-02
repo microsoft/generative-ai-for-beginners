@@ -1,8 +1,8 @@
-# Mengintegrasikan pemanggilan fungsi
+# Integrasi dengan pemanggilan fungsi
 
-[![Mengintegrasikan pemanggilan fungsi](../../../translated_images/id/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![Integrasi dengan pemanggilan fungsi](../../../translated_images/id/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Sejauh ini, Anda telah mempelajari cukup banyak dalam pelajaran sebelumnya. Namun, kita masih bisa meningkatkannya. Beberapa hal yang bisa kita tangani adalah cara mendapatkan format respons yang lebih konsisten agar respons lebih mudah digunakan di tahap selanjutnya. Selain itu, kita mungkin ingin menambahkan data dari sumber lain untuk lebih memperkaya aplikasi kita.
+Sejauh ini, Anda telah mempelajari cukup banyak dalam pelajaran sebelumnya. Namun, kita masih dapat meningkatkannya. Beberapa hal yang dapat kita benahi adalah cara mendapatkan format respons yang lebih konsisten agar respons lebih mudah digunakan pada tahap berikutnya. Selain itu, kita mungkin ingin menambahkan data dari sumber lain untuk lebih memperkaya aplikasi kita.
 
 Masalah-masalah yang disebutkan di atas akan dibahas dalam bab ini.
 
@@ -16,40 +16,40 @@ Pelajaran ini akan membahas:
 
 ## Tujuan Pembelajaran
 
-Pada akhir pelajaran ini, Anda akan dapat:
+Di akhir pelajaran ini, Anda akan mampu:
 
 - Menjelaskan tujuan penggunaan pemanggilan fungsi.
-- Menyiapkan Pemanggilan Fungsi menggunakan Azure OpenAI Service.
-- Merancang pemanggilan fungsi yang efektif untuk kasus penggunaan aplikasi Anda.
+- Menyiapkan pemanggilan fungsi menggunakan Azure OpenAI Service.
+- Merancang pemanggilan fungsi yang efektif sesuai kasus penggunaan aplikasi Anda.
 
 ## Skenario: Meningkatkan chatbot kita dengan fungsi
 
-Dalam pelajaran ini, kita ingin membangun fitur untuk perusahaan rintisan pendidikan kita yang memungkinkan pengguna menggunakan chatbot untuk mencari kursus teknis. Kita akan merekomendasikan kursus yang sesuai dengan tingkat keahlian, peran saat ini, dan teknologi yang diminati pengguna.
+Dalam pelajaran ini, kita ingin membuat fitur untuk startup pendidikan kita yang memungkinkan pengguna menggunakan chatbot untuk menemukan kursus teknis. Kita akan merekomendasikan kursus yang sesuai dengan tingkat keahlian, peran saat ini, dan teknologi yang diminati pengguna.
 
 Untuk menyelesaikan skenario ini, kita akan menggunakan kombinasi:
 
 - `Azure OpenAI` untuk membuat pengalaman obrolan bagi pengguna.
 - `Microsoft Learn Catalog API` untuk membantu pengguna menemukan kursus berdasarkan permintaan pengguna.
-- `Function Calling` untuk mengambil kueri pengguna dan mengirimkannya ke fungsi untuk membuat permintaan API.
+- `Function Calling` untuk mengambil kueri pengguna dan mengirimkannya ke suatu fungsi guna membuat permintaan API.
 
 Untuk memulai, mari kita lihat alasan kita ingin menggunakan pemanggilan fungsi:
 
 ## Alasan Menggunakan Pemanggilan Fungsi
 
-Sebelum pemanggilan fungsi, respons dari LLM tidak terstruktur dan tidak konsisten. Pengembang harus menulis kode validasi yang rumit untuk memastikan mereka dapat menangani setiap variasi respons. Pengguna tidak bisa mendapatkan jawaban seperti "Bagaimana cuaca saat ini di Stockholm?". Ini karena model terbatas pada waktu data pelatihannya.
+Sebelum ada pemanggilan fungsi, respons dari LLM tidak terstruktur dan tidak konsisten. Pengembang harus menulis kode validasi yang rumit untuk memastikan mereka dapat menangani setiap variasi respons. Pengguna tidak dapat memperoleh jawaban seperti "Bagaimana cuaca saat ini di Stockholm?". Ini karena model terbatas pada data yang digunakan untuk melatihnya.
 
-Pemanggilan Fungsi adalah fitur Azure OpenAI Service untuk mengatasi keterbatasan berikut:
+Function Calling adalah fitur Azure OpenAI Service untuk mengatasi keterbatasan berikut:
 
-- **Format respons yang konsisten**. Jika kita dapat mengendalikan format respons dengan lebih baik, kita dapat mengintegrasikan respons tersebut dengan lebih mudah ke sistem lain pada tahap selanjutnya.
-- **Data eksternal**. Kemampuan untuk menggunakan data dari sumber lain dalam aplikasi di konteks obrolan.
+- **Format respons yang konsisten**. Jika kita dapat mengendalikan format respons dengan lebih baik, kita dapat lebih mudah mengintegrasikan respons tersebut dengan sistem lain pada tahap berikutnya.
+- **Data eksternal**. Kemampuan menggunakan data dari sumber lain dalam aplikasi pada konteks obrolan.
 
-## Mengilustrasikan masalah melalui skenario
+## Mengilustrasikan masalah melalui sebuah skenario
 
-> Kami menyarankan Anda menggunakan [notebook yang disertakan](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) jika ingin menjalankan skenario di bawah ini. Anda juga dapat mengikuti saja karena kami mencoba mengilustrasikan masalah yang dapat diatasi dengan bantuan fungsi.
+> Kami menyarankan Anda menggunakan [notebook yang disertakan](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) jika ingin menjalankan skenario di bawah ini. Anda juga dapat mengikuti penjelasannya saja karena kami akan mengilustrasikan masalah yang dapat diatasi dengan bantuan fungsi.
 
 Mari kita lihat contoh yang mengilustrasikan masalah format respons:
 
-Misalkan kita ingin membuat basis data data siswa agar kita dapat menyarankan kursus yang tepat untuk mereka. Di bawah ini terdapat dua deskripsi siswa yang sangat mirip dalam hal data yang dikandungnya.
+Misalkan kita ingin membuat basis data berisi data siswa agar kita dapat menyarankan kursus yang tepat untuk mereka. Di bawah ini terdapat dua deskripsi siswa yang sangat mirip dalam hal data yang terkandung di dalamnya.
 
 1. Buat koneksi ke sumber daya Azure OpenAI kita:
 
@@ -71,9 +71,9 @@ Misalkan kita ingin membuat basis data data siswa agar kita dapat menyarankan ku
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Di bawah ini adalah beberapa kode Python untuk mengonfigurasi koneksi kita ke Azure OpenAI. Karena kita menggunakan endpoint v1, kita hanya perlu mengatur `api_key` dan `base_url` (`api_version` tidak diperlukan).
+   Berikut adalah kode Python untuk mengonfigurasi koneksi kita ke Azure OpenAI. Karena kita menggunakan endpoint v1, kita hanya perlu menetapkan `api_key` dan `base_url` (tidak `api_version` diperlukan).
 
-1. Buat dua deskripsi siswa menggunakan variabel `student_1_description` dan `student_2_description`.
+1. Membuat dua deskripsi siswa menggunakan variabel `student_1_description` dan `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -83,7 +83,7 @@ Misalkan kita ingin membuat basis data data siswa agar kita dapat menyarankan ku
 
    Kita ingin mengirimkan deskripsi siswa di atas ke LLM untuk mengurai datanya. Data ini nantinya dapat digunakan dalam aplikasi kita dan dikirim ke API atau disimpan dalam basis data.
 
-1. Mari buat dua prompt yang identik, yang menginstruksikan LLM tentang informasi yang kita inginkan:
+1. Mari kita buat dua prompt yang identik, yang menginstruksikan LLM tentang informasi yang kita perlukan:
 
    ```python
    prompt1 = f'''
@@ -115,7 +115,7 @@ Misalkan kita ingin membuat basis data data siswa agar kita dapat menyarankan ku
 
    Prompt di atas menginstruksikan LLM untuk mengekstrak informasi dan mengembalikan respons dalam format JSON.
 
-1. Setelah menyiapkan prompt dan koneksi ke Azure OpenAI, kita akan mengirim prompt ke LLM menggunakan `client.responses.create`. Kita menyimpan prompt dalam variabel `input` dan menetapkan perannya sebagai `user`. Ini untuk meniru pesan dari pengguna yang ditulis ke chatbot.
+1. Setelah menyiapkan prompt dan koneksi ke Azure OpenAI, sekarang kita akan mengirimkan prompt ke LLM menggunakan `client.responses.create`Kita menyimpan prompt di dalam variabel `input` dan menetapkan peran ke `user`Ini meniru pesan dari pengguna yang dikirim ke chatbot.
 
    ```python
    # response from prompt one
@@ -135,7 +135,7 @@ Misalkan kita ingin membuat basis data data siswa agar kita dapat menyarankan ku
    openai_response2.output_text
    ```
 
-Sekarang kita dapat mengirim kedua permintaan ke LLM dan memeriksa respons yang diterima dengan mencarinya seperti ini `openai_response1.output_text`.
+Sekarang kita dapat mengirim kedua permintaan ke LLM dan memeriksa respons yang diterima dengan mengambilnya seperti ini `openai_response1.output_text`.
 
 1. Terakhir, kita dapat mengonversi respons ke format JSON dengan memanggil `json.loads`:
 
@@ -169,55 +169,55 @@ Sekarang kita dapat mengirim kedua permintaan ke LLM dan memeriksa respons yang 
    }
    ```
 
-   Meskipun promptnya sama dan deskripsinya mirip, kita melihat nilai properti `Grades` diformat secara berbeda, karena terkadang kita bisa mendapatkan format `3.7` atau `3.7 GPA`, misalnya.
+   Meskipun prompt-nya sama dan deskripsinya mirip, kita melihat nilai properti `Grades` diformat secara berbeda, karena terkadang kita bisa mendapatkan format `3.7` atau `3.7 GPA` misalnya.
 
-   Hasil ini terjadi karena LLM mengambil data tidak terstruktur berupa prompt tertulis dan juga mengembalikan data tidak terstruktur. Kita perlu memiliki format terstruktur agar tahu apa yang diharapkan saat menyimpan atau menggunakan data ini
+   Hasil ini terjadi karena LLM menerima data tidak terstruktur dalam bentuk prompt tertulis dan juga mengembalikan data yang tidak terstruktur. Kita memerlukan format terstruktur agar tahu apa yang diharapkan saat menyimpan atau menggunakan data ini
 
-Jadi, bagaimana kita mengatasi masalah pemformatan ini? Dengan menggunakan pemanggilan fungsi, kita dapat memastikan bahwa kita menerima data terstruktur. Saat menggunakan pemanggilan fungsi, LLM sebenarnya tidak memanggil atau menjalankan fungsi apa pun. Sebaliknya, kita membuat struktur yang harus diikuti LLM untuk responsnya. Lalu, kita menggunakan respons terstruktur tersebut untuk mengetahui fungsi yang harus dijalankan di aplikasi kita.
+Lalu, bagaimana cara mengatasi masalah pemformatan ini? Dengan menggunakan pemanggilan fungsi, kita dapat memastikan bahwa data terstruktur dikembalikan. Saat menggunakan pemanggilan fungsi, LLM sebenarnya tidak memanggil atau menjalankan fungsi apa pun. Sebaliknya, kita membuat struktur yang harus diikuti LLM dalam responsnya. Selanjutnya, kita menggunakan respons terstruktur tersebut untuk menentukan fungsi yang akan dijalankan di aplikasi kita.
 
 ![alur fungsi](../../../translated_images/id/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Kita kemudian dapat mengambil hasil yang dikembalikan dari fungsi dan mengirimkannya kembali ke LLM. LLM kemudian akan merespons menggunakan bahasa alami untuk menjawab kueri pengguna.
+Selanjutnya, kita dapat mengambil hasil yang dikembalikan dari fungsi dan mengirimkannya kembali ke LLM. LLM kemudian akan merespons menggunakan bahasa alami untuk menjawab kueri pengguna.
 
 ## Kasus Penggunaan Pemanggilan Fungsi
 
-Ada banyak kasus penggunaan berbeda yang memungkinkan pemanggilan fungsi meningkatkan aplikasi Anda, seperti:
+Ada banyak kasus penggunaan berbeda yang dapat meningkatkan aplikasi Anda dengan pemanggilan fungsi, seperti:
 
-- **Memanggil Alat Eksternal**. Chatbot sangat baik dalam memberikan jawaban atas pertanyaan pengguna. Dengan menggunakan pemanggilan fungsi, chatbot dapat menggunakan pesan dari pengguna untuk menyelesaikan tugas tertentu. Misalnya, seorang siswa dapat meminta chatbot "Kirim email kepada instruktur saya dan katakan bahwa saya memerlukan bantuan lebih lanjut untuk mata pelajaran ini". Ini dapat membuat pemanggilan fungsi ke `send_email(to: string, body: string)`
+- **Memanggil Alat Eksternal**. Chatbot sangat baik dalam memberikan jawaban atas pertanyaan pengguna. Dengan menggunakan pemanggilan fungsi, chatbot dapat memanfaatkan pesan dari pengguna untuk menyelesaikan tugas tertentu. Misalnya, seorang siswa dapat meminta chatbot, "Kirim email kepada pengajar saya dan beri tahu bahwa saya memerlukan bantuan lebih lanjut untuk mata pelajaran ini." Ini dapat memicu pemanggilan fungsi untuk `send_email(to: string, body: string)`
 
-- **Membuat Kueri API atau Basis Data**. Pengguna dapat menemukan informasi menggunakan bahasa alami yang dikonversi menjadi kueri atau permintaan API berformat. Contohnya, seorang guru meminta "Siapa saja siswa yang menyelesaikan tugas terakhir" yang dapat memanggil fungsi bernama `get_completed(student_name: string, assignment: int, current_status: string)`
+- **Membuat Kueri API atau Basis Data**. Pengguna dapat menemukan informasi menggunakan bahasa alami yang diubah menjadi kueri atau permintaan API berformat. Contohnya, seorang guru meminta, "Siapa saja siswa yang menyelesaikan tugas terakhir?", yang dapat memanggil fungsi bernama `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Membuat Data Terstruktur**. Pengguna dapat mengambil blok teks atau CSV dan menggunakan LLM untuk mengekstrak informasi penting darinya. Misalnya, seorang siswa dapat mengonversi artikel Wikipedia tentang perjanjian perdamaian untuk membuat kartu kilas AI. Ini dapat dilakukan dengan menggunakan fungsi bernama `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Membuat Data Terstruktur**. Pengguna dapat memberikan blok teks atau CSV dan menggunakan LLM untuk mengekstrak informasi penting darinya. Misalnya, seorang siswa dapat mengubah artikel Wikipedia tentang perjanjian damai menjadi kartu belajar AI. Hal ini dapat dilakukan dengan menggunakan fungsi bernama `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
 ## Membuat Pemanggilan Fungsi Pertama Anda
 
 Proses membuat pemanggilan fungsi mencakup 3 langkah utama:
 
-1. **Memanggil** Responses API dengan daftar fungsi (alat) dan pesan pengguna.
-2. **Membaca** respons model untuk melakukan suatu tindakan, yaitu menjalankan fungsi atau Panggilan API.
+1. **Memanggil** Responses API dengan daftar fungsi Anda (tools) dan pesan pengguna.
+2. **Membaca** respons model untuk melakukan tindakan, yaitu menjalankan fungsi atau Panggilan API.
 3. **Membuat** panggilan lain ke Responses API dengan respons dari fungsi Anda untuk menggunakan informasi tersebut dalam membuat respons bagi pengguna.
 
 ![Alur LLM](../../../translated_images/id/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Langkah 1 - membuat pesan
 
-Langkah pertama adalah membuat pesan pengguna. Pesan ini dapat ditetapkan secara dinamis dengan mengambil nilai dari input teks atau Anda dapat menetapkan nilai di sini. Jika ini pertama kalinya Anda bekerja dengan Responses API, kita perlu menentukan `role` dan `content` dari pesan tersebut.
+Langkah pertama adalah membuat pesan pengguna. Pesan ini dapat ditetapkan secara dinamis dengan mengambil nilai dari input teks, atau Anda dapat menetapkan nilainya di sini. Jika ini pertama kalinya Anda menggunakan Responses API, kita perlu menentukan `role` dan `content` pesan tersebut.
 
-`role` dapat berupa `system` (membuat aturan), `assistant` (model), atau `user` (pengguna akhir). Untuk pemanggilan fungsi, kita akan menetapkannya sebagai `user` dan sebuah pertanyaan contoh.
+Bagian `role` dapat berupa `system` (membuat aturan), `assistant` (model) atau `user` (pengguna akhir). Untuk pemanggilan fungsi, kita akan menetapkannya sebagai `user` dan contoh pertanyaan.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Dengan menetapkan peran yang berbeda, LLM dapat mengetahui apakah sesuatu dikatakan oleh sistem atau pengguna, sehingga membantu membangun riwayat percakapan yang dapat digunakan oleh LLM.
+Dengan menetapkan peran yang berbeda, LLM dapat membedakan apakah sesuatu dikatakan oleh sistem atau pengguna. Hal ini membantu membangun riwayat percakapan yang dapat digunakan LLM sebagai konteks.
 
 ### Langkah 2 - membuat fungsi
 
-Selanjutnya, kita akan menentukan fungsi dan parameternya. Di sini kita hanya akan menggunakan satu fungsi bernama `search_courses`, tetapi Anda dapat membuat beberapa fungsi.
+Selanjutnya, kita akan menentukan fungsi dan parameternya. Di sini kita hanya akan menggunakan satu fungsi bernama `search_courses` tetapi Anda dapat membuat beberapa fungsi.
 
-> **Penting** : Fungsi disertakan dalam pesan sistem untuk LLM dan akan dihitung dalam jumlah token yang tersedia bagi Anda.
+> **Penting** : Fungsi disertakan dalam pesan sistem untuk LLM dan akan dihitung sebagai bagian dari jumlah token yang tersedia.
 
-Di bawah ini, kita membuat fungsi sebagai larik item. Setiap item adalah alat dalam format Responses API datar, dengan properti `type`, `name`, `description`, dan `parameters`:
+Di bawah ini, kita membuat fungsi sebagai larik item. Setiap item merupakan alat dalam format Responses API datar, dengan properti `type`, `name`, `description` dan `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Mari kita uraikan setiap instans fungsi dengan lebih terperinci di bawah ini:
+Mari kita uraikan setiap instans fungsi secara lebih terperinci di bawah ini:
 
 - `name` - Nama fungsi yang ingin kita panggil.
-- `description` - Deskripsi tentang cara kerja fungsi. Di sini, penting untuk menjelaskannya secara spesifik dan jelas.
-- `parameters` - Daftar nilai dan format yang ingin Anda hasilkan dari model dalam responsnya. Larik parameter terdiri atas item-item yang memiliki properti berikut:
+- `description` - Ini adalah deskripsi tentang cara kerja fungsi. Di sini, penting untuk menyampaikannya secara spesifik dan jelas.
+- `parameters` - Daftar nilai dan format yang ingin Anda hasilkan dalam respons model. Larik parameters terdiri atas item-item yang memiliki properti berikut:
   1.  `type` - Jenis data tempat properti akan disimpan.
-  1.  `properties` - Daftar nilai spesifik yang akan digunakan model untuk responsnya
+  1.  `properties` - Daftar nilai spesifik yang akan digunakan model dalam responsnya
       1. `name` - Kunci adalah nama properti yang akan digunakan model dalam respons berformatnya, misalnya, `product`.
       1. `type` - Jenis data properti ini, misalnya, `string`.
-      1. `description` - Deskripsi properti spesifik.
+      1. `description` - Deskripsi properti tertentu.
 
-Ada juga properti opsional `required` - properti yang wajib ada agar pemanggilan fungsi dapat diselesaikan.
+Ada juga properti opsional `required` - properti required agar pemanggilan fungsi dapat diselesaikan.
 
 ### Langkah 3 - Melakukan pemanggilan fungsi
 
-Setelah mendefinisikan fungsi, kita perlu menyertakannya dalam panggilan ke Responses API. Kita melakukannya dengan menambahkan `tools` ke permintaan. Dalam hal ini, `tools=functions`.
+Setelah menentukan fungsi, kita perlu menyertakannya dalam panggilan ke Responses API. Caranya dengan menambahkan `tools` ke permintaan. Dalam kasus ini `tools=functions`.
 
-Ada juga opsi untuk menetapkan `tool_choice` ke `auto`. Artinya, kita akan membiarkan LLM memutuskan fungsi mana yang harus dipanggil berdasarkan pesan pengguna, alih-alih menetapkannya sendiri.
+Ada juga opsi untuk menetapkan `tool_choice` ke `auto`. Artinya, kita membiarkan LLM menentukan fungsi mana yang harus dipanggil berdasarkan pesan pengguna, alih-alih menetapkannya sendiri.
 
-Berikut kode untuk memanggil `client.responses.create`. Perhatikan bagaimana kita menetapkan `tools=functions` dan `tool_choice="auto"` sehingga memberikan pilihan kepada LLM kapan harus memanggil fungsi yang kita sediakan:
+Berikut adalah kode untuk memanggil `client.responses.create`, perhatikan bahwa kita menetapkan `tools=functions` dan `tool_choice="auto"` sehingga LLM dapat memilih kapan akan memanggil fungsi yang kita sediakan:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Respons yang diterima sekarang menyertakan item `function_call` di dalam `response.output` seperti berikut:
+Respons yang diterima sekarang menyertakan item `function_call` di dalam `response.output` yang tampak seperti ini:
 
 ```json
 {
@@ -291,25 +291,25 @@ Respons yang diterima sekarang menyertakan item `function_call` di dalam `respon
 }
 ```
 
-Di sini kita dapat melihat bahwa fungsi `search_courses` dipanggil beserta argumennya, seperti yang tercantum dalam properti `arguments` pada respons JSON.
+Di sini kita dapat melihat fungsi `search_courses` dipanggil beserta argumennya, seperti yang tercantum dalam properti `arguments` di respons JSON.
 
-Kesimpulannya, LLM dapat menemukan data yang sesuai dengan argumen fungsi dengan mengekstraknya dari nilai yang diberikan ke parameter `input` dalam panggilan Responses API. Di bawah ini adalah pengingat nilai `messages`:
+LLM dapat menemukan data yang sesuai dengan argumen fungsi dengan mengekstraknya dari nilai yang diberikan ke parameter `input` dalam panggilan Responses API. Berikut pengingat untuk nilai `messages` :
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Seperti yang Anda lihat, `student`, `Azure`, dan `beginner` diekstrak dari `messages` dan ditetapkan sebagai input untuk fungsi. Menggunakan fungsi dengan cara ini merupakan cara yang bagus untuk mengekstrak informasi dari prompt, sekaligus memberikan struktur kepada LLM dan menyediakan fungsionalitas yang dapat digunakan kembali.
+Seperti yang Anda lihat, `student`, `Azure` dan `beginner` diekstrak dari `messages` dan ditetapkan sebagai input untuk fungsi. Menggunakan fungsi dengan cara ini merupakan cara yang bagus untuk mengekstrak informasi dari prompt, sekaligus memberikan struktur kepada LLM dan menyediakan fungsionalitas yang dapat digunakan kembali.
 
-Selanjutnya, kita perlu melihat cara menggunakan ini di aplikasi kita.
+Selanjutnya, kita perlu melihat cara menggunakannya dalam aplikasi kita.
 
 ## Mengintegrasikan Pemanggilan Fungsi ke dalam Aplikasi
 
-Setelah menguji respons berformat dari LLM, kini kita dapat mengintegrasikannya ke dalam aplikasi.
+Setelah menguji respons berformat dari LLM, sekarang kita dapat mengintegrasikannya ke dalam aplikasi.
 
 ### Mengelola alur
 
-Untuk mengintegrasikannya ke dalam aplikasi kita, mari ikuti langkah-langkah berikut:
+Untuk mengintegrasikannya ke dalam aplikasi, mari ikuti langkah-langkah berikut:
 
 1. Pertama, mari lakukan panggilan ke layanan OpenAI dan ekstrak item pemanggilan fungsi dari respons `output`.
 
@@ -318,7 +318,7 @@ Untuk mengintegrasikannya ke dalam aplikasi kita, mari ikuti langkah-langkah ber
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Sekarang kita akan mendefinisikan fungsi yang akan memanggil Microsoft Learn API untuk mendapatkan daftar kursus:
+1. Sekarang kita akan menentukan fungsi yang akan memanggil Microsoft Learn API untuk mendapatkan daftar kursus:
 
    ```python
    import requests
@@ -340,9 +340,9 @@ Untuk mengintegrasikannya ke dalam aplikasi kita, mari ikuti langkah-langkah ber
      return str(results)
    ```
 
-   Perhatikan bahwa sekarang kita membuat fungsi Python sungguhan yang sesuai dengan nama fungsi yang diperkenalkan dalam variabel `functions`. Kita juga melakukan panggilan API eksternal sungguhan untuk mengambil data yang dibutuhkan. Dalam hal ini, kita menggunakan Microsoft Learn API untuk mencari modul pelatihan.
+   Perhatikan bahwa sekarang kita membuat fungsi Python sungguhan yang dipetakan ke nama-nama fungsi yang diperkenalkan dalam variabel `functions` Kita juga melakukan panggilan API eksternal sungguhan untuk mengambil data yang diperlukan. Dalam hal ini, kita menggunakan Microsoft Learn API untuk mencari modul pelatihan.
 
-Jadi, kita sudah membuat variabel `functions` dan fungsi Python yang sesuai. Bagaimana cara memberi tahu LLM cara memetakan keduanya agar fungsi Python kita dipanggil?
+Baik, kita telah membuat variabel `functions` dan fungsi Python yang sesuai. Bagaimana cara memberi tahu LLM untuk memetakan keduanya agar fungsi Python kita dipanggil?
 
 1. Untuk mengetahui apakah kita perlu memanggil fungsi Python, kita perlu memeriksa respons LLM dan melihat apakah ada item `function_call` di dalamnya, lalu memanggil fungsi yang ditunjuk. Berikut cara melakukan pemeriksaan tersebut:
 
@@ -381,7 +381,7 @@ Jadi, kita sudah membuat variabel `functions` dan fungsi Python yang sesuai. Bag
      )
    ```
 
-   Tiga baris ini memastikan kita mengekstrak nama fungsi dan argumennya, lalu melakukan pemanggilan:
+   Ketiga baris ini memastikan kita mengekstrak nama fungsi dan argumennya, lalu melakukan pemanggilan:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,9 +390,9 @@ Jadi, kita sudah membuat variabel `functions` dan fungsi Python yang sesuai. Bag
    function_response = function_to_call(**function_args)
    ```
 
-   Berikut adalah keluaran dari menjalankan kode kita:
+   Berikut adalah output dari menjalankan kode kita:
 
-   **Keluaran**
+   **Output**
 
    ```Recommended Function call:
    {
@@ -411,7 +411,7 @@ Jadi, kita sudah membuat variabel `functions` dan fungsi Python yang sesuai. Bag
    <class 'str'>
    ```
 
-1. Sekarang kita akan mengirim pesan yang diperbarui, `messages` ke LLM agar kita dapat menerima respons dalam bahasa alami, bukan respons berformat JSON dari API.
+1. Sekarang kita akan mengirim pesan yang telah diperbarui, `messages` ke LLM agar kita dapat menerima respons dalam bahasa alami, bukan respons berformat JSON dari API.
 
    ```python
    print("Messages in next request:")
@@ -430,7 +430,7 @@ Jadi, kita sudah membuat variabel `functions` dan fungsi Python yang sesuai. Bag
    print(second_response.output_text)
    ```
 
-   **Keluaran**
+   **Output**
 
    ```text
    I found some good courses for beginner students to learn Azure:
@@ -446,19 +446,19 @@ Jadi, kita sudah membuat variabel `functions` dan fungsi Python yang sesuai. Bag
 
 ## Tugas
 
-Untuk melanjutkan pembelajaran Anda tentang Azure OpenAI Function Calling, Anda dapat membuat:
+Untuk melanjutkan pembelajaran Anda tentang Pemanggilan Fungsi Azure OpenAI, Anda dapat membuat:
 
-- Lebih banyak parameter fungsi yang dapat membantu peserta didik menemukan lebih banyak kursus.
-- Membuat pemanggilan fungsi lain yang mengambil lebih banyak informasi dari peserta didik, seperti bahasa asli mereka
-- Membuat penanganan kesalahan saat pemanggilan fungsi dan/atau pemanggilan API tidak mengembalikan kursus yang sesuai
+- Lebih banyak parameter fungsi yang dapat membantu peserta menemukan lebih banyak kursus.
+- Buat pemanggilan fungsi lain yang meminta informasi lebih lanjut dari peserta, seperti bahasa ibu mereka
+- Buat penanganan kesalahan ketika pemanggilan fungsi dan/atau pemanggilan API tidak mengembalikan kursus yang sesuai
 
-Petunjuk: Ikuti halaman [dokumentasi referensi Learn API](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) untuk melihat bagaimana dan di mana data ini tersedia.
+Petunjuk: Ikuti [dokumentasi referensi Learn API](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) untuk melihat bagaimana dan di mana data ini tersedia.
 
 ## Kerja Bagus! Lanjutkan Perjalanan
 
-Setelah menyelesaikan pelajaran ini, kunjungi [koleksi Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kami untuk terus meningkatkan pengetahuan AI Generatif Anda!
+Setelah menyelesaikan pelajaran ini, lihat [koleksi Pembelajaran AI Generatif kami](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan Anda tentang AI Generatif!
 
-Lanjutkan ke Pelajaran 12, tempat kita akan melihat cara [merancang UX untuk aplikasi AI](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Lanjutkan ke Pelajaran 12, tempat kita akan membahas cara [merancang UX untuk aplikasi AI](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

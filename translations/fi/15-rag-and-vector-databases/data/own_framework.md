@@ -1,83 +1,91 @@
-# Johdanto neuroverkkoihin. Monikerroksinen perceptroni
+# Johdanto neuroverkkoihin. Monikerroksinen perceptron
 
-Edellisessä osassa opit yksinkertaisimmasta neuroverkkomallista – yksikerroksisesta perceptronista, joka on lineaarinen kahden luokan luokittelumalli.
+Edellisessä osiossa opit yksinkertaisimmasta neuroverkon mallista – yksikerroksisesta perceptronista, lineaarisesta kaksiluokkaisesta luokittelumallista.
 
-Tässä osassa laajennamme tätä mallia joustavammaksi rakenteeksi, joka mahdollistaa:
+Tässä osiossa laajennamme tätä mallia joustavammaksi viitekehykseksi, jonka avulla voimme:
 
-* **moniluokkaluokittelun** kahden luokan lisäksi
-* **regressio-ongelmien** ratkaisemisen luokittelun lisäksi
-* luokkien erottamisen, jotka eivät ole lineaarisesti erotettavissa
+* suorittaa **moniluokkaista luokittelua** kaksiluokkaisen luokittelun lisäksi
+* ratkaista **regressio-ongelmia** luokittelun lisäksi
+* erottaa luokkia, jotka eivät ole lineaarisesti erotettavissa
 
-Kehitämme myös oman modulaarisen kehyksen Pythonilla, jonka avulla voimme rakentaa erilaisia neuroverkkorakenteita.
+Lisäksi kehitämme oman modulaarisen Python-viitekehyksemme, jonka avulla voimme rakentaa erilaisia neuroverkkoarkkitehtuureja.
 
-## Koneoppimisen formalisaatio
+## Koneoppimisen formalisointi
 
-Aloitetaan koneoppimisongelman formalisoimisesta. Oletetaan, että meillä on opetusdatajoukko **X** ja siihen liittyvät tunnisteet **Y**, ja meidän täytyy rakentaa malli *f*, joka tekee mahdollisimman tarkkoja ennusteita. Ennusteiden laatua mitataan **häviöfunktiolla** ℒ. Seuraavia häviöfunktioita käytetään usein:
+Aloitetaan koneoppimisongelman formalisoinnista. Oletetaan, että meillä on koulutusaineisto **X** tunnisteineen **Y**, ja meidän on rakennettava malli *f* joka tekee mahdollisimman tarkkoja ennusteita. Ennusteiden laatua mitataan **häviöfunktiolla** &lagran;. Usein käytetään seuraavia häviöfunktioita:
 
-* Regressio-ongelmassa, jossa ennustetaan lukuarvoa, voimme käyttää **absoluuttista virhettä** ∑<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>| tai **neliövirhettä** ∑<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Luokittelussa käytämme **0-1 häviötä** (joka vastaa mallin **tarkkuutta**) tai **logistista häviötä**.
+* Regressio-ongelmassa, jossa meidän on ennustettava luku, voimme käyttää **absoluuttista virhettä** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|tai **neliövirhettä** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Luokittelussa käytämme **0–1-häviötä** (joka on käytännössä sama kuin **mallin** tarkkuus)tai **logistista häviötä.**.
 
-Yksikerroksisessa perceptronissa funktio *f* määriteltiin lineaarisena funktiona *f(x)=wx+b* (tässä *w* on painomatriisi, *x* on syöteominaisuuksien vektori ja *b* on bias-vektori). Eri neuroverkkorakenteissa tämä funktio voi olla monimutkaisempi.
+Yksikerroksisessa perceptronissa funktio *f* määriteltiin lineaariseksi funktioksi *f(x)=wx+b* (tässä *w* on painomatriisi, *x* on syötepiirteiden vektori ja *b* on harhavektori). Eri neuroverkkoarkkitehtuureissa tämä funktio voi olla monimutkaisempi.
 
-> Luokittelussa on usein toivottavaa saada verkon ulostulona luokkien todennäköisyydet. Muuttaaksemme mielivaltaiset luvut todennäköisyyksiksi (esim. normalisoidaksemme ulostulon), käytämme usein **softmax**-funktiota σ, jolloin funktio *f* muuttuu muotoon *f(x)=σ(wx+b)*
+> Luokittelussa on usein hyödyllistä saada vastaavien luokkien todennäköisyydet verkon tulosteena. Mielivaltaisten lukujen muuntamiseksi todennäköisyyksiksi (esimerkiksi tulosteen normalisoimiseksi), käytämme usein **softmax-** funktiota &sigma;, ja funktio *f* muuttuu muotoon *f(x)=&sigma;(wx+b)*
 
-Edellä määritellyssä funktiossa *f* parametreja *w* ja *b* kutsutaan **parametreiksi** θ=⟨*w,b*⟩. Kun datasetti ⟨**X**,**Y**⟩ on annettu, voimme laskea kokonaisvirheen koko datasetille parametrien θ funktiona.
+Määritelmässä *f* yllä *w* ja *b* kutsutaan **parametreiksi** &theta;=⟨*w,b*⟩. Annetun aineiston ⟨**X**,**Y**⟩, avulla voimme laskea koko aineiston kokonaisvirheen parametrien funktiona &theta;.
 
-> ✅ **Neuroverkon koulutuksen tavoitteena on minimoida virhe muuttamalla parametreja θ**
+> ✅ **Neuroverkon koulutuksen tavoitteena on minimoida virhe muuttamalla parametreja &theta;**
 
-## Gradienttilaskun optimointi
+## Gradienttilaskeutumisoptimointi
 
-Tunnettu funktioiden optimointimenetelmä on **gradienttilasku**. Ajatus on, että voimme laskea häviöfunktion derivaatan (moniulotteisessa tapauksessa **gradientin**) parametreihin nähden ja muuttaa parametreja siten, että virhe pienenee. Tämä voidaan formalisoida seuraavasti:
+Tunnettu funktion optimointimenetelmä on nimeltään **gradienttilaskeutuminen**. Ajatuksena on, että voimme laskea derivaatan (moniulotteisessa tapauksessa **gradientiksi kutsutun**) häviöfunktion suhteen parametrien osalta ja muuttaa parametreja niin, että virhe pienenee. Tämä voidaan formuloida seuraavasti:
 
-* Alustetaan parametrit satunnaisilla arvoilla w<sup>(0)</sup>, b<sup>(0)</sup>
-* Toistetaan seuraava askel monta kertaa:
-    - w<sup>(i+1)</sup> = w<sup>(i)</sup> - η∂ℒ/∂w
-    - b<sup>(i+1)</sup> = b<sup>(i)</sup> - η∂ℒ/∂b
+* Alusta parametrit satunnaisilla arvoilla w<sup>(0)</sup>, b<sup>(0)</sup>
+* Toista seuraavaa vaihetta useita kertoja:
+    - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
+    - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Koulutuksen aikana optimointiaskeleet lasketaan yleensä koko datasetin perusteella (muista, että häviö lasketaan kaikkien opetusnäytteiden summana). Käytännössä otamme kuitenkin pieniä osajoukkoja datasta, joita kutsutaan **minieräjoukoiksi** (minibatches), ja laskemme gradientit näiden osajoukkojen perusteella. Koska osajoukko valitaan satunnaisesti joka kerta, tätä menetelmää kutsutaan **stokastiseksi gradienttilaskuksi** (SGD).
+Koulutuksen aikana optimointiaskeleet on tarkoitus laskea koko aineiston perusteella (muista, että häviö lasketaan summana kaikkien koulutusnäytteiden yli). Käytännössä käytämme kuitenkin pieniä aineiston osia, joita kutsutaan **minieriksi**, ja laskemme gradientit aineiston osajoukon perusteella. Koska osajoukko valitaan joka kerta satunnaisesti, tätä menetelmää kutsutaan **stokastiseksi gradienttilaskeutumiseksi** ((SGD).).
 
-## Monikerroksiset perceptronit ja takaisinkytkentä (backpropagation)
+## Monikerroksiset perceptronit ja takaisinetenemisalgoritmi
 
-Yksikerroksinen verkko, kuten yllä nähtiin, pystyy luokittelemaan lineaarisesti erotettavat luokat. Rakentaaksemme monipuolisemman mallin voimme yhdistää useita verkon kerroksia. Matemaattisesti tämä tarkoittaa, että funktio *f* saa monimutkaisemman muodon ja lasketaan useassa vaiheessa:
-* z<sub>1</sub> = w<sub>1</sub>x + b<sub>1</sub>
-* z<sub>2</sub> = w<sub>2</sub>α(z<sub>1</sub>) + b<sub>2</sub>
-* f = σ(z<sub>2</sub>)
+Kuten edellä näimme, yksikerroksinen verkko pystyy luokittelemaan lineaarisesti erotettavissa olevia luokkia. Monipuolisemman mallin rakentamiseksi voimme yhdistää useita verkkokerroksia. Matemaattisesti tämä tarkoittaisi, että funktio *f* olisi monimutkaisempi ja laskettaisiin useassa vaiheessa:
+* z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
+* z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
+* f = &sigma;(z<sub>2</sub>)
 
-Tässä α on **ei-lineaarinen aktivointifunktio**, σ on softmax-funktio ja parametrit θ = ⟨*w<sub>1</sub>, b<sub>1</sub>, w<sub>2</sub>, b<sub>2</sub>*⟩.
+Tässä &alpha; on **epälineaarinen aktivointifunktio**, &sigma; on softmax-funktio, ja parametrit &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Gradienttilasku pysyy samana, mutta gradienttien laskeminen on monimutkaisempaa. Ketjusäännön avulla voimme laskea derivaatat seuraavasti:
+Gradienttilaskeutumisalgoritmi pysyisi samana, mutta gradienttien laskeminen olisi vaikeampaa. Ketjusäännön avulla voimme laskea derivaatat seuraavasti:
 
-* ∂ℒ/∂w<sub>2</sub> = (∂ℒ/∂σ)(∂σ/∂z<sub>2</sub>)(∂z<sub>2</sub>/∂w<sub>2</sub>)
-* ∂ℒ/∂w<sub>1</sub> = (∂ℒ/∂σ)(∂σ/∂z<sub>2</sub>)(∂z<sub>2</sub>/∂α)(∂α/∂z<sub>1</sub>)(∂z<sub>1</sub>/∂w<sub>1</sub>)
+* &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
+* &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Ketjusääntöä käytetään häviöfunktion derivaattojen laskemiseen parametrien suhteen.
+> Ketjusääntöä käytetään häviöfunktion derivaattojen laskemiseen parametrien suhteen.
 
-Huomaa, että kaikkien näiden lausekkeiden vasemmanpuoleinen osa on sama, joten voimme tehokkaasti laskea derivaatat aloittaen häviöfunktiosta ja kulkemalla "taaksepäin" laskentakaavion läpi. Tätä monikerroksisen perceptronin koulutusmenetelmää kutsutaan **takaisinkytkennäksi** eli backpropagationiksi.
+Huomaa, että kaikkien näiden lausekkeiden vasemmanpuoleinen osa on sama, joten voimme laskea derivaatat tehokkaasti aloittamalla häviöfunktiosta ja etenemällä laskentagraafissa ”taaksepäin”. Siksi monikerroksisen perceptronin koulutusmenetelmää kutsutaan **takaisinetenemiseksi**, eli ”backpropiksi”.
 
-> TODO: kuvan lähde
 
-> ✅ Käymme backpropagationin tarkemmin läpi esimerkkimuistiossa.
+
+> TODO: kuvan lähdeviite
+
+> Käsittelemme backpropia paljon yksityiskohtaisemmin muistikirjaesimerkissä.  
 
 ## Yhteenveto
 
-Tässä oppitunnissa rakensimme oman neuroverkkokirjaston ja käytimme sitä yksinkertaisen kaksidimensioisen luokittelutehtävän ratkaisemiseen.
+Tässä oppitunnissa rakensimme oman neuroverkko­kirjastomme ja käytimme sitä yksinkertaiseen kaksiulotteiseen luokittelutehtävään.
 
 ## 🚀 Haaste
 
-Mukana olevassa muistiossa toteutat oman kehyksesi monikerroksisten perceptronien rakentamiseen ja kouluttamiseen. Näet yksityiskohtaisesti, miten nykyaikaiset neuroverkot toimivat.
+Oheisessa muistikirjassa toteutat oman viitekehyksesi monikerroksisten perceptronien rakentamiseen ja kouluttamiseen. Näet yksityiskohtaisesti, miten nykyaikaiset neuroverkot toimivat.
 
-Siirry OwnFramework-muistioon ja käy se läpi.
+Siirry OwnFramework-muistikirjaan ja käy se läpi.
 
-## Kertaus & Itsenäinen opiskelu
 
-Takaisinkytkentä on yleinen algoritmi tekoälyssä ja koneoppimisessa, jota kannattaa opiskella tarkemmin.
+
+## Kertaus ja itsenäinen opiskelu
+
+Takaisinetenemisalgoritmi on yleinen tekoälyssä ja koneoppimisessa käytetty algoritmi, jota kannattaa tutkia tarkemmin
 
 ## Tehtävä
 
-Tässä laboratoriossa sinun tulee käyttää tässä oppitunnissa rakentamaasi kehystä ratkaistaksesi MNIST-käsinkirjoitettujen numeroiden luokittelutehtävä.
+Tässä laboratoriotyössä sinun tulee käyttää tässä oppitunnissa rakentamaasi viitekehystä MNIST-käsinkirjoitettujen numeroiden luokitteluun.
 
 * Ohjeet
-* Muistio
+* Muistikirja
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattikäännöksissä saattaa esiintyä virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäiskielellä tulee pitää virallisena lähteenä. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

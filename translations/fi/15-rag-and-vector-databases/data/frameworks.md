@@ -1,116 +1,122 @@
 # Neuroverkkojen kehykset
 
-Kuten olemme jo oppineet, neuroverkkojen tehokkaaseen kouluttamiseen tarvitsemme kaksi asiaa:
+Kuten olemme jo oppineet, neuroverkkojen tehokas kouluttaminen edellyttää kahta asiaa:
 
-* Kyvyn käsitellä tensoreita, esimerkiksi kertoa, laskea yhteen ja suorittaa funktioita kuten sigmoid tai softmax
-* Kyvyn laskea kaikkien lausekkeiden gradientit gradienttilaskennan suorittamiseksi
+* Tensoreilla suoritettavia operaatioita, kuten kertomista, yhteenlaskua ja funktioiden, kuten sigmoidin tai softmaxin, laskemista
+* Kaikkien lausekkeiden gradienttien laskemista gradienttilaskennan optimointia varten
 
-Vaikka `numpy`-kirjasto pystyy hoitamaan ensimmäisen osan, tarvitsemme mekanismin gradienttien laskemiseen. Kehyksessämme, jonka kehitimme edellisessä osassa, jouduimme ohjelmoimaan kaikki derivaatat manuaalisesti `backward`-metodiin, joka suorittaa takaisinkytkennän. Ihanteellisesti kehys antaisi mahdollisuuden laskea gradientit *mille tahansa lausekkeelle*, jonka voimme määritellä.
 
-Toinen tärkeä asia on kyky suorittaa laskutoimituksia GPU:lla tai muilla erikoistuneilla laskentayksiköillä, kuten TPU:lla. Syvien neuroverkkojen koulutus vaatii *paljon* laskentaa, ja laskentojen rinnakkaistaminen GPU:illa on erittäin tärkeää.
 
-> ✅ Termi 'rinnakkaistaa' tarkoittaa laskentojen jakamista useille laitteille.
+Vaikka `numpy` -kirjasto pystyy tekemään ensimmäisen osan, tarvitsemme jonkin mekanismin gradienttien laskemiseen. Edellisessä osiossa kehittämässämme kehyksessä meidän piti ohjelmoida kaikki derivaattafunktiot manuaalisesti `backward` -metodin sisään. Metodi suorittaa virheen takaisinviennin. Ihannetapauksessa kehys tarjoaa meille mahdollisuuden laskea gradientit *mille tahansa lausekkeelle* , jonka voimme määritellä.
 
-Tällä hetkellä kaksi suosituimpaa neuroverkkokehystä ovat TensorFlow ja PyTorch. Molemmat tarjoavat matalan tason API:n tensorien käsittelyyn sekä CPU:lla että GPU:lla. Matalan tason API:n päällä on myös korkean tason API, nimeltään vastaavasti Keras ja PyTorch Lightning.
+Toinen tärkeä asia on pystyä suorittamaan laskutoimituksia GPU:lla tai muilla erikoistuneilla laskentayksiköillä, kuten TPU:lla. Syvien neuroverkkojen kouluttaminen vaatii *paljon* laskutoimituksia, ja niiden rinnakkaistaminen GPU:illa on erittäin tärkeää.
 
-Matalan tason API | TensorFlow | PyTorch
------------------|------------|---------
-Korkean tason API| Keras      | PyTorch
+> ✅ Termi ”rinnakkaistaa” tarkoittaa laskutoimitusten jakamista useille laitteille.
 
-**Matalan tason API:t** molemmissa kehyksissä mahdollistavat ns. **laskentakaavioiden** rakentamisen. Tämä kaavio määrittelee, miten lasketaan lähtöarvo (yleensä häviöfunktio) annetuilla syöteparametreilla, ja se voidaan suorittaa GPU:lla, jos sellainen on käytettävissä. On olemassa funktioita, joilla tätä laskentakaaviota voidaan derivoida ja laskea gradientit, joita voidaan käyttää mallin parametrien optimointiin.
+Tällä hetkellä kaksi suosituinta neuroverkkoihin tarkoitettua kehystä ovat TensorFlow ja PyTorch. Molemmat tarjoavat matalan tason API:n, jolla tensoreita voi käsitellä sekä suorittimella että GPU:lla. Matalan tason API:n lisäksi niissä on myös korkeamman tason API:t, nimiltään Keras ja PyTorch Lightning.
 
-**Korkean tason API:t** käsittelevät neuroverkkoja käytännössä **kerrosten sarjana**, mikä helpottaa useimpien neuroverkkojen rakentamista huomattavasti. Mallin koulutus vaatii yleensä datan valmistelun ja sitten `fit`-funktion kutsumisen työn suorittamiseksi.
+Matalan tason API | TensorFlow| PyTorch
+--------------|-------------------------------------|--------------------------------
+Korkean tason API| Keras| Pytorch
 
-Korkean tason API:n avulla voit rakentaa tyypillisiä neuroverkkoja nopeasti ilman, että sinun tarvitsee huolehtia monista yksityiskohdista. Samaan aikaan matalan tason API tarjoaa paljon enemmän kontrollia koulutusprosessiin, ja siksi sitä käytetään paljon tutkimuksessa, kun työskennellään uusien neuroverkkorakenteiden parissa.
+**Matalan tason API:t** molemmissa kehyksissä mahdollistavat niin sanottujen **laskentagraafien**. rakentamisen. Graafi määrittää, miten tulos lasketaan (yleensä häviöfunktio) annetuilla syöteparametreilla, ja se voidaan suorittaa GPU:lla, jos sellainen on käytettävissä. Laskentagraafin derivointiin ja gradienttien laskemiseen on olemassa funktioita, joita voidaan sitten käyttää mallin parametrien optimointiin.
 
-On myös tärkeää ymmärtää, että molempia API:ita voi käyttää yhdessä, esimerkiksi voit kehittää oman verkon kerrosarkkitehtuurin matalan tason API:lla ja käyttää sitä sitten suuremmassa verkossa, joka on rakennettu ja koulutettu korkean tason API:lla. Tai voit määritellä verkon korkean tason API:lla kerrosten sarjana ja käyttää omaa matalan tason koulutussilmukkaasi optimointiin. Molemmat API:t perustuvat samoihin peruskäsitteisiin ja on suunniteltu toimimaan hyvin yhdessä.
+**Korkean tason API:t** käsittelevät neuroverkkoja pitkälti **kerrosten sarjana**, ja helpottavat useimpien neuroverkkojen rakentamista huomattavasti. Mallin kouluttaminen edellyttää yleensä datan valmistelua ja sen jälkeen `fit` funktion kutsumista työn suorittamiseksi.
+
+Korkean tason API:n avulla voit rakentaa tyypillisiä neuroverkkoja hyvin nopeasti ilman, että sinun tarvitsee huolehtia monista yksityiskohdista. Matalan tason API puolestaan tarjoaa paljon enemmän hallintaa koulutusprosessiin, minkä vuoksi sitä käytetään paljon tutkimuksessa, kun käsitellään uusia neuroverkkoarkkitehtuureja.
+
+On myös tärkeää ymmärtää, että voit käyttää molempia API:ita yhdessä. Voit esimerkiksi kehittää oman verkkokerrosarkkitehtuurisi matalan tason API:lla ja käyttää sitä sitten osana suurempaa verkkoa, joka on rakennettu ja koulutettu korkean tason API:lla. Tai voit määritellä verkon korkean tason API:lla kerrosten sarjana ja käyttää sitten omaa matalan tason koulutussilmukkaasi optimointiin. Molemmat API:t käyttävät samoja perustavanlaatuisia käsitteitä, ja ne on suunniteltu toimimaan hyvin yhdessä.
 
 ## Oppiminen
 
-Tässä kurssissa tarjoamme suurimman osan sisällöstä sekä PyTorchille että TensorFlow:lle. Voit valita mieluisimman kehyksen ja käydä läpi vain siihen liittyvät muistikirjat. Jos et ole varma, kumpaa kehystä valita, lue netistä keskusteluja aiheesta **PyTorch vs. TensorFlow**. Voit myös tutustua molempiin kehyksiin saadaksesi paremman käsityksen.
+Tällä kurssilla tarjoamme suurimman osan sisällöstä sekä PyTorchille että TensorFlow’lle. Voit valita haluamasi kehyksen ja käydä läpi vain sitä vastaavat muistikirjat. Jos et ole varma, kumman kehyksen valitsisit, lue internetistä keskusteluja aiheesta **PyTorch vai TensorFlow**. Voit myös tutustua molempiin kehyksiin saadaksesi niistä paremman käsityksen.
 
-Missä mahdollista, käytämme yksinkertaisuuden vuoksi korkean tason API:ita. Uskomme kuitenkin, että on tärkeää ymmärtää neuroverkkojen toiminta alusta alkaen, joten aluksi työskentelemme matalan tason API:n ja tensorien kanssa. Jos haluat kuitenkin päästä nopeasti alkuun etkä halua käyttää paljon aikaa näiden yksityiskohtien oppimiseen, voit hypätä suoraan korkean tason API:n muistikirjoihin.
+Käytämme mahdollisuuksien mukaan korkean tason API:ita yksinkertaisuuden vuoksi. Mielestämme on kuitenkin tärkeää ymmärtää, miten neuroverkot toimivat alusta lähtien, joten aloitamme matalan tason API:n ja tensorien käsittelyllä. Jos kuitenkin haluat päästä nopeasti alkuun etkä halua käyttää paljon aikaa näiden yksityiskohtien opetteluun, voit ohittaa ne ja siirtyä suoraan korkean tason API:ta käsitteleviin muistikirjoihin.
 
-## ✍️ Harjoitukset: Kehykset
+## ✍️ Harjoitukset: kehykset
 
-Jatka oppimista seuraavissa muistikirjoissa:
+Jatka opiskelua seuraavissa muistikirjoissa:
 
-Matalan tason API | TensorFlow+Keras -muistikirja | PyTorch
------------------|-------------------------------|---------
-Korkean tason API| Keras                         | *PyTorch Lightning*
+Matalan tason API | TensorFlow+Keras-muistikirja | PyTorch
+--------------|-------------------------------------|--------------------------------
+Korkean tason API| Keras | *PyTorch Lightning*
 
-Kun olet hallinnut kehykset, kerrataan vielä ylisovittamisen käsite.
+Kun olet oppinut kehykset, kerrataan ylisovittamisen käsite.
 
 # Ylisovittaminen
 
-Ylisovittaminen on erittäin tärkeä käsite koneoppimisessa, ja sen ymmärtäminen oikein on ratkaisevan tärkeää!
+Ylisovittaminen on koneoppimisessa äärimmäisen tärkeä käsite, ja on erittäin tärkeää ymmärtää se oikein!
 
-Tarkastellaan seuraavaa ongelmaa, jossa pyritään approksimoimaan 5 pistettä (joita on merkitty `x` alla olevissa kaavioissa):
+Tarkastellaan seuraavaa tehtävää, jossa sovitetaan malli viiteen pisteeseen (joita kuvaavat `x` alla olevissa kaavioissa):
 
-!linear | overfit
+!lineaarinen | ylisovitettu
 -------------------------|--------------------------
-**Lineaarinen malli, 2 parametria** | **Ei-lineaarinen malli, 7 parametria**
-Koulutuksen virhe = 5.3 | Koulutuksen virhe = 0
-Validointivirhe = 5.1 | Validointivirhe = 20
+**Lineaarinen malli, 2 parametria** | **Epälineaarinen malli, 7 parametria**
+Opetusvirhe = 5,3 | Opetusvirhe = 0
+Validointivirhe = 5,1 | Validointivirhe = 20
 
-* Vasemmalla näemme hyvän suoran viivan approksimaation. Koska parametrien määrä on sopiva, malli ymmärtää pisteiden jakauman oikein.
-* Oikealla malli on liian voimakas. Koska meillä on vain 5 pistettä ja mallilla on 7 parametria, se voi sovittaa kaikki pisteet tarkasti, jolloin koulutuksen virhe on 0. Tämä estää mallia ymmärtämästä datan oikeaa kaavaa, minkä vuoksi validointivirhe on hyvin korkea.
+* Vasemmalla näemme hyvän, suoran viivan sovituksen. Koska parametrien määrä on sopiva, malli tavoittaa pisteiden jakauman taustalla olevan idean.
+* Oikealla malli on liian tehokas. Koska pisteitä on vain viisi ja mallissa on seitsemän parametria, se voi mukautua kulkemaan kaikkien pisteiden kautta, jolloin opetusvirheeksi tulee 0. Tämä kuitenkin estää mallia ymmärtämästä datan taustalla olevaa oikeaa mallia, joten validointivirhe on hyvin suuri.
 
-On erittäin tärkeää löytää oikea tasapaino mallin rikkauden (parametrien määrä) ja koulutusnäytteiden määrän välillä.
+On erittäin tärkeää löytää oikea tasapaino mallin monimutkaisuuden (parametrien määrän) ja opetusnäytteiden määrän välillä.
 
-## Miksi ylisovittaminen tapahtuu
+## Miksi ylisovittamista tapahtuu
 
-  * Liian vähän koulutusdataa
-  * Liian voimakas malli
-  * Liikaa kohinaa syötteessä
+  * Opetusdataa ei ole riittävästi
+  * Malli on liian tehokas
+  * Syötedatassa on liikaa kohinaa
 
-## Miten havaita ylisovittaminen
+## Miten ylisovittaminen havaitaan
 
-Kuten yllä olevasta kaaviosta näkyy, ylisovittaminen voidaan havaita hyvin matalasta koulutusvirheestä ja korkeasta validointivirheestä. Tavallisesti koulutuksen aikana sekä koulutus- että validointivirheet alkavat pienentyä, mutta jossain vaiheessa validointivirhe saattaa lakata pienentymästä ja alkaa kasvaa. Tämä on merkki ylisovittamisesta ja osoitus siitä, että koulutus kannattaa todennäköisesti lopettaa tässä vaiheessa (tai ainakin tallentaa mallin tilanne).
+Kuten yllä olevasta kaaviosta näet, ylisovittamisen voi havaita hyvin pienestä opetusvirheestä ja suuresta validointivirheestä. Tavallisesti koulutuksen aikana sekä opetus- että validointivirhe alkavat pienentyä, mutta jossain vaiheessa validointivirhe saattaa lakata pienenemästä ja alkaa kasvaa. Tämä on merkki ylisovittamisesta ja osoittaa, että koulutus kannattaa luultavasti pysäyttää tässä vaiheessa (tai ainakin tallentaa mallista tilannevedos).
 
-ylisovittaminen
+ylisovittamisen
 
-## Miten estää ylisovittamista
+## Miten ylisovittamista ehkäistään
 
-Jos huomaat ylisovittamista, voit tehdä seuraavia asioita:
+Jos huomaat ylisovittamista, voit tehdä jonkin seuraavista asioista:
 
- * Lisätä koulutusdatan määrää
- * Vähentää mallin monimutkaisuutta
- * Käyttää jonkinlaista regularisointitekniikkaa, kuten Dropoutia, jota käsittelemme myöhemmin.
+ * Lisää opetusdatan määrää
+ * Vähennä mallin monimutkaisuutta
+ * Käytä jotakin regularisointimenetelmää, kuten Dropoutia, jota käsittelemme myöhemmin.
 
-## Ylisovittaminen ja bias-varianssi-vaihtokauppa
+## Ylisovittaminen ja bias-varianssitasapaino
 
-Ylisovittaminen on itse asiassa osa laajempaa tilastotieteellistä ongelmaa, jota kutsutaan bias-varianssi-vaihtokaupaksi. Kun tarkastelemme mallin virhelähteitä, voimme erottaa kaksi virhetyyppiä:
+Ylisovittaminen on itse asiassa tapaus yleisemmästä tilastotieteen ongelmasta, jota kutsutaan bias-varianssitasapainoksi. Jos tarkastelemme mallimme mahdollisia virhelähteitä, voimme havaita kahdenlaisia virheitä:
 
-* **Bias-virheet** johtuvat siitä, että algoritmimme ei pysty mallintamaan koulutusdatan ja mallin välistä suhdetta oikein. Tämä voi johtua siitä, että mallimme ei ole tarpeeksi voimakas (**alisovittaminen**).
-* **Varianssivirheet** johtuvat siitä, että malli sovittaa kohinaa syötteessä merkityksellisen suhteen sijaan (**ylisovittaminen**).
+* **Bias-virheet** johtuvat siitä, ettei algoritmimme pysty tunnistamaan opetusdatan välisiä suhteita oikein. Syynä voi olla se, ettei mallimme ole riittävän tehokas (**alisovittaminen**).
+* **Varianssivirheet**, johtuvat siitä, että malli sovittaa syötedatan kohinaan merkityksellisten suhteiden sijaan (**ylisovittaminen**).
 
-Koulutuksen aikana bias-virhe pienenee (kun malli oppii approksimoimaan dataa), mutta varianssivirhe kasvaa. On tärkeää lopettaa koulutus joko manuaalisesti (kun havaitsemme ylisovittamisen) tai automaattisesti (ottamalla käyttöön regularisointi) ylisovittamisen estämiseksi.
+Koulutuksen aikana bias-virhe pienenee (mallimme oppiessa sovittamaan dataan), ja varianssivirhe kasvaa. Koulutus on tärkeää pysäyttää joko manuaalisesti (kun havaitsemme ylisovittamista) tai automaattisesti (ottamalla käyttöön regularisoinnin) ylisovittamisen ehkäisemiseksi.
 
 ## Yhteenveto
 
-Tässä oppitunnissa opit eroja kahden suosituimman tekoälykehyksen, TensorFlow:n ja PyTorchin, eri API:iden välillä. Lisäksi opit erittäin tärkeästä aiheesta, ylisovittamisesta.
+Tässä oppitunnissa opit kahden suosituimman tekoälykehyksen, TensorFlow’n ja PyTorchin, eri API:iden välisistä eroista. Lisäksi opit erittäin tärkeästä aiheesta eli ylisovittamisesta.
 
 ## 🚀 Haaste
 
-Mukana olevissa muistikirjoissa löydät tehtäviä sivun alareunasta; käy muistikirjat läpi ja suorita tehtävät.
+Oheisten muistikirjojen lopusta löydät tehtäviä. Käy muistikirjat läpi ja tee tehtävät.
 
-## Kertaus & Itsenäinen opiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Tutki seuraavia aiheita:
+Tutustu seuraaviin aiheisiin:
 
 - TensorFlow
 - PyTorch
 - Ylisovittaminen
 
-Kysy itseltäsi seuraavat kysymykset:
+Pohdi seuraavia kysymyksiä:
 
-- Mikä on ero TensorFlow:n ja PyTorchin välillä?
-- Mikä on ero ylisovittamisen ja alisovittamisen välillä?
+- Mitä eroa on TensorFlow’lla ja PyTorchilla?
+- Mitä eroa on ylisovittamisella ja alisovittamisella?
 
 ## Tehtävä
 
-Tässä laboratoriossa sinun tulee ratkaista kaksi luokitteluongelmaa käyttäen yksikerroksisia ja monikerroksisia täysin yhdistettyjä verkkoja PyTorchilla tai TensorFlow:lla.
+Tässä harjoitustyössä sinun tulee ratkaista kaksi luokitteluongelmaa käyttämällä yksikerroksisia ja monikerroksisia täysin kytkettyjä verkkoja PyTorchilla tai TensorFlow’lla.
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattikäännöksissä saattaa esiintyä virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäiskielellä tulee pitää virallisena lähteenä. Tärkeissä tiedoissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

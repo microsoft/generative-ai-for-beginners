@@ -2,56 +2,56 @@
 
 [![Integración con llamadas a funciones](../../../translated_images/es/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Has aprendido bastante hasta ahora en las lecciones anteriores. Sin embargo, podemos mejorar aún más. Algunas cosas que podemos abordar son cómo obtener un formato de respuesta más consistente para facilitar el trabajo con la respuesta en etapas posteriores. Además, podríamos querer añadir datos de otras fuentes para enriquecer aún más nuestra aplicación.
+Hasta ahora has aprendido bastante en las lecciones anteriores. Sin embargo, podemos mejorar aún más. Algunos aspectos que podemos abordar son cómo obtener un formato de respuesta más coherente para facilitar el trabajo posterior con ella. También podríamos querer añadir datos de otras fuentes para enriquecer aún más nuestra aplicación.
 
-Los problemas mencionados anteriormente son los que este capítulo busca abordar.
+Este capítulo busca abordar los problemas mencionados anteriormente.
 
 ## Introducción
 
-Esta lección cubrirá:
+En esta lección veremos lo siguiente:
 
-- Explicar qué es la llamada a funciones y sus casos de uso.
-- Crear una llamada a función usando Azure OpenAI.
-- Cómo integrar una llamada a función en una aplicación.
+- Explicar qué son las llamadas a funciones y cuáles son sus casos de uso.
+- Crear una llamada a función con Azure OpenAI.
+- Integrar una llamada a función en una aplicación.
 
 ## Objetivos de aprendizaje
 
-Al finalizar esta lección, podrás:
+Al final de esta lección, podrás:
 
 - Explicar el propósito de usar llamadas a funciones.
-- Configurar la llamada a función usando el servicio Azure OpenAI.
-- Diseñar llamadas a funciones efectivas para el caso de uso de tu aplicación.
+- Configurar una llamada a función mediante el servicio Azure OpenAI.
+- Diseñar llamadas a funciones eficaces para el caso de uso de tu aplicación.
 
-## Escenario: Mejorar nuestro chatbot con funciones
+## Escenario: mejorar nuestro chatbot con funciones
 
-Para esta lección, queremos construir una función para nuestra startup educativa que permita a los usuarios usar un chatbot para encontrar cursos técnicos. Recomendaremos cursos que se ajusten a su nivel de habilidad, rol actual y tecnología de interés.
+En esta lección, queremos crear una función para nuestra startup educativa que permita a los usuarios usar un chatbot para encontrar cursos técnicos. Recomendaremos cursos que se ajusten a su nivel de conocimientos, puesto actual y tecnologías de interés.
 
 Para completar este escenario, usaremos una combinación de:
 
 - `Azure OpenAI` para crear una experiencia de chat para el usuario.
-- `Microsoft Learn Catalog API` para ayudar a los usuarios a encontrar cursos basados en la solicitud del usuario.
-- `Function Calling` para tomar la consulta del usuario y enviarla a una función para realizar la solicitud API.
+- `Microsoft Learn Catalog API` para ayudar a los usuarios a encontrar cursos según su solicitud.
+- `Function Calling` para tomar la consulta del usuario y enviarla a una función que realice la solicitud a la API.
 
-Para comenzar, veamos por qué querríamos usar llamadas a funciones en primer lugar:
+Para empezar, veamos por qué querríamos usar llamadas a funciones:
 
 ## Por qué usar llamadas a funciones
 
-Antes de las llamadas a funciones, las respuestas de un LLM eran no estructuradas e inconsistentes. Los desarrolladores debían escribir código complejo para validar y manejar cada variación de una respuesta. Los usuarios no podían obtener respuestas como “¿Cuál es el clima actual en Estocolmo?”. Esto es porque los modelos estaban limitados al tiempo en el que se entrenaron los datos.
+Antes de las llamadas a funciones, las respuestas de un LLM no tenían una estructura definida y eran incoherentes. Los desarrolladores tenían que escribir código de validación complejo para asegurarse de poder manejar cada variante de una respuesta. Los usuarios no podían obtener respuestas a preguntas como «¿Cuál es el tiempo actual en Estocolmo?». Esto se debe a que los modelos estaban limitados al período en el que se entrenaron con los datos.
 
-La llamada a funciones es una característica del Servicio Azure OpenAI para superar las siguientes limitaciones:
+Las llamadas a funciones son una característica del servicio Azure OpenAI que permite superar las siguientes limitaciones:
 
-- **Formato de respuesta consistente**. Si podemos controlar mejor el formato de la respuesta, podemos integrar más fácilmente la respuesta hacia otros sistemas.
-- **Datos externos**. Capacidad de usar datos de otras fuentes de una aplicación en un contexto de chat.
+- **Formato de respuesta coherente**. Si podemos controlar mejor el formato de la respuesta, podremos integrarla más fácilmente en otros sistemas.
+- **Datos externos**. Posibilidad de usar datos de otras fuentes de una aplicación en un contexto de chat.
 
-## Ilustrando el problema a través de un escenario
+## Ilustración del problema mediante un escenario
 
-> Recomendamos usar el [notebook incluido](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) si quieres ejecutar el escenario siguiente. También puedes sólo leerlo mientras tratamos de ilustrar un problema donde las funciones pueden ayudar a resolverlo.
+> Te recomendamos usar el [cuaderno incluido](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) si quieres ejecutar el escenario siguiente. También puedes limitarte a leer mientras ilustramos un problema que las funciones pueden ayudar a resolver.
 
-Veamos un ejemplo que ilustra el problema del formato de la respuesta:
+Veamos el ejemplo que ilustra el problema del formato de respuesta:
 
-Digamos que queremos crear una base de datos de datos de estudiantes para poder sugerirles el curso correcto. A continuación tenemos dos descripciones de estudiantes que son muy similares en los datos que contienen.
+Supongamos que queremos crear una base de datos de estudiantes para poder sugerirles el curso adecuado. A continuación, tenemos dos descripciones de estudiantes con datos muy similares.
 
-1. Crea una conexión a nuestro recurso Azure OpenAI:
+1. Crea una conexión con nuestro recurso de Azure OpenAI:
 
    ```python
    import os
@@ -71,9 +71,9 @@ Digamos que queremos crear una base de datos de datos de estudiantes para poder 
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   A continuación hay un código Python para configurar nuestra conexión a Azure OpenAI. Porque usamos el endpoint v1, solo necesitamos configurar `api_key` y `base_url` (no se requiere `api_version`).
+   A continuación, se muestra código Python para configurar nuestra conexión con Azure OpenAI. Como usamos el punto de conexión v1, solo tenemos que establecer el `api_key` y `base_url` (no `api_version` es necesario).
 
-1. Creando dos descripciones de estudiantes usando las variables `student_1_description` y `student_2_description`.
+1. Crear dos descripciones de estudiantes mediante variables `student_1_description` y `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@ Digamos que queremos crear una base de datos de datos de estudiantes para poder 
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Queremos enviar las descripciones anteriores a un LLM para analizar los datos. Estos datos pueden usarse más tarde en nuestra aplicación y enviarse a una API o almacenarse en una base de datos.
+   Queremos enviar las descripciones de los estudiantes anteriores a un LLM para que analice los datos. Estos datos se podrán usar más adelante en nuestra aplicación y enviar a una API o almacenar en una base de datos.
 
-1. Creamos dos prompts idénticos donde indicamos al LLM qué información nos interesa:
+1. Creemos dos indicaciones idénticas en las que le indiquemos al LLM qué información nos interesa:
 
    ```python
    prompt1 = f'''
@@ -113,9 +113,9 @@ Digamos que queremos crear una base de datos de datos de estudiantes para poder 
    '''
    ```
 
-   Los prompts anteriores indican al LLM que extraiga información y devuelva la respuesta en formato JSON.
+   Las indicaciones anteriores le indican al LLM que extraiga información y devuelva la respuesta en formato JSON.
 
-1. Después de configurar los prompts y la conexión a Azure OpenAI, ahora enviaremos los prompts al LLM usando `client.responses.create`. Guardamos el prompt en la variable `input` y asignamos el rol a `user`. Esto es para simular un mensaje de un usuario escribiéndose a un chatbot.
+1. Después de configurar las indicaciones y la conexión con Azure OpenAI, ahora enviaremos las indicaciones al LLM usando `client.responses.create`. Guardamos la indicación en la `input` variable y asignamos el rol de `user`. Esto sirve para imitar el envío de un mensaje de un usuario a un chatbot.
 
    ```python
    # response from prompt one
@@ -135,9 +135,9 @@ Digamos que queremos crear una base de datos de datos de estudiantes para poder 
    openai_response2.output_text
    ```
 
-Ahora podemos enviar ambas solicitudes al LLM y examinar la respuesta que recibimos encontrándola así `openai_response1.output_text`.
+Ahora podemos enviar ambas solicitudes al LLM y examinar la respuesta que recibimos buscándola de la siguiente manera `openai_response1.output_text`.
 
-1. Por último, podemos convertir la respuesta a formato JSON llamando `json.loads`:
+1. Por último, podemos convertir la respuesta al formato JSON llamando a `json.loads`:
 
    ```python
    # Loading the response as a JSON object
@@ -169,55 +169,55 @@ Ahora podemos enviar ambas solicitudes al LLM y examinar la respuesta que recibi
    }
    ```
 
-   Aunque los prompts son iguales y las descripciones similares, vemos valores de la propiedad `Grades` formateados de manera diferente, ya que a veces podemos obtener el formato `3.7` o `3.7 GPA` por ejemplo.
+   Aunque las indicaciones son iguales y las descripciones son similares, vemos que los valores de la propiedad `Grades` tienen formatos diferentes, ya que a veces podemos obtener el formato `3.7` o `3.7 GPA` por ejemplo.
 
-   Este resultado se debe a que el LLM toma datos no estructurados en forma del prompt escrito y devuelve también datos no estructurados. Necesitamos tener un formato estructurado para saber qué esperar cuando almacenamos o usamos estos datos.
+   El resultado se debe a que el LLM recibe datos sin estructura en forma de la indicación escrita y también devuelve datos sin estructura. Necesitamos un formato estructurado para saber qué esperar al almacenar o usar estos datos
 
-¿Entonces cómo resolvemos el problema del formato? Usando llamadas a funciones, podemos asegurarnos de recibir datos estructurados de vuelta. Cuando usamos llamadas a funciones, el LLM no llama ni ejecuta realmente funciones. En su lugar, creamos una estructura para que el LLM siga en sus respuestas. Luego usamos esas respuestas estructuradas para saber qué función ejecutar en nuestras aplicaciones.
+Entonces, ¿cómo resolvemos el problema del formato? Con las llamadas a funciones, podemos asegurarnos de recibir datos estructurados. Al usar llamadas a funciones, el LLM no llama ni ejecuta ninguna función. En su lugar, creamos una estructura que el LLM debe seguir al responder. Después usamos esas respuestas estructuradas para saber qué función ejecutar en nuestras aplicaciones.
 
-![flujo de función](../../../translated_images/es/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
+![flujo de funciones](../../../translated_images/es/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Podemos entonces tomar lo que retorna la función y enviarlo de vuelta al LLM. El LLM responderá usando lenguaje natural para contestar la consulta del usuario.
+Luego podemos tomar lo que devuelve la función y enviarlo de vuelta al LLM. A continuación, el LLM responderá en lenguaje natural a la consulta del usuario.
 
-## Casos de uso para llamadas a funciones
+## Casos de uso de las llamadas a funciones
 
-Hay muchos casos de uso diferentes donde las llamadas a funciones pueden mejorar tu aplicación, como:
+Hay muchos casos de uso diferentes en los que las llamadas a funciones pueden mejorar tu aplicación, por ejemplo:
 
-- **Llamar herramientas externas**. Los chatbots son excelentes para proporcionar respuestas a preguntas de los usuarios. Al usar llamadas a funciones, los chatbots pueden usar mensajes de los usuarios para completar ciertas tareas. Por ejemplo, un estudiante puede pedirle al chatbot que "Envíe un correo a mi instructor diciendo que necesito más ayuda con esta materia". Esto puede hacer una llamada a función a `send_email(to: string, body: string)`
+- **Llamar a herramientas externas**. Los chatbots son excelentes para responder a las preguntas de los usuarios. Al usar llamadas a funciones, los chatbots pueden utilizar los mensajes de los usuarios para completar determinadas tareas. Por ejemplo, un estudiante puede pedirle al chatbot: «Envía un correo electrónico a mi instructor para decirle que necesito más ayuda con esta materia». Esto puede generar una llamada a una función para `send_email(to: string, body: string)`
 
-- **Crear consultas API o a bases de datos**. Los usuarios pueden encontrar información usando lenguaje natural que se convierte en una consulta formateada o una petición API. Un ejemplo es un profesor que solicita "¿Quiénes son los estudiantes que completaron la última tarea?" lo cual podría llamar a una función llamada `get_completed(student_name: string, assignment: int, current_status: string)`
+- **Crear consultas a API o bases de datos**. Los usuarios pueden buscar información en lenguaje natural, que se convierte en una consulta con formato o en una solicitud a una API. Por ejemplo, un docente podría preguntar «¿Qué estudiantes completaron la última tarea?», lo que podría llamar a una función llamada `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Crear datos estructurados**. Los usuarios pueden tomar un bloque de texto o CSV y usar el LLM para extraer información importante. Por ejemplo, un estudiante puede convertir un artículo de Wikipedia sobre acuerdos de paz para crear tarjetas didácticas AI. Esto se puede hacer usando una función llamada `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Crear datos estructurados**. Los usuarios pueden tomar un bloque de texto o un archivo CSV y usar el LLM para extraer información importante. Por ejemplo, un estudiante puede convertir un artículo de Wikipedia sobre acuerdos de paz para crear tarjetas didácticas con IA. Esto se puede hacer mediante una función llamada `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
-## Creando tu primera llamada a función
+## Crear tu primera llamada a función
 
-El proceso de crear una llamada a función incluye 3 pasos principales:
+El proceso para crear una llamada a función consta de tres pasos principales:
 
-1. **Llamar** a la API de respuestas con una lista de tus funciones (herramientas) y un mensaje de usuario.
-2. **Leer** la respuesta del modelo para realizar una acción, es decir, ejecutar una función o llamada API.
-3. **Hacer** otra llamada a la API de respuestas con la respuesta de tu función para usar esa información para crear una respuesta al usuario.
+1. **Llamar a** la API de Responses con una lista de tus funciones (herramientas) y un mensaje de usuario.
+2. **Leer** la respuesta del modelo para realizar una acción, es decir, ejecutar una función o una llamada a una API.
+3. **Realizar** otra llamada a la API de Responses con la respuesta de tu función para usar esa información y crear una respuesta para el usuario.
 
-![Flujo LLM](../../../translated_images/es/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
+![Flujo del LLM](../../../translated_images/es/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
-### Paso 1 - creando mensajes
+### Paso 1: crear mensajes
 
-El primer paso es crear un mensaje de usuario. Esto puede asignarse dinámicamente tomando el valor de una entrada de texto o puedes asignar un valor aquí. Si es la primera vez que trabajas con la API de respuestas, necesitamos definir el `role` y el `content` del mensaje.
+El primer paso es crear un mensaje de usuario. Puedes asignarlo dinámicamente tomando el valor de una entrada de texto, o puedes asignar un valor aquí. Si es la primera vez que trabajas con la API de Responses, tenemos que definir el `role` y el `content` del mensaje.
 
-El `role` puede ser `system` (creando reglas), `assistant` (el modelo) o `user` (el usuario final). Para llamada a funciones, asignaremos esto como `user` y una pregunta de ejemplo.
+El `role` puede ser `system` (crear reglas), `assistant` (para el modelo) o `user` (para el usuario final). Para las llamadas a funciones, lo asignaremos como `user` y una pregunta de ejemplo.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Al asignar diferentes roles, queda claro para el LLM si es el sistema quien dice algo o el usuario, lo que ayuda a construir un historial de conversación sobre el cual el LLM puede basarse.
+Al asignar distintos roles, queda claro para el LLM si quien dice algo es el sistema o el usuario, lo que ayuda a crear un historial de conversación que el LLM puede usar como contexto.
 
-### Paso 2 - creando funciones
+### Paso 2: crear funciones
 
-A continuación definiremos una función y los parámetros de esa función. Usaremos sólo una función aquí llamada `search_courses` pero puedes crear múltiples funciones.
+A continuación, definiremos una función y sus parámetros. Aquí usaremos una sola función llamada `search_courses` pero puedes crear varias funciones.
 
-> **Importante**: Las funciones se incluyen en el mensaje del sistema al LLM y se contarán dentro de la cantidad de tokens disponibles que tengas.
+> **Importante** : Las funciones se incluyen en el mensaje del sistema enviado al LLM y cuentan para el límite de tokens disponibles.
 
-Abajo, creamos las funciones como un arreglo de ítems. Cada ítem es una herramienta en el formato plano de la API de respuestas, con propiedades `type`, `name`, `description` y `parameters`:
+A continuación, creamos las funciones como una matriz de elementos. Cada elemento es una herramienta en el formato plano de la API de Responses, con las propiedades `type`, `name`, `description` y `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Describamos cada instancia de función con más detalle a continuación:
+Veamos con más detalle cada instancia de función:
 
-- `name` - El nombre de la función que queremos que sea llamada.
-- `description` - Esta es la descripción de cómo funciona la función. Aquí es importante ser específico y claro.
-- `parameters` - Una lista de valores y formato que quieres que el modelo produzca en su respuesta. El arreglo de parámetros consiste en ítems donde cada ítem tiene las siguientes propiedades:
-  1.  `type` - El tipo de dato donde se almacenarán las propiedades.
-  1.  `properties` - Listado de valores específicos que el modelo usará para su respuesta.
-      1. `name` - La clave es el nombre de la propiedad que usará el modelo en su respuesta formateada, por ejemplo, `product`.
-      1. `type` - El tipo de dato de esta propiedad, por ejemplo, `string`.
+- `name` - El nombre de la función que queremos que se llame.
+- `description` - Es la descripción de cómo funciona la función. En este caso, es importante ser específico y claro.
+- `parameters` - Una lista de valores y formatos que quieres que el modelo genere en su respuesta. La matriz de parámetros consta de elementos que tienen las siguientes propiedades:
+  1.  `type` - El tipo de datos en que se almacenarán las propiedades.
+  1.  `properties` - Lista de valores específicos que el modelo usará en su respuesta
+      1. `name` - La clave es el nombre de la propiedad que el modelo usará en su respuesta con formato, por ejemplo, `product`.
+      1. `type` - El tipo de datos de esta propiedad, por ejemplo, `string`.
       1. `description` - Descripción de la propiedad específica.
 
-También hay una propiedad opcional `required` - propiedad requerida para que la llamada a función se complete.
+También hay una propiedad opcional `required` - propiedad requerida para que se complete la llamada a la función.
 
-### Paso 3 - Haciendo la llamada a la función
+### Paso 3: realizar la llamada a la función
 
-Después de definir una función, ahora necesitamos incluirla en la llamada a la API de respuestas. Lo hacemos añadiendo `tools` a la solicitud. En este caso `tools=functions`.
+Después de definir una función, tenemos que incluirla en la llamada a la API de Responses. Lo hacemos añadiendo `tools` a la solicitud. En este caso, `tools=functions`.
 
-También hay una opción para establecer `tool_choice` a `auto`. Esto significa que dejaremos que el LLM decida qué función debe llamarse basado en el mensaje del usuario en lugar de asignarla nosotros mismos.
+También existe la opción de establecer `tool_choice` en `auto`. Esto significa que dejaremos que el LLM decida qué función se debe llamar según el mensaje del usuario, en lugar de asignarla nosotros.
 
-Abajo hay un código donde llamamos `client.responses.create`, observa cómo configuramos `tools=functions` y `tool_choice="auto"` dándole al LLM la opción de llamar a las funciones que le proveemos:
+A continuación, se muestra código para llamar a `client.responses.create`. Observa cómo establecemos `tools=functions` y `tool_choice="auto"` para que el LLM pueda elegir cuándo llamar a las funciones que le proporcionamos:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-La respuesta que regresa ahora incluye un ítem `function_call` en `response.output` que luce así:
+La respuesta que recibimos ahora incluye un elemento `function_call` en `response.output` que se ve así:
 
 ```json
 {
@@ -291,27 +291,27 @@ La respuesta que regresa ahora incluye un ítem `function_call` en `response.out
 }
 ```
 
-Aquí vemos cómo la función `search_courses` fue llamada y con qué argumentos, listados en la propiedad `arguments` en la respuesta JSON.
+Aquí podemos ver cómo se llamó a la función `search_courses` y con qué argumentos, como se indica en la propiedad `arguments` de la respuesta JSON.
 
-La conclusión es que el LLM pudo encontrar los datos para ajustar los argumentos de la función ya que los estaba extrayendo del valor proporcionado al parámetro `input` en la llamada a la API de respuestas. A continuación hay un recordatorio del valor `messages`:
+La conclusión es que el LLM pudo encontrar los datos que se ajustaban a los argumentos de la función al extraerlos del valor proporcionado al `input` parámetro de la llamada a la API de Responses. A continuación, se recuerda el valor de `messages` :
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Como puede verse, `student`, `Azure` y `beginner` fueron extraídos de `messages` y usados como entrada para la función. Usar funciones de esta manera es una excelente forma de extraer información de un prompt pero también para proporcionar estructura al LLM y tener funcionalidades reutilizables.
+Como puedes ver, `student`, `Azure` y `beginner` se extrajo de `messages` y se estableció como entrada de la función. Usar las funciones de este modo es una excelente manera de extraer información de una indicación, así como de proporcionar estructura al LLM y disponer de funcionalidad reutilizable.
 
-A continuación, necesitamos ver cómo usar esto en nuestra aplicación.
+A continuación, veremos cómo podemos usar esto en nuestra aplicación.
 
-## Integrando llamadas a funciones en una aplicación
+## Integrar llamadas a funciones en una aplicación
 
-Después de probar la respuesta formateada del LLM, ahora podemos integrar esto en una aplicación.
+Después de probar la respuesta con formato del LLM, ya podemos integrarla en una aplicación.
 
-### Gestionando el flujo
+### Administrar el flujo
 
-Para integrar esto en nuestra aplicación, sigamos los siguientes pasos:
+Para integrar esto en nuestra aplicación, sigamos estos pasos:
 
-1. Primero, hagamos la llamada a los servicios OpenAI y extraigamos los ítems de llamada a función de la respuesta `output`.
+1. Primero, hagamos la llamada a los servicios de OpenAI y extraigamos los elementos de llamada a funciones de la respuesta `output`.
 
    ```python
    response_items = response.output
@@ -340,11 +340,11 @@ Para integrar esto en nuestra aplicación, sigamos los siguientes pasos:
      return str(results)
    ```
 
-   Observa cómo ahora creamos una función Python real que mapea a los nombres de función introducidos en la variable `functions`. También hacemos llamadas API externas reales para obtener los datos que necesitamos. En este caso, usamos la API Microsoft Learn para buscar módulos de entrenamiento.
+   Observa que ahora creamos una función de Python real que corresponde a los nombres de función introducidos en la `functions` variable. También hacemos llamadas reales a API externas para obtener los datos que necesitamos. En este caso, usamos la API de Microsoft Learn para buscar módulos de formación.
 
-Ok, hemos creado variables `functions` y una función Python correspondiente, ¿cómo indicamos al LLM cómo mapear estos dos para que nuestra función Python sea llamada?
+Bien, hemos creado las variables `functions` y una función de Python correspondiente. ¿Cómo le indicamos al LLM que relacione ambas para que se llame a nuestra función de Python?
 
-1. Para saber si necesitamos llamar a una función Python, debemos mirar la respuesta del LLM y ver si un ítem `function_call` forma parte de ella y llamar la función indicada. Aquí está cómo hacer esta comprobación:
+1. Para saber si tenemos que llamar a una función de Python, debemos revisar la respuesta del LLM y ver si contiene un elemento `function_call` y llamar a la función indicada. A continuación, se muestra cómo hacer la comprobación:
 
    ```python
    # Check if the model wants to call a function
@@ -381,7 +381,7 @@ Ok, hemos creado variables `functions` y una función Python correspondiente, ¿
      )
    ```
 
-   Estas tres líneas aseguran que extraemos el nombre de la función, los argumentos y hacemos la llamada:
+   Estas tres líneas garantizan que extraigamos el nombre de la función y los argumentos, y que realicemos la llamada:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,9 +390,9 @@ Ok, hemos creado variables `functions` y una función Python correspondiente, ¿
    function_response = function_to_call(**function_args)
    ```
 
-   Abajo está la salida de ejecutar nuestro código:
+   A continuación, se muestra el resultado de ejecutar nuestro código:
 
-   **Salida**
+   **Resultado**
 
    ```Recommended Function call:
    {
@@ -411,7 +411,7 @@ Ok, hemos creado variables `functions` y una función Python correspondiente, ¿
    <class 'str'>
    ```
 
-1. Ahora enviaremos el mensaje actualizado, `messages` al LLM para recibir una respuesta en lenguaje natural en lugar de una respuesta JSON formateada de API.
+1. Ahora enviaremos el mensaje actualizado, `messages` al LLM para recibir una respuesta en lenguaje natural en lugar de una respuesta con formato JSON de API.
 
    ```python
    print("Messages in next request:")
@@ -430,7 +430,7 @@ Ok, hemos creado variables `functions` y una función Python correspondiente, ¿
    print(second_response.output_text)
    ```
 
-   **Salida**
+   **Resultado**
 
    ```text
    I found some good courses for beginner students to learn Azure:
@@ -446,19 +446,19 @@ Ok, hemos creado variables `functions` y una función Python correspondiente, ¿
 
 ## Tarea
 
-Para continuar tu aprendizaje sobre Azure OpenAI Function Calling puedes crear:
+Para continuar aprendiendo sobre las llamadas a funciones de Azure OpenAI, puedes crear:
 
-- Más parámetros de la función que puedan ayudar a los estudiantes a encontrar más cursos.
-- Crear otra llamada a función que tome más información del estudiante como su idioma nativo.
-- Crear manejo de errores cuando la llamada a la función y/o la llamada a la API no devuelvan cursos adecuados.
+- Más parámetros de la función que podrían ayudar a los estudiantes a encontrar más cursos.
+- Crea otra llamada a función que recopile más información del estudiante, como su idioma nativo
+- Crea un manejo de errores cuando la llamada a la función y/o la llamada a la API no devuelvan ningún curso adecuado
 
-Pista: Sigue la página de [Documentación de referencia de la API de aprendizaje](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) para ver cómo y dónde está disponible esta información.
+Pista: Sigue la [documentación de referencia de Learn API](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) para ver cómo y dónde están disponibles estos datos.
 
-## ¡Gran trabajo! Continúa el viaje
+## ¡Buen trabajo! Continúa el recorrido
 
-Después de completar esta lección, revisa nuestra [colección de aprendizaje de IA generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para seguir mejorando tus conocimientos en IA generativa.
+Después de completar esta lección, consulta nuestra [colección de aprendizaje de IA generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para seguir ampliando tus conocimientos sobre IA generativa!
 
-Dirígete a la Lección 12, donde veremos cómo [diseñar UX para aplicaciones de IA](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst).
+Ve a la lección 12, donde veremos cómo [diseñar la experiencia de usuario para aplicaciones de IA](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

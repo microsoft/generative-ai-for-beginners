@@ -1,23 +1,29 @@
-# Costruire con i Modelli della Famiglia Meta
+# Costruire con i modelli della famiglia Meta 
 
-## Introduzione
+## Introduzione 
 
-Questa lezione coprirà:
+Questa lezione tratterà: 
 
-- Esplorazione dei due principali modelli della famiglia Meta: Llama 3.1 e Llama 3.2, oltre alle alternative attualmente disponibili utilizzate negli esempi di codice (Llama 3.3 e Llama 4) 
-- Comprensione dei casi d'uso e degli scenari per ciascun modello 
-- Esempio di codice per mostrare le funzionalità uniche di ciascun modello 
+- Esplorare i due principali modelli della famiglia Meta: Llama 3.1 e Llama 3.2, oltre alle alternative attualmente disponibili utilizzate negli esempi di codice (Llama 3.3 e Llama 4) 
+- Comprendere i casi d'uso e gli scenari per ciascun modello 
+- Esempio di codice per mostrare le funzionalità esclusive di ciascun modello 
 
 
-## La Famiglia di Modelli Meta
+## La famiglia di modelli Meta 
 
-In questa lezione esploreremo 2 modelli della famiglia Meta, ovvero «Llama Herd»: Llama 3.1 e Llama 3.2. Gli esempi di codice eseguibili utilizzano Llama 3.3 e Llama 4, attualmente disponibili come alternative nel catalogo Microsoft Foundry Models.
+In questa lezione esploreremo 2 modelli della famiglia Meta, o «Llama Herd»: Llama 3.1 e Llama 3.2. Gli esempi di codice esistenti utilizzano le offerte ospitate Llama 3.3 e Llama 4, ma rimangono bloccati durante la finestra di apprendimento di sei mesi descritta di seguito.
 
-Questi modelli sono disponibili in diverse varianti nel [catalogo Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+Questi modelli sono disponibili in diverse varianti e nel catalogo [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Nota:** GitHub Models è stato ritirato alla fine di luglio 2026. Ecco ulteriori dettagli sull'uso di [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) per realizzare prototipi con modelli di IA.
+> **Nota:** GitHub Models è stato ritirato alla fine di luglio 2026. Ecco maggiori dettagli su come usare [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) per prototipare con i modelli di IA.
 
-> **Nota:** Le versioni specifiche dei modelli a cui questa lezione faceva originariamente riferimento (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) sono state ritirate dal catalogo Microsoft Foundry Models. Gli esempi di codice qui sotto usano `Llama-3.3-70B-Instruct` e `Llama-4-Scout-17B-16E-Instruct` come alternative attualmente disponibili nel catalogo Microsoft Foundry Models, quindi funzionano ancora oggi.
+> **Blocco dovuto al ciclo di vita (verificato l'11 dicembre 2026):** Le offerte ospitate `Llama-3.3-70B-Instruct` e `Llama-4-Scout-17B-16E-Instruct` utilizzate di seguito scadono il **3 febbraio 2027**, prima della **11 giugno 2027** data limite. Le opzioni di generazione rimangono invariate perché non è stata verificata alcuna sostituzione Meta compatibile con l'orizzonte temporale richiesto. Consulta la [revisione del ciclo di vita del provider](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review). Questo non comporta il ritiro dei pesi Llama scaricabili e non significa che un altro editore sia un sostituto equivalente per questa lezione su Meta.
+
+Per sbloccare il laboratorio ospitato, un responsabile deve scegliere un percorso di hosting dello stesso editore con un ciclo di vita documentato: una distribuzione approvata su risorse di calcolo gestite oppure un runtime locale supportato separatamente. Prima di modificare il codice, verifica la licenza Llama, i requisiti di accelerazione hardware o hardware locale, i costi e i comportamenti di chiamata degli strumenti e di input delle immagini utilizzati di seguito. Nel calendario verificato non è elencata alcuna sostituzione per queste offerte ospitate; non passare a un altro editore e non dare per scontato che il download dei pesi dimostri che il laboratorio ospitato funzioni ancora.
+
+Nessuna voce Meta/Llama è stata restituita dal catalogo Foundry Local consultato per questa
+verifica. Non si dichiara alcuna alternativa Foundry Local né un laboratorio locale funzionante per strumenti/e visione.
+Consulta la [matrice di compatibilità locale](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers).
 
 Varianti del modello (come trattate originariamente in questa lezione): 
 - Llama 3.1 - 70B Instruct (ritirato) 
@@ -29,39 +35,39 @@ Alternative attualmente disponibili utilizzate negli esempi di codice:
 - Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
 - Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
 
-*Nota: le varianti di Llama 3 discusse sopra sono mantenute per contesto storico e non sono più disponibili in Microsoft Foundry Models.*
+*Nota: le varianti Llama 3 discusse sopra sono mantenute per contestualizzazione storica e non sono più disponibili in Microsoft Foundry Models.*
 
-## Llama 3.1
+## Llama 3.1 
 
-Con 405 miliardi di parametri, Llama 3.1 rientra nella categoria degli LLM open source.
+Con 405 miliardi di parametri, Llama 3.1 rientra nella categoria degli LLM open source. 
 
-Il modello è un aggiornamento della precedente versione Llama 3 offrendo:
+Il modello è un aggiornamento rispetto alla versione precedente, Llama 3, e offre: 
 
-- Finestra di contesto più ampia - 128k token contro 8k token
-- Numero massimo di token in output più alto - 4096 contro 2048
-- Supporto multilingue migliore - grazie all’aumento dei token di addestramento
+- Finestra di contesto più ampia: 128k token invece di 8k 
+- Numero massimo di token in output più elevato: 4096 invece di 2048 
+- Migliore supporto multilingue, grazie all'aumento dei token di addestramento 
 
-Questo permette a Llama 3.1 di gestire casi d’uso più complessi nello sviluppo di applicazioni GenAI, tra cui:
-- Chiamate Native a Funzioni - la capacità di chiamare strumenti e funzioni esterne al flusso di lavoro LLM
-- Migliore performance RAG - grazie alla finestra di contesto più ampia
-- Generazione di Dati Sintetici - la capacità di creare dati efficaci per compiti come il fine-tuning
+Queste caratteristiche consentono a Llama 3.1 di gestire casi d'uso più complessi nello sviluppo di applicazioni di IA generativa, tra cui: 
+- Chiamata nativa di funzioni: la capacità di chiamare strumenti e funzioni esterni al flusso di lavoro dell'LLM
+- Migliori prestazioni RAG, grazie alla finestra di contesto più ampia 
+- Generazione di dati sintetici: la capacità di creare dati efficaci per attività come la messa a punto 
 
-### Chiamate Native a Funzioni
+### Chiamata nativa di funzioni 
 
-Llama 3.1 è stato fine-tuned per essere più efficace nelle chiamate di funzioni o strumenti. Ha anche due strumenti integrati che il modello può identificare come necessari da usare in base al prompt dell’utente. Questi strumenti sono:
+Llama 3.1 è stato ottimizzato per essere più efficace nell'effettuare chiamate a funzioni o strumenti. Dispone inoltre di due strumenti integrati che il modello può riconoscere come necessari in base al prompt dell'utente. Questi strumenti sono: 
 
-- **Brave Search** - Può essere usato per ottenere informazioni aggiornate come il meteo eseguendo una ricerca sul web
-- **Wolfram Alpha** - Può essere usato per calcoli matematici più complessi, quindi scrivere funzioni proprie non è richiesto.
+- **Brave Search** - Può essere utilizzato per ottenere informazioni aggiornate, ad esempio sul meteo, effettuando una ricerca sul web 
+- **Wolfram Alpha** - Può essere utilizzato per calcoli matematici più complessi, senza dover scrivere funzioni personalizzate. 
 
-Puoi anche creare i tuoi strumenti personalizzati che l’LLM può chiamare.
+Puoi anche creare strumenti personalizzati che l'LLM può chiamare. 
 
-Nell’esempio di codice seguente:
+Nell'esempio di codice qui sotto: 
 
-- Definiamo gli strumenti disponibili (brave_search, wolfram_alpha) nel prompt di sistema.
-- Inviamo un prompt utente che chiede informazioni sul meteo in una certa città.
-- L’LLM risponderà con una chiamata allo strumento Brave Search che apparirà così `<|python_tag|>brave_search.call(query="Stockholm weather")`
+- Definiamo gli strumenti disponibili (brave_search, wolfram_alpha) nel prompt di sistema. 
+- Invia un prompt utente che chieda informazioni sul meteo in una determinata città. 
+- L'LLM risponderà con una chiamata allo strumento Brave Search, simile a questa `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Nota: questo esempio fa solo la chiamata allo strumento; se vuoi ottenere i risultati, dovrai creare un account gratuito sulla pagina API di Brave e definire la funzione stessa.
+*Nota: questo esempio effettua solo la chiamata allo strumento. Per ottenere i risultati, dovrai creare un account gratuito nella pagina dell'API Brave e definire la funzione stessa.
 
 ```python 
 import os
@@ -104,18 +110,18 @@ response = client.chat.completions.create(messages=messages, model=model_name)
 print(response.choices[0].message.content)
 ```
 
-## Llama 3.2
+## Llama 3.2 
 
-Nonostante sia un LLM, una limitazione di Llama 3.1 è la mancanza di multimodalità. Cioè, l’incapacità di usare diversi tipi di input come immagini come prompt e fornire risposte. Questa capacità è una delle principali caratteristiche di Llama 3.2. Queste caratteristiche includono anche:
+Nonostante sia un LLM, un limite di Llama 3.1 è la mancanza di multimodalità, cioè l'incapacità di utilizzare diversi tipi di input, come immagini, nei prompt e di fornire risposte. Questa capacità è una delle caratteristiche principali di Llama 3.2. Tra le altre caratteristiche figurano: 
 
-- Multimodalità - ha la capacità di valutare sia prompt testuali che visivi
-- Varianti di dimensioni piccole e medie (11B e 90B) - questo fornisce opzioni di distribuzione flessibili,
-- Varianti solo testuali (1B e 3B) - questo permette al modello di essere distribuito su dispositivi edge/mobile e offre bassa latenza
+- Multimodalità: capacità di valutare prompt sia testuali sia basati su immagini 
+- Varianti di dimensioni da piccole a medie (11B e 90B) - che offrono opzioni di distribuzione flessibili, 
+- Varianti esclusivamente testuali (1B e 3B) - che consentono di distribuire il modello all'edge / su dispositivi mobili e offrono una bassa latenza 
 
-Il supporto multimodale rappresenta un grande passo avanti nel mondo dei modelli open source. L’esempio di codice qui sotto utilizza sia un’immagine sia un prompt testuale per ottenere un’analisi dell’immagine. Poiché Llama 3.2 90B Vision Instruct non è più disponibile, l’esempio utilizza `Llama-4-Scout-17B-16E-Instruct`, un’alternativa multimodale nativa attualmente disponibile. 
+Il supporto multimodale rappresenta un grande passo avanti nel mondo dei modelli open source. L'esempio di codice qui sotto utilizza un'immagine e un prompt testuale per ottenere un'analisi dell'immagine. Poiché Llama 3.2 90B Vision Instruct è stato ritirato, l'esempio utilizza `Llama-4-Scout-17B-16E-Instruct`, un'alternativa multimodale nativa attualmente disponibile. 
 
 
-### Supporto multimodale (concetto di Llama 3.2; l'esempio usa `Llama-4-Scout-17B-16E-Instruct`)
+### Supporto multimodale (concetto di Llama 3.2; l'esempio utilizza `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
 import base64
@@ -166,9 +172,9 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## L’apprendimento non termina qui, continua il viaggio
+## Il percorso di apprendimento non si ferma qui: continua il tuo viaggio
 
-Dopo aver completato questa lezione, consulta la nostra [collezione di apprendimento sull’Intelligenza Artificiale Generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) per continuare a migliorare le tue conoscenze sull’IA Generativa!
+Dopo aver completato questa lezione, dai un'occhiata alla nostra [raccolta di contenuti per l'apprendimento dell'IA generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) per continuare ad ampliare le tue conoscenze sull'IA generativa!
 
 ---
 

@@ -32,16 +32,27 @@ To velkendte familier af billedmodeller er:
 
 ### Hvilken `gpt-image` model skal jeg bruge?
 
-På Microsoft Foundry er følgende **Generelt Tilgængelige**:
+**Livscyklusgennemgang, 11. december 2026:** Eksemplerne i Python og TypeScript bruger nu **`gpt-image-2.5-flare`**, med de anmodningsformater til generering og redigering, der er beskrevet nedenfor. Flare er den hurtige billedmulighed til hverdagsbrug; vi bruger medium kvalitet frem for den dyrere indstilling med maksimal kvalitet. Denne migrering fjerner nedlukningen af direkte OpenAI `gpt-image-2` nedlukning, men det **garanterer ikke, at der ikke sker en udfasning frem til 11. juni 2027**. Azure og direkte OpenAI har forskellige tidsplaner.
 
 | Model | Noter |
 | --- | --- |
-| **`gpt-image-2`** | Den nyeste og mest kapable billedmodel - anbefalet standard. |
-| `gpt-image-1.5` | Generelt tilgængelig; stærk kvalitet til lavere omkostning. |
-| `gpt-image-1-mini` | Generelt tilgængelig; hurtigst / billigst. |
-| `gpt-image-1` | Kun til forhåndsvisning. |
+| **`gpt-image-2.5-flare`** | Nyt valg af eksempel. Azures generelle tidsplan angiver version `2026-09-09`, GA, udfasning den 9. september 2027; referencen til Images API angiver snapshot `2026-09-08`. Kontrollér den præcise implementeringsversion og SKU i stedet for at behandle disse datoer som udskiftelige. Direct OpenAI bruger snapshot `gpt-image-2.5-flare-2026-09-08`, uden nogen annonceret nedlukning i den gennemgåede tidsplan; det er ikke en garanti på seks måneder. |
+| `gpt-image-2` | Tidligere valg af eksempel. Azure-version `2026-04-21` udfases den 21. oktober 2027. Direct OpenAI har udfaset den og lukker den ned den 10. februar 2027. |
+| `gpt-image-2.5-sunburst` | En anden Azure GA-mulighed i tidsplanen. Ikke nødvendig til denne øvelse; vurder omkostninger og kvalitet, før du skifter. |
+| `gpt-image-1.5` | Azures udfasning den 16. juni 2027 giver kun fem dage efter skæringsdatoen, ikke en garanti for, at den ikke udfases. Direct OpenAI lukkede den ned den 1. december 2026. |
+| `gpt-image-1-mini` | Azure udfaser den 7. april 2027; Direct OpenAI lukkede den ned den 1. december 2026. Ikke en erstatning for dette tidsrum. |
+| `gpt-image-1` | Azures previewtilbud blev udfaset den 28. oktober 2026. Implementér det ikke. |
 
-Tjek altid den aktuelle [Foundry billedmodeller liste](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) for tilgængelighed og regioner.
+Azure dokumenterer Flare på v1 [genereringsendepunkt](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) og [redigeringsendepunkt](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). Begge accepterer `1024x1024`, `quality="medium"` og `output_format="png"` og returnerer billeddata i base64-format. Send ikke den forældede `response_format` parameter. Det [OpenAI-modelkort](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) bekræfter generering, redigering og inpainting for det direkte OpenAI-snapshot.
+
+Før klargøring skal du gennemføre den [gennemgang af udbyderens livscyklus](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), herunder datoer for udfasning for nye kunder, regional tilgængelighed og omkostninger. API-formaterne blev kontrolleret i forhold til dokumentationen og offline-tests, ikke ved en live-implementering af et image.
+
+**Det aktive laboratorieforløb er fortsat blokeret i denne gennemgangsperiode.** Ingen Flare-post blev
+returneret i det regionale katalog for den kontrollerede testressource, og ingen billedmodel blev
+udrullet. Direct OpenAIs billedpolitik foreskriver mindst tre måneders varsel om udfasning, ikke seks måneder. Instruktionerne nedenfor bevarer øvelsen i generering og
+redigering til en separat godkendt udrulning; hverken PNG-bytes fra en mockup
+eller tekstgenerering med Foundry Local verificerer dette billedlaboratorieforløb.
+.
 
 > **Vigtigt:** `gpt-image` modeller returnerer det genererede billede som **base64** (`b64_json`), ikke som en URL. Din kode skal afkode base64-strengen til bytes og gemme den - der findes ingen billed-URL til download.
 
@@ -51,17 +62,19 @@ Du kan køre eksemplerne mod **Azure OpenAI i Microsoft Foundry** (de `aoai-*` e
 
 ### 1. Opret og deploy en model
 
-Følg guiden til [oprettelse af en ressource](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) for at oprette en Microsoft Foundry-ressource, og deploy herefter en billedmodel - **`gpt-image-2`** anbefales.
+For Azure skal du vælge en `gpt-image-2.5-flare` implementering efter at have kontrolleret den præcise version, region og livscyklus ovenfor. Brug [vejledning til oprettelse af en ressource](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) hvis du ikke allerede har en kompatibel ressource. For direkte OpenAI skal du bekræfte adgangen til `gpt-image-2.5-flare-2026-09-08`. Billedanmodninger medfører omkostninger; scriptet til direkte OpenAI foretager én genereringsanmodning og én redigeringsanmodning.
 
 ### 2. Konfigurer din `.env`
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-Find disse værdier på siden **Deployments** for din ressource i [Foundry-portalen](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+Find disse værdier på **Implementeringer** siden for din ressource i [Foundry-portalen](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Hold billedimplementeringen adskilt fra `AZURE_OPENAI_DEPLOYMENT`, som andre lektioner bruger til tekst. De selvstændige Azure-scripts og TypeScript-appen accepterer stadig den gamle variabel som reserve for eksisterende opsætninger med kun billeder.
+
+Ved direkte brug af OpenAI skal du angive `OPENAI_API_KEY`. Scriptet bruger som standard det daterede Flare-snapshot; angiv `OPENAI_IMAGE_MODEL` kun, hvis du bevidst vælger en anden kompatibel billedmodel, der er livscyklusvurderet.
 
 ### 3. Installer bibliotekerne
 
@@ -88,30 +101,31 @@ Opret `app.py` med følgende kode. Den genererer et billede og gemmer det som PN
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# Peg klienten mod din Azure OpenAI (Microsoft Foundry) ressource.
-# Billedmodeller kræver en nyere API-version - tjek Foundry-dokumentationen for den, din model kræver.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # f.eks. "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # også 1536x1024 (landskab), 1024x1536 (portræt), eller "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# gpt-image modeller returnerer base64 (b64_json), ikke en URL - dekod det til bytes.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -128,15 +142,22 @@ Kør den med `python app.py`. Du får en PNG gemt under `images/`.
 
 ## Redigering af billeder
 
-`gpt-image` modeller kan **redigere** et eksisterende billede: giv billedet, en valgfri **maske** (som markerer området der skal ændres), og en prompt der beskriver ændringen. Ligesom ved generering returneres redigeringer som base64.
+`gpt-image` modeller kan **redigere** et eksisterende billede: angiv billedet, en valgfri **maske** (der markerer det område, der skal ændres), og en prompt, der beskriver ændringen. Ligesom ved generering returneres redigeringer som base64. En maske skal være en PNG-fil på under 4 MB, have samme dimensioner som inputbilledet og bruge gennemsigtige pixels for det område, der skal ændres.
+
+Kør dette eksempel fra kursusmappen for at bruge lounge-billedet og den tilhørende maske i `images/`. Det bruger samme klient og deployment som genereringseksemplet. Brug `images.edit`, ikke den udfasede DALL-E `images.create_variation` operationen.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -176,13 +197,13 @@ Edu4Alls elever har brug for billeder til deres vurderinger. Byg en app, der gen
 
 Prøv det selv, og sammenlign derefter med reference-løsningerne:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) fuld genereringsapp: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) løsning:** Sammenlign dit arbejde med [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) app:** Se hele genereringseksemplet i [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) app:** Se det direkte OpenAI-eksempel i [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) app:** Udforsk [projektet til billedgenerering](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) notesbog:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) bruger stadig sin ældre SDK-vej. Dens Flare-anmodningskontrakt og runtime skal stadig valideres; brug Python- eller TypeScript v1-eksemplet til denne migrering.
 
-Arbejd også igennem notebooks i [python/](../../../09-building-image-applications/python) (`aoai-assignment.ipynb` for Azure, `oai-assignment.ipynb` for OpenAI).
+Hvis du vil øve dig med vejledning, kan du gennemgå notesbøgerne i [Python-mappen](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` til Azure eller `oai-assignment.ipynb` til OpenAI.
 
 ## Fremragende arbejde! Fortsæt din læring
 

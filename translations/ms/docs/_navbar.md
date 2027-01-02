@@ -3,12 +3,12 @@
 * Pilih Bahasa
 
     * [Bahasa Inggeris](../../..)
-    * [Cina Ringkas](../../zh-CN)
-    * [Cina Tradisional (Taiwan)](../../zh-TW)
-    * [Portugis (Brazil)](../../pt-BR)
-    * [Portugis (Portugal)](../../pt-PT)
-    * [Jepun](../../ja)
-    * [Korea](../../ko)
+    * [Bahasa Cina Ringkas](../../zh-CN)
+    * [Bahasa Cina Tradisional (Taiwan)](../../zh-TW)
+    * [Bahasa Portugis (Brazil)](../../pt-BR)
+    * [Bahasa Portugis (Portugal)](../../pt-PT)
+    * [Bahasa Jepun](../../ja)
+    * [Bahasa Korea](../../ko)
 
 ---
 

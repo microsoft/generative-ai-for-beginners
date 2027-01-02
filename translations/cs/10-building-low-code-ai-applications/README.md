@@ -1,278 +1,276 @@
-# Vytváření AI aplikací s nízkým kódem
+# Tvorba aplikací s umělou inteligencí pomocí low-code
 
-[![Vytváření AI aplikací s nízkým kódem](../../../translated_images/cs/10-lesson-banner.a01ac8fe3fd86310.webp)](https://youtu.be/1vzq3Nd8GBA?si=h6LHWJXdmqf6mhDg)
+[![Tvorba aplikací s umělou inteligencí pomocí low-code](../../../translated_images/cs/10-lesson-banner.a01ac8fe3fd86310.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/1vzq3Nd8GBA?si=h6LHWJXdmqf6mhDg)
 
-> _(Klikněte na obrázek výše pro zhlédnutí videa této lekce)_
+> _(Kliknutím na obrázek výše zobrazíte video k této lekci)_
 
 ## Úvod
 
-Teď, když jsme se naučili, jak vytvářet aplikace generující obrázky, pojďme si promluvit o low code. Generativní AI může být využita v různých oblastech, včetně nízkokódového vývoje, ale co je low code a jak do něj můžeme přidat AI?
+Teď, když jsme se naučili vytvářet aplikace generující obrázky, proberme low-code. Generativní AI lze využít v mnoha různých oblastech, včetně low-code. Co ale low-code znamená a jak do něj můžeme přidat AI?
 
-Vývoj aplikací a řešení se stal jednodušší pro tradiční vývojáře i nevývojáře díky využití nízkokódových vývojových platforem. Tyto platformy umožňují vytvářet aplikace a řešení s minimálním nebo žádným kódem. Toho je dosaženo poskytnutím vizuálního vývojového prostředí, které umožňuje přetahovat komponenty a stavět aplikace a řešení. To umožňuje vytvářet aplikace rychleji a s menšími zdroji. V této lekci se podrobně zaměříme na to, jak používat low code a jak vylepšit vývoj v low code pomocí AI s využitím Power Platform.
+Tvorba aplikací a řešení je pro tradiční vývojáře i uživatele bez programátorských zkušeností snazší díky platformám pro vývoj s minimem kódu. Tyto platformy umožňují vytvářet aplikace a řešení s minimem kódu, nebo dokonce bez něj. Dosahují toho tím, že poskytují vizuální vývojové prostředí, ve kterém můžete přetahováním komponent vytvářet aplikace a řešení. Díky tomu je lze vytvářet rychleji a s menším množstvím prostředků. V této lekci se podrobně podíváme na používání low-code a na to, jak pomocí Power Platform vylepšit vývoj s minimem kódu pomocí AI.
 
-Power Platform poskytuje organizacím příležitost posílit jejich týmy, aby si mohly vytvářet vlastní řešení prostřednictvím intuitivního prostředí s nízkým nebo žádným kódem. Toto prostředí pomáhá zjednodušit proces vytváření řešení. S Power Platform lze řešení vytvořit během dnů či týdnů místo měsíců či let. Power Platform se skládá z pěti hlavních produktů: Power Apps, Power Automate, Power BI, Power Pages a Copilot Studio.
+Power Platform dává organizacím možnost umožnit jejich týmům vytvářet vlastní řešení v intuitivním prostředí s minimem kódu nebo bez něj. Toto prostředí zjednodušuje proces tvorby řešení. S Power Platform lze řešení vytvářet během dnů nebo týdnů namísto měsíců či let. Power Platform tvoří pět klíčových produktů: Power Apps, Power Automate, Power BI, Power Pages a Copilot Studio.
 
-Tato lekce zahrnuje:
+Tato lekce se zabývá těmito tématy:
 
 - Úvod do generativní AI v Power Platform
-- Úvod do Copilota a jak jej používat
-- Použití generativní AI pro vytváření aplikací a toků v Power Platform
-- Pochopení AI modelů v Power Platform s AI Builder
-- Vytváření inteligentních agentů pomocí Microsoft Copilot Studio
+- Úvod do Copilotu a jeho používání
+- Využití generativní AI k tvorbě aplikací a toků v Power Platform
+- Seznámení s modely AI v Power Platform pomocí AI Builder
+- Tvorba inteligentních agentů pomocí Microsoft Copilot Studio
 
-## Cíle učení
+## Cíle výuky
 
-Na konci této lekce budete schopni:
+Na konci této lekce budete umět:
 
-- Pochopit, jak Copilot funguje v Power Platform.
+- porozumět tomu, jak Copilot funguje v Power Platform.
 
-- Vytvořit aplikaci pro sledování studentských úkolů pro naše vzdělávací startup.
+- vytvořit aplikaci pro sledování studentských úkolů pro náš vzdělávací startup.
 
-- Vytvořit tok pro zpracování faktur, který používá AI pro extrahování informací z faktur.
+- vytvořit tok pro zpracování faktur, který pomocí AI získává informace z faktur.
 
-- Aplikovat osvědčené postupy při používání AI modelu Create Text with GPT.
+- uplatňovat osvědčené postupy při používání modelu AI Create Text with GPT.
 
-- Pochopit, co je Microsoft Copilot Studio a jak s ním vytvářet inteligentní agenty.
+- porozumět tomu, co je Microsoft Copilot Studio a jak pomocí něj vytvářet inteligentní agenty.
 
-Nástroje a technologie, které v této lekci použijete, jsou:
+Nástroje a technologie, které v této lekci použijete:
 
-- **Power Apps**, pro aplikaci Student Assignment Tracker, poskytující nízkokódové vývojové prostředí pro vytváření aplikací pro sledování, správu a interakci s daty.
+- **Power Apps**, pro aplikaci pro sledování studentských úkolů, která poskytuje vývojové prostředí s minimem kódu pro vytváření aplikací ke sledování, správě a práci s daty.
 
-- **Dataverse**, pro ukládání dat aplikace Student Assignment Tracker, kde Dataverse poskytuje nízkokódovou datovou platformu pro ukládání dat aplikace.
+- **Dataverse**, k ukládání dat aplikace pro sledování studentských úkolů. Dataverse zde poskytne datovou platformu s minimem kódu pro ukládání dat aplikace.
 
-- **Power Automate**, pro tok zpracování faktur, kde budete mít nízkokódové vývojové prostředí pro tvorbu pracovních toků k automatizaci procesu zpracování faktur.
+- **Power Automate**, pro tok zpracování faktur, ve kterém budete mít k dispozici vývojové prostředí s minimem kódu pro vytváření pracovních postupů automatizujících zpracování faktur.
 
-- **AI Builder**, pro AI model zpracování faktur, kde použijete předpřipravené AI modely k zpracování faktur pro náš startup.
+- **AI Builder**, pro model AI pro zpracování faktur, ve kterém použijete předem připravené modely AI ke zpracování faktur našeho startupu.
 
 ## Generativní AI v Power Platform
 
-Vylepšení nízkokódového vývoje a aplikací generativní AI je klíčovou oblastí zaměření Power Platform. Cílem je umožnit všem vytvářet AI-poháněné aplikace, weby, přehledy a automatizovat procesy pomocí AI, _aniž by bylo třeba odborných znalostí v datové vědě_. Toho je dosaženo integrací generativní AI do prostředí nízkokódového vývoje v Power Platform ve formě Copilota a AI Builderu.
+Vylepšování vývoje s minimem kódu a aplikací pomocí generativní AI je pro Power Platform klíčovou oblastí. Cílem je umožnit každému vytvářet aplikace, weby a řídicí panely využívající AI a automatizovat procesy pomocí AI, _aniž by potřeboval odborné znalosti z oblasti datové vědy_. Tohoto cíle se dosahuje integrací generativní AI do prostředí vývoje s minimem kódu v Power Platform v podobě Copilotu a AI Builder.
 
 ### Jak to funguje?
 
-Copilot je AI asistent, který vám umožní vytvářet řešení v Power Platform tak, že popíšete své požadavky v několika konverzačních krocích pomocí přirozeného jazyka. Můžete například zadat asistentovi, jaká pole má vaše aplikace používat, a on vytvoří jak aplikaci, tak i podkladový datový model, nebo můžete specifikovat, jak nastavit tok v Power Automate.
+Copilot je asistent s umělou inteligencí, který vám umožňuje vytvářet řešení Power Platform tak, že své požadavky popíšete v několika konverzačních krocích přirozeným jazykem. Můžete například asistentovi AI sdělit, jaká pole bude vaše aplikace používat, a on vytvoří aplikaci i její základní datový model. Nebo můžete popsat, jak nastavit tok v Power Automate.
 
-Funkce řízené Copilotem můžete použít jako prvek na obrazovkách aplikace, který umožní uživatelům získávat poznatky prostřednictvím konverzačních interakcí.
+Funkce využívající Copilot můžete použít na obrazovkách aplikace, aby uživatelé mohli prostřednictvím konverzace odhalovat poznatky.
 
-AI Builder je nízkokódová AI kapacita dostupná v Power Platform, která umožňuje používat AI modely k automatizaci procesů a předpovídání výsledků. Pomocí AI Builderu můžete do svých aplikací a toků přinést AI, která se připojuje k vašim datům v Dataverse nebo v různých cloudových datových zdrojích, jako jsou SharePoint, OneDrive nebo Azure.
+AI Builder je funkce AI s minimem kódu dostupná v Power Platform, která umožňuje používat modely AI k automatizaci procesů a předpovídání výsledků. Pomocí AI Builder můžete do aplikací a toků připojených k datům v Dataverse nebo v různých cloudových zdrojích dat, například SharePointu, OneDrive nebo Azure, začlenit AI.
 
-Copilot je dostupný ve všech produktech Power Platform: Power Apps, Power Automate, Power BI, Power Pages a Copilot Studio (dříve Power Virtual Agents). AI Builder je dostupný v Power Apps a Power Automate. V této lekci se zaměříme na to, jak používat Copilot a AI Builder v Power Apps a Power Automate k vytvoření řešení pro náš vzdělávací startup.
+Copilot je dostupný ve všech produktech Power Platform: Power Apps, Power Automate, Power BI, Power Pages a Copilot Studio (dříve Power Virtual Agents). AI Builder je dostupný v Power Apps a Power Automate. V této lekci se zaměříme na používání Copilotu a AI Builder v Power Apps a Power Automate při tvorbě řešení pro náš vzdělávací startup.
 
 ### Copilot v Power Apps
 
-Součástí Power Platform je Power Apps, který poskytuje nízkokódové vývojové prostředí pro vytváření aplikací pro sledování, správu a interakci s daty. Jedná se o sadu služeb pro vývoj aplikací s škálovatelné datovou platformou a schopností připojit se k cloudovým službám a místním datům. Power Apps umožňuje vytvářet aplikace, které běží v prohlížečích, na tabletech a telefonech a lze je sdílet s kolegy. Power Apps usnadňuje uživatelům vstup do vývoje aplikací jednoduchým rozhraním, takže každý podnikový uživatel či zkušený vývojář může vytvářet vlastní aplikace. Zkušenost s vývojem aplikací je rovněž vylepšena generativní AI prostřednictvím Copilota.
+Power Apps jako součást Power Platform poskytuje vývojové prostředí s minimem kódu pro tvorbu aplikací ke sledování, správě a práci s daty. Jedná se o sadu služeb pro vývoj aplikací se škálovatelnou datovou platformou a možností připojení ke cloudovým službám i místním datům. Power Apps umožňuje vytvářet aplikace spouštěné v prohlížečích, na tabletech i telefonech a sdílet je se spolupracovníky. Power Apps usnadňuje uživatelům tvorbu aplikací díky jednoduchému rozhraní, takže vlastní aplikace může vytvářet každý firemní uživatel i profesionální vývojář. Prostředí pro vývoj aplikací navíc vylepšuje generativní AI prostřednictvím Copilotu.
 
-Funkce AI asistenta Copilot v Power Apps vám umožní popsat, jaký typ aplikace potřebujete a jaké informace chcete, aby vaše aplikace sledovala, sbírala nebo zobrazovala. Copilot poté vygeneruje responzivní aplikaci Canvas založenou na vašem popisu. Aplikaci můžete následně přizpůsobit svým potřebám. AI Copilot také vygeneruje a navrhne tabulku Dataverse s poli potřebnými k uložení dat, která chcete sledovat, a s některými ukázkovými daty. V této lekci se později podíváme, co je Dataverse a jak ho lze v Power Apps použít. Tabulku poté můžete přizpůsobit svým potřebám pomocí funkce AI Copilot asistenta přes konverzační kroky. Tato funkce je dostupná přímo z úvodní obrazovky Power Apps.
+Funkce asistenta AI Copilot v Power Apps vám umožňuje popsat, jaký typ aplikace potřebujete a jaké informace má aplikace sledovat, shromažďovat nebo zobrazovat. Copilot pak na základě vašeho popisu vytvoří responzivní aplikaci typu Canvas. Aplikaci si následně můžete přizpůsobit podle svých potřeb. AI Copilot také vygeneruje a navrhne tabulku Dataverse s potřebnými poli pro uložení sledovaných dat a s ukázkovými daty. Později se v této lekci podíváme na to, co je Dataverse a jak ho můžete používat v Power Apps. Tabulku si pak můžete podle svých potřeb přizpůsobit pomocí asistenta AI Copilot v několika konverzačních krocích. Tato funkce je snadno dostupná na domovské obrazovce Power Apps.
 
 ### Copilot v Power Automate
 
-Součástí Power Platform je Power Automate, který umožňuje uživatelům vytvářet automatizované pracovní toky mezi aplikacemi a službami. Pomáhá automatizovat opakující se obchodní procesy, jako jsou komunikace, sběr dat a schvalování rozhodnutí. Jeho jednoduché rozhraní umožňuje uživatelům různé technické úrovně (od začátečníků po zkušené vývojáře) automatizovat pracovní úkoly. Vývoj pracovních toků je rovněž vylepšen generativní AI prostřednictvím Copilota.
+Power Automate jako součást Power Platform umožňuje uživatelům vytvářet automatizované pracovní postupy mezi aplikacemi a službami. Pomáhá automatizovat opakující se firemní procesy, například komunikaci, shromažďování dat a schvalování rozhodnutí. Jeho jednoduché rozhraní umožňuje automatizovat pracovní úkoly uživatelům všech úrovní technických znalostí (od začátečníků až po zkušené vývojáře) . Prostředí pro vývoj pracovních postupů navíc vylepšuje generativní AI prostřednictvím Copilotu.
 
-Funkce AI asistenta Copilot v Power Automate vám umožňuje popsat, jaký typ toku potřebujete a jaké akce chcete, aby váš tok vykonával. Copilot poté vytvoří tok na základě vašeho popisu. Tok můžete následně přizpůsobit svým potřebám. AI Copilot také vygeneruje a navrhne akce, které jsou potřeba k provedení úkolu, který chcete automatizovat. V této lekci se později podíváme, co jsou to toky a jak je používat v Power Automate. Akce poté můžete přizpůsobit svým potřebám pomocí funkce AI Copilot asistenta přes konverzační kroky. Tato funkce je dostupná přímo z úvodní obrazovky Power Automate.
+Funkce asistenta AI Copilot v Power Automate vám umožňuje popsat, jaký tok potřebujete a jaké akce má provádět. Copilot pak na základě vašeho popisu tok vygeneruje. Následně si ho můžete přizpůsobit podle svých potřeb. AI Copilot také vygeneruje a navrhne akce potřebné k provedení úkolu, který chcete automatizovat. Později se v této lekci podíváme na to, co jsou toky a jak je můžete používat v Power Automate. Akce si pak můžete podle svých potřeb přizpůsobit pomocí asistenta AI Copilot v několika konverzačních krocích. Tato funkce je snadno dostupná na domovské obrazovce Power Automate.
 
-## Vytváření inteligentních agentů s Microsoft Copilot Studio
+## Tvorba inteligentních agentů pomocí Microsoft Copilot Studio
 
-[Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=academic-105485-koreyst) (dříve Power Virtual Agents) je nízkokódový člen Power Platform pro vytváření **AI agentů** — konverzačních copilotů, kteří mohou odpovídat na otázky, provádět akce a automatizovat úkoly jménem vašich uživatelů. Stejně jako zbytek Power Platform tyto agenty vytváříte ve vizuálním prostředí orientovaném na přirozený jazyk: popíšete, co chcete, aby agent dělal, a Copilot Studio pomáhá vytvořit jeho instrukce, znalosti a akce.
+[Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=academic-105485-koreyst) (dříve Power Virtual Agents) je součást Power Platform s minimem kódu určená k tvorbě **agentů AI** — konverzačních kopilotů, kteří mohou odpovídat na otázky, provádět akce a automatizovat úkoly jménem vašich uživatelů. Stejně jako v ostatních částech Power Platform vytváříte tyto agenty ve vizuálním prostředí, které upřednostňuje přirozený jazyk: popíšete, co má agent dělat, a Copilot Studio vám pomůže připravit jeho pokyny, znalosti a akce.
 
-Pro náš vzdělávací startup byste mohli vytvořit agenta, který odpovídá na otázky studentů o kurzech, kontroluje termíny úkolů a dokonce posílá e-maily instruktorovi — to vše bez psaní kódu.
+Pro náš vzdělávací startup byste mohli vytvořit agenta, který odpovídá na studentské otázky o kurzech, kontroluje termíny odevzdání úkolů a dokonce posílá e-maily vyučujícím — to vše bez psaní kódu.
 
-Zde jsou některé z nejnovějších schopností, které dělají Copilot Studio mocným:
+Zde jsou některé z nejnovějších funkcí, díky nimž je Copilot Studio výkonným nástrojem:
 
-- **Generativní odpovědi z vašich znalostí**. Místo ručního psaní každé konverzace můžete připojit **zdroje znalostí** — veřejné weby, SharePoint, OneDrive, Dataverse, nahrané soubory nebo podniková data přes konektory — a agent z nich tvoří podložené odpovědi.
+- **Generativní odpovědi z vašich zdrojů znalostí**. Místo ručního vytváření každé konverzace můžete připojit **zdroje znalostí** — veřejné weby, SharePoint, OneDrive, Dataverse, nahrané soubory nebo podniková data prostřednictvím konektorů — a agent z nich bude vytvářet odpovědi podložené těmito zdroji.
 
-- **Generativní orchestraci**. Místo spoléhání na pevné spouštěcí fráze agent využívá AI k pochopení požadavku a dynamicky rozhoduje, jaké znalosti, témata a akce zkombinovat k jeho splnění, včetně propojení několika kroků.
+- **Generativní orchestrace**. Místo spoléhání se na striktní spouštěcí fráze používá agent AI k porozumění požadavku a dynamickému rozhodnutí, které znalosti, témata a akce zkombinovat, aby ho splnil, včetně propojení několika kroků.
 
-- **Akce a konektory**. Agenti umí *dělat* věci, nejen konverzovat. Můžete agentovi přiřadit akce podporované více než 1 500 předpřipravenými konektory Power Platform, toky Power Automate, vlastními REST API, promptami nebo servery **Model Context Protocol (MCP)**.
+- **Akce a konektory**. Agenti mohou *provádět* činnosti, nejen chatovat. Agentům můžete zpřístupnit akce využívající více než 1 500 předem připravených konektorů Power Platform, toků Power Automate, vlastních rozhraní REST API, promptů nebo serverů **Model Context Protocol (MCP)** .
 
-- **Autonomní agenti**. Agenti nejsou omezeni na odpovědi v okně chatu. Můžete vytvořit **autonomní agenty**, kteří jsou spouštěni událostmi — jako nový e-mail, nový záznam v Dataverse nebo nahrání souboru — a pak jednat na pozadí k dokončení úkolu.
+- **Autonomní agenti**. Agenti nejsou omezeni jen na odpovídání v okně chatu. Můžete vytvářet **autonomní agenty** spouštěné událostmi — například novým e-mailem, novým záznamem v Dataverse nebo nahráním souboru — které pak pracují na pozadí a dokončí úkol.
 
-- **Orchestraci několika agentů**. Agenti mohou volat jiné agenty. Agent v Copilot Studio může předat úkol jinému agentovi nebo být rozšířen dalšími agenty, včetně těch publikovaných do Microsoft 365 Copilot a agentů vytvořených v Microsoft Foundry.
+- **Orchestrace více agentů**. Agenti mohou volat jiné agenty. Agent Copilot Studio může předat úlohu jinému agentovi nebo být rozšířen o další agenty, včetně agentů publikovaných do Microsoft 365 Copilot a agentů vytvořených v Microsoft Foundry.
 
-- **Volbu modelu**. Kromě vestavěných modelů můžete přinést modely z katalogu modelů Microsoft Foundry, aby váš agent uvažoval a reagoval podle vašich představ.
+- **Výběr modelu**. Kromě vestavěných modelů můžete použít modely z katalogu modelů Microsoft Foundry a přizpůsobit tak, jak váš agent uvažuje a odpovídá.
 
-- **Publikaci kamkoliv**. Jakmile je agent vytvořen, může být publikován na více kanálech — Microsoft Teams, Microsoft 365 Copilot, internetovou stránku nebo vlastní aplikaci a další — se zabezpečením, autentifikací a analytikou spravovanými přes administrativní prostředí Power Platform.
+- **Publikování na libovolné místo**. Po vytvoření lze agenta publikovat do několika kanálů — Microsoft Teams, Microsoft 365 Copilot, na web nebo do vlastní aplikace a dalších — přičemž zabezpečení, ověřování a analýzy se spravují v prostředí pro správu Power Platform.
 
-Můžete začít vytvářet svého prvního agenta na [copilotstudio.microsoft.com](https://copilotstudio.microsoft.com?WT.mc_id=academic-105485-koreyst) a dozvědět se více v [dokumentaci Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/?WT.mc_id=academic-105485-koreyst).
+Prvního agenta můžete začít vytvářet na adrese [copilotstudio.microsoft.com](https://copilotstudio.microsoft.com?WT.mc_id=academic-105485-koreyst) a další informace najdete v [dokumentaci k Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/?WT.mc_id=academic-105485-koreyst).
 
-## Zadání: Správa studentských úkolů a faktur pro náš startup pomocí Copilota
+## Zadání: Správa studentských úkolů a faktur pro náš startup pomocí Copilotu
 
-Náš startup nabízí studentům online kurzy. Startup rychle rostl a nyní má problém držet krok s poptávkou po kurzech. Najal vás jako vývojáře Power Platform, abyste jim pomohli vytvořit řešení s nízkým kódem pro správu studentských úkolů a faktur. Jejich řešení by mělo pomoci sledovat a spravovat studentské úkoly přes aplikaci a automatizovat proces zpracování faktur přes pracovní tok. Bylo vám řečeno, abyste k vývoji řešení použili generativní AI.
+Náš startup nabízí studentům online kurzy. Rychle vyrostl a nyní má potíže zvládat poptávku po svých kurzech. Startup vás přijal jako vývojáře Power Platform, abyste mu pomohli vytvořit řešení s minimem kódu pro správu studentských úkolů a faktur. Řešení by mu mělo pomoci sledovat a spravovat studentské úkoly prostřednictvím aplikace a automatizovat zpracování faktur pomocí pracovního postupu. Byli jste požádáni, abyste při vývoji řešení využili generativní AI.
 
-Když začínáte s Copilotem, můžete využít [Power Platform Copilot Prompt Library](https://github.com/pnp/powerplatform-prompts?WT.mc_id=academic-109639-somelezediko) k získání předloh promptů. Tato knihovna obsahuje seznam promptů, které můžete používat pro tvorbu aplikací a toků s Copilotem. Promptům v knihovně můžete také využít k inspiraci, jak zadávat požadavky Copilotovi.
+Když začínáte používat Copilot, můžete využít [knihovnu promptů Copilotu pro Power Platform](https://github.com/pnp/powerplatform-prompts?WT.mc_id=academic-109639-somelezediko) a seznámit se s prompty. Tato knihovna obsahuje seznam promptů, které můžete použít k vytváření aplikací a toků pomocí Copilotu. Prompty z knihovny vám také mohou napovědět, jak Copilotu popsat své požadavky.
 
 ### Vytvoření aplikace pro sledování studentských úkolů pro náš startup
 
-Vzdělavatelé v našem startupu mají potíže se sledováním studentských úkolů. Používali tabulku v tabulkovém procesoru, ale jak počet studentů rostl, bylo to těžké spravovat. Požádali vás, abyste vytvořili aplikaci, která jim pomůže sledovat a spravovat studentské úkoly. Aplikace by jim měla umožnit přidávat nové úkoly, zobrazovat úkoly, upravovat úkoly a mazat úkoly. Dále by měla umožnit vzdělavatelům a studentům zobrazit úkoly, které byly ohodnoceny, a ty, které ještě ne.
+Vyučující v našem startupu mají potíže se sledováním studentských úkolů. Dosud k jejich evidenci používali tabulku, ale s rostoucím počtem studentů se její správa stala obtížnou. Požádali vás o vytvoření aplikace, která jim pomůže úkoly sledovat a spravovat. Aplikace jim má umožnit přidávat nové úkoly, zobrazovat je, aktualizovat a odstraňovat. Má také vyučujícím a studentům umožnit zobrazit úkoly, které už byly ohodnoceny, i ty, které ještě ohodnoceny nebyly.
 
-Aplikaci vytvoříte pomocí Copilota v Power Apps podle níže uvedených kroků:
+Aplikaci vytvoříte pomocí Copilotu v Power Apps podle následujících kroků:
 
-1. Přejděte na [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) úvodní obrazovku.
+1. Přejděte na [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) domovskou obrazovku.
 
-1. Použijte textové pole na úvodní obrazovce k popisu aplikace, kterou chcete vytvořit. Například **_Chci vytvořit aplikaci na sledování a správu studentských úkolů_**. Klikněte na tlačítko **Odeslat**, aby se prompt poslal AI Copilotovi.
+1. Do textového pole na domovské obrazovce popište aplikaci, kterou chcete vytvořit. Například: **_Chci vytvořit aplikaci pro sledování a správu studentských úkolů_**. Kliknutím na tlačítko **Odeslat** odešlete prompt AI Copilotu.
 
-![Popište aplikaci, kterou chcete vytvořit](../../../translated_images/cs/copilot-chat-prompt-powerapps.84250f341d060830.webp)
+![Popište aplikaci, kterou chcete vytvořit](../../../translated_images/cs/copilot-chat-prompt-powerapps.84250f341d060830.webp?WT.mc_id=academic-105485-koreyst)
 
-1. AI Copilot navrhne tabulku Dataverse s poli potřebnými k uložení dat, která chcete sledovat, a s některými ukázkovými daty. Tabulku pak můžete přizpůsobit svým potřebám pomocí funkce AI Copilot asistenta v konverzačních krocích.
+1. AI Copilot navrhne tabulku Dataverse s poli potřebnými k uložení sledovaných dat a s ukázkovými daty. Tabulku si pak můžete přizpůsobit podle svých potřeb pomocí asistenta AI Copilot v několika konverzačních krocích.
 
-   > **Důležité**: Dataverse je základní datová platforma pro Power Platform. Je to nízkokódová datová platforma pro ukládání dat aplikace. Jedná se o plně spravovanou službu, která bezpečně ukládá data v Microsoft Cloudu a je zřízena ve vašem prostředí Power Platform. Nabízí vestavěné schopnosti správy dat, jako je klasifikace dat, sledování původu dat, jemně granulovaný přístup a další. Více o Dataverse se můžete dozvědět [zde](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
+   > **Důležité**: Dataverse je základní datová platforma pro Power Platform. Jde o datovou platformu s minimem kódu určenou k ukládání dat aplikací. Je to plně spravovaná služba, která bezpečně ukládá data v cloudu Microsoft Cloud a je zřízena v prostředí Power Platform. Obsahuje integrované funkce správy dat, například klasifikaci dat, sledování jejich původu, podrobné řízení přístupu a další. Více informací o Dataverse najdete [zde](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
 
-   ![Navrhovaná pole ve vaší nové tabulce](../../../translated_images/cs/copilot-dataverse-table-powerapps.f4cc07b5d5f9327b.webp)
+   ![Navrhovaná pole v nové tabulce](../../../translated_images/cs/copilot-dataverse-table-powerapps.f4cc07b5d5f9327b.webp?WT.mc_id=academic-105485-koreyst)
 
-1. Vzdělavatelé chtějí posílat e-maily studentům, kteří odevzdali své úkoly, aby je informovali o průběhu jejich úkolů. Můžete použít Copilota k přidání nového pole do tabulky pro uložení e-mailu studenta. Například můžete použít následující prompt: **_Chci přidat sloupec pro uložení e-mailu studenta_**. Klikněte na tlačítko **Odeslat**, abyste prompt poslali AI Copilotovi.
+1. Vyučující chtějí posílat e-maily studentům, kteří odevzdali své úkoly, aby je informovali o průběhu jejich hodnocení. Pomocí Copilotu můžete do tabulky přidat nové pole pro uložení e-mailové adresy studenta. Například můžete k přidání nového pole do tabulky použít následující prompt: **_Chci přidat sloupec pro uložení e-mailové adresy studenta_**. Kliknutím na tlačítko **Odeslat** odešlete prompt AI Copilotu.
 
-![Přidání nového pole](../../../translated_images/cs/copilot-new-column.35e15ff21acaf274.webp)
+![Přidání nového pole](../../../translated_images/cs/copilot-new-column.35e15ff21acaf274.webp?WT.mc_id=academic-105485-koreyst)
 
-1. AI Copilot vygeneruje nové pole a vy ho můžete přizpůsobit svým potřebám.
+1. AI Copilot vygeneruje nové pole, které si pak můžete přizpůsobit podle svých potřeb.
 
+1. Až budete s tabulkou hotovi, kliknutím na tlačítko **Vytvořit aplikaci** vytvoříte aplikaci.
 
-1. Jakmile dokončíte tabulku, klikněte na tlačítko **Vytvořit aplikaci** pro vytvoření aplikace.
+1. AI Copilot vytvoří responzivní aplikaci typu Canvas na základě vašeho popisu. Aplikaci si pak můžete přizpůsobit podle svých potřeb.
 
-1. AI Copilot vygeneruje responzivní Canvas aplikaci na základě vašeho popisu. Poté můžete aplikaci přizpůsobit podle svých potřeb.
+1. Aby mohli vyučující posílat studentům e-maily, můžete pomocí Copilotu do aplikace přidat novou obrazovku. Například můžete k přidání nové obrazovky do aplikace použít následující prompt: **_Chci přidat obrazovku pro posílání e-mailů studentům_**. Kliknutím na tlačítko **Odeslat** odešlete prompt AI Copilotu.
 
-1. Pro pedagogy, kteří chtějí posílat e-maily studentům, můžete použít Copilot k přidání nové obrazovky do aplikace. Například můžete použít následující instrukci k přidání nové obrazovky do aplikace: **_Chci přidat obrazovku pro odesílání e-mailů studentům_**. Klikněte na tlačítko **Odeslat** pro odeslání instrukce AI Copilotovi.
+![Přidání nové obrazovky pomocí pokynu v promptu](../../../translated_images/cs/copilot-new-screen.2e0bef7132a17392.webp?WT.mc_id=academic-105485-koreyst)
 
-![Přidání nové obrazovky pomocí instrukce](../../../translated_images/cs/copilot-new-screen.2e0bef7132a17392.webp)
+1. AI Copilot vygeneruje novou obrazovku, kterou si pak můžete přizpůsobit podle svých potřeb.
 
-1. AI Copilot vygeneruje novou obrazovku a poté ji můžete přizpůsobit podle svých potřeb.
+1. Až budete s aplikací hotovi, klikněte na tlačítko **Uložit** a aplikaci uložte.
 
-1. Jakmile dokončíte aplikaci, klikněte na tlačítko **Uložit** pro uložení aplikace.
+1. Chcete-li aplikaci sdílet se vzdělavateli, klikněte na tlačítko **Sdílet** a potom znovu klikněte na tlačítko **Sdílet** . Aplikaci pak můžete sdílet se vzdělavateli zadáním jejich e-mailových adres.
 
-1. Pro sdílení aplikace s pedagogy klikněte na tlačítko **Sdílet** a poté znovu klikněte na tlačítko **Sdílet**. Poté můžete aplikaci sdílet s pedagogy zadáním jejich e-mailových adres.
+> **Domácí úkol**: Aplikace, kterou jste právě vytvořili, je dobrým začátkem, ale lze ji vylepšit. Pomocí e-mailové funkce mohou vzdělavatelé posílat e-maily studentům pouze ručně, protože musí zadávat jejich e-mailové adresy. Dokážete pomocí Copilotu vytvořit automatizaci, která vzdělavatelům umožní automaticky posílat e-maily studentům, když odevzdají své úkoly? Nápověda: se správným zadáním můžete pomocí Copilotu v Power Automate vytvořit automatizaci.
 
-> **Vaše domácí úloha**: Aplikace, kterou jste právě vytvořili, je dobrý start, ale může být vylepšena. U funkce e-mailů mohou pedagogové posílat e-maily studentům pouze ručně, kdy musí vyťukat jejich e-mailové adresy. Můžete použít Copilot k vytvoření automatizace, která umožní pedagogům odesílat e-maily studentům automaticky, když odevzdají své úkoly? Nápověda: s vhodnou instrukcí můžete použít Copilot v Power Automate k vytvoření toho.
+### Vytvoření tabulky s informacemi o fakturách pro náš startup
 
-### Vytvořte tabulku informací o fakturách pro náš startup
+Finanční tým našeho startupu má potíže se sledováním faktur. Ke sledování faktur používá tabulku, ale s rostoucím počtem faktur je její správa stále obtížnější. Požádali vás o vytvoření tabulky, která jim pomůže ukládat, sledovat a spravovat informace o přijatých fakturách. Tabulka by se měla používat k vytvoření automatizace, která z faktur získá všechny informace a uloží je do tabulky. Měla by také finančnímu týmu umožnit zobrazit faktury, které byly uhrazeny, i ty, které uhrazeny nebyly.
 
-Finanční tým našeho startupu měl potíže s evidencí faktur. Používali tabulkový procesor k evidenci faktur, ale jak počet faktur rostl, správa se stala obtížnou. Požádali vás, abyste vytvořili tabulku, která jim pomůže ukládat, sledovat a spravovat informace o přijatých fakturách. Tabulka by měla být použita k vytvoření automatizace, která extrahuje všechny informace z faktur a uloží je do tabulky. Tabulka by také měla umožnit finančnímu týmu zobrazit faktury, které již byly zaplaceny, a ty, které zaplaceny nebyly.
+Power Platform využívá základní datovou platformu Dataverse, která umožňuje ukládat data pro vaše aplikace a řešení. Dataverse poskytuje datovou platformu s minimem kódu pro ukládání dat aplikací. Jde o plně spravovanou službu, která bezpečně ukládá data v cloudu Microsoft a je zřízena ve vašem prostředí Power Platform. Obsahuje integrované funkce správy dat, například klasifikaci dat, rodokmen dat, podrobné řízení přístupu a další. Další informace najdete [o Dataverse zde](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
 
-Power Platform obsahuje podkladovou datovou platformu nazvanou Dataverse, která umožňuje ukládat data pro vaše aplikace a řešení. Dataverse poskytuje low-code datovou platformu pro ukládání dat aplikací. Je to plně spravovaná služba, která bezpečně ukládá data v Microsoft Cloudu a nasazuje se v rámci vašeho prostředí Power Platform. Obsahuje zabudované funkce řízení dat, jako je klasifikace dat, sledování původu dat, přístupová kontrola na základě rolí a další. Více se dozvíte [o Dataverse zde](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
+Proč bychom měli v našem startupu používat Dataverse? Standardní a vlastní tabulky v Dataverse poskytují bezpečné cloudové úložiště vašich dat. Tabulky umožňují ukládat různé typy dat podobně, jako můžete používat více listů v jednom sešitu aplikace Excel. Tabulky můžete použít k ukládání dat specifických pro potřeby vaší organizace nebo firmy. Mezi výhody, které našemu startupu přinese používání Dataverse, patří mimo jiné:
 
-Proč bychom měli použít Dataverse pro náš startup? Standardní a vlastní tabulky v Dataverse poskytují bezpečnou a cloudovou možnost ukládání dat. Tabulky vám umožní ukládat různé typy dat, podobně jako používáte více listů v jediném Excelovém sešitu. Můžete používat tabulky k ukládání dat specifických pro vaši organizaci nebo obchodní potřeby. Některé výhody, které náš startup získá používáním Dataverse, zahrnují, ale nejsou omezeny na:
+- **Snadná správa**: Metadata i data jsou uložena v cloudu, takže se nemusíte starat o podrobnosti jejich ukládání ani správy. Můžete se soustředit na vytváření aplikací a řešení.
 
-- **Snadná správa**: Metadata i data jsou uložena v cloudu, takže se nemusíte starat o detaily, jak jsou uložena nebo spravována. Můžete se soustředit na vytváření vašich aplikací a řešení.
+- **Zabezpečení**: Dataverse poskytuje bezpečné cloudové úložiště vašich dat. Pomocí zabezpečení založeného na rolích můžete řídit, kdo má přístup k datům v tabulkách a jak k nim může přistupovat.
 
-- **Bezpečnost**: Dataverse poskytuje bezpečnou a cloudovou možnost ukládání vašich dat. Můžete řídit, kdo má k datům ve vašich tabulkách přístup a jakým způsobem pomocí bezpečnosti založené na rolích.
+- **Rozsáhlá metadata**: Datové typy a relace se používají přímo v Power Apps
 
-- **Bohatá metadata**: Datové typy a vztahy se používají přímo v Power Apps.
+- **Logika a ověřování**: K vynucení obchodní logiky a zachování přesnosti dat můžete použít obchodní pravidla, vypočítaná pole a ověřovací pravidla.
 
-- **Logika a validace**: Můžete používat podniková pravidla, vypočítaná pole a validační pravidla k uplatnění podnikové logiky a zachování přesnosti dat.
+Teď, když víte, co je Dataverse a proč byste ho měli používat, se podívejme, jak můžete pomocí Copilotu vytvořit tabulku v Dataverse, která splní požadavky našeho finančního týmu.
 
-Nyní, když víte, co je Dataverse a proč ho používat, podíváme se, jak můžete použít Copilot k vytvoření tabulky v Dataverse, která splní požadavky našeho finančního týmu.
+> **Poznámka** : Tuto tabulku použijete v další části k vytvoření automatizace, která získá všechny informace o fakturách a uloží je do tabulky.
 
-> **Poznámka** : Tuto tabulku použijete v další části pro vytvoření automatizace, která extrahuje všechny informace z faktur a uloží je do tabulky.
+Při vytváření tabulky v Dataverse pomocí Copilotu postupujte takto:
 
-Pro vytvoření tabulky v Dataverse pomocí Copilota postupujte podle následujících kroků:
+1. Přejděte na [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) domovskou obrazovku.
 
-1. Přejděte na domovskou obrazovku [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst).
+2. V levém navigačním panelu vyberte **Tabulky** a potom klikněte na **Popsat novou tabulku**.
 
-2. V levém navigačním panelu vyberte **Tabulky** a poté klikněte na **Popište novou tabulku**.
+![Vyberte možnost Nová tabulka](../../../translated_images/cs/describe-new-table.0792373eb757281e.webp?WT.mc_id=academic-105485-koreyst)
 
-![Vyberte novou tabulku](../../../translated_images/cs/describe-new-table.0792373eb757281e.webp)
+1. Na obrazovce **Popsat novou tabulku** popište v textovém poli tabulku, kterou chcete vytvořit. Například: **_Chci vytvořit tabulku pro ukládání informací o fakturách_**. Kliknutím na tlačítko **Odeslat** odešlete zadání AI Copilotu.
 
-1. Na obrazovce **Popište novou tabulku** využijte textové pole k popisu tabulky, kterou chcete vytvořit. Například **_Chci vytvořit tabulku pro ukládání informací o fakturách_**. Klikněte na tlačítko **Odeslat** pro odeslání instrukce AI Copilotovi.
+![Popište tabulku](../../../translated_images/cs/copilot-chat-prompt-dataverse.feb2f81e5872b9d2.webp?WT.mc_id=academic-105485-koreyst)
 
-![Popište tabulku](../../../translated_images/cs/copilot-chat-prompt-dataverse.feb2f81e5872b9d2.webp)
+1. AI Copilot navrhne tabulku Dataverse s poli potřebnými k ukládání dat, která chcete sledovat, a s ukázkovými daty. Tabulku pak můžete přizpůsobit svým potřebám pomocí konverzačních kroků s funkcí asistenta AI Copilot.
 
-1. AI Copilot navrhne Dataverse tabulku s poli, která potřebujete k ukládání dat, jež chcete sledovat, a ukázkovými daty. Pak můžete tabulku přizpůsobit podle svých potřeb pomocí asistenta AI Copilot prostřednictvím konverzačních kroků.
+![Navrhovaná tabulka Dataverse](../../../translated_images/cs/copilot-dataverse-table.b3bc936091324d9d.webp?WT.mc_id=academic-105485-koreyst)
 
-![Navržená tabulka Dataverse](../../../translated_images/cs/copilot-dataverse-table.b3bc936091324d9d.webp)
+1. Finanční tým chce dodavateli posílat e-mail s informací o aktuálním stavu jeho faktury. Pomocí Copilotu můžete do tabulky přidat nové pole pro uložení e-mailové adresy dodavatele. K přidání nového pole do tabulky můžete například použít následující zadání: **_Chci přidat sloupec pro uložení e-mailové adresy dodavatele_**. Kliknutím na tlačítko **Odeslat** odešlete zadání AI Copilotu.
 
-1. Finanční tým chce poslat e-mail dodavateli, aby jej informoval o aktuálním stavu jejich faktury. Můžete použít Copilot k přidání nového pole do tabulky pro uložení e-mailu dodavatele. Například můžete použít následující instrukci pro přidání nového pole do tabulky: **_Chci přidat sloupec pro ukládání e-mailu dodavatele_**. Klikněte na tlačítko **Odeslat** pro odeslání instrukce AI Copilotovi.
+1. AI Copilot vygeneruje nové pole, které pak můžete přizpůsobit svým potřebám.
 
-1. AI Copilot vygeneruje nové pole a pak jej můžete přizpůsobit podle svých potřeb.
+1. Až budete s tabulkou hotovi, klikněte na tlačítko **Vytvořit** a tabulku vytvořte.
 
-1. Jakmile dokončíte tabulku, klikněte na tlačítko **Vytvořit** pro vytvoření tabulky.
+## Modely AI v Power Platform s AI Builderem
 
-## AI modely v Power Platform s AI Builder
+AI Builder je funkce AI s minimem kódu dostupná v Power Platform, která umožňuje používat modely AI k automatizaci procesů a předvídání výsledků. S AI Builderem můžete přidat AI do svých aplikací a toků, které se připojují k datům v Dataverse nebo v různých cloudových zdrojích dat, jako jsou SharePoint, OneDrive nebo Azure.
 
-AI Builder je low-code AI funkce dostupná v Power Platform, která vám umožňuje používat AI modely k automatizaci procesů a předpovídání výsledků. S AI Builderem můžete do svých aplikací a toků přidat umělou inteligenci, která se připojuje k datům v Dataverse nebo různým cloudovým zdrojům dat, jako je SharePoint, OneDrive nebo Azure.
+## Předem připravené modely AI a vlastní modely AI
 
-## Předpřipravené AI modely vs Vlastní AI modely
+AI Builder nabízí dva typy modelů AI: předem připravené modely AI a vlastní modely AI. Předem připravené modely AI jsou modely připravené k použití, které natrénovala společnost Microsoft a které jsou dostupné v Power Platform. Umožňují přidat inteligentní funkce do aplikací a toků, aniž byste museli shromažďovat data a následně vytvářet, trénovat a publikovat vlastní modely. Tyto modely můžete použít k automatizaci procesů a předvídání výsledků.
 
-AI Builder poskytuje dva typy AI modelů: Předpřipravené AI modely a Vlastní AI modely. Předpřipravené AI modely jsou hotové AI modely, které vyškolil Microsoft a jsou k dispozici v Power Platform. Pomáhají vám přidat inteligenci do vašich aplikací a toků bez nutnosti shromažďovat data a poté vytvářet, trénovat a publikovat vlastní modely. Tyto modely můžete využívat k automatizaci procesů a předpovídání výsledků.
-
-Některé z předpřipravených AI modelů dostupných v Power Platform zahrnují:
+Mezi předem připravené modely AI dostupné v Power Platform patří:
 
 - **Extrahování klíčových frází**: Tento model extrahuje klíčové fráze z textu.
-- **Detekce jazyka**: Tento model rozpoznává jazyk textu.
-- **Analýza sentimentu**: Tento model určuje, zda je text pozitivní, negativní, neutrální nebo smíšený.
+- **Rozpoznávání jazyka**: Tento model rozpoznává jazyk textu.
+- **Analýza mínění**: Tento model v textu rozpoznává pozitivní, negativní, neutrální nebo smíšené mínění.
 - **Čtečka vizitek**: Tento model extrahuje informace z vizitek.
 - **Rozpoznávání textu**: Tento model extrahuje text z obrázků.
-- **Detekce objektů**: Tento model detekuje a extrahuje objekty z obrázků.
+- **Detekce objektů**: Tento model rozpoznává a extrahuje objekty z obrázků.
 - **Zpracování dokumentů**: Tento model extrahuje informace z formulářů.
 - **Zpracování faktur**: Tento model extrahuje informace z faktur.
 
-Pomocí Vlastních AI modelů můžete přinést svůj vlastní model do AI Builderu, aby fungoval jako jakýkoli vlastní model AI Builderu, což vám umožňuje trénovat model s vlastními daty. Tyto modely můžete použít k automatizaci procesů a předpovídání výsledků v Power Apps i Power Automate. Při používání vlastního modelu platí určitá omezení. Více o těchto [omezeních](https://learn.microsoft.com/ai-builder/byo-model#limitations?WT.mc_id=academic-105485-koreyst).
+Pomocí vlastních modelů AI můžete do AI Builderu přidat vlastní model, který pak bude fungovat jako kterýkoli vlastní model AI Builderu a umožní vám trénovat model s použitím vlastních dat. Tyto modely můžete použít k automatizaci procesů a předvídání výsledků v Power Apps i Power Automate. Při používání vlastního modelu platí určitá omezení. Další informace o těchto [omezeních](https://learn.microsoft.com/ai-builder/byo-model#limitations?WT.mc_id=academic-105485-koreyst).
 
-![AI Builder modely](../../../translated_images/cs/ai-builder-models.8069423b84cfc47f.webp)
+![modely AI Builderu](../../../translated_images/cs/ai-builder-models.8069423b84cfc47f.webp?WT.mc_id=academic-105485-koreyst)
 
-## Úkol č. 2 - Vytvořte tok zpracování faktur pro náš startup
+## Úkol #2 – Vytvoření toku pro zpracování faktur pro náš startup
 
-Finanční tým měl potíže se zpracováním faktur. Používali tabulkový procesor k evidenci faktur, ale s rostoucím počtem to bylo obtížné spravovat. Požádali vás, abyste vytvořili tok, který jim pomůže zpracovávat faktury pomocí AI. Tok by měl umožnit extrahovat informace z faktur a uložit je do tabulky Dataverse. Tok by také měl umožnit odeslat e-mail finančnímu týmu s extrahovanými informacemi.
+Finanční tým má potíže se zpracováním faktur. Ke sledování faktur používá tabulku, ale s rostoucím počtem faktur je její správa stále obtížnější. Požádali vás o vytvoření pracovního postupu, který jim pomůže zpracovávat faktury pomocí AI. Pracovní postup by měl umožnit získávat informace z faktur a ukládat je do tabulky Dataverse. Měl by také umožnit odesílat finančnímu týmu e-mail s extrahovanými informacemi.
 
-Nyní, když víte, co je AI Builder a proč jej používat, podíváme se, jak pomocí AI modelu Zpracování faktur v AI Builderu, kterým jsme se již zabývali, vytvořit tok, který pomůže finančnímu týmu zpracovávat faktury.
+Teď, když víte, co je AI Builder a proč byste ho měli používat, se podívejme, jak můžete pomocí modelu AI pro zpracování faktur v AI Builderu, o kterém jsme mluvili dříve, vytvořit pracovní postup, který finančnímu týmu pomůže zpracovávat faktury.
 
-Pro vytvoření toku, který pomůže finančnímu týmu zpracovávat faktury pomocí AI modelu Zpracování faktur v AI Builderu, postupujte podle níže uvedených kroků:
+Při vytváření pracovního postupu, který finančnímu týmu pomůže zpracovávat faktury pomocí modelu AI pro zpracování faktur v AI Builderu, postupujte takto:
 
-1. Přejděte na domovskou obrazovku [Power Automate](https://make.powerautomate.com?WT.mc_id=academic-105485-koreyst).
+1. Přejděte na [Power Automate](https://make.powerautomate.com?WT.mc_id=academic-105485-koreyst) domovskou obrazovku.
 
-2. Použijte textové pole na domovské obrazovce k popisu toku, který chcete vytvořit. Například **_Zpracovat fakturu, když dorazí do mé schránky_**. Klikněte na tlačítko **Odeslat** pro odeslání instrukce AI Copilotovi.
+2. Popište v textovém poli na domovské obrazovce pracovní postup, který chcete vytvořit. Například: **_Zpracovat fakturu, když dorazí do mé poštovní schránky_**. Kliknutím na tlačítko **Odeslat** odešlete zadání AI Copilotu.
 
-   ![Copilot power automate](../../../translated_images/cs/copilot-chat-prompt-powerautomate.f377e478cc8412de.webp)
+   ![Copilot Power Automate](../../../translated_images/cs/copilot-chat-prompt-powerautomate.f377e478cc8412de.webp?WT.mc_id=academic-105485-koreyst)
 
-3. AI Copilot navrhne akce, které potřebujete k provedení úkolu, který chcete automatizovat. Můžete kliknout na tlačítko **Další**, abyste prošli následující kroky.
+3. AI Copilot navrhne akce potřebné k provedení úlohy, kterou chcete automatizovat. Kliknutím na tlačítko **Další** projděte následující kroky.
 
-4. V dalším kroku vás Power Automate vyzve k nastavení konektorů potřebných pro tok. Po dokončení klikněte na tlačítko **Vytvořit tok** pro vytvoření toku.
+4. V dalším kroku vás Power Automate vyzve k nastavení připojení potřebných pro tok. Až budete hotovi, klikněte na tlačítko **Vytvořit tok** a tok vytvořte.
 
-5. AI Copilot vygeneruje tok, který pak můžete přizpůsobit podle svých potřeb.
+5. AI Copilot vygeneruje tok, který pak můžete přizpůsobit svým potřebám.
 
-6. Aktualizujte spouštěč toku a nastavte **Složku** na složku, kde budou faktury ukládány. Například můžete nastavit složku na **Doručená pošta**. Klikněte na **Zobrazit pokročilé možnosti** a nastavte **Pouze s přílohami** na **Ano**. Tím zajistíte, že tok poběží pouze, když do složky přijde e-mail s přílohou.
+6. Upravte aktivační událost toku a nastavte možnost **Složka** na složku, do které se budou ukládat faktury. Můžete ji například nastavit na **Doručená pošta**. Klikněte na **Zobrazit rozšířené možnosti** a nastavte možnost **Pouze s přílohami** na **Ano**. Tím zajistíte, že se tok spustí pouze při přijetí e-mailu s přílohou ve složce.
 
-7. Odstraňte následující akce z toku: **HTML na text**, **Složit** (Compose), **Složit 2**, **Složit 3** a **Složit 4**, protože je nebudete používat.
+7. Z toku odeberte následující akce: **HTML na text**, **Sestavit**, **Sestavit 2**, **Sestavit 3** a **Sestavit 4** , protože je nebudete používat.
 
-8. Odstraňte akci **Podmínka** (Condition) z toku, protože ji nebudete používat. Mělo by to vypadat jako na následujícím screenshotu:
+8. Odeberte akci **Podmínka** z toku, protože ji nebudete používat. Výsledek by měl vypadat jako na následujícím snímku obrazovky:
 
-   ![power automate, odebrat akce](../../../translated_images/cs/powerautomate-remove-actions.7216392fe684ceba.webp)
+   ![Power Automate, odebrání akcí](../../../translated_images/cs/powerautomate-remove-actions.7216392fe684ceba.webp?WT.mc_id=academic-105485-koreyst)
 
-9. Klikněte na tlačítko **Přidat akci** a vyhledejte **Dataverse**. Vyberte akci **Přidat nový řádek**.
+9. Klikněte na tlačítko **Přidat akci** a vyhledejte **Dataverse**. Vyberte akci **Přidat nový řádek** .
 
-10. V akci **Extrahovat informace z faktur** aktualizujte **Složku faktury** (Invoice File), aby ukazovala na **Obsah přílohy** (Attachment Content) z e-mailu. Tím zajistíte, že tok extrahuje informace z přílohy faktury.
+10. V akci **Extrahovat informace z faktur** nastavte možnost **Soubor faktury** tak, aby odkazovala na položku **Obsah přílohy** z e-mailu. Tím zajistíte, že tok extrahuje informace z přílohy s fakturou.
 
-11. Vyberte tabulku, kterou jste vytvořili dříve. Například můžete vybrat tabulku **Informace o fakturách**. Vyberte dynamický obsah z předchozí akce k vyplnění následujících polí:
+11. Vyberte **tabulku** vytvořenou dříve. Můžete například vybrat tabulku **Informace o fakturách** . Pomocí dynamického obsahu z předchozí akce vyplňte následující pole:
 
     - ID
-    - Částka (Amount)
-    - Datum (Date)
-    - Název (Name)
-    - Status - Nastavte **Status** na **Čeká na vyřízení**.
-    - E-mail dodavatele - Použijte dynamický obsah **Od** z triggeru **Když přijde nový e-mail**.
+    - Částka
+    - Datum
+    - Název
+    - Stav – nastavte položku **Stav** na **Čeká na vyřízení**.
+    - E-mail dodavatele – použijte dynamický obsah **Od** z aktivační události **Při přijetí nového e-mailu** .
 
-    ![power automate add row](../../../translated_images/cs/powerautomate-add-row.5edce45e5dd3d51e.webp)
+    ![Power Automate, přidání řádku](../../../translated_images/cs/powerautomate-add-row.5edce45e5dd3d51e.webp?WT.mc_id=academic-105485-koreyst)
 
-12. Jakmile dokončíte tok, klikněte na tlačítko **Uložit** pro uložení toku. Tok můžete otestovat zasláním e-mailu s fakturou do složky, kterou jste nastavili v triggeru.
+12. Až budete s tokem hotovi, klikněte na tlačítko **Uložit** a tok uložte. Potom ho můžete otestovat odesláním e-mailu s fakturou do složky určené v aktivační události.
 
-> **Vaše domácí úloha**: Tok, který jste právě vytvořili je dobrý začátek, nyní musíte vymyslet, jak vytvořit automatizaci, která umožní našemu finančnímu týmu posílat e-mail dodavateli s aktuálním stavem jejich faktury. Nápověda: tok musí běžet, když se změní stav faktury.
+> **Domácí úkol**: Tok, který jste právě vytvořili, je dobrým začátkem. Nyní se zamyslete, jak vytvořit automatizaci, která našemu finančnímu týmu umožní poslat dodavateli e-mail s informací o aktuálním stavu jeho faktury. Nápověda: tok se musí spustit při změně stavu faktury.
 
-## Použijte AI model generování textu v Power Automate
+## Použití modelu AI pro generování textu v Power Automate
 
-Model Create Text s GPT v AI Builderu vám umožňuje generovat text na základě instrukce a je poháněn službou Microsoft Azure OpenAI. Díky této schopnosti můžete ve svých aplikacích a tocích začlenit technologii GPT (Generative Pre-Trained Transformer) a vytvořit různé automatizované toky a užitečné aplikace.
+Model AI Vytvořit text pomocí GPT v AI Builderu umožňuje generovat text na základě zadání a využívá službu Microsoft Azure OpenAI. Díky této funkci můžete do aplikací a toků začlenit technologii GPT (Generative Pre-Trained Transformer) a vytvářet různé automatizované toky a přínosné aplikace.
 
-Modely GPT procházejí rozsáhlým tréninkem na obrovském množství dat, což jim umožňuje produkovat text velmi podobný lidskému jazyku při zadání instrukce. Po integraci s automatizací workflow lze AI modely jako GPT využít ke zefektivnění a automatizaci široké škály úkolů.
+Modely GPT procházejí rozsáhlým trénováním na velkém množství dat, díky čemuž dokážou na základě zadání vytvářet text, který se velmi podobá lidské řeči. Po integraci do automatizace pracovních postupů lze modely AI, jako je GPT, využít ke zjednodušení a automatizaci široké škály úloh.
 
-Například můžete vytvářet toky, které automaticky generují text pro různé případy použití, jako jsou návrhy e-mailů, popisy produktů a další. Model můžete použít také k tvorbě textu pro různé aplikace, například chatboty a aplikace zákaznické podpory, které umožní agentům zákaznické podpory efektivně a rychle reagovat na dotazy zákazníků.
+Můžete například vytvořit toky, které automaticky generují text pro různá použití, například návrhy e-mailů, popisy produktů a další. Model můžete také použít ke generování textu pro různé aplikace, například chatboty a aplikace zákaznických služeb, které pracovníkům umožňují účinně a efektivně odpovídat na dotazy zákazníků.
 
-![vytvořit instrukci](../../../translated_images/cs/create-prompt-gpt.69d429300c2e870a.webp)
+![vytvořit zadání](../../../translated_images/cs/create-prompt-gpt.69d429300c2e870a.webp?WT.mc_id=academic-105485-koreyst)
 
+Informace o používání tohoto modelu AI v Power Automate najdete v modulu [Přidání inteligentních funkcí pomocí AI Builderu a GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) .
 
-Chcete-li se naučit, jak používat tento AI model v Power Automate, projděte si modul [Přidání inteligence pomocí AI Builder a GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko).
+## Skvělá práce! Pokračujte v učení
 
-## Skvělá práce! Pokračujte ve vzdělávání
+Po dokončení této lekce se podívejte na naši kolekci [Výukové materiály o generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a dále prohlubujte své znalosti generativní AI!
 
-Po dokončení této lekce si prohlédněte naši [kolekci Generative AI Learning](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), abyste pokračovali v rozšiřování svých znalostí o generativní AI!
+Chcete Copilot přizpůsobit a využít ho naplno? Prozkoumejte [Awesome Copilot](https://github.com/github/awesome-copilot?WT.mc_id=academic-105485-koreyst) – kolekci pokynů, agentů, dovedností a konfigurací vytvořenou komunitou, která vám pomůže využít GitHub Copilot naplno.
 
-Chcete Copilota více přizpůsobit a využít jeho možnosti naplno? Prozkoumejte [Awesome Copilot](https://github.com/github/awesome-copilot?WT.mc_id=academic-105485-koreyst) — komunitou přispívanou sbírku instrukcí, agentů, dovedností a konfigurací, která vám pomůže co nejlépe využít GitHub Copilot.
-
-Přejděte k lekci 11, kde se budeme zabývat tím, jak [integrovat Generative AI s Function Calling](../11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst)!
+Přejděte k lekci 11, kde se podíváme, jak [integrovat generativní AI s voláním funkcí](../11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

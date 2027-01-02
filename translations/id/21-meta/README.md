@@ -11,13 +11,19 @@ Pelajaran ini akan membahas:
 
 ## Keluarga Model Meta 
 
-Dalam pelajaran ini, kita akan menjelajahi 2 model dari keluarga Meta atau "Kawanan Llama" - Llama 3.1 dan Llama 3.2. Contoh kode yang dapat dijalankan menggunakan Llama 3.3 dan Llama 4, yang saat ini tersedia sebagai alternatif di katalog Microsoft Foundry Models.
+Dalam pelajaran ini, kita akan menjelajahi 2 model dari keluarga Meta atau "Llama Herd" - Llama 3.1 dan Llama 3.2. Contoh kode yang ada menggunakan penawaran Llama 3.3 dan Llama 4 yang dihosting, tetapi tetap diblokir selama periode pembelajaran enam bulan yang dijelaskan di bawah.
 
 Model-model ini hadir dalam berbagai varian dan tersedia di [katalog Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
 > **Catatan:** GitHub Models dihentikan pada akhir Juli 2026. Berikut detail selengkapnya tentang penggunaan [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) untuk membuat prototipe dengan model AI.
 
-> **Catatan:** Versi model tertentu yang awalnya menjadi dasar penulisan pelajaran ini (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) telah dihentikan dari katalog Microsoft Foundry Models. Contoh kode di bawah menggunakan `Llama-3.3-70B-Instruct` dan `Llama-4-Scout-17B-16E-Instruct` sebagai alternatif yang saat ini tersedia di katalog Microsoft Foundry Models, sehingga tetap dapat dijalankan sekarang.
+> **Penghambat siklus hidup (diperiksa 11 Desember 2026):** Penawaran yang dihosting `Llama-3.3-70B-Instruct` dan `Llama-4-Scout-17B-16E-Instruct` yang digunakan di bawah akan dihentikan pada **3 Februari 2027**, sebelum batas **11 Juni 2027** . Pilihan generasinya tetap tidak berubah karena belum ada pengganti Meta yang kompatibel dan memenuhi jangka waktu yang diperlukan yang telah diverifikasi. Lihat [tinjauan siklus hidup penyedia](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review). Ini tidak berarti bobot Llama yang dapat diunduh dihentikan, maupun bahwa penerbit lain merupakan pengganti yang setara untuk pelajaran Meta ini.
+
+Untuk membuka blokir lab yang dihosting, pengelola perlu memilih jalur hosting dari penerbit yang sama dengan siklus hidup yang terdokumentasi: deployment komputasi terkelola yang disetujui atau runtime lokal yang didukung secara terpisah. Pastikan lisensi Llama, persyaratan akselerator atau perangkat keras lokal, biaya, serta perilaku pemanggilan alat dan masukan gambar yang digunakan di bawah ini sebelum mengubah kode. Tidak ada pengganti yang dicantumkan untuk penawaran yang dihosting ini dalam jadwal yang diperiksa; jangan beralih ke penerbit lain atau menganggap bahwa mengunduh bobot membuktikan lab yang dihosting masih berfungsi.
+
+Tidak ada entri Meta/Llama yang ditemukan dalam katalog Foundry Local yang diperiksa untuk
+tinjauan ini. Tidak ada pengganti Foundry Local atau lab alat/dan visi lokal yang berfungsi yang diklaim.
+Lihat [matriks kompatibilitas lokal](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers).
 
 Varian Model (sebagaimana dibahas pada awalnya dalam pelajaran ini): 
 - Llama 3.1 - 70B Instruct (dihentikan) 
@@ -33,35 +39,35 @@ Alternatif yang saat ini tersedia dan digunakan dalam contoh kode:
 
 ## Llama 3.1 
 
-Dengan 405 Miliar Parameter, Llama 3.1 termasuk dalam kategori LLM sumber terbuka. 
+Dengan 405 miliar parameter, Llama 3.1 termasuk dalam kategori LLM sumber terbuka. 
 
-Model ini merupakan peningkatan dari rilis Llama 3 sebelumnya dengan menawarkan: 
+Model ini merupakan peningkatan dari rilis sebelumnya, Llama 3, dengan menawarkan: 
 
 - Jendela konteks yang lebih besar - 128k token dibandingkan 8k token 
-- Jumlah Maksimum Token Output yang lebih besar - 4096 dibandingkan 2048 
-- Dukungan Multibahasa yang lebih baik - berkat peningkatan jumlah token pelatihan 
+- Token Output Maksimum yang lebih banyak - 4096 dibandingkan 2048 
+- Dukungan multibahasa yang lebih baik - berkat peningkatan jumlah token pelatihan 
 
 Hal-hal ini memungkinkan Llama 3.1 menangani kasus penggunaan yang lebih kompleks saat membangun aplikasi GenAI, termasuk: 
-- Pemanggilan Fungsi Native - kemampuan untuk memanggil alat dan fungsi eksternal di luar alur kerja LLM
+- Pemanggilan Fungsi Bawaan - kemampuan untuk memanggil alat dan fungsi eksternal di luar alur kerja LLM
 - Performa RAG yang lebih baik - berkat jendela konteks yang lebih besar 
-- Pembuatan Data Sintetis - kemampuan untuk membuat data yang efektif untuk tugas seperti penyempurnaan 
+- Pembuatan Data Sintetis - kemampuan membuat data efektif untuk tugas seperti penyempurnaan 
 
-### Pemanggilan Fungsi Native 
+### Pemanggilan Fungsi Bawaan 
 
-Llama 3.1 telah disempurnakan agar lebih efektif dalam melakukan pemanggilan fungsi atau alat. Model ini juga memiliki dua alat bawaan yang dapat diidentifikasi model sebagai alat yang perlu digunakan berdasarkan perintah dari pengguna. Alat-alat ini adalah: 
+Llama 3.1 telah disempurnakan agar lebih efektif dalam melakukan pemanggilan fungsi atau alat. Model ini juga memiliki dua alat bawaan yang dapat diidentifikasi sebagai alat yang perlu digunakan berdasarkan prompt dari pengguna. Alat-alat tersebut adalah: 
 
 - **Brave Search** - Dapat digunakan untuk mendapatkan informasi terkini seperti cuaca dengan melakukan pencarian web 
 - **Wolfram Alpha** - Dapat digunakan untuk perhitungan matematika yang lebih kompleks sehingga Anda tidak perlu menulis fungsi sendiri. 
 
-Anda juga dapat membuat alat khusus sendiri yang dapat dipanggil oleh LLM. 
+Anda juga dapat membuat alat kustom sendiri yang dapat dipanggil oleh LLM. 
 
 Dalam contoh kode di bawah: 
 
-- Kita menentukan alat yang tersedia (brave_search, wolfram_alpha) dalam perintah sistem. 
-- Mengirim perintah pengguna yang menanyakan cuaca di kota tertentu. 
-- LLM akan merespons dengan pemanggilan alat ke alat Brave Search yang akan terlihat seperti ini `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+- Kita menentukan alat yang tersedia (brave_search, wolfram_alpha) di prompt sistem. 
+- Kirim prompt pengguna yang menanyakan cuaca di kota tertentu. 
+- LLM akan merespons dengan pemanggilan alat ke alat Brave Search yang tampilannya seperti ini `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Catatan: Contoh ini hanya melakukan pemanggilan alat. Jika Anda ingin mendapatkan hasilnya, Anda perlu membuat akun gratis di halaman Brave API dan mendefinisikan fungsinya sendiri.
+*Catatan: Contoh ini hanya melakukan pemanggilan alat. Jika Anda ingin mendapatkan hasilnya, buat akun gratis di halaman Brave API dan tentukan fungsinya sendiri.
 
 ```python 
 import os
@@ -106,13 +112,13 @@ print(response.choices[0].message.content)
 
 ## Llama 3.2 
 
-Meskipun merupakan LLM, salah satu keterbatasan Llama 3.1 adalah kurangnya multimodalitas. Artinya, model ini tidak mampu menggunakan berbagai jenis masukan seperti gambar sebagai perintah dan memberikan respons. Kemampuan ini merupakan salah satu fitur utama Llama 3.2. Fitur-fitur ini juga mencakup: 
+Meskipun merupakan LLM, salah satu keterbatasan Llama 3.1 adalah tidak adanya multimodalitas. Artinya, model ini tidak dapat menggunakan berbagai jenis masukan, seperti gambar sebagai prompt, lalu memberikan respons. Kemampuan ini merupakan salah satu fitur utama Llama 3.2. Fitur lainnya meliputi: 
 
-- Multimodalitas - memiliki kemampuan untuk mengevaluasi perintah teks maupun gambar 
-- Varian ukuran kecil hingga menengah (11B dan 90B) - memberikan opsi penerapan yang fleksibel, 
-- Varian khusus teks (1B dan 3B) - memungkinkan model diterapkan pada perangkat edge / seluler dan memberikan latensi rendah 
+- Multimodalitas - mampu mengevaluasi prompt teks maupun gambar 
+- Varian ukuran kecil hingga sedang (11B dan 90B) - ini memberikan opsi deployment yang fleksibel, 
+- Varian khusus teks (1B dan 3B) - ini memungkinkan model di-deploy pada perangkat edge / dan perangkat seluler serta memberikan latensi rendah 
 
-Dukungan multimodal merupakan langkah besar dalam dunia model sumber terbuka. Contoh kode di bawah menggunakan gambar dan perintah teks untuk mendapatkan analisis gambar. Karena Llama 3.2 90B Vision Instruct telah dihentikan, contoh ini menggunakan `Llama-4-Scout-17B-16E-Instruct`, alternatif multimodal native yang saat ini tersedia. 
+Dukungan multimodal merupakan langkah besar dalam dunia model sumber terbuka. Contoh kode di bawah menggunakan gambar dan prompt teks untuk mendapatkan analisis gambar. Karena Llama 3.2 90B Vision Instruct telah dihentikan, contoh ini menggunakan `Llama-4-Scout-17B-16E-Instruct`, alternatif multimodal bawaan yang saat ini tersedia. 
 
 
 ### Dukungan Multimodal (konsep Llama 3.2; contoh menggunakan `Llama-4-Scout-17B-16E-Instruct`)
@@ -166,9 +172,9 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-Pembelajaran tidak berhenti di sini, lanjutkan perjalanan Anda
+## Pembelajaran tidak berhenti di sini, lanjutkan perjalanan Anda
 
-Setelah menyelesaikan pelajaran ini, kunjungi [koleksi Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kami untuk terus meningkatkan pengetahuan AI Generatif Anda!
+Setelah menyelesaikan pelajaran ini, kunjungi [koleksi Pembelajaran Generative AI kami](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan Generative AI Anda!
 
 ---
 

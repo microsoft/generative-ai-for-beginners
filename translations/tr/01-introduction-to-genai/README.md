@@ -133,7 +133,6 @@ Cevap: 3, LLM’ler deterministik değildir, yanıtlar değişir, ancak varyasyo
 
 Bu dersi tamamladıktan sonra, Üretken Yapay Zekâ bilginizi artırmak için [Üretken Yapay Zekâ Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atın!
 
-
 Farklı LLM türlerini [keşfetme ve karşılaştırma](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst) konusuna bakacağımız Ders 2'ye gidin!
 
 ---

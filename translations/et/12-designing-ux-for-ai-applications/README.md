@@ -1,123 +1,123 @@
-# AI-rakenduste UX-i disainimine
+# Tehisintellekti rakenduste UX-i kujundamine
 
-[![AI-rakenduste UX-i disainimine](../../../translated_images/et/12-lesson-banner.c53c3c7c802e8f56.webp)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
+[![Tehisintellekti rakenduste UX-i kujundamine](../../../translated_images/et/12-lesson-banner.c53c3c7c802e8f56.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
 
-> _(Klõpsake ülaloleval pildil, et vaadata selle tunni videot)_
+> _(Klõpsake ülaloleval pildil, et vaadata selle õppetunni videot)_
 
-Kasutajakogemus on väga oluline rakenduste loomisel. Kasutajad peavad suutma teie rakendust kasutada tõhusalt ülesannete täitmiseks. Tõhus olemine on üks asi, kuid peate ka rakendused kujundama nii, et neid saaks kasutada igaüks, muutes need _ligipääsetavateks_. See peatükk keskendub sellele valdkonnale, et loodetavasti kujundate rakenduse, mida inimesed saavad ja soovivad kasutada.
+Kasutajakogemus on rakenduste loomisel väga oluline. Kasutajad peavad saama teie rakendust tõhusalt kasutada, et ülesandeid täita. Tõhusus on üks asi, kuid rakendused tuleb kujundada ka nii, et neid saaksid kasutada kõik, muutes need _ligipääsetavaks_. Selles peatükis keskendume sellele valdkonnale, et saaksite loodetavasti kujundada rakenduse, mida inimesed saavad ja tahavad kasutada.
 
 ## Sissejuhatus
 
-Kasutajakogemus tähendab, kuidas kasutaja suhtleb ja kasutab konkreetset toodet või teenust, olgu see siis süsteem, tööriist või disain. AI-rakenduste arendamisel keskenduvad arendajad mitte ainult kasutajakogemuse tõhususele, vaid ka eetilisusele. Selles tunnis käsitleme, kuidas ehitada tehisintellekti (AI) rakendusi, mis vastavad kasutajate vajadustele.
+Kasutajakogemus näitab, kuidas kasutaja konkreetse toote või teenusega – olgu selleks süsteem, tööriist või kujundus – suhtleb ja seda kasutab. Tehisintellekti rakenduste arendamisel keskenduvad arendajad lisaks kasutajakogemuse tõhususele ka selle eetilisusele. Selles õppetunnis käsitleme, kuidas luua tehisintellekti (AI) rakendusi, mis vastavad kasutajate vajadustele.
 
-Tund käsitleb järgmisi valdkondi:
+Õppetund käsitleb järgmisi teemasid:
 
-- Sissejuhatus kasutajakogemusse ja kasutajate vajaduste mõistmine
-- AI-rakenduste disainimine usalduse ja läbipaistvuse tagamiseks
-- AI-rakenduste disainimine koostöö ja tagasiside jaoks
+- Kasutajakogemuse tutvustus ja kasutajate vajaduste mõistmine
+- Usaldust ja läbipaistvust toetavate tehisintellekti rakenduste kujundamine
+- Koostööd ja tagasisidet toetavate tehisintellekti rakenduste kujundamine
 
-## Õppeesmärgid
+## Õpieesmärgid
 
-Selle tundi läbimise järel suudate:
+Pärast seda õppetundi oskate:
 
-- Mõista, kuidas ehitada AI-rakendusi, mis vastavad kasutaja vajadustele.
-- Kujundada AI-rakendusi, mis soodustavad usaldust ja koostööd.
+- mõista, kuidas luua kasutajate vajadustele vastavaid tehisintellekti rakendusi.
+- kujundada tehisintellekti rakendusi, mis toetavad usaldust ja koostööd.
 
-### Eeltingimus
+### Eelteadmised
 
-Võtke aega ja lugege rohkem [kasutajakogemusest ja disainmõtlemisest.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
+Lugege veidi lähemalt teemal [kasutajakogemus ja disainmõtlemine.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
 
-## Sissejuhatus kasutajakogemusse ja kasutajate vajaduste mõistmine
+## Kasutajakogemuse tutvustus ja kasutajate vajaduste mõistmine
 
-Meie väljamõeldud haridusettevõttes on kaks peamist kasutajat – õpetajad ja õpilased. Mõlemal neist kasutajatest on unikaalsed vajadused. Kasutajakeskne disain seab kasutaja esikohale, tagades, et tooted on asjakohased ja kasulikud neile, kelle jaoks need on mõeldud.
+Meie väljamõeldud haridusiduettevõttel on kaks peamist kasutajarühma: õpetajad ja õpilased. Mõlemal rühmal on ainulaadsed vajadused. Kasutajakeskne disain seab esikohale kasutaja, tagades, et tooted on asjakohased ja kasulikud neile, kellele need on mõeldud.
 
-Rakendus peaks olema **kasulik, usaldusväärne, ligipääsetav ja meeldiv**, et pakkuda head kasutajakogemust.
+Rakendus peaks olema **kasulik, töökindel, ligipääsetav ja meeldiv** et pakkuda head kasutajakogemust.
 
 ### Kasutatavus
 
-Kasutuslikkus tähendab, et rakendusel on funktsionaalsus, mis vastab selle eesmärgile, nagu näiteks hindamisprotsessi automatiseerimine või kordamiseks mõeldud kaartide genereerimine. Rakendus, mis automatiseerib hindamisprotsessi, peaks suutma täpselt ja tõhusalt hinnata õpilaste töid eelnevalt määratletud kriteeriumide alusel. Samamoodi peaks kordamiseks mõeldud kaartide genereerimise rakendus suutma luua asjakohaseid ja mitmekesiseid küsimusi oma andmete põhjal.
+Kasulikkus tähendab, et rakenduse funktsioonid vastavad selle eesmärgile, näiteks hindamisprotsessi automatiseerimisele või kordamiseks mõeldud õppekaartide loomisele. Hindeid automaatselt määrav rakendus peaks suutma õpilaste töid eelnevalt määratletud kriteeriumide alusel täpselt ja tõhusalt hinnata. Samamoodi peaks kordamiseks õppekaarte loov rakendus suutma luua oma andmete põhjal asjakohaseid ja mitmekesiseid küsimusi.
 
-### Usaldusväärsus
+### Töökindlus
 
-Usaldusväärsus tähendab, et rakendus suudab oma ülesandeid järjepidevalt ja veatult täita. Kuid AI, nagu inimesedki, ei ole täiuslik ja võib eksida. Rakendused võivad kokku puutuda vigade või ootamatute olukordadega, mis vajavad inimsekkumist või parandus. Kuidas te vigu käsitlete? Selle tunni viimases osas käsitleme, kuidas AI süsteeme ja rakendusi disainitakse koostöö ja tagasiside jaoks.
+Töökindlus tähendab, et rakendus suudab oma ülesannet järjepidevalt ja vigadeta täita. Tehisintellekt pole aga täiuslik, nagu inimesedki, ning võib eksida. Rakendustes võib tekkida tõrkeid või ootamatuid olukordi, mis nõuavad inimese sekkumist või parandusi. Kuidas tõrgetega toime tulla? Selle õppetunni viimases osas käsitleme, kuidas tehisintellekti süsteeme ja rakendusi koostööks ning tagasiside saamiseks kujundatakse.
 
 ### Ligipääsetavus
 
-Ligipääsetavus tähendab kasutajakogemuse laiendamist erinevate võimetega kasutajatele, sh puudega inimestele, tagades, et keegi ei jää kõrvale. Järgides ligipääsetavuse juhiseid ja põhimõtteid, muutuvad AI lahendused kaasavamaks, kasutajasõbralikumaks ja kasulikumaks kõigile kasutajatele.
+Ligipääsetavus tähendab kasutajakogemuse laiendamist erinevate võimetega kasutajatele, sealhulgas puuetega inimestele, et keegi ei jääks kõrvale. Ligipääsetavuse suuniseid ja põhimõtteid järgides muutuvad tehisintellekti lahendused kaasavamaks, kasutatavamaks ja kõigile kasulikumaks.
 
 ### Meeldivus
 
-Meeldivus tähendab, et rakendust on nauditav kasutada. Atraktiivne kasutajakogemus võib avaldada positiivset mõju kasutajale, julgustades teda rakendust uuesti kasutama ja suurendades ettevõtte tulu.
+Meeldivus tähendab, et rakendust on tore kasutada. Ahvatlev kasutajakogemus võib kasutajale positiivselt mõjuda, julgustades teda rakenduse juurde tagasi pöörduma ja suurendades ettevõtte tulu.
 
-![kujutus AI kasutajakogemuse kaalutlustest](../../../translated_images/et/uxinai.d5b4ed690f5cefff.webp)
+![pilt, mis illustreerib tehisintellekti rakenduste UX-i kaalutlusi](../../../translated_images/et/uxinai.d5b4ed690f5cefff.webp?WT.mc_id=academic-105485-koreyst)
 
-Iga väljakutset ei saa AI-ga lahendada. AI aitab täiendada teie kasutajakogemust, olgu see siis manuaalsete ülesannete automatiseerimine või kasutajakogemuse isikupärastamine.
+Iga probleemi ei saa tehisintellekti abil lahendada. Tehisintellekt täiendab kasutajakogemust, näiteks automatiseerides käsitsi tehtavaid ülesandeid või isikupärastades kasutajakogemusi.
 
-## AI-rakenduste disainimine usalduse ja läbipaistvuse tagamiseks
+## Usaldust ja läbipaistvust toetavate tehisintellekti rakenduste kujundamine
 
-Usalduse loomine on AI-rakenduste disainimisel kriitilise tähtsusega. Usaldus tagab, et kasutaja on kindel, et rakendus töötab ning toob järjepidevalt tulemusi, mis vastavad kasutaja vajadustele. Selle valdkonna riskid on usaldamatuse ja liigselt suure usalduse tekkimine. Usaldamatus tekib siis, kui kasutajal on AI süsteemi vastu vähe või üldse mitte usaldust, mis viib rakenduse hülgamisele. Liigne usaldus tekib siis, kui kasutaja hindab AI süsteemi võimeid üle, mis viib AI süsteemi liiga suurele usaldamisele. Näiteks automaatse hindamissüsteemi puhul võib liigne usaldus põhjustada, et õpetaja ei kontrolli mõnda tööd, et veenduda hindamissüsteemi toimimises. See võib viia ebaõiglaste või ebatäpsete hinneteni õpilaste jaoks või tagasiside ja parenduste võimaluste kaotamiseni.
+Usalduse loomine on tehisintellekti rakenduste kujundamisel kriitilise tähtsusega. Usaldus annab kasutajale kindluse, et rakendus saab tööga hakkama, annab järjepidevalt tulemusi ning et need tulemused vastavad kasutaja vajadustele. Selle valdkonna ohuks on umbusaldus ja liigne usaldus. Umbusaldus tekib siis, kui kasutaja usaldab tehisintellekti süsteemi vähe või üldse mitte, mistõttu ta võib teie rakenduse tagasi lükata. Liigne usaldus tekib siis, kui kasutaja hindab tehisintellekti süsteemi võimeid üle ja usaldab seda liiga palju. Näiteks võib õpetaja automaatse hindamissüsteemi liigse usaldamise korral jätta osa töid üle vaatamata, et veenduda süsteemi korrektses toimimises. See võib põhjustada õpilastele ebaõiglasi või ebatäpseid hindeid või jätta kasutamata võimalused tagasiside andmiseks ja edasijõudmiseks.
 
-Kaks viisi, kuidas tagada usalduse seadmine disaini keskmesse, on seletatavus ja kontroll.
+Usalduse kujundamisel kesksele kohale seadmiseks on kaks võimalust: selgitatavus ja kontroll.
 
-### Seletatavus
+### Selgitatavus
 
-Kui AI aitab teha otsuseid, nagu tulevastele põlvedele teadmiste edasiandmine, on õpetajatel ja vanematel oluline mõista, kuidas AI otsuseid teeb. See on seletatavus – arusaamine, kuidas AI rakendused otsuseid langetavad. Seletatavuse tagamiseks lisatakse detaile, mis rõhutavad, kuidas AI jõudis väljundini. Publikul peab olema teadlik, et tulemus on genereeritud AI poolt, mitte inimese poolt. Näiteks öelge "Kasuta AI juhendajat, mis kohandub sinu vajadustega ja aitab õppida omas tempos" asemel "Alusta vestlust oma juhendajaga kohe."
+Kui tehisintellekt aitab langetada otsuseid, näiteks jagada teadmisi tulevastele põlvkondadele, on oluline, et õpetajad ja lapsevanemad mõistaksid, kuidas tehisintellekti otsused sünnivad. Seda nimetatakse selgitatavuseks – arusaamiseks, kuidas tehisintellekti rakendused otsuseid langetavad. Selgitatavust toetav kujundus hõlmab üksikasjade lisamist, mis näitavad, kuidas tehisintellekt tulemuseni jõudis. Kasutajad peavad teadma, et tulemuse on loonud tehisintellekt, mitte inimene. Näiteks öelge „Alusta kohe oma juhendajaga vestlemist” asemel „Kasuta tehisintellekti juhendajat, kes kohandub sinu vajadustega ja aitab sul õppida omas tempos.”
 
-![rakenduse avakuva, mis selgelt näitab seletatavust AI rakendustes](../../../translated_images/et/explanability-in-ai.134426a96b498fbf.webp)
+![rakenduse avaleht, mis illustreerib selgelt tehisintellekti rakenduste selgitatavust](../../../translated_images/et/explanability-in-ai.134426a96b498fbf.webp?WT.mc_id=academic-105485-koreyst)
 
-Teine näide on, kuidas AI kasutab kasutaja ja isikuandmeid. Näiteks kasutajal, kelle persona on õpilane, võivad olla teatud piirangud vastavalt tema personale. AI ei pruugi vastata küsimustele otse, kuid võib aidata kasutajal mõelda, kuidas probleemi lahendada.
+Teine näide on see, kuidas tehisintellekt kasutab kasutajate isikuandmeid. Näiteks võib õpilase kasutajapersoonale vastaval kasutajal olla sellest tulenevaid piiranguid. Tehisintellekt ei pruugi küsimustele vastuseid avaldada, kuid võib suunata kasutajat mõtlema, kuidas ta saaks probleemi lahendada.
 
-![AI vastab küsimustele persona alusel](../../../translated_images/et/solving-questions.b7dea1604de0cbd2.webp)
+![tehisintellekti vastused küsimustele kasutajapersooni põhjal](../../../translated_images/et/solving-questions.b7dea1604de0cbd2.webp?WT.mc_id=academic-105485-koreyst)
 
-Viimane oluline osa seletatavusest on selgituste lihtsustamine. Õpilased ja õpetajad ei pruugi olla AI eksperdid, seetõttu peaksid rakenduse võimaluste või piirangute selgitused olema lihtsad ja kergesti mõistetavad.
+Selgitatavuse viimane oluline osa on selgituste lihtsustamine. Õpilased ja õpetajad ei pruugi olla tehisintellekti eksperdid, seega tuleks rakenduse võimaluste ja piirangute selgitused muuta lihtsaks ja arusaadavaks.
 
-![lihtsustatud selgitused AI võimekustest](../../../translated_images/et/simplified-explanations.4679508a406c3621.webp)
+![lihtsustatud selgitused tehisintellekti võimaluste kohta](../../../translated_images/et/simplified-explanations.4679508a406c3621.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Kontroll
 
-Generatiivne AI loob koostöö AI ja kasutaja vahel, kus kasutaja saab muuta sisendeid erinevate tulemuste saamiseks. Kui väljund on genereeritud, peaks kasutajal olema võimalik tulemusi muuta, mis annab neile kontrollitunde. Näiteks Microsoft Copiloti (endise Bing Chat) kasutamisel saate ümber sõnastada sisendi vastavalt vormingule, toonile ja pikkusele. Lisaks saate väljundit muuta, nagu allpool näidatud:
+Generatiivne tehisintellekt loob tehisintellekti ja kasutaja vahel koostöösuhte, kus kasutaja saab näiteks eri tulemuste saamiseks viipasid muuta. Lisaks peaksid kasutajad saama pärast tulemuse loomist seda muuta, et neil oleks kontrolli tunne. Näiteks Microsoft Copiloti kasutamisel (varem Bing Chat)saate viipa kohandada vormingu, tooni ja pikkuse järgi. Samuti saate tulemust täiendada ja muuta, nagu allpool näidatud:
 
-![Bing otsingutulemused koos valikutega sisendi ja väljundi muutmiseks](../../../translated_images/et/bing1.293ae8527dbe2789.webp)
+![Bingi otsingutulemused koos viiba ja tulemuse muutmise võimalustega](../../../translated_images/et/bing1.293ae8527dbe2789.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-Veel üks Microsoft Copiloti funktsioon, mis võimaldab kasutajal rakendust kontrollida, on võimalus valida andmete kasutamisse ja mittekasutamisse. Näiteks koolirakenduse puhul võib õpilane soovida kasutada nii oma märkmeid kui ka õpetajate materjale kordamismaterjalina.
+Microsoft Copiloti teine funktsioon, mis annab kasutajale rakenduse üle kontrolli, võimaldab tehisintellekti kasutatavate andmete kasutamise lubada või keelata. Koolirakenduse puhul võib õpilane soovida kasutada kordamismaterjalina nii oma märkmeid kui ka õpetajate õppematerjale.
 
-![Bing otsingutulemused koos valikutega sisendi ja väljundi muutmiseks](../../../translated_images/et/bing2.309f4845528a88c2.webp)
+![Bingi otsingutulemused koos viiba ja tulemuse muutmise võimalustega](../../../translated_images/et/bing2.309f4845528a88c2.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-> AI-rakendusi kujundades on kavatsuslikkus võtmetähtsusega, et vältida kasutajate liigset usaldamist ja ebarealistlike ootuste teket süsteemi võimekuste suhtes. Üks viis selleks on luua hõõrdumist sisendi ja väljundi vahele, tuletades kasutajale meelde, et tegemist on AI-ga, mitte teise inimesega.
+> Tehisintellekti rakenduste kujundamisel on oluline teadlikult tagada, et kasutajad ei usaldaks neid liiga palju ega seaks nende võimetele ebarealistlikke ootusi. Üks viis selle saavutamiseks on tekitada viipade ja tulemuste vahele väike tõrge. Tuletage kasutajale meelde, et tegemist on tehisintellekti, mitte kaasinimesega
 
-## AI-rakenduste disainimine koostöö ja tagasiside jaoks
+## Koostööd ja tagasisidet toetavate tehisintellekti rakenduste kujundamine
 
-Nagu eelnevalt mainitud, loob generatiivne AI koostöö kasutaja ja AI vahel. Enamik vestlusi koosneb kasutaja sisendist ja AI väljundist. Mis juhtub, kui väljund on vale? Kuidas rakendus vigu käsitleb, kui need esinevad? Kas AI süüdistab kasutajat või võtab aega vea selgitamiseks?
+Nagu eespool mainitud, loob generatiivne tehisintellekt kasutaja ja tehisintellekti vahel koostöösuhte. Enamasti sisestab kasutaja viiba ning tehisintellekt loob tulemuse. Mis saab siis, kui tulemus on vale? Kuidas rakendus tõrgetega toime tuleb? Kas tehisintellekt süüdistab kasutajat või võtab aega, et viga selgitada?
 
-AI-rakendused peaksid olema loodud tagasiside saamiseks ja andmiseks. See aitab AI süsteemil areneda ja ehitab usaldust kasutajate seas. Disaini peaks kaasama tagasisideahela, näiteks lihtne pöidla üles või alla hinnang väljundile.
+Tehisintellekti rakendused tuleks luua nii, et need saaksid tagasisidet vastu võtta ja seda anda. See aitab tehisintellekti süsteemil paraneda ning kasvatab ka kasutajate usaldust. Kujundusse tuleks lisada tagasisideahel, näiteks lihtne pöidla üles- või allapoole suunamise võimalus tulemuse juures.
 
-Teine viis selleks on süsteemi võimekuste ja piirangute selge kommunikeerimine. Kui kasutaja teeb vea, paludes AI-l ietsat, mis on tema võimetest väljas, peaks olema samuti viis selle käsitlemiseks, nagu allpool näidatud.
+Teine võimalus sellega toime tulla on anda süsteemi võimalustest ja piirangutest selgelt teada. Kui kasutaja palub midagi, mis ületab tehisintellekti võimeid, peaks ka sellise olukorraga saama toime tulla, nagu allpool näidatud.
 
-![Tagasiside andmine ja vigade käsitlemine](../../../translated_images/et/feedback-loops.7955c134429a9466.webp)
+![tagasiside andmine ja tõrgetega tegelemine](../../../translated_images/et/feedback-loops.7955c134429a9466.webp?WT.mc_id=academic-105485-koreyst)
 
-Süsteemivead on tavalised rakendustes, kus kasutaja võib vajada abi teabe osas, mis jääb AI või rakenduse piiridest välja, või kus rakendusel võib olla piirang selle kohta, mitu küsimust või teemat kasutaja saab kokkuvõtteks genereerida. Näiteks AI-rakendus, mis on koolitatud piiratud teemade andmete pealt nagu ajalugu ja matemaatika, ei pruugi osata vastata geograafia küsimustele. Selle leevendamiseks võib AI süsteem anda vastuse nagu: "Vabandame, meie toode on koolitatud järgmistes ainetes..., ma ei saa vastata teie esitatud küsimusele."
+Süsteemitõrked on rakendustes tavalised. Kasutaja võib vajada abi tehisintellekti või rakenduse haardeulatusest väljapoole jääva teabega või võib rakendus piirata küsimuste/või teemade arvu, mille põhjal saab kasutaja kokkuvõtteid koostada. Näiteks ei pruugi piiratud teemade (nt ajaloo ja matemaatika) andmetel treenitud tehisintellekti rakendus geograafiaalaste küsimustega toime tulla. Selle vältimiseks võib tehisintellekti süsteem vastata näiteks nii: „Vabandust, meie toodet on treenitud järgmiste teemade andmetel: ….. Ma ei saa teie küsimusele vastata.”
 
-AI-rakendused ei ole täiuslikud, seega teevad nad vigu. Rakendusi disainides peate tagama, et kasutajate tagasiside ja vigade käsitlemise võimalused on lihtsad ja kergesti selgitavad.
+Tehisintellekti rakendused pole täiuslikud ja teevad paratamatult vigu. Rakenduste kujundamisel tuleks kasutajate tagasiside ja tõrgete lahendamine läbi mõelda nii, et see oleks lihtne ja hõlpsasti selgitatav.
 
 ## Ülesanne
 
-Võtke ükskõik milline seni loodud AI-rakendus ja proovige oma rakenduses arvestada järgmisi samme:
+Valige mõni seni loodud tehisintellekti rakendus ja kaaluge järgmiste sammude rakendamist:
 
-- **Meeldivus:** Mõelge, kuidas muuta oma rakendus meeldivamaks. Kas lisate igale poole selgitusi? Kas julgustate kasutajat avastama? Kuidas formuleerite oma veateateid?
+- **Meeldivus:** Mõelge, kuidas muuta rakendus meeldivamaks. Kas lisate igale poole selgitusi? Kas julgustate kasutajat avastama? Kuidas sõnastate veateateid?
 
-- **Kasutatavus:** Loote veebirakendust. Veenduge, et rakendus oleks navigeeritav nii hiire kui klaviatuuriga.
+- **Kasutatavus:** Veebirakenduse loomisel veenduge, et rakenduses saaks liikuda nii hiire kui ka klaviatuuriga.
 
-- **Usaldus ja läbipaistvus:** Ärge usaldage AI-t ja selle väljundit täielikult, mõelge, kuidas lisada protsessi inimene, kes kinnitaks väljundi õigsust. Samuti mõelge ja rakendage teisi viise usalduse ja läbipaistvuse saavutamiseks.
+- **Usaldus ja läbipaistvus:** Ärge usaldage tehisintellekti ega selle väljundit täielikult. Mõelge, kuidas kaasata protsessi inimene, kes väljundi üle kontrolliks. Kaaluge ja rakendage ka muid võimalusi usalduse ja läbipaistvuse saavutamiseks.
 
-- **Kontroll:** Andke kasutajale kontroll võimaluse üle, mida andmeid nad rakendusele annavad. Rakendage viisi, mille abil kasutaja saab AI rakenduses andmete kogumisse vabatahtlikult valida või sellest loobuda.
+- **Kontroll:** Andke kasutajale kontroll rakendusele esitatavate andmete üle. Lisage tehisintellekti rakendusele võimalus andmete kogumisega nõustuda ja sellest keelduda.
 
-<!-- ## [Loengu lõpu viktoriin](../../../12-designing-ux-for-ai-applications/quiz-url) -->
+<!-- ## [Post-lecture quiz](../../../12-designing-ux-for-ai-applications/quiz-url) -->
 
 ## Jätkake õppimist!
 
-Pärast selle tunni lõpetamist vaadake meie [Generatiivse AI õppimise kogumikku](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et tõsta oma generatiivse AI teadmiste taset!
+Pärast selle õppetunni läbimist vaadake meie [generatiivse tehisintellekti õppematerjalide kogumikku](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) et oma teadmisi generatiivsest tehisintellektist edasi arendada!
 
-Minge järgmise, 13. tunnini, kus vaatleme, kuidas [AI-rakendusi turvata](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Liikuge edasi 13. õppetunni juurde, kus vaatame, kuidas [tehisintellekti rakendusi turvata](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

@@ -1,123 +1,123 @@
 # Mereka Bentuk UX untuk Aplikasi AI
 
-[![Mereka Bentuk UX untuk Aplikasi AI](../../../translated_images/ms/12-lesson-banner.c53c3c7c802e8f56.webp)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
+[![Mereka Bentuk UX untuk Aplikasi AI](../../../translated_images/ms/12-lesson-banner.c53c3c7c802e8f56.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
 
-> _(Klik gambar di atas untuk menonton video pelajaran ini)_
+> _(Klik imej di atas untuk menonton video pelajaran ini)_
 
-Pengalaman pengguna adalah aspek yang sangat penting dalam membina aplikasi. Pengguna perlu dapat menggunakan aplikasi anda dengan cara yang berkesan untuk melaksanakan tugas. Menjadi cekap adalah satu perkara tetapi anda juga perlu mereka bentuk aplikasi supaya ia boleh digunakan oleh semua orang, agar menjadi _boleh diakses_. Bab ini akan menumpukan pada bidang ini supaya diharapkan anda dapat mereka bentuk aplikasi yang boleh dan ingin digunakan oleh orang ramai.
+Pengalaman pengguna ialah aspek yang sangat penting dalam pembangunan aplikasi. Pengguna perlu dapat menggunakan aplikasi anda dengan cekap untuk melaksanakan tugas. Kecekapan itu penting, tetapi anda juga perlu mereka bentuk aplikasi supaya semua orang boleh menggunakannya dan menjadikannya _boleh diakses_. Bab ini akan menumpukan pada aspek ini supaya anda diharapkan dapat mereka bentuk aplikasi yang boleh dan ingin digunakan oleh orang ramai.
 
 ## Pengenalan
 
-Pengalaman pengguna adalah bagaimana pengguna berinteraksi dan menggunakan produk atau perkhidmatan tertentu sama ada sistem, alat, atau reka bentuk. Apabila membangunkan aplikasi AI, pembangun tidak hanya fokus untuk memastikan pengalaman pengguna berkesan tetapi juga beretika. Dalam pelajaran ini, kami membincangkan bagaimana membina aplikasi Kecerdasan Buatan (AI) yang memenuhi keperluan pengguna.
+Pengalaman pengguna ialah cara pengguna berinteraksi dengan dan menggunakan produk atau perkhidmatan tertentu, sama ada sistem, alat atau reka bentuk. Semasa membangunkan aplikasi kecerdasan buatan (AI) pembangun bukan sahaja menumpukan pada memastikan pengalaman pengguna berkesan, tetapi juga beretika. Dalam pelajaran ini, kita akan membincangkan cara membina aplikasi yang memenuhi keperluan pengguna.
 
-Pelajaran ini akan meliputi bidang berikut:
+Pelajaran ini akan merangkumi bidang berikut:
 
 - Pengenalan kepada Pengalaman Pengguna dan Memahami Keperluan Pengguna
-- Mereka Bentuk Aplikasi AI untuk Kepercayaan dan Ketelusan
-- Mereka Bentuk Aplikasi AI untuk Kerjasama dan Maklum Balas
+- Mereka Bentuk Aplikasi AI yang Mengutamakan Kepercayaan dan Ketelusan
+- Mereka Bentuk Aplikasi AI yang Mengutamakan Kerjasama dan Maklum Balas
 
-## Matlamat Pembelajaran
+## Matlamat pembelajaran
 
 Selepas mengikuti pelajaran ini, anda akan dapat:
 
-- Memahami bagaimana membina aplikasi AI yang memenuhi keperluan pengguna.
+- Memahami cara membina aplikasi AI yang memenuhi keperluan pengguna.
 - Mereka bentuk aplikasi AI yang menggalakkan kepercayaan dan kerjasama.
 
 ### Prasyarat
 
-Luangkan masa dan baca lebih lanjut tentang [pengalaman pengguna dan pemikiran reka bentuk.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
+Luangkan sedikit masa untuk membaca lebih lanjut tentang [pengalaman pengguna dan pemikiran reka bentuk.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
 
 ## Pengenalan kepada Pengalaman Pengguna dan Memahami Keperluan Pengguna
 
-Dalam startup pendidikan khayalan kami, kami mempunyai dua pengguna utama, guru dan pelajar. Setiap dua pengguna mempunyai keperluan unik mereka sendiri. Reka bentuk berpusatkan pengguna mengutamakan pengguna memastikan produk relevan dan memberi manfaat kepada mereka yang ditujukan.
+Dalam syarikat pemula pendidikan rekaan kami, terdapat dua kumpulan pengguna utama, iaitu guru dan pelajar. Kedua-dua kumpulan pengguna ini mempunyai keperluan yang tersendiri. Reka bentuk berpusatkan pengguna mengutamakan pengguna, bagi memastikan produk yang dihasilkan relevan dan bermanfaat kepada mereka yang disasarkan.
 
-Aplikasi harus **berguna, boleh dipercayai, boleh diakses dan menyenangkan** untuk memberikan pengalaman pengguna yang baik.
+Aplikasi itu seharusnya **berguna, boleh dipercayai, boleh diakses dan menyenangkan** untuk memberikan pengalaman pengguna yang baik.
 
 ### Kebolehgunaan
 
-Menjadi berguna bermakna aplikasi mempunyai fungsi yang sesuai dengan tujuan yang dimaksudkan, seperti mengautomasikan proses penandaan atau menghasilkan flashcard untuk ulang kaji. Aplikasi yang mengautomasikan proses penandaan harus dapat menetapkan skor kepada kerja pelajar dengan tepat dan cekap berdasarkan kriteria yang telah ditetapkan. Sama juga, aplikasi yang menghasilkan flashcard ulang kaji harus dapat mencipta soalan yang relevan dan pelbagai berdasarkan data yang ada.
+Berguna bermaksud aplikasi itu mempunyai fungsi yang menepati tujuannya, seperti mengautomatikkan proses pemarkahan atau menjana kad imbas untuk ulang kaji. Aplikasi yang mengautomatikkan proses pemarkahan seharusnya dapat memberikan markah kepada hasil kerja pelajar dengan tepat dan cekap berdasarkan kriteria yang telah ditetapkan. Begitu juga, aplikasi yang menjana kad imbas ulang kaji seharusnya dapat menghasilkan soalan yang relevan dan pelbagai berdasarkan datanya.
 
 ### Kebolehpercayaan
 
-Menjadi boleh dipercayai bermakna aplikasi dapat melaksanakan tugasnya secara konsisten dan tanpa kesilapan. Walau bagaimanapun, AI sama seperti manusia tidak sempurna dan boleh terdedah kepada kesilapan. Aplikasi mungkin menghadapi ralat atau situasi tidak dijangka yang memerlukan campur tangan atau pembetulan manusia. Bagaimana anda mengendalikan ralat? Dalam seksyen terakhir pelajaran ini, kita akan membincangkan bagaimana sistem dan aplikasi AI direka untuk kerjasama dan maklum balas.
+Boleh dipercayai bermaksud aplikasi itu dapat melaksanakan tugasnya secara konsisten dan tanpa ralat. Namun, AI seperti manusia tidak sempurna dan mungkin melakukan kesilapan. Aplikasi mungkin menghadapi ralat atau situasi tidak dijangka yang memerlukan campur tangan atau pembetulan manusia. Bagaimanakah anda mengendalikan ralat? Dalam bahagian terakhir pelajaran ini, kita akan membincangkan cara sistem dan aplikasi AI direka untuk menyokong kerjasama dan maklum balas.
 
 ### Kebolehcapaian
 
-Menjadi boleh diakses bermakna meluaskan pengalaman pengguna kepada pengguna dengan pelbagai keupayaan, termasuk mereka yang mempunyai kecacatan, memastikan tiada siapa yang terkecuali. Dengan mengikuti garis panduan dan prinsip kebolehcapaian, penyelesaian AI menjadi lebih inklusif, boleh digunakan dan memberi manfaat kepada semua pengguna.
+Boleh diakses bermaksud pengalaman pengguna turut merangkumi pengguna dengan pelbagai keupayaan, termasuk orang kurang upaya, supaya tiada sesiapa yang tersisih. Dengan mengikuti panduan dan prinsip kebolehcapaian, penyelesaian AI menjadi lebih inklusif, mudah digunakan dan bermanfaat untuk semua pengguna.
 
 ### Menyenangkan
 
-Menjadi menyenangkan bermakna aplikasi itu menyeronokkan untuk digunakan. Pengalaman pengguna yang menarik boleh memberi kesan positif kepada pengguna menggalakkan mereka kembali ke aplikasi dan meningkatkan hasil perniagaan.
+Menyenangkan bermaksud aplikasi itu seronok digunakan. Pengalaman pengguna yang menarik boleh memberikan kesan positif kepada pengguna, mendorong mereka untuk kembali menggunakan aplikasi dan meningkatkan hasil perniagaan.
 
-![imej yang menggambarkan pertimbangan UX dalam AI](../../../translated_images/ms/uxinai.d5b4ed690f5cefff.webp)
+![imej yang menggambarkan pertimbangan UX dalam AI](../../../translated_images/ms/uxinai.d5b4ed690f5cefff.webp?WT.mc_id=academic-105485-koreyst)
 
-Tidak semua cabaran boleh diselesaikan dengan AI. AI hadir untuk menambah pengalaman pengguna anda, sama ada mengautomasikan tugas manual, atau memperibadikan pengalaman pengguna.
+Bukan semua cabaran dapat diselesaikan dengan AI. AI membantu meningkatkan pengalaman pengguna, sama ada dengan mengautomatikkan tugas manual atau memperibadikan pengalaman pengguna.
 
-## Mereka Bentuk Aplikasi AI untuk Kepercayaan dan Ketelusan
+## Mereka Bentuk Aplikasi AI yang Mengutamakan Kepercayaan dan Ketelusan
 
-Membina kepercayaan adalah kritikal apabila mereka bentuk aplikasi AI. Kepercayaan memastikan pengguna yakin bahawa aplikasi akan menyelesaikan kerja, memberikan hasil secara konsisten dan hasil tersebut adalah apa yang pengguna perlukan. Risiko dalam bidang ini adalah ketidakpercayaan dan keterlaluan mempercayai. Ketidakpercayaan berlaku apabila pengguna mempunyai sedikit atau tiada kepercayaan terhadap sistem AI, ini menyebabkan pengguna menolak aplikasi anda. Keterlaluan mempercayai berlaku apabila pengguna terlalu menganggarkan kemampuan sistem AI, menyebabkan pengguna mempercayai sistem AI secara berlebihan. Sebagai contoh, sistem penandaan automatik dalam kes keterlaluan mempercayai mungkin menyebabkan guru tidak memeriksa beberapa kertas untuk memastikan sistem penandaan berfungsi dengan baik. Ini boleh mengakibatkan gred yang tidak adil atau tidak tepat untuk pelajar, atau peluang maklum balas dan penambahbaikan terlepas.
+Membina kepercayaan amat penting semasa mereka bentuk aplikasi AI. Kepercayaan memastikan pengguna yakin bahawa aplikasi itu akan menyelesaikan tugas, memberikan hasil secara konsisten dan memenuhi keperluan mereka. Risiko dalam aspek ini ialah ketidakpercayaan dan kepercayaan yang berlebihan. Ketidakpercayaan berlaku apabila pengguna kurang atau langsung tidak mempercayai sistem AI, lalu menyebabkan mereka menolak aplikasi anda. Kepercayaan yang berlebihan pula berlaku apabila pengguna melebih-lebihkan keupayaan sistem AI, sehingga terlalu mempercayainya. Contohnya, jika sistem pemarkahan automatik dipercayai secara berlebihan, guru mungkin tidak menyemak sebahagian kertas kerja untuk memastikan sistem pemarkahan itu berfungsi dengan baik. Ini boleh menyebabkan markah pelajar tidak adil atau tidak tepat, atau menyebabkan peluang untuk memberikan maklum balas dan membantu pelajar meningkatkan prestasi terlepas.
 
-Dua cara untuk memastikan kepercayaan diletakkan betul-betul di tengah reka bentuk adalah kebolehnya diterangkan dan kawalan.
+Dua cara untuk memastikan kepercayaan menjadi asas reka bentuk ialah kebolehjelasan dan kawalan.
 
-### Kebolehnya Diterangkan
+### Kebolehjelasan
 
-Apabila AI membantu membuat keputusan seperti menyampaikan pengetahuan kepada generasi akan datang, adalah penting untuk guru dan ibu bapa memahami bagaimana keputusan AI dibuat. Ini adalah kebolehnya diterangkan - memahami bagaimana aplikasi AI membuat keputusan. Mereka bentuk untuk kebolehnya diterangkan termasuk menambah perincian yang menonjolkan bagaimana AI sampai kepada output. Penonton mesti sedar bahawa output dijana oleh AI dan bukan manusia. Sebagai contoh, daripada berkata "Mulakan berbual dengan tutor anda sekarang" katakan "Gunakan tutor AI yang menyesuaikan diri dengan keperluan anda dan membantu anda belajar mengikut kadar anda."
+Apabila AI membantu membuat keputusan, seperti menyampaikan ilmu kepada generasi akan datang, guru dan ibu bapa perlu memahami cara keputusan AI dibuat. Inilah kebolehjelasan — memahami cara aplikasi AI membuat keputusan. Reka bentuk yang mengutamakan kebolehjelasan merangkumi penambahan butiran yang menerangkan cara AI menghasilkan output. Pengguna perlu tahu bahawa output dijana oleh AI, bukannya manusia. Contohnya, daripada berkata “Mula berbual dengan tutor anda sekarang”, katakan “Gunakan tutor AI yang menyesuaikan diri dengan keperluan anda dan membantu anda belajar mengikut kadar anda sendiri.”
 
-![laman utama aplikasi dengan ilustrasi jelas kebolehnya diterangkan dalam aplikasi AI](../../../translated_images/ms/explanability-in-ai.134426a96b498fbf.webp)
+![halaman pendaratan aplikasi dengan ilustrasi yang jelas tentang kebolehjelasan dalam aplikasi AI](../../../translated_images/ms/explanability-in-ai.134426a96b498fbf.webp?WT.mc_id=academic-105485-koreyst)
 
-Contoh lain adalah bagaimana AI menggunakan data pengguna dan peribadi. Sebagai contoh, pengguna dengan persona pelajar mungkin mempunyai batasan berdasarkan persona mereka. AI mungkin tidak dapat mendedahkan jawapan kepada soalan tetapi mungkin membantu membimbing pengguna untuk memikirkan bagaimana mereka boleh menyelesaikan masalah.
+Contoh lain ialah cara AI menggunakan data pengguna dan data peribadi. Contohnya, pengguna dengan persona pelajar mungkin mempunyai batasan berdasarkan persona tersebut. AI mungkin tidak dapat mendedahkan jawapan kepada soalan, tetapi boleh membantu membimbing pengguna untuk memikirkan cara menyelesaikan masalah.
 
-![AI membalas soalan berdasarkan persona](../../../translated_images/ms/solving-questions.b7dea1604de0cbd2.webp)
+![AI menjawab soalan berdasarkan persona](../../../translated_images/ms/solving-questions.b7dea1604de0cbd2.webp?WT.mc_id=academic-105485-koreyst)
 
-Satu lagi bahagian utama kebolehnya diterangkan adalah mempermudah penjelasan. Pelajar dan guru mungkin bukan pakar AI, oleh itu penjelasan tentang apa yang aplikasi boleh atau tidak boleh lakukan harus dipermudahkan dan mudah difahami.
+Satu lagi aspek penting kebolehjelasan ialah memudahkan penerangan. Pelajar dan guru mungkin bukan pakar AI, oleh itu penerangan tentang perkara yang boleh atau tidak boleh dilakukan oleh aplikasi perlu dipermudah dan mudah difahami.
 
-![penjelasan dipermudahkan mengenai kemampuan AI](../../../translated_images/ms/simplified-explanations.4679508a406c3621.webp)
+![penerangan ringkas tentang keupayaan AI](../../../translated_images/ms/simplified-explanations.4679508a406c3621.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Kawalan
 
-AI generatif mencipta kerjasama antara AI dan pengguna, di mana contohnya pengguna boleh mengubah suai arahan untuk hasil yang berbeza. Selain itu, setelah output dijana, pengguna harus dapat mengubah suai hasil memberi mereka rasa kawalan. Sebagai contoh, ketika menggunakan Microsoft Copilot (dahulu Bing Chat), anda boleh menyesuaikan arahan anda berdasarkan format, nada dan panjang. Selain itu, anda boleh menambah perubahan pada output anda dan mengubah suai output seperti yang ditunjukkan di bawah:
+AI generatif mewujudkan kerjasama antara AI dengan pengguna; contohnya, pengguna boleh mengubah suai prompt untuk mendapatkan hasil yang berbeza. Selain itu, selepas output dijana, pengguna seharusnya boleh mengubah suai hasil tersebut supaya mereka berasa mempunyai kawalan. Contohnya, apabila menggunakan Microsoft Copilot (yang dahulunya dikenali sebagai Bing Chat), anda boleh menyesuaikan prompt dari segi format, nada dan panjang. Anda juga boleh mengubah output anda, seperti yang ditunjukkan di bawah:
 
-![Keputusan carian Bing dengan pilihan untuk mengubah suai arahan dan output](../../../translated_images/ms/bing1.293ae8527dbe2789.webp)
+![Hasil carian Bing dengan pilihan untuk mengubah suai prompt dan output](../../../translated_images/ms/bing1.293ae8527dbe2789.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-Ciri lain dalam Microsoft Copilot yang membolehkan pengguna mengawal aplikasi adalah kebolehan untuk memilih untuk sertai dan memilih untuk keluar dari data yang digunakan AI. Untuk aplikasi sekolah, pelajar mungkin mahu menggunakan nota mereka serta sumber guru sebagai bahan ulang kaji.
+Satu lagi ciri dalam Microsoft Copilot yang membolehkan pengguna mengawal aplikasi ialah pilihan untuk membenarkan atau tidak membenarkan AI menggunakan data. Dalam aplikasi sekolah, pelajar mungkin mahu menggunakan nota mereka serta bahan daripada guru untuk ulang kaji.
 
-![Keputusan carian Bing dengan pilihan untuk mengubah suai arahan dan output](../../../translated_images/ms/bing2.309f4845528a88c2.webp)
+![Hasil carian Bing dengan pilihan untuk mengubah suai prompt dan output](../../../translated_images/ms/bing2.309f4845528a88c2.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-> Apabila mereka bentuk aplikasi AI, bertujuan adalah kunci untuk memastikan pengguna tidak mempercayai secara berlebihan menetapkan jangkaan yang tidak realistik bagi kemampuannya. Salah satu cara untuk melakukan ini adalah dengan mencipta geseran antara arahan dan hasil. Mengingatkan pengguna, bahawa ini adalah AI dan bukan manusia biasa
+> Semasa mereka bentuk aplikasi AI, kesengajaan penting untuk memastikan pengguna tidak terlalu mempercayainya dan tidak menetapkan jangkaan yang tidak realistik tentang keupayaannya. Salah satu cara untuk melakukannya ialah dengan mewujudkan sedikit geseran antara prompt dengan hasilnya. Ingatkan pengguna bahawa ini ialah AI, bukannya manusia
 
-## Mereka Bentuk Aplikasi AI untuk Kerjasama dan Maklum Balas
+## Mereka Bentuk Aplikasi AI yang Mengutamakan Kerjasama dan Maklum Balas
 
-Seperti yang disebutkan sebelum ini, AI generatif mencipta kerjasama antara pengguna dan AI. Kebanyakan interaksi adalah dengan pengguna memasukkan arahan dan AI menjana output. Bagaimana jika output itu salah? Bagaimana aplikasi mengendalikan ralat jika ia berlaku? Adakah AI menyalahkan pengguna atau mengambil masa untuk menjelaskan ralat?
+Seperti yang dinyatakan sebelum ini, AI generatif mewujudkan kerjasama antara pengguna dengan AI. Kebanyakan interaksi melibatkan pengguna memasukkan prompt dan AI menjana output. Bagaimana jika output itu salah? Bagaimanakah aplikasi mengendalikan ralat yang berlaku? Adakah AI menyalahkan pengguna atau meluangkan masa untuk menjelaskan ralat itu?
 
-Aplikasi AI harus dibina untuk menerima dan memberi maklum balas. Ini bukan sahaja membantu sistem AI memperbaiki tetapi juga membina kepercayaan dengan pengguna. Gelung maklum balas harus dimasukkan dalam reka bentuk, contohnya boleh jadi jempol naik atau turun pada output.
+Aplikasi AI perlu dibina supaya dapat menerima dan memberikan maklum balas. Hal ini bukan sahaja membantu meningkatkan sistem AI, malah membina kepercayaan pengguna. Gelung maklum balas perlu disertakan dalam reka bentuk; contohnya, pilihan ringkas untuk memberikan tanda suka atau tidak suka pada output.
 
-Cara lain untuk mengendalikan ini adalah untuk berkomunikasi dengan jelas keupayaan dan batasan sistem. Apabila pengguna membuat kesilapan meminta sesuatu di luar keupayaan AI, harus ada cara untuk mengendalikannya, seperti yang ditunjukkan di bawah.
+Cara lain untuk mengendalikan perkara ini ialah dengan menyampaikan keupayaan dan batasan sistem dengan jelas. Apabila pengguna membuat kesilapan dengan meminta sesuatu yang di luar keupayaan AI, perlu ada cara untuk mengendalikannya, seperti yang ditunjukkan di bawah.
 
-![Memberi maklum balas dan mengendalikan ralat](../../../translated_images/ms/feedback-loops.7955c134429a9466.webp)
+![Memberikan maklum balas dan mengendalikan ralat](../../../translated_images/ms/feedback-loops.7955c134429a9466.webp?WT.mc_id=academic-105485-koreyst)
 
-Ralat sistem adalah biasa dengan aplikasi di mana pengguna mungkin memerlukan bantuan dengan maklumat di luar skop AI atau aplikasi mungkin mempunyai had berapa banyak soalan/subjek yang boleh pengguna buat ringkasan. Sebagai contoh, aplikasi AI yang dilatih dengan data pada subjek terhad contohnya, Sejarah dan Matematik mungkin tidak dapat mengendalikan soalan tentang Geografi. Untuk mengurangkan ini, sistem AI boleh memberi respon seperti: "Maaf, produk kami telah dilatih dengan data dalam subjek berikut....., saya tidak dapat menjawab soalan yang anda tanyakan."
+Ralat sistem biasa berlaku dalam aplikasi. Pengguna mungkin memerlukan bantuan dengan maklumat di luar skop AI, atau aplikasi mungkin mengehadkan bilangan soalan/atau mata pelajaran yang boleh diringkaskan oleh pengguna. Contohnya, aplikasi AI yang dilatih dengan data daripada mata pelajaran terhad seperti Sejarah dan Matematik mungkin tidak dapat mengendalikan soalan tentang Geografi. Untuk mengatasinya, sistem AI boleh memberikan jawapan seperti: “Maaf, produk kami dilatih menggunakan data daripada mata pelajaran berikut....., saya tidak dapat menjawab soalan yang anda ajukan.”
 
-Aplikasi AI tidak sempurna, oleh itu, mereka pasti melakukan kesilapan. Apabila mereka bentuk aplikasi anda, anda harus memastikan anda mencipta ruang untuk maklum balas dari pengguna dan pengendalian ralat dengan cara yang mudah dan mudah diterangkan.
+Aplikasi AI tidak sempurna, oleh itu pasti akan melakukan kesilapan. Semasa mereka bentuk aplikasi, pastikan anda menyediakan ruang untuk pengguna memberikan maklum balas dan mengendalikan ralat dengan cara yang ringkas serta mudah dijelaskan.
 
 ## Tugasan
 
-Ambil mana-mana aplikasi AI yang anda telah bina setakat ini, pertimbangkan melaksanakan langkah di bawah dalam aplikasi anda:
+Pilih mana-mana aplikasi AI yang telah anda bina setakat ini dan pertimbangkan untuk melaksanakan langkah berikut dalam aplikasi anda:
 
-- **Menyenangkan:** Pertimbangkan bagaimana anda boleh membuat aplikasi anda lebih menyenangkan. Adakah anda menambah penjelasan di mana-mana sahaja? Adakah anda menggalakkan pengguna untuk meneroka? Bagaimana anda menyusun mesej ralat anda?
+- **Menyenangkan:** Fikirkan cara untuk menjadikan aplikasi anda lebih menyenangkan. Adakah anda menambah penerangan di merata tempat? Adakah anda menggalakkan pengguna meneroka? Bagaimanakah anda merumuskan mesej ralat?
 
-- **Kebolehgunaan:** Membangun aplikasi web. Pastikan aplikasi anda boleh dinavigasi oleh kedua-dua tetikus dan papan kekunci.
+- **Kebolehgunaan:** Bina aplikasi web. Pastikan aplikasi anda boleh digunakan dengan tetikus dan papan kekunci.
 
-- **Kepercayaan dan ketelusan:** Jangan mempercayai AI sepenuhnya dan outputnya, pertimbangkan bagaimana anda akan menambah manusia dalam proses untuk mengesahkan output. Juga, pertimbangkan dan laksanakan cara lain untuk mencapai kepercayaan dan ketelusan.
+- **Kepercayaan dan ketelusan:** Jangan mempercayai AI dan outputnya sepenuhnya. Fikirkan cara untuk melibatkan manusia dalam proses bagi mengesahkan output. Pertimbangkan dan laksanakan juga cara lain untuk membina kepercayaan dan ketelusan.
 
-- **Kawalan:** Beri pengguna kawalan data yang mereka berikan kepada aplikasi. Laksanakan cara pengguna boleh memilih untuk sertai dan memilih untuk keluar dari pengumpulan data dalam aplikasi AI.
+- **Kawalan:** Berikan pengguna kawalan terhadap data yang mereka berikan kepada aplikasi. Laksanakan cara untuk membolehkan pengguna memilih sama ada mahu menyertai atau menarik diri daripada pengumpulan data dalam aplikasi AI.
 
 <!-- ## [Post-lecture quiz](../../../12-designing-ux-for-ai-applications/quiz-url) -->
 
 ## Teruskan Pembelajaran Anda!
 
-Selepas melengkapkan pelajaran ini, semak koleksi [Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kami untuk terus meningkatkan pengetahuan AI Generatif anda!
+Selepas melengkapkan pelajaran ini, lihat [koleksi Pembelajaran AI Generatif kami](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan anda tentang AI Generatif!
 
-Teruskan ke Pelajaran 13, di mana kita akan melihat bagaimana untuk [mengamankan aplikasi AI](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Teruskan ke Pelajaran 13, yang akan membincangkan cara [melindungi aplikasi AI](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

@@ -89,7 +89,7 @@ D’un point de vue mathématique, la similarité cosinus mesure le cosinus de l
 
 Ensuite, nous allons apprendre à construire une application de recherche utilisant les Embeddings. L’application de recherche permettra aux étudiants de rechercher une vidéo en tapant une question. L’application de recherche retournera une liste de vidéos pertinentes par rapport à cette question. L’application de recherche retournera également un lien vers l’endroit dans la vidéo où la réponse à la question se trouve.
 
-Cette solution a été construite et testée sous Windows 11, macOS, et Ubuntu 22.04 en utilisant Python 3.10 ou une version ultérieure. Vous pouvez télécharger Python depuis [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Utilisez Python 3.12 ou une version ultérieure pour cette solution ; Python 3.14.11 est recommandé pour un nouvel environnement. Suivez le [guide de configuration locale](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) sur Windows, macOS ou Linux, et installez les dépendances de cette leçon dans un environnement séparé.
 
 ## Exercice - construire une application de recherche, pour permettre aux étudiants
 

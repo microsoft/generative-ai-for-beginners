@@ -1,11 +1,11 @@
-# Patikrinkite sulaužytus URL
+# Patikrinkite neveikiančius URL
 
-Automatiškai aptikome šiuos sulaužytus URL jūsų failuose. Peržiūrėkite ir taisykite kelius, kad išspręstumėte šią problemą.
+Automatiškai aptikome toliau nurodytus neveikiančius URL jūsų failuose. Peržiūrėkite ir pataisykite kelius, kad išspręstumėte šią problemą.
 
-Patikrinkite failų kelius ir susijusius sulaužytus URL juose.
- Daugiau informacijos rasite mūsų Bendradarbiavimo vadove.
+Patikrinkite failų kelius ir juose esančius neveikiančius URL.
+ Daugiau informacijos rasite mūsų prisidėjimo vadove.
 
-| Pilnas failo kelias | Problemų sąrašas |
+| Visas failo kelias | Problemos |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Nuoroda</th><th>Eilutės numeris</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

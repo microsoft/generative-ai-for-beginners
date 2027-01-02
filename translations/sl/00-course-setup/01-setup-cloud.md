@@ -1,48 +1,48 @@
 # Nastavitev v oblaku ☁️ – GitHub Codespaces
 
-**Uporabite ta vodič, če ničesar ne želite nameščati lokalno.**  
-Codespaces vam nudi brezplačen primerek VS Code, ki teče v brskalniku, z vsemi vnaprej nameščenimi odvisnostmi.
+**Ta vodič uporabite, če ne želite ničesar namestiti lokalno.**  
+Codespaces vam omogoča brezplačno okolje VS Code v brskalniku, z vsemi vnaprej nameščenimi odvisnostmi.
 
 ---
 
-## 1.  Zakaj Codespaces?
+## 1. Zakaj Codespaces?
 
 | Prednost | Kaj to pomeni za vas |
-|---------|---------------------|
-| ✅ Brez nameščanja | Deluje na Chromebooku, iPadu, računalnikih šolskih laboratorijev… |
-| ✅ Vnaprej izdelan razvojni zaboj | Vsebuje Python 3, Node.js, .NET, Java |
-| ✅ Brezplačna kvota | Osebni računi prejmejo **120 jeder-ur / 60 GB-ur mesečno** |
+|---------|----------------------|
+| ✅ Brez nameščanja | Deluje v Chromebooku, iPadu, šolskih računalnikih … |
+| ✅ Vnaprej pripravljen razvojni vsebnik | Python 3, Node.js, .NET in Java so že vključeni |
+| ✅ Brezplačna kvota | Osebni računi imajo **120 ur uporabe procesorja / 60 GB-ur na mesec** |
 
 > 💡 **Nasvet**  
-> Ohranite svojo kvoto zdravo tako, da **ustavite** ali **izbrišete** neaktivne codespace-e  
-> (Poglejte ▸ Command Palette ▸ *Codespaces: Stop Codespace*).
+> Kvoto ohranite v dobrem stanju tako, da **ustavljate** ali **brišete** nedejavne Codespaces  
+> (Ogled ▸ Paleta ukazov ▸ *Codespaces: Stop Codespace*).
 
 ---
 
-## 2.  Ustvarite Codespace (z enim klikom)
+## 2. Ustvarite Codespace (z enim klikom)
 
-1. **Razvejajte (forkajte)** ta repozitorij (zgoraj desno gumb **Fork**).  
-2. V svojem forku kliknite **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialog prikazuje gumbe za ustvarjanje codespace-a](../../../translated_images/sl/who-will-pay.4c0609b1c7780f44.webp)
+1. **Razvejite** ta repozitorij (zgoraj desno **Fork** gumb).  
+2. V svoji razvejitvi kliknite **Code ▸ Codespaces ▸ Create codespace on main**.  
+   ![Pogovorno okno z gumbi za ustvarjanje Codespace](../../../translated_images/sl/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Odpre se okno VS Code v brskalniku in razvojni zaboj se začne graditi.
-To običajno traja **~2 minuti** ob prvem zagonu.
+✅ Odpre se okno VS Code v brskalniku in začne se graditi razvojni vsebnik.
+To traja **~2 minuti** prvič.
 
-## 3. Dodajte vaš API ključ (varen način)
+## 3. Dodajte svoj ključ API-ja (na varen način)
 
-### Možnost A Codespaces Secrets — Priporočeno
+### Možnost A: Codespaces Secrets — priporočeno
 
-1. ⚙️ Ikona zobnika -> Command Pallete -> Codespaces : Manage user secret -> Dodaj nov skrivni ključ.
+1. ⚙️ Ikona zobnika -> Command Pallete-> Codespaces : Manage user secret -> Add a new secret.
 2. Ime: OPENAI_API_KEY
-3. Vrednost: prilepite vaš ključ → Dodaj skrivnost
+3. Vrednost: prilepite svoj ključ → Add secret
 
-To je to—naša koda bo samodejno uporabila ta ključ.
+To je vse – naša koda ga bo zaznala samodejno.
 
-### Možnost B datoteka .env (če jo res potrebujete)
+### Možnost B: datoteka .env (če jo res potrebujete)
 
 ```bash
 cp .env.copy .env
-code .env         # vnesite OPENAI_API_KEY=vaš_ključ_tukaj
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

@@ -1,13 +1,13 @@
-# Verifică URL-urile Rupte
+# Verifică URL-urile nefuncționale
 
-Am detectat automat următoarele URL-uri rupte în fișierele tale. Revizuiește și corectează căile pentru a rezolva această problemă.
+Am detectat automat următoarele URL-uri nefuncționale în fișierele tale. Verifică și corectează căile pentru a rezolva această problemă.
 
-Verifică căile fișierelor și URL-urile rupte asociate acestora.
-Pentru mai multe detalii, consultă Ghidul nostru de Contribuire.
+Verifică căile fișierelor și URL-urile nefuncționale asociate din acestea.
+ Pentru mai multe detalii, consultă Ghidul de contribuție.
 
-| Calea Completă a Fișierului | Probleme |
+| Calea completă a fișierului | Probleme |
 |--------|--------|
-| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Link</th><th>Număr Liniei</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
+| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Link</th><th>Numărul liniei</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 
 ---
 

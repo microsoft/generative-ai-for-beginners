@@ -1,47 +1,47 @@
-# Introduction aux réseaux de neurones : Perceptron
+# Introduction aux réseaux de neurones : perceptron
 
-L'une des premières tentatives pour implémenter quelque chose de similaire à un réseau de neurones moderne a été réalisée par Frank Rosenblatt du Cornell Aeronautical Laboratory en 1957. Il s'agissait d'une implémentation matérielle appelée "Mark-1", conçue pour reconnaître des figures géométriques primitives, telles que des triangles, des carrés et des cercles.
+L’une des premières tentatives de mise en œuvre d’un système semblable à un réseau de neurones moderne a été réalisée par Frank Rosenblatt, du Cornell Aeronautical Laboratory, en 1957. Il s’agissait d’une mise en œuvre matérielle appelée « Mark-1 », conçue pour reconnaître des formes géométriques élémentaires, telles que des triangles, des carrés et des cercles.
 
 |      |      |
 |--------------|-----------|
 |<img src='../../../../translated_images/fr/Rosenblatt-wikipedia.1d205667acda28c0.webp' alt='Frank Rosenblatt'/> | <img src='../../../../translated_images/fr/Mark_I_perceptron_wikipedia.434e46ca39e2be80.webp' alt='The Mark 1 Perceptron' />|
 
-> Images issues de Wikipedia
+> Images provenant de Wikipédia
 
-Une image d'entrée était représentée par une matrice de 20x20 photorécepteurs, donc le réseau de neurones avait 400 entrées et une sortie binaire. Un réseau simple contenait un seul neurone, également appelé **unité logique à seuil**. Les poids du réseau de neurones fonctionnaient comme des potentiomètres nécessitant un réglage manuel pendant la phase d'entraînement.
+Une image d’entrée était représentée par un réseau de 20 × 20 cellules photoélectriques ; le réseau de neurones avait donc 400 entrées et une sortie binaire. Un réseau simple contenait un neurone, également appelé une **unité logique à seuil**. Les poids du réseau de neurones agissaient comme des potentiomètres qui devaient être réglés manuellement pendant la phase d’entraînement.
 
-> ✅ Un potentiomètre est un dispositif qui permet à l'utilisateur d'ajuster la résistance d'un circuit.
+> ✅ Un potentiomètre est un dispositif qui permet à l’utilisateur de régler la résistance d’un circuit.
 
-> Le New York Times écrivait à propos du perceptron à cette époque : *l'embryon d'un ordinateur électronique que [la Marine] espère capable de marcher, parler, voir, écrire, se reproduire et être conscient de son existence.*
+> À l’époque, le New York Times écrivait à propos du perceptron : *l’embryon d’un ordinateur électronique qui [the Navy] devrait pouvoir marcher, parler, voir, écrire, se reproduire et être conscient de son existence.*
 
-## Modèle de Perceptron
+## Modèle du perceptron
 
-Supposons que nous ayons N caractéristiques dans notre modèle, auquel cas le vecteur d'entrée serait un vecteur de taille N. Un perceptron est un modèle de **classification binaire**, c’est-à-dire qu’il peut distinguer entre deux classes de données d’entrée. Nous supposerons que pour chaque vecteur d’entrée x, la sortie de notre perceptron sera soit +1 soit -1, selon la classe. La sortie sera calculée à l’aide de la formule :
+Supposons que notre modèle comporte N caractéristiques, auquel cas le vecteur d’entrée serait de taille N. Un perceptron est un **modèle de classification binaire** , c’est-à-dire qu’il peut distinguer deux classes de données d’entrée. Nous supposerons que, pour chaque vecteur d’entrée x, la sortie de notre perceptron sera soit +1, soit -1, selon la classe. La sortie sera calculée à l’aide de la formule :
 
 y(x) = f(w<sup>T</sup>x)
 
 où f est une fonction d’activation à seuil
 
-## Entraînement du Perceptron
+## Entraînement du perceptron
 
-Pour entraîner un perceptron, nous devons trouver un vecteur de poids w qui classe correctement la plupart des valeurs, c’est-à-dire qui minimise l’**erreur**. Cette erreur est définie par le **critère du perceptron** de la manière suivante :
+Pour entraîner un perceptron, nous devons trouver un vecteur de poids w qui classe correctement la plupart des valeurs, c’est-à-dire qui donne la plus petite **erreur**. Cette erreur est définie par le **critère du perceptron** de la manière suivante :
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 où :
 
-* la somme est prise sur les points de données d’entraînement i qui conduisent à une mauvaise classification
-* x<sub>i</sub> est la donnée d’entrée, et t<sub>i</sub> est soit -1 soit +1 pour les exemples négatifs et positifs respectivement.
+* la somme porte sur les points de données d’entraînement i qui sont mal classés
+* x<sub>i</sub> est la donnée d’entrée, et t<sub>i</sub> vaut soit -1, soit +1 pour les exemples négatifs et positifs, respectivement.
 
-Ce critère est considéré comme une fonction des poids w, et nous devons le minimiser. Souvent, une méthode appelée **descente de gradient** est utilisée, dans laquelle on commence avec des poids initiaux w<sup>(0)</sup>, puis à chaque étape on met à jour les poids selon la formule :
+Ce critère est considéré comme une fonction des poids w, et nous devons le minimiser. Souvent, on utilise une méthode appelée **descente de gradient** est utilisée, où l’on commence avec des poids initiaux w<sup>(0)</sup>, puis, à chaque étape, on met à jour les poids selon la formule :
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Ici, η est le **taux d’apprentissage**, et ∇E(w) désigne le **gradient** de E. Après avoir calculé le gradient, on obtient
+Ici &eta; est le **taux d’apprentissage**, et &nabla;E(w) désigne le **gradient** de E. Après avoir calculé le gradient, on obtient
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-L’algorithme en Python ressemble à ceci :
+L’algorithme en Python se présente ainsi :
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -65,25 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Conclusion
 
-Dans cette leçon, vous avez découvert le perceptron, un modèle de classification binaire, et comment l’entraîner en utilisant un vecteur de poids.
+Dans cette leçon, vous avez découvert le perceptron, un modèle de classification binaire, ainsi que la manière de l’entraîner à l’aide d’un vecteur de poids.
 
 ## 🚀 Défi
 
-Si vous souhaitez essayer de construire votre propre perceptron, essayez ce laboratoire sur Microsoft Learn qui utilise Azure ML designer
+Si vous souhaitez essayer de créer votre propre perceptron, testez ce labo sur Microsoft Learn, qui utilise le concepteur Azure ML.
 
 
-## Révision & Auto-apprentissage
+## Révision et étude autonome
 
-Pour voir comment utiliser le perceptron pour résoudre un problème simple ainsi que des problèmes réels, et pour continuer à apprendre - rendez-vous sur le notebook Perceptron.
+Pour voir comment utiliser le perceptron afin de résoudre un problème simple ainsi que des problèmes du monde réel, et pour poursuivre votre apprentissage, consultez le notebook Perceptron.
 
 Voici également un article intéressant sur les perceptrons.
 
 ## Devoir
 
-Dans cette leçon, nous avons implémenté un perceptron pour une tâche de classification binaire, et nous l’avons utilisé pour classer deux chiffres manuscrits. Dans ce laboratoire, il vous est demandé de résoudre entièrement le problème de classification des chiffres, c’est-à-dire de déterminer quel chiffre correspond le plus probablement à une image donnée.
+Dans cette leçon, nous avons mis en œuvre un perceptron pour une tâche de classification binaire, puis nous l’avons utilisé pour distinguer deux chiffres manuscrits. Dans ce labo, vous devez résoudre entièrement le problème de classification des chiffres, c’est-à-dire déterminer quel chiffre correspond le plus probablement à une image donnée.
 
 * Instructions
 * Notebook
 
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d’assurer l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source faisant foi. Pour les informations critiques, une traduction professionnelle réalisée par un humain est recommandée. Nous déclinons toute responsabilité en cas de malentendus ou de mauvaises interprétations résultant de l’utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

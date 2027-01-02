@@ -1,6 +1,6 @@
 <!-- _navbar.md -->
 
-* Sélectionner la langue
+* Sélectionner une langue
 
     * [Anglais](../../..)
     * [Chinois simplifié](../../zh-CN)

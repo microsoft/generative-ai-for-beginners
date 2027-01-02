@@ -1,142 +1,148 @@
-[![Avatud lähtekoodiga mudelid](../../../translated_images/et/18-lesson-banner.f30176815b1a5074.webp)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
+[![Avatud lähtekoodiga mudelid](../../../translated_images/et/18-lesson-banner.f30176815b1a5074.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
 
-# Oma LLM-i peenhäälestamine
+# LLM-i peenhäälestamine
 
-Suurte keelemudelite kasutamine generatiivsete tehisintellekti rakenduste loomiseks toob kaasa uusi väljakutseid. Põhiline probleem on tagada mudeli poolt kasutajapäringule genereeritud sisu kvaliteet (täpsus ja asjakohasus). Eelnevates õppetundides käsitlesime tehnikaid nagu promptide inseneritöö ja tagasiside abil täiendamine, mis üritavad probleemi lahendada _muutes olemasolevale mudelile sisendit_.
+Suurte keelemudelite kasutamine generatiivse tehisintellekti rakenduste loomiseks toob kaasa uusi väljakutseid. Üks oluline küsimus on vastuste kvaliteedi (täpsuse ja asjakohasuse) tagamine mudeli loodud sisus konkreetse kasutajapäringu jaoks. Eelmistes õppetundides käsitlesime selliseid tehnikaid nagu viibakujundus ja otsinguga täiendatud genereerimine, mis püüavad probleemi lahendada _sisendviipa muutes_ olemasoleva mudeli jaoks.
 
-Tänases õppetükis arutleme kolmandat tehnikat, **peenhäälestamist**, mis püüdleb väljakutse lahendamise poole _mudeli enda täiendõppega_ täiendavate andmete abil. Sukeldume üksikasjadesse.
+Tänases õppetunnis käsitleme kolmandat tehnikat, **peenhäälestamist**, mis püüab probleemi lahendada _mudelit ennast täiendavalt treenides_ lisaandmetega. Vaatame üksikasju.
 
-## Õppe eesmärgid
+## Õpieesmärgid
 
-See õppetükk tutvustab peenhäälestamise mõistet eelnevalt treenitud keelemudelite puhul, uurib selle lähenemise eeliseid ja väljakutseid ning annab juhiseid, millal ja kuidas kasutada peenhäälestamist oma generatiivsete tehisintellekti mudelite jõudluse parandamiseks.
+Selles õppetunnis tutvustatakse eeltreenitud keelemudelite peenhäälestamise mõistet, uuritakse selle lähenemisviisi eeliseid ja probleeme ning antakse juhiseid selle kohta, millal ja kuidas generatiivse tehisintellekti mudelite jõudluse parandamiseks peenhäälestamist kasutada.
 
-Õppetüki lõpus peaksid suutma vastata järgmistele küsimustele:
+Õppetunni lõpuks peaksite oskama vastata järgmistele küsimustele:
 
-- Mis on peenhäälestamine keelemudelite puhul?
+- Mis on keelemudelite peenhäälestamine?
 - Millal ja miks on peenhäälestamine kasulik?
-- Kuidas ma saan eelnevalt treenitud mudelit peenhäälestada?
+- Kuidas saan eeltreenitud mudelit peenhäälestada?
 - Millised on peenhäälestamise piirangud?
 
 Valmis? Alustame.
 
 ## Illustreeritud juhend
 
-Kas soovid enne süvenemist saada ülevaadet sellest, mida me käsitleme? Vaata seda illustreeritud juhendit, mis kirjeldab õppe teekonda — alates peenhäälestamise põhikontseptsioonide ja motivatsiooni õppimisest kuni protsessi ja parimate tavade mõistmiseni selle ülesande täitmisel. See on põnev teema avastamiseks, nii et ära unusta lisalinkide ja iseseisva õppimise toe saamiseks vaadata [ressursside](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) lehte!
+Kas soovite enne alustamist saada ülevaate sellest, mida käsitleme? Vaadake seda illustreeritud juhendit, mis tutvustab selle õppetunni õppeteekonda – alates peenhäälestamise põhimõistete ja motivatsiooni tundmaõppimisest kuni peenhäälestamise protsessi ning parimate tavade mõistmiseni. See on põnev teema, mida uurida, seega ärge unustage tutvuda ka [ressursside](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) lehega, kus on lisalingid iseseisva õppimise toetamiseks!
 
-![Illustreeritud juhend keelemudelite peenhäälestamiseks](../../../translated_images/et/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp)
+![Keelemudelite peenhäälestamise illustreeritud juhend](../../../translated_images/et/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp?WT.mc_id=academic-105485-koreyst)
 
-## Mis on peenhäälestamine keelemudelite puhul?
+## Mis on keelemudelite peenhäälestamine?
 
-Suurte keelemudelite definitsiooni järgi on need _ettevõtmise käigus_ treenitud suurel hulgal tekstiandmete põhjal, mis pärinevad mitmesugustest allikatest, sh internetist. Nagu eelmistest õppetundidest õppisime, vajame vastuste kvaliteedi parandamiseks kasutajate küsimustele ("promptidele") selliseid tehnikaid nagu _promptide inseneritöö_ ja _tagasiside abil täiendamine_.
+Määratluse järgi on suured keelemudelid _eeltreenitud_ suurel hulgal eri allikatest, sealhulgas internetist pärit tekstidel. Nagu eelmistes õppetundides õppisime, vajame tehnikaid nagu _viibakujundus_ ja _otsinguga täiendatud genereerimine_ et parandada mudeli vastuste kvaliteeti kasutaja küsimustele („viibad”).
 
-Populaarne promptide inseneritöö tehnika hõlmab mudeli juhendamist, mida vastuses oodatakse, kas andes sellele _juhiseid_ (selged suunised) või _mõned näited_ (kaudsed suunised). Seda nimetatakse _mõnenäiteliseks õppimiseks_, kuid sellel on kaks piirangut:
+Levinud viibakujunduse tehnika on anda mudelile rohkem juhiseid selle kohta, millist vastust oodatakse, kas esitades _juhiseid_ (selgesõnalisi juhiseid) või _andes sellele mõned näited_ (kaudseid juhiseid). Seda nimetatakse _väheste näidetega õppimiseks_ kuid sellel on kaks piirangut:
 
-- Mudeli sümbolite limiidid võivad piirata seda, kui palju näiteid saad anda, ning piirata efektiivsust.
-- Mudeli sümboli maksumus võib teha näidete lisamise iga prompti juurde kulukaks ja piirata paindlikkust.
+- Mudeli lubatud tokenite arv võib piirata esitatavate näidete hulka ja vähendada meetodi tõhusust.
+- Tokenite hind võib muuta näidete lisamise igale viibale kulukaks ja vähendada paindlikkust.
 
-Peenhäälestamine on masinõppes levinud tava, kus me võtame eelnevalt treenitud mudeli ja täiendõpime seda uute andmetega, et parandada selle jõudlust kindlal ülesandel. Keelemudelite kontekstis võime peenhäälestada eelnevalt treenitud mudelit _valitud näidiste komplektiga antud ülesande või rakenduse valdkonna jaoks_, et luua **kohandatud mudel**, mis võib olla täpsem ja asjakohasem antud ülesande või valdkonna jaoks. Peenhäälestamise lisaboonusena võib see vähendada ka mõnenäitelise õppimise jaoks vajalike näidiste hulka — vähendades sümbolite kasutust ja sellega seotud kulusid.
+Peenhäälestamine on masinõppes levinud tava, mille puhul võtame eeltreenitud mudeli ja treenime seda uute andmetega uuesti, et parandada selle jõudlust konkreetses ülesandes. Keelemudelite puhul saame eeltreenitud mudelit peenhäälestada _konkreetse ülesande või rakendusvaldkonna jaoks kureeritud näidete kogumiga_ et luua **kohandatud mudeli** mis võib olla selle konkreetse ülesande või valdkonna puhul täpsem ja asjakohasem. Peenhäälestamise lisahüvena võib väheneda väheste näidetega õppimiseks vajalike näidete arv, mis vähendab tokenite kasutust ja sellega seotud kulusid.
 
 ## Millal ja miks peaksime mudeleid peenhäälestama?
 
-_Selles_ kontekstis, kui me räägime peenhäälestamisest, viitame me **juhendatud** peenhäälestamisele, kus mudeli täiendõpe toimub **uute andmete lisamisega**, mida originaalse treeningandmestiku hulka ei kuulunud. See erineb juhendamata peenhäälestamisest, kus mudelit treenitakse originaalandmetel, kuid muudatustega hüperparameetrites.
+Selles _kontekstis_ peame peenhäälestamisest rääkides silmas **juhendatud** peenhäälestamist, mille puhul mudelit treenitakse uuesti, **lisades uusi andmeid** mis ei kuulunud algsesse treeningandmestikku. See erineb juhendamata peenhäälestamisest, mille korral mudelit treenitakse uuesti algsetel andmetel, kuid muude hüperparameetritega.
 
-Peamine asi, mida meeles pidada, on see, et peenhäälestamine on täiustatud tehnika, mis nõuab teatud taseme ekspertiisi, et saavutada soovitud tulemusi. Kui seda tehakse valesti, võib see oodata säravaid tulemusi mitte pakkuda ega isegi mudeli jõudlust sihttööstuses halvendada.
+Peamine on meeles pidada, et peenhäälestamine on täiustatud tehnika, mille soovitud tulemuste saavutamiseks on vaja teatud tasemel asjatundlikkust. Valesti tehtuna ei pruugi see oodatud paranemist anda ja võib isegi halvendada mudeli jõudlust sihtvaldkonnas.
 
-Nii et enne kui õpid, "kuidas" keelemudeleid peenhäälestada, pead teadma "miks" peaksid seda tegema ja "millal" alustama peenhäälestamise protsessi. Alusta endale järgmiste küsimuste esitamist:
+Enne kui õpite keelemudeleid peenhäälestama, peate teadma, miks seda teha ja millal peenhäälestamisega alustada. Alustuseks küsige endalt järgmised küsimused:
 
-- **Kasutusjuhtum**: Mis on sinu _kasutusjuhtum_ peenhäälestamiseks? Millist aspekti olemasolevast eelnevalt treenitud mudelist soovid parandada?
-- **Alternatiivid**: Kas oled proovinud _teisi tehnikaid_ soovitud tulemuste saavutamiseks? Kasuta neid võrdlusalusena.
-  - Promptide inseneritöö: proovi tehnikaid nagu mõnenäitelised promptid näidetega asjakohastest vastustest. Hinda vastuste kvaliteeti.
-  - Tagasiside abil täiendamine: proovi promptide täiendamist päringutulemustega, mis on sinu andmetest otsitud. Hinda vastuste kvaliteeti.
-- **Kulud**: Kas oled kindlaks määranud peenhäälestamise kulud?
-  - Häälestatavus — kas eelnevalt treenitud mudel on peenhäälestamiseks saadaval?
-  - Pingutus — koolitusandmete ettevalmistamine, mudeli hindamine ja täiustamine.
-  - Arvutusjõud — peenhäälestustööde jooksutamine ja peenhäälestatud mudeli juurutamine.
-  - Andmed — juurdepääs piisava kvaliteediga näidistele peenhäälestamise mõjuks.
-- **Tulemused**: Kas oled kinnitanud peenhäälestamise eelised?
-  - Kvaliteet — kas peenhäälestatud mudel ületas baasmudeli?
-  - Kulu — kas see vähendab sümbolite kasutust, lihtsustades promte?
-  - Laiendatavus — kas baasmudelit saab uutes valdkondades ümber kasutada?
+- **Kasutusjuht**: Mis on teie _kasutusjuht_ peenhäälestamiseks? Millist eeltreenitud mudeli omadust soovite parandada?
+- **Alternatiivid**: Kas olete soovitud tulemuse saavutamiseks proovinud _muid tehnikaid_ ? Kasutage neid võrdlusaluse loomiseks.
+  - Viibakujundus: proovige näiteks väheste näidetega viipamist, lisades asjakohaste viipade ja vastuste näiteid. Hinnake vastuste kvaliteeti.
+  - Otsinguga täiendatud genereerimine: proovige viipasid täiendada teie andmeid otsides leitud päringutulemustega. Hinnake vastuste kvaliteeti.
+- **Kulud**: Kas olete peenhäälestamise kulud välja selgitanud?
+  - Peenhäälestatavus – kas eeltreenitud mudelit saab peenhäälestada?
+  - Töömaht – treeningandmete ettevalmistamiseks ning mudeli hindamiseks ja täiustamiseks.
+  - Arvutusressursid – peenhäälestustööde käitamiseks ja peenhäälestatud mudeli juurutamiseks.
+  - Andmed – juurdepääs piisava kvaliteediga näidetele peenhäälestuse mõju saavutamiseks.
+- **Eelised**: Kas olete peenhäälestamise eelised kinnitanud?
+  - Kvaliteet – kas peenhäälestatud mudel edestas võrdlusmudelit?
+  - Kulu – kas lihtsamad viibad vähendavad tokenite kasutust?
+  - Laiendatavus – kas saate baasmudelit uutes valdkondades uuesti kasutada?
 
-Nendele küsimustele vastates peaksid suutma otsustada, kas peenhäälestamine on sinu kasutusjuhtumi jaoks õige lähenemine. Tähtis on, et see oleks mõistlik vaid juhul, kui eelised kaaluvad üles kulud. Kui otsustad jätkata, on aeg mõelda, _kuidas_ saad eelnevalt treenitud mudelit peenhäälestada.
+Nendele küsimustele vastates peaksite saama otsustada, kas peenhäälestamine sobib teie kasutusjuhuga. Ideaalis on see lähenemisviis põhjendatud ainult siis, kui eelised kaaluvad üles kulud. Kui olete otsustanud jätkata, on aeg mõelda, _kuidas_ saate eeltreenitud mudelit peenhäälestada.
 
-Kas soovid rohkem teavet otsustusprotsessi kohta? Vaata videot [Peenhäälestada või mitte peenhäälestada](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
+Kas soovite otsustusprotsessi kohta rohkem teada? Vaadake [Kas peenhäälestada või mitte](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
 
-## Kuidas saab eelnevalt treenitud mudelit peenhäälestada?
+## Kuidas saame eeltreenitud mudelit peenhäälestada?
 
-Eelnevalt treenitud mudeli peenhäälestamiseks vajad:
+Eeltreenitud mudeli peenhäälestamiseks vajate järgmist:
 
-- peenhäälestamiseks mõeldud eelnevalt treenitud mudelit
+- peenhäälestamiseks sobivat eeltreenitud mudelit
 - peenhäälestamiseks kasutatavat andmestikku
-- koolituskeskkonda peenhäälestustöö jooksutamiseks
+- treeningkeskkonda peenhäälestustöö käitamiseks
 - majutuskeskkonda peenhäälestatud mudeli juurutamiseks
 
 ## Peenhäälestamine Microsoft Foundrys
 
-[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) on koht, kus saad täna Azure'is peenhäälestada, juurutada ja hallata kohandatud mudeleid (see ühendab endas senised Azure OpenAI Studio ja Azure AI Studio platvormid). Enne töö alustamist on kasulik mõista Foundry poolt pakutavaid valikuid ja platvormi soovitatud parimaid tavasid. Foundry kasutab peenhäälestamiseks tõhusalt **LoRA-d (madala järgu kohandamist)**, mis hoiab koolituse kiire ja taskukohase, vältides kaalude täielikku ümberõpetamist.
+[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) on koht, kus saate tänapäeval Azure'is kohandatud mudeleid peenhäälestada, juurutada ja hallata (see koondab varasema Azure OpenAI Studio ja Azure AI Studio funktsioonid). Enne töö alustamist tasub mõista Foundry pakutavaid valikuid ja platvormi soovitatud parimaid tavasid. Kapoti all kasutab Foundry **LoRA-t (madala astme kohandamist)** mudelite tõhusaks peenhäälestamiseks, mis muudab treenimise kiiremaks ja taskukohasemaks kui iga kaalu uuesti treenimine.
 
-### 1. samm: vali koolitustehnika
+### 1. samm: valige treeningtehnika
 
-Foundry toetab kolme peenhäälestustehnikat. **Alusta SFT-st** — see hõlmab kõige laiemat olukordade spektrit.
+Foundry toetab kolme peenhäälestustehnikat. **Alustage juhendatud peenhäälestamisest (SFT)** – see sobib kõige laiemale valikule kasutusjuhtudele.
 
 | Tehnika | Mida see teeb | Millal kasutada |
 | --- | --- | --- |
-| **Juhendatud peenhäälestus (SFT)** | Treenib sisendi/väljundi näidise paaride põhjal, nii et mudel õpib tootma soovitud vastuseid. | Enamiku ülesannete vaikimisi valik: domeeni spetsialiseerumine, ülesande tulemuslikkus, stiil ja toon, juhiste järgimine ja keelega kohanemine. |
-| **Otsene eelistusoptimeerimine (DPO)** | Õpib _eelistatud vs mitte-eelistatud_ vastusepaaride põhjal, et joondada väljundid inimeste eelistustega. | Vastuste kvaliteedi, ohutuse ja vastavuse parandamine, kui on olemas võrdlev tagasiside. |
-| **Tugevdusõppel põhinev peenhäälestus (RFT)** | Kasutab _hindajate_ tasustamissignaale keerukate käitumiste optimeerimiseks tugevdusõppe kaudu. | Eesmärgipõhised, loogiliselt nõudlikud valdkonnad (matemaatika, keemia, füüsika) koos selgete õigete/valede vastustega. Vajab rohkem masinõppe ekspertiisi. |
+| **Juhendatud peenhäälestamine (SFT)** | Treenib sisendi ja väljundi/näidispaaridel, et mudel õpiks looma soovitud vastuseid. | Enamiku ülesannete vaikevalik: valdkonnaspetsiifiliseks kohandamiseks, ülesande täitmise parandamiseks, stiili ja tooni kujundamiseks, juhiste järgimiseks ning keele kohandamiseks. |
+| **Otsene eelistuste optimeerimine (DPO)** | Õpib _eelistatud ja mitte-eelistatud_ vastuste paaridest, et viia väljundid kooskõlla inimeste eelistustega. | Vastuste kvaliteedi, ohutuse ja kooskõla parandamiseks, kui teil on võrdlev tagasiside. |
+| **Tugevdusõppega peenhäälestamine (RFT)** | Kasutab tasusignaale, mille annavad _hindajad_ keerukate käitumisviiside optimeerimiseks tugevdusõppe abil. | Objektiivsed, arutluskäiku nõudvad valdkonnad (matemaatika, keemia, füüsika) selgelt määratletud õigete ja/valede vastustega. Nõuab rohkem masinõppealaseid teadmisi. |
 
-### 2. samm: vali koolitustase
+### 2. samm: valige treeningutasand
 
-Foundry võimaldab valida, kuidas ja kus koolitus toimub:
+Foundry võimaldab valida, kuidas ja kus treening käivitatakse:
 
-- **Standard** — koolitab sinu ressursi regiooni piires ning tagab andmete asukohatõusu. Kasuta, kui andmed peavad jääma kindlasse regiooni.
-- **Globaalne** — odavam ja kiirem järjekorda panna, kasutades ressursse väljaspool sinu regiooni (andmed ja kaalud kopeeritakse koolitusregiooni). Hea vaikimisi valik, kui andmete asukoht pole piiratud.
-- **Arendaja** — madalaim hind, kasutades seisvaid ressursside mahtu ilma latentsuse/SLA garantiita (töid võidakse peatada ja jätkata). Ideaalne eksperimenteerimiseks.
+- **Standardne** – treenib teie ressursi piirkonnas ja tagab andmete asukohapõhisuse. Kasutage seda, kui andmed peavad jääma kindlasse piirkonda.
+- **Globaalne** – järjekorda panemine on odavam ja kiirem, sest kasutatakse ka väljaspool teie piirkonda olevat võimsust (andmed ja kaalud kopeeritakse treeningupiirkonda). Hea vaikevalik, kui andmete asukohapõhisus pole nõutav.
+- **Arendaja** – kõige odavam valik, mis kasutab jõudeolekus võimsust ilma latentsusaja/SLA-tagatiseta (tööd võidakse katkestada ja hiljem jätkata). Sobib katsetamiseks.
 
-### 3. samm: vali baas mudel
+### 3. samm: valige baasmudel
 
-Peenhäälestatavad mudelid hõlmavad OpenAI `gpt-4o-mini`, `gpt-4o`, `gpt-4.1`, `gpt-4.1-mini` ja `gpt-4.1-nano` (SFT; 4o/4.1 perekond toetab ka DPO-d), mõtlemismudeleid `o4-mini` ja `gpt-5` (RFT), lisaks avatud lähtekoodiga mudeleid nagu `Ministral-3B`, `Qwen-32B`, `Llama-3.3-70B-Instruct` ja `gpt-oss-20b` (SFT Foundry ressurssidel). Kontrolli alati hetke [peenhäälestatavate mudelite loendit](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?WT.mc_id=academic-105485-koreyst#fine-tuning-models) toetatud meetodite, regioonide ja saadavuse osas.
+> **Elutsükli takistus (kontrollitud 11. detsembril 2026):** SFT-harjutuse tugi `gpt-4.1-mini` pole kinnitatud kuni **11. juunini 2027**. Azure eristab treeningu kasutuselt kõrvaldamist (mitte varem kui **14. aprillil 2027** olemasolevate klientide jaoks) peenhäälestatud mudeli juurutamise kasutuselt kõrvaldamisest (**14. oktoobril 2027**). OpenAI iseteeninduslik peenhäälestamine suletakse **15. detsembril 2026**. Säilitage SFT õpieesmärk: mudel, mis toetab järelduste tegemist või tugevdusega peenhäälestamist, ei asenda automaatselt SFT-d. Enne töö alustamist kontrollige [pakkuja elutsükli ülevaadet](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) .
 
-> Foundry pakub kahte modaalust: **serverita** (tarbimisepõhine hinnakujundus, GPU kvoote hallata pole, OpenAI ja valitud mudelid) ja **hallatud arvutus** (oma VMi kasutamine Azure Machine Learningu kaudu kõige laiema mudelivaliku jaoks). Enamik kasutajaid peaks alustama serveritaga.
+Praegune [treeningtoe tabel](https://learn.microsoft.com/azure/foundry/fine-tuning/overview?WT.mc_id=academic-105485-koreyst#supported-models) loetleb mudelipõhise SFT, DPO ja RFT toe. Treeningtugi on tulemi teenindamise toest eraldi: järeldusmudeli kasutuselt kõrvaldamise kuupäev ei taga treeningtoe olemasolu.
+
+OpenAI mudel `gpt-oss-20b` on võimalik SFT-le ülemineku tee, kuid selle asendajaks sobivus pole kinnitatud. Foundry dokumenteerib hallatud treeningu andmetsoonis või globaalse treeningu ning **ainult serverivaba juurutamise Global Standard tasemel**; treeningu GPU-sid pole vaja ise eraldada. Kontrollitud kasutuselt kõrvaldamise ajakava ei kinnita siiski selle mudeli treeningu ja peenhäälestatud mudeli teenindamise kestust kuni kuupäevani **11. juuni 2027**. järeldusteenuse `gpt-oss-120b` pakkumise kuupäev ei kehti `gpt-oss-20b`.
+
+Enne märkmiku üleviimist peab hooldaja kinnitama elutsükli kestuse, sobiva treeningressursi ja piirkonna, juurdepääsu valitud mudelile ning treeningu ja teenindamise eelarve. Juhend [SFT Pythoni juhend](https://learn.microsoft.com/azure/foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst) kirjeldab Azure'i v1 üleslaadimis- ja tööde API-t. Üleviimine nõuab enne järelduste tegemist ka selgesõnalist juurutamise sammu; OpenAI peenhäälestatud mudeli ID ei ole Azure'i juurutuse nimi. Jätke olemasolev harjutus blokeerituks, kuni need kontrollid on tehtud, selle asemel et muuta SFT vaikselt RFT-ks.
+
+> Foundry pakub kahte režiimi: **serverivaba** (tarbimispõhine hinnastamine, hallatavat GPU-kvooti pole vaja ning saadaval on OpenAI ja valitud mudelid) ja **hallatud arvutusressursid** (oma virtuaalmasinad Azure Machine Learningi kaudu, mis pakub kõige laiemat mudelivalikut). Enamikul juhtudel tasub alustada serverivaba variandiga.
 
 ### Foundry parimad tavad
 
-- **Alusta baasmudelist.** Mõõda baasmudelit promptide inseneritöö ja RAG abil _enne_ peenhäälestamist, et tõestada parandust.
-- **Alusta väikesest ja suurenda.** Alusta 50–100 kvaliteetse näitega lähenemise valideerimiseks, kasvata seejärel tootmises 500+ näiteni. Kvaliteet loeb rohkem kui kvantiteet — lõika madala kvaliteediga näited välja.
-- **Formateeri andmed õigesti.** Koolitus- ja valideerimisfailid peavad olema JSONL-vormingus, UTF-8 **BOM-iga**, kuni 512 MB, kasutades jutuvastusformaati. Sisalda alati valideerimisfail, et jälgida ületreenimist.
-- **Hoia koolitussüsteemi prompti inferentsi ajal.** Kasuta sama süsteemisõnumit mudeli kutsumisel, mida kasutati koolitamisel.
-- **Hinda kontrollpunkte — ära paigalda pimesi viimast.** Foundry hoiab viimased kolm epohhi paigaldusvalmis kontrollpunktidena; vali see, mis üldistab kõige paremini, jälgides `train_loss` / `valid_loss` ja sümbolite täpsust.
-- **Mõõda tokeni kulu koos kvaliteediga** peenhäälestatud mudelit võrreldes baasmudeliga.
-- **Itereeri pideva peenhäälestamisega.** Võid peenhäälestada juba peenhäälestatud mudelit uute andmetega (toetatud OpenAI mudelite puhul).
-- **Jälgi majutuskulusid.** Juurutatud kohandatud mudel arveldab tundide kaupa ning kasutamata juurutus eemaldatakse 15 päeva möödumisel — puhasta, mida ei vaja.
+- **Alustage võrdlusbaasist.** Mõõtke baasmudeli jõudlust viibakujunduse ja RAG-iga _enne_ peenhäälestamist, et saaksite tõestada paranemist.
+- **Alustage väikeselt ja suurendage seejärel mahtu.** Alustage lähenemisviisi valideerimiseks 50–100 kvaliteetse näitega, seejärel suurendage tootmiskasutuseks andmestik vähemalt 500 näiteni. Kvaliteet on olulisem kui kogus – eemaldage madala kvaliteediga näited.
+- **Vormindage andmed õigesti.** Treeningu- ja valideerimisfailid peavad olema JSONL-vormingus, UTF-8-kodeeringus **koos BOM-iga**, ning väiksemad kui 512 MB ja kasutama vestluse lõpetamise sõnumivormingut. Lisage alati valideerimisfail, et jälgida üleõppimist.
+- **Kasutage järelduste tegemisel sama süsteemiviipa.** Kasutage mudelile päringut esitades sama süsteemisõnumit, mida kasutasite treeningul.
+- **Hinnake kontrollpunkte – ärge juurutage pimesi viimast.** Foundry säilitab kolm viimast epohhi juurutatavate kontrollpunktidena; valige parima üldistusvõimega kontrollpunkt, jälgides `train_loss` / `valid_loss` ja tokenite täpsust.
+- **Mõõtke koos kvaliteediga ka tokenite maksumust** kui võrdlete peenhäälestatud mudelit võrdlusmudeliga.
+- **Korrake protsessi pideva peenhäälestamise abil.** Saate juba peenhäälestatud mudelit uutel andmetel edasi peenhäälestada (OpenAI mudelite puhul toetatud).
+- **Arvestage majutuskuludega.** Juurutatud kohandatud mudeli eest võetakse tunnitasu ja jõudeolekus juurutus eemaldatakse 15 päeva pärast – kustutage see, mida te enam ei vaja.
 
-Läbi kogu protsessi samm-sammult juhendi [Mudeli kohandamine peenhäälestamisega](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst), ning vaata juhendeid [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) ja [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) puhul, kui oled valmis teiste tehnikate jaoks.
+Läbige algusest lõpuni juhend [Mudeli kohandamine peenhäälestamise abil](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst)ning tutvuge ka [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) ja [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) juhenditega, kui olete valmis teisi tehnikaid proovima.
 
 ## Peenhäälestamine praktikas
 
-Järgmised ressursid pakuvad samm-sammulisi õpetusi, mis juhatavad läbi reaalse näite hetkel toetatud mudelil koos hoolikalt valitud andmestikuga. Nende kasutamiseks vajad konkreetse pakkuja kontot ning juurdepääsu vastavatele mudelitele ja andmestikele.
+Järgmised ressursid tutvustavad peenhäälestamise töövoogu kureeritud andmestike abil. Enne tasulise töö alustamist võrrelge iga juhendi mudelit ja majutusteenust ülaltoodud elutsükli ülevaatega. Teil on vaja vastava teenusepakkuja kontot ning juurdepääsu asjakohasele mudelile ja andmestikele.
 
 | Pakkuja     | Õpetus                                                                                                                                                                       | Kirjeldus                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OpenAI       | [Kuidas peenhäälestada jutumudeleid](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Õpi peenhäälestama hiljutist OpenAI jutumudelit kindla domeeni („retsepti assistent“) jaoks, ettevalmistades koolitusandmeid, käivitades peenhäälestustöö ja kasutades peenhäälestatud mudelit inferentsiks.                                                                                                                                                                                                                                              |
-| Microsoft Foundry | [Kohanda mudelit peenhäälestusega](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | Õpi peenhäälestama hetkel toetatud mudelit nagu `gpt-4.1-mini` **Azure'is** Microsoft Foundry abil: valmista ette ja lae üles koolitus- ja valideerimisandmed, käivita peenhäälestustöö, seejärel juuruta ja kasuta uut mudelit.                                                                                                                                                                                                                                                                 |
-| Hugging Face | [LLM-ide peentuneerimine Hugging Face’iga](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | See blogipostitus juhendab sind, kuidas peentuneerida _avatud LLM-i_ (nt `CodeLlama 7B`) kasutades [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) raamatukogu & [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) koos avatud [andmestikega](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) Hugging Face’is. |
+| OpenAI       | [Vestlusmudelite peenhäälestamine](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Õppige peenhäälestama hiljutist OpenAI vestlusmudelit kindla valdkonna, näiteks (retseptiabilise) jaoks, valmistades ette treeningandmed, käivitades peenhäälestustöö ning kasutades peenhäälestatud mudelit järelduste tegemiseks.                                                                                                                                                                                                                                              |
+| Microsoft Foundry | [Mudeli kohandamine peenhäälestamise abil](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | Õppige peenhäälestama praegu toetatud mudelit, näiteks `gpt-4.1-mini` **Azure'is** Microsoft Foundry abil: valmistage ette ja laadige üles treening- ning valideerimisandmed, käivitage peenhäälestustöö ja seejärel juurutage ning kasutage uut mudelit.                                                                                                                                                                                                                                                                 |
+| Hugging Face | [LLM-ide peenhäälestamine Hugging Face’iga](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | See blogipostitus juhendab sind ühe _avatud LLM-i_ (nt: `CodeLlama 7B`) kasutades [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) teeki ja [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) avatud [andmestikega](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) Hugging Face’is. |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🤗 AutoTrain | [LLM-ide peentuneerimine AutoTrain’iga](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (või AutoTrain Advanced) on Hugging Face’i poolt arendatud Python’i raamatukogu, mis võimaldab peentuneerida paljude erinevate ülesannete jaoks, sealhulgas LLM-i peentuneerimine. AutoTrain on ilma koodita lahendus ja peentuneerimist saab teha omaenda pilves, Hugging Face Spaces’is või lokaalselt. Toetab nii veebipõhist GUI-d, CLI-d kui ka koolitust yaml konfiguratsioonifailide kaudu.                                                                               |
+| 🤗 AutoTrain | [LLM-ide peenhäälestamine AutoTrainiga](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (või AutoTrain Advanced) on Hugging Face’i arendatud Pythoni teek, mis võimaldab peenhäälestada mudeleid paljude eri ülesannete, sealhulgas LLM-ide jaoks. AutoTrain on koodivaba lahendus ning peenhäälestust saab teha sinu enda pilves, Hugging Face Spacesis või kohalikus arvutis. See toetab veebipõhist graafilist kasutajaliidest, CLI-d ja treenimist yaml-konfiguratsioonifailide abil.                                                                               |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🦥 Unsloth | [LLM-ide peentuneerimine Unsloth’iga](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth on avatud lähtekoodiga raamistik, mis toetab LLM-i peentuneerimist ja tugevdusõpet (RL). Unsloth lihtsustab kohalikku koolitust, hindamist ja kasutuselevõttu kasutusvalmis [märkmetega](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). See toetab ka tekstist kõneks (TTS), BERT-i ja multimodaalseid mudeleid. Alustamiseks loe nende samm-sammult juhendit [LLM-ide peentuneerimise juhend](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
+| 🦥 Unsloth | [LLM-ide peenhäälestamine Unslothiga](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth on avatud lähtekoodiga raamistik, mis toetab LLM-ide peenhäälestamist ja tugevdamisõpet (RL). Unsloth muudab kohaliku treenimise, hindamise ja juurutamise sujuvamaks, pakkudes kasutusvalmis [märkmikke](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). See toetab ka tekst-kõneks teisendamist (TTS), BERT-i ja multimodaalseid mudeleid. Alustamiseks lugege nende samm-sammulist juhendit [LLM-ide peenhäälestamise juhend](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 ## Ülesanne
 
-Vali üks ülalmainitud õpetustest ja läbitööta see. _Võime siin repos dubleerida nende õpetuste versiooni Jupyter Märkmikes ainult viitamiseks. Palun kasuta värskeimate versioonide saamiseks otseseid originaallähteid_.
+Vali üks ülaltoodud õpetustest ja järgi seda. _Võime selles repos luua nendest õpetustest Jupyter Notebooksis oma versiooni, mis on mõeldud ainult viitena. Uusimate versioonide saamiseks kasutage otse algallikaid_.
 
 ## Suurepärane töö! Jätka õppimist.
 
-Pärast selle õppetunni lõpetamist, vaata meie [Generatiivse tehisintellekti õppematerjalide kogu](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata oma generatiivse tehisintellekti teadmiste taseme tõstmist!
+Pärast selle õppetüki läbimist vaata meie [generatiivse tehisintellekti õpperessursside kogumikku](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) et oma teadmisi generatiivsest tehisintellektist veelgi täiendada!
 
-Palju õnne!! Sa oled lõpetanud selle kursuse v2-seeria viimase õppetunni! Ära lõpeta õppimist ja loomist. \*\*Vaata [RESSURSSE](RESSOURCES.md?WT.mc_id=academic-105485-koreyst), kus on nimekiri täiendavatest soovitustest just selle teema kohta.
+Palju õnne!! Oled läbinud selle kursuse v2 seeria viimase õppetüki! Ära lõpeta õppimist ja loomist. \*\*Vaata [RESSURSSIDE](RESOURCES.md?WT.mc_id=academic-105485-koreyst) lehte, kust leiad veel soovitusi just selle teema kohta.
 
-Meie v1-seeria õppetunde on samuti täiustatud uute ülesannete ja mõistetega. Võta hetk, et värskendada oma teadmisi – ja palun [jaga oma küsimusi ja tagasisidet](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst), et aidata meil neid õppetunde kogukonna jaoks paremaks muuta.
+Ka meie õppetükkide v1 seeriat on täiendatud uute ülesannete ja mõistetega. Seega võta hetk, et oma teadmisi värskendada, ja palun [jaga oma küsimusi ja tagasisidet](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) et aidata meil neid õppetükke kogukonna jaoks paremaks muuta.
 
 ---
 

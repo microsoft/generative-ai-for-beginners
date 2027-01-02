@@ -133,7 +133,6 @@ A: 3, LLM అనేది నాన్-డిటర్మినిస్టి�
 
 ఈ పాఠం పూర్తిచేసిన తర్వాత, మా [జనరేటివ్ AI నేర్చుకునే సేకరణ](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) చూసి మీ జనరేటివ్ AI జ్ఞానాన్ని మరింత పెంచుకోండి!
 
-
 వేరువేరు LLM రకాలని [అన్వేషించడం మరియు పోల్చడం](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst) ఎలా చేయాలో చూసేందుకు పాఠం 2 కి వెళ్లండి!
 
 ---

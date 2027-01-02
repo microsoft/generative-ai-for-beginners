@@ -119,7 +119,6 @@ Veri güvenliği, yönetimi ve uyumluluk, çoklu bulut ortamında veri ve AI gü
 
 ### Gerçek dünya tehditlerini taklit etmek - AI kırmızı takımı
 
-
 Gerçek dünya tehditlerini taklit etmek, benzer araçlar, taktikler ve prosedürler kullanarak sistemlere yönelik riskleri belirlemek ve savunucuların tepkisini test etmek suretiyle dayanıklı AI sistemleri oluşturmanın standart bir uygulaması olarak kabul edilmektedir.
 
 > AI red teaming uygulaması daha geniş bir anlam kazanmıştır: sadece güvenlik açıklarını araştırmakla kalmayıp, aynı zamanda potansiyel olarak zararlı içerik oluşturulması gibi diğer sistem arızalarını da içermektedir. AI sistemleri yeni riskler taşır ve red teaming, prompt enjeksiyonu ve temelsiz içerik üretimi gibi bu yeni riskleri anlamanın temelidir. - [Microsoft AI Red Team daha güvenli AI geleceği inşa ediyor](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)

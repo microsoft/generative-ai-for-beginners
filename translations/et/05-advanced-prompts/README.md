@@ -1,126 +1,126 @@
-# Täiustatud päringute loomine
+# Täiustatud viipade koostamine
 
-[![Creating Advanced Prompts](../../../translated_images/et/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Täiustatud viipade koostamine](../../../translated_images/et/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Korraks meenutame mõningaid õpitut eelmises peatükis:
+Võtame kokku eelmises peatükis õpitu:
 
-> Päringu _tehniline kavandamine_ on protsess, mille käigus me **juhime mudelit asjakohasemate vastuste suunas**, pakkudes kasulikumaid juhiseid või konteksti.
+> Viipade _koostamine_ on protsess, mille käigus me **suuname mudelit andma asjakohasemaid vastuseid** esitades kasulikumaid juhiseid või konteksti.
 
-Päringute kirjutamisel on kaks sammu: päringu koostamine, pakkudes asjakohast konteksti, ja _optimeerimine_, kuidas päringut järk-järgult parandada.
+Viipade kirjutamisel on ka kaks etappi: viiba koostamine asjakohase konteksti lisamise abil ning _optimeerimine_, ehk viiba järkjärguline täiustamine.
 
-Praegu on meil olemas põhiline arusaam päringute kirjutamisest, kuid peame süvitsi minema. Selles peatükis liigud sa erinevate päringute proovimisest arusaamiseni, miks üks päring on parem kui teine. Õpid, kuidas päringuid koostada järgides mõningaid põhilisi tehnikaid, mida saab rakendada igale LLM-ile.
+Praeguseks mõistame juba viipade kirjutamise põhitõdesid, kuid peame teemasse sügavamale süüvima. Selles peatükis liigud eri viipade katsetamiselt selleni, et mõistad, miks üks viip on teisest parem. Õpid viipasid koostama, kasutades mõningaid põhilisi võtteid, mida saab rakendada mis tahes LLM-iga.
 
 ## Sissejuhatus
 
 Selles peatükis käsitleme järgmisi teemasid:
 
-- Laienda oma teadmisi päringute tehnilisest kavandamisest, rakendades erinevaid tehnikaid oma päringutele.
-- Konfigureerides oma päringud väljundi varieerimiseks.
+- Täienda oma teadmisi viipade koostamisest, rakendades viipadele eri võtteid.
+- Viipade seadistamine väljundi varieerimiseks.
 
 ## Õpieesmärgid
 
-Pärast selle õppetüki läbimist oskad sa:
+Pärast selle õppetüki läbimist oskad:
 
-- Rakendada päringute tehnikad, mis parandavad sinu päringute tulemust.
-- Teha päringuid, mis on kas varieeruvad või deterministlikud.
+- rakendada viipade koostamise võtteid, mis parandavad viipade tulemust.
+- koostada viipasid, mis annavad varieeruva või deterministliku tulemuse.
 
-## Päringute tehniline kavandamine
+## Viipade koostamine
 
-Päringute tehniline kavandamine on protsess päringute loomisel, mis annavad soovitud tulemuse. Päringute kavandamine ei ole pelgalt tekstipäringu kirjutamine. See ei ole inseneriteadus, vaid pigem tehnikaid kasutav komplekt, mille abil saad soovitud tulemust.
+Viipade koostamine on viipade loomine soovitud tulemuse saamiseks. See hõlmab enamat kui lihtsalt tekstviiba kirjutamist. Viipade koostamine pole inseneridistsipliin, vaid pigem võtetekogum, mida saab soovitud tulemuse saavutamiseks rakendada.
 
-### Näide päringust
+### Viiba näide
 
-Võtame lihtsa päringu nagu see:
+Vaatame näiteks sellist lihtsat viipa:
 
-> Genereeri 10 küsimust geograafia teemal.
+> Koosta 10 küsimust geograafia kohta.
 
-Selle päringuga rakendad sa tegelikult erinevaid päringutehnikaid.
+Selles viibas rakendad tegelikult mitut eri viibavõtet.
 
 Vaatame seda lähemalt.
 
-- **Kontekst**, määrad, et see peaks olema seotud "geograafiaga".
-- **Väljundi piiramine**, soovite saada mitte rohkem kui 10 küsimust.
+- **Kontekst**, määrad, et küsimused peaksid käima „geograafia” kohta.
+- **Väljundi piiramine**, soovid, et küsimusi oleks kõige rohkem 10.
 
-### Lihtsate päringute piirangud
+### Lihtsa viipamise piirangud
 
-Sa võid saada soovitud tulemuse või ka mitte. Sa saad küll küsimused genereeritud, kuid geograafia on lai teema ja sa ei pruugi saada täpselt seda, mida tahad, järgmiste põhjuste tõttu:
+Sa ei pruugi soovitud tulemust saada. Küsimused küll koostatakse, kuid geograafia on lai teema ning järgmistel põhjustel ei pruugi tulemus vastata sinu soovidele:
 
-- **Suur teema**, sa ei tea, kas see puudutab riike, pealinnu, jõgesid jne.
-- **Vormindus**, mida kui sa soovid, et küsimused vormindataks kindlal viisil?
+- **Lai teema**, sa ei tea, kas küsimused käsitlevad riike, pealinnu, jõgesid või midagi muud.
+- **Vorming**, mis siis, kui sooviksid küsimusi kindlas vormingus?
 
-Nagu näed, on päringute loomisel palju kaaluda.
+Nagu näed, tuleb viipade koostamisel paljuga arvestada.
 
-Siiani oleme näinud lihtsat päringu näidet, kuid genereeriv tehisintellekt suudab palju enamat aidata inimestel erinevates rollides ja valdkondades. Järgmisena uurime mõningaid põhilisi tehnikaid.
+Oleme seni vaadanud lihtsat viiba näidet, kuid generatiivne tehisintellekt suudab palju enamat ning aitab eri valdkondade ja ametite esindajaid. Vaatame nüüd mõningaid põhivõtteid.
 
-### Päringutamise tehnikad
+### Viipamise võtted
 
-Esiteks peame mõistma, et päringutamine on LLM-i _esilekerkiv_ omadus, mis tähendab, et see pole mudelisse sisse ehitatud funktsioon, vaid midagi, mida avastame mudelit kasutades.
+Kõigepealt peame mõistma, et viipamine on LLM-i _esilekerkiv_ omadus: see pole mudelisse sisse ehitatud funktsioon, vaid midagi, mille avastame mudelit kasutades.
 
-On mõned põhilised tehnikad, mida saame kasutada LLM-i päringutamisel. Vaatame neid.
+LLM-ile viipade esitamiseks saab kasutada mõningaid põhivõtteid. Vaatame neid lähemalt.
 
-- **Null-kauguse päring (Zero-shot)**, see on kõige lihtsam päringu vorm. Üheainsa päringuga palutakse mudelil vastata ainult selle treeningandmete põhjal.
-- **Mõni-kauguse päring (Few-shot)**, see päring juhib mudelit, pakkudes ühte või enamat näidet, mille põhjal vastus genereeritakse.
-- **Mõttekäigu ahel (Chain-of-thought)**, see päring näitab mudelile, kuidas jagada ülesanne sammudeks.
-- **Genereeritud teadmised (Generated knowledge)**, päringu vastuse parandamiseks võid lisada päringule genereeritud fakte või teadmisi.
-- **Vähemast Rohkemani (Least to most)**, nagu mõttekäigu ahel, on see tehnika suurema probleemi sammudeks jagamine ja sammude järjestikune sooritamine.
-- **Eneseparandus (Self-refine)**, see tehnika seisneb mudeli vastuse kriitikas ja seejärel parenduse küsimises.
-- **Maieutiline päring (Maieutic prompting)**, siin püüad veenduda, et mudel vastaks õigesti, paludes selgitada vastuse erinevaid osi. See on eneseparanduse vorm.
+- **Nullnäitega viipamine**, see on viipamise kõige lihtsam vorm. See on üks viip, milles palutakse LLM-ilt vastust, mis põhineb üksnes mudeli treeningandmetel.
+- **Väheste näidetega viipamine**, selle viipamisviisi puhul suunatakse LLM-i ühe või mitme näitega, mille põhjal saab see vastuse koostada.
+- **Mõttekäigu ahel**, selle viipamisviisi puhul juhendatakse LLM-i, kuidas probleem osadeks ja sammudeks jagada.
+- **Teadmiste genereerimine**, viiba vastuse täiustamiseks saad viibale lisaks anda genereeritud fakte või teadmisi.
+- **lihtsamalt keerulisemale**, nagu mõttekäigu ahel, hõlmab see võte probleemi jagamist sammudeks ning seejärel palutakse need sammud järjest läbi teha.
+- **Enesetäiustamine**, selle võtte puhul palutakse LLM-il oma väljundit hinnata ja seejärel täiustada.
+- **Majeutiline viipamine**. Siin soovid veenduda, et LLM-i vastus on õige, ning palud tal vastuse eri osi selgitada. See on enesetäiustamise vorm.
 
-### Null-kauguse päring
+### Nullnäitega viipamine
 
-See päringustiil on väga lihtne, koosneb ühest päringust. See tehnika on tõenäoliselt see, mida kasutad LLM-ide õppimisel. Näide:
+See viipamisviis on väga lihtne: see koosneb ühest viibast. Tõenäoliselt kasutad seda võtet LLM-idega tutvust alustades. Siin on näide:
 
-- Päring: "Mis on algebra?"
-- Vastus: "Algebra on matemaatika haru, mis uurib matemaatilisi sümboleid ja nende sümbolite manipuleerimise reegleid."
+- Viip: „Mis on algebra?”
+- Vastus: „Algebra on matemaatika haru, mis uurib matemaatilisi sümboleid ja nende käsitlemise reegleid.”
 
-### Mõni-kauguse päring
+### Väheste näidetega viipamine
 
-See päringustiil aitab mudelit, pakkudes päringule lisaks mõnda näidet. See koosneb ühest päringust koos täiendava ülesandespetsiifilise infoga. Näide:
+Selle viipamisviisi puhul antakse mudelile päringu kõrval mõned näited. See koosneb ühest viibast ja täiendavatest ülesandepõhistest andmetest. Siin on näide:
 
-- Päring: "Kirjuta luuletus Shakespeare'i stiilis. Siin on mõned näited Shakespeare'i sonettidest:
-  Sonett 18: 'Kas võrdlen sind suvepäevaga? Sa oled kaunim ja tasakaalukam...'
-  Sonett 116: 'Ma ei luba tõeliste mõtete liidul takistusi. Armastus ei ole armastus, mis muutub, kui leiab muutust...'
-  Sonett 132: 'Ma armastan su silmi, ja nad, halastavalt mulle, teades su südant, piinavad mu põlastusega,...'
-  Nüüd kirjuta sonett kuu ilust."
-- Vastus: "Taevavõlvil kuu õrnalt helgib, hõbedases valguses, mis heidab pehme armu,..."
+- Viip: „Kirjuta luuletus Shakespeare'i stiilis. Siin on mõned Shakespeare'i sonettide näited:
+  Sonett 18: „Kas võrdlen sind suvepäevaga? Sa oled kaunim, mahedam...”
+  Sonett 116: „Ärgu takistagu miski tõeliste südamete liitu. Armastus pole armastus, kui ta muutub, kui muutust märkab...”
+  Sonett 132: „Su silmi armastan, sest näen, kuidas nad mind haletsevad; tean, et su süda piinab mind põlgusega...”
+  Kirjuta nüüd sonett kuu ilust.”
+- Vastus: „Taevas kuu tasa hiilgab, hõbedaselt valgub helgus, õrn ja mahe...”
 
-Näited annavad mudelile konteksti, vormingu või soovitud stiili. Need aitavad mudelil mõista konkreetset ülesannet ja genereerida täpsemaid ning asjakohasemaid vastuseid.
+Näited annavad LLM-ile soovitud väljundi konteksti, vormingu või stiili. Need aitavad mudelil konkreetset ülesannet mõista ning koostada täpsemaid ja asjakohasemaid vastuseid.
 
 ### Mõttekäigu ahel
 
-Mõttekäigu ahel on väga huvitav tehnika, mis seisneb mudeli juhendamises samm-haaval probleemi lahendamisel. Idee on õpetada mudelit selliselt, et see mõistab, kuidas midagi teha. Vaata järgmist näidet, mõttekäigu ahelaga ja ilma:
+Mõttekäigu ahel on väga huvitav võte, sest selle puhul juhitakse LLM läbi mitme sammu. Mõte on anda LLM-ile juhised nii, et see mõistaks, kuidas midagi teha. Vaata järgmist näidet mõttekäigu ahelaga ja ilma selleta:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
-LLM vastab 5, mis on vale. Õige vastus on 1 õun, tuginedes arvutusele (5 -3 -2 + 1 = 1).
+LLM vastab 5, mis on vale. Arvutuse põhjal on õige vastus 1 õun (5 -3 -2 + 1 = 1).
 
-Kuidas me siis õpetame LLM-i seda õigesti tegema?
+Kuidas õpetada LLM-i seda õigesti tegema?
 
-Proovime mõttekäigu ahelat. Selle rakendamine tähendab:
+Proovime mõttekäigu ahelat. Selle rakendamine tähendab järgmist:
 
-1. Anna mudelile sarnane näide.
-1. Näita arvutust ja kuidas seda õigesti teha.
-1. Esita algne päring.
+1. Anna LLM-ile sarnane näide.
+1. Näita arvutust ja seda, kuidas õigesti arvutada.
+1. Esita algne viip.
 
-Siin on, kuidas:
+Näiteks nii:
 
-- Päring: "Lisal on 7 õuna, ta viskab ühe ära, annab 4 Batile ja Bat annab ühe tagasi:
+- Viip: „Lisal on 7 õuna, ta viskab ühe õuna ära, annab Bartile 4 õuna ja Bart annab ühe tagasi:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alicel on 5 õuna, ta viskab 3 ära, annab 2 Bobile ja Bob annab ühe tagasi, mitu õuna Alicel on?"
+  Alicel on 5 õuna, ta viskab 3 õuna ära, annab Bobile 2 õuna ja Bob annab ühe tagasi. Mitu õuna on Alicel?”
   Vastus: 1
 
-Nagu näed, kirjutame palju pikema päringu, mis sisaldab teist näidet, arvutust ja seejärel algset päringut ning jõuame õige vastuseni 1.
+Pane tähele, et kirjutame tunduvalt pikema viiba, milles on veel üks näide, arvutus ja seejärel algne viip, ning jõuame õige vastuseni: 1.
 
-Nagu näha, on mõttekäigu ahel väga võimas tehnika.
+Nagu näed, on mõttekäigu ahel väga võimas võte.
 
-### Genereeritud teadmised
+### Teadmiste genereerimine
 
-Sageli, kui soovid päringut koostada, tahad kasutada oma ettevõtte andmeid. Soovid, et osa päringust oleks ettevõttest pärit ja teine osa tegelik päring, mis sind huvitab.
+Sageli soovid viipa koostada oma ettevõtte andmeid kasutades. Osa viibast võib pärineda ettevõttelt, teine osa aga koosneda tegelikust päringust, millele soovid vastust.
 
-Näiteks võib su päring kindlustuse valdkonnas välja näha järgmine:
+Näiteks võib kindlustusvaldkonnas viip välja näha järgmine:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Ülal näed, kuidas päring on koostatud malliga. Malls on mitu muutujat, tähistatud `{{variable}}`, mis asendatakse ettevõtte API-st pärinevate tegelike väärtustega.
+Eespool näed, kuidas viip koostatakse malli abil. Mall sisaldab mitut muutujat, mida tähistab `{{variable}}`, ning mis asendatakse ettevõtte API-st saadud tegelike väärtustega.
 
-Siin on näide, kuidas päring võiks välja näha, kui muutujad on asendatud sinu ettevõtte sisuga:
+Siin on näide, milline võib viip välja näha pärast muutujate asendamist ettevõtte sisuga:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Selle päringu läbiminek LLM-ist toob järgmise vastuse:
+Selle viiba esitamisel LLM-ile saadakse näiteks selline vastus:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Nagu näed, soovitatakse ka elukindlustust, mida ei peaks juhtuma. See tulemus näitab, et peame päringut optimeerima, muutes selle selgemaks, mida lubada. Mõningase katse-eksituse järel jõuame järgmise päringuni:
+Nagu näed, soovitab see ka elukindlustust, mida see teha ei tohiks. See tulemus näitab, et peame viipa optimeerima ja selgemalt määratlema, mida see lubada võib. Pärast mõningast _katsetamist ja eksimist_, jõuame järgmise viibani:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Märka, kuidas _tüüp_ ja _kulu_ lisamine ning ka märksõna _piira_ kasutamine aitab LLM-il paremini mõista, mida me soovime.
+Pane tähele, et lisades sõnad _tüüp_ ja _maksumus_ ning kasutades ka märksõna _piira_ aitame LLM-il mõista, mida me soovime.
 
 Nüüd saame järgmise vastuse:
 
@@ -182,40 +182,40 @@ Nüüd saame järgmise vastuse:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Selle näite eesmärk oli näidata, et isegi kui kasutame põhilist tehnikat nagu _genereeritud teadmised_, peame enamasti päringut optimeerima, et saada soovitud tulemus.
+Selle näite eesmärk oli näidata, et isegi sellise lihtsa võtte nagu _teadmiste genereerimise_, kasutamisel peame soovitud tulemuse saamiseks enamasti viipa optimeerima.
 
-### Vähemast Rohkemani (Least-to-most)
+### Lihtsamalt keerulisemale
 
-Vähemast Rohkemani päringu idee on jagada suurem probleem alamprobleemideks. Sel viisil aitad LLM-il juhistada, kuidas "vallutada" suurem probleem. Hea näide võiks olla andmeteadus, kus saad paluda LLM-il probleemi järgmiselt jaotada:
+Lihtsamalt keerulisemale viipamise idee on jagada suurem probleem alamprobleemideks. Nii aitad LLM-il mõista, kuidas suurem probleem „seljatada”. Hea näide võiks olla andmeteadus: võid paluda LLM-il probleemi näiteks järgmiselt osadeks jagada:
 
-> Päring: Kuidas teha andmeteadust 5 sammuga?
+> Viip: kuidas teha andmeteadust 5 sammuga?
 
-Sinu tehisintellekti assistent vastab:
+Tehisintellekti abiline vastab:
 
-1. Andmete kogumine
-1. Andmete puhastamine
-1. Andmete analüüs
-1. Andmete graafikute koostamine
-1. Andmete esitamine
+1. Kogu andmeid
+1. Puhasta andmeid
+1. Analüüsi andmeid
+1. Joonista andmed graafikule
+1. Esitle andmeid
 
-### Eneseparandus, kriitika tulemuste suhtes
+### Enesetäiustamine ja tulemuste kriitika
 
-Genereeriva AI ja LLM-ide puhul ei saa väljundile täielikult usaldada. Pead seda kontrollima. Lõppude lõpuks esitab LLM lihtsalt kõige tõenäolisemat järgmist öeldavat asja, mitte seda, mis on õige. Seetõttu on hea mõte lasta LLM-il ennast kritiseerida, mis toob meid eneseparanduse tehnikani.
+Generatiivse tehisintellekti ja LLM-ide väljundit ei saa pimesi usaldada. Seda tuleb kontrollida. LLM esitab sulle lihtsalt selle, mida on kõige tõenäolisem järgmisena öelda, mitte tingimata seda, mis on õige. Seetõttu tasub paluda LLM-il oma vastust hinnata. See viib meid enesetäiustamise võtteni.
 
-See toimib järgnevalt:
+See toimib nii, et järgid järgmisi samme:
 
-1. Algne päring, kus palutakse LLM-il probleemi lahendada
+1. Esita algne viip, milles palud LLM-il probleem lahendada
 1. LLM vastab
-1. Sa kritiseerid vastust ja palud AI-l seda parandada
-1. LLM vastab uuesti, võttes kriitika arvesse ja pakkudes lahendusi
+1. Hinda vastust ja palu tehisintellektil seda täiustada
+1. LLM vastab uuesti, võttes seekord arvesse kriitikat ja pakkudes enda leitud lahendusi
 
-Seda protsessi võid korrata nii palju kordi kui tahad.
+Võid seda protsessi korrata nii mitu korda, kui soovid.
 
-Näide selle tehnikaga:
+Siin on näide selle võtte kasutamisest:
 
-> Päring: "Loo Python Web API koos marsruutidega products ja customers"
+> Viip: „Loo Pythoni veebiliides, mille marsruudid on products ja customers”
 
-AI vastus:
+Tehisintellekti vastus:
 
 ```python
 import flask
@@ -230,9 +230,9 @@ def customers():
     return 'Customers'
 ```
 
-> Päring: soovita 3 parendust ülaltoodud koodile
+> Viip: paku ülaltoodud koodile 3 täiustust
 
-AI vastus:
+Tehisintellekti vastus:
 
 ```text
 Sure, here are three suggestions to improve the code:
@@ -261,22 +261,22 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Nagu näed, parendab ülaltoodud AI vastus esimest soovitatud koodi tänu esmasele kriitikale.
+Nagu näed, täiustab tehisintellekti vastus eespool esitatud esialgset koodi tänu esimese vastuse hindamisele.
 
-### Maieutiline päring
+### Majeutiline viipamine
 
-Maieutiline päring on tehnika, mis on sarnane eneseparandusega, kuid keskendub pigem mudeli palumisele selgitada end. Eesmärk on vähendada mudeli väljundi ebajärjekindlust ning tagada õigele vastusele jõudmine. Töökäik on järgmine:
+Majeutiline viipamine sarnaneb enesetäiustamisega, kuid selle puhul palutakse LLM-il pigem oma vastuseid selgitada. Eesmärk on vähendada LLM-i väljundi vastuolusid, et see jõuaks õige vastuseni. Järgitav töövoog on järgmine:
 
-1. Palu mudelil küsimusele vastata
-1. Iga vastuse osa kohta palu mudelil seda süvitsi selgitada
-1. Kui leitakse vastuolusid, eira vastuolulisi osi
+1. Palu LLM-il küsimusele vastata
+1. Palu LLM-il vastuse iga osa põhjalikumalt selgitada.
+1. Kui vastuses on vastuolusid, jäta vastuolulised osad kõrvale.
 
-Korda samme 2 ja 3 seni, kuni oled kõik osad läbi käinud ja vastusega rahul.
+Korda samme 2 ja 3, kuni oled kõik osad läbi vaadanud ja vastusega rahul.
 
-Näide päringust:
+Siin on näidisviip:
 
-> päring: Kuidas luua kriisiplaan pandeemia leevendamiseks 5 sammuga?
-> LLM vastus:
+> viip: Kuidas koostada 5 sammuga pandeemia leevendamise kriisiplaan?
+> LLM-i vastus:
 
 ```text
 1. Identify the risks
@@ -286,9 +286,9 @@ Näide päringust:
 1. Identify the communication channels
 ```
 
-On määratletud 5 sammu, aga kas see on õige? Palume mudelil iga sammu selgitada:
+See esitas 5 sammu, aga kas saame kindlaks teha, kas need on õiged? Palume LLM-il iga sammu selgitada:
 
-> päring: Selgita esimest sammu põhjalikumalt, millised on pandeemia ohud üksikasjalikult?
+> viip: Selgita esimest sammu üksikasjalikumalt. Millised on pandeemiaga seotud riskid?
 
 ```text
 The risks are the following:
@@ -300,27 +300,27 @@ The risks are the following:
 - Loss of employees
 ```
 
-Siin tahame olla kindlad mudeli õiguses, nii et palume selgitada esimene oht põhjalikumalt ja loodame, et see on ühtne eelmise vastusega:
+Nüüd tahame veenduda, et LLM-il on õigus. Palume tal esimest riski üksikasjalikumalt selgitada ja loodame, et selgitus on eespool toodud vastusega kooskõlas:
 
-> päring: Pandeemia korral, milline on suurim oht ja miks?
+> viip: Milline on pandeemia suurim risk ja miks?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Millised on kaks suurimat ohtu pandeemias?
+> Millised on pandeemia kaks suurimat riski?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-Sel hetkel on mudel ühtne ning nimetab "elu" ja "äri" kaheks suurimaks ohuks. Nüüd saame jätkata järgmise sammuga ja tunda end üsna kindlalt. Kuid me ei tohiks mudelit pimesi usaldada, vaid alati kontrollida väljundit.
+Nüüd on LLM-i vastus järjepidev: see nimetab kahe suurima riskina „elu” ja „äritegevuse”. Võime järgmise sammu juurde liikuda ja end üsna kindlalt tunda. Siiski ei tohiks LLM-i pimesi usaldada, vaid väljundit tuleb alati kontrollida.
 
-## Varieeri oma väljundit
+## Väljundi varieerimine
 
-LLM-id on olemuselt mitteterminitised, mis tähendab, et saad iga kord sama päringu käivitamisel erinevaid tulemusi. Proovi näiteks järgmist päringut:
+LLM-id on oma olemuselt mittedeterministlikud, mis tähendab, et sama viiba käivitamisel saad iga kord erineva tulemuse. Proovi näiteks järgmist viipa:
 
-> "Genereeri kood Python Web API jaoks"
+> „Genereeri Pythoni veebiliidese kood”
 
 ```python
 # Import necessary modules
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Sama päringu järjekordne käivitamine genereerib veidi erineva vastuse:
+Sama viiba uuesti käivitamisel saad veidi teistsuguse vastuse:
 
 ```python
 #import necessary packages
@@ -424,17 +424,17 @@ def api_id():
 app.run()
 ```
 
-> Kas varieeruv väljund on probleem?
+> Kas varieeruv väljund on siis probleem?
 
-Sõltub, mida sa tahad teha. Kui soovid konkreetset vastust, on see probleem. Kui oled rahul varieeruva väljundiga nagu "Genereeri suvalised 3 küsimust geograafia teemal", siis see pole probleem.
+See sõltub sellest, mida soovid teha. Kui vajad kindlat vastust, on see probleem. Kui sulle sobib varieeruv tulemus, näiteks „Koosta mis tahes 3 küsimust geograafia kohta”, pole see probleem.
 
-### Kasuta temperatuuri väljundi varieerimiseks
+### Väljundi varieerimine temperatuuri abil
 
-Mõistlik on piirata väljundit, et see oleks ennustatavam ehk deterministlikum. Kuidas seda teha?
+Oleme otsustanud väljundit piirata, et muuta see ennustatavamaks ehk deterministlikumaks. Kuidas seda teha?
 
-Temperatuur on väärtus vahemikus 0 kuni 1, kus 0 on kõige deterministlikum ja 1 kõige varieeruvam. Vaikimisi on see 0.7. Vaatame kahe samas päringus tehtud jooksu tulemusi temperatuuri väärtusega 0.1:
+Temperatuur on väärtus vahemikus 0 kuni 1: 0 on kõige deterministlikum ja 1 kõige varieeruvam. Vaikeväärtus on 0,7. Vaatame, mis juhtub, kui käivitame sama viiba kaks korda temperatuuriga 0,1:
 
-> "Genereeri kood Python Web API jaoks"
+> „Genereeri Pythoni veebiliidese kood”
 
 ```python
 #import necessary libraries
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Sama päringu uuesti käivitamine annab järgmise tulemuse:
+Viiba uuesti käivitamisel saame järgmise tulemuse:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Nende kahe väljundi vahe on vaid väike. Teeme vastupidiselt ja määrame temperatuuri väärtuseks 0.9:
+Nende kahe väljundi vahel on vaid väike erinevus. Proovime nüüd vastupidist ja määrame temperatuuriks 0,9:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-ja teine katse väärtusega 0.9:
+ja teine katse temperatuuriväärtusega 0,9:
 
 ```python
 import flask
@@ -568,39 +568,39 @@ def home():
 
 ```
 
-Nagu näha, on tulemused vägagi varieeruvad.
+Nagu näed, ei saaks tulemused olla veelgi erinevamad.
 
-> Märkus, et väljundi varieerimiseks on olemas veel teisi parameetreid nagu top-k, top-p, korduvuse trahv, pikkuse trahv ja mitmekesisuse trahv, kuid need jäävad selle õppekava raamidest välja.
+> Pane tähele, et väljundi varieerimiseks saab muuta veel mitut parameetrit, näiteks top-k, top-p, korduste karistus, pikkuse karistus ja mitmekesisuse karistus, kuid need ei kuulu selle õppekava käsitlusalasse.
 
 ## Head tavad
 
-On palju praktikaid, mida võid kasutada, et saada seda, mida tahad. Oma stiili leiad, kui kasutad järjest rohkem promptimist.
+Saad soovitud tulemuse saavutamiseks kasutada mitmesuguseid võtteid. Mida rohkem viipade koostamist harjutad, seda enam kujuneb välja sinu enda stiil.
 
-Lisaks tehnikatele, mida oleme käsitlenud, on LLM-i promptimisel mõned head praktikad, mida kaaluda.
+Lisaks käsitletud võtetele tasub LLM-ile viipade koostamisel meeles pidada ka mõningaid häid tavasid.
 
-Siin on mõned head praktikad, mida kaaluda:
+Siin on mõned head tavad, mida tasub järgida:
 
-- **Määra kontekst**. Kontekst on oluline, mida täpsemalt saad määrata nagu valdkond, teema jne, seda parem.
-- Piira väljundit. Kui soovid kindlat arvu elemente või kindlat pikkust, määra see.
-- **Määra nii mis kui kuidas**. Ära unusta mainida nii mida tahad kui kuidas, näiteks "Loo Python Web API marsruutidega products ja customers, jaga see 3 failiks".
-- **Kasuta malle**. Tihti soovid rikastada oma promte andmetega oma ettevõttest. Kasuta selleks malle. Mallidel võivad olla muutujad, mida asendad tegelike andmetega.
-- **Õige õigekiri**. LLM-id võivad anda õige vastuse, aga kui kirjutad õigesti, saad parema vastuse.
+- **Määratle kontekst**. Kontekst on oluline: mida täpsemalt kirjeldad valdkonda, teemat jne, seda parem.
+- Piira väljundi mahtu. Kui soovid kindlat arvu üksusi või kindla pikkusega vastust, täpsusta seda.
+- **Määratle nii mida kui ka kuidas**. Pea meeles mainida nii seda, mida soovid, kui ka seda, kuidas soovid seda saada, näiteks „Loo Pythonis veebiliides (API), mille marsruudid on products ja customers, ning jaga see kolmeks failiks.”
+- **Kasuta malle**. Sageli soovid oma viipadesse lisada ettevõtte andmeid. Selleks kasuta malle. Mallides võivad olla muutujad, mille asendad tegelike andmetega.
+- **Kirjuta õigesti**. LLM-id võivad anda õige vastuse, kuid õigesti kirjutades saad parema vastuse.
 
 ## Ülesanne
 
-Paigalda repos juurest Flask ülesande ja lahenduse sõltuvused.
+Paigalda hoidla juurkataloogist Flaski ülesande ja näidislahenduse sõltuvused.
 
 ```bash
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
 ```
 
-Käivita starter repos juurest.
+Käivita alustusrakendus hoidla juurkataloogist.
 
 ```bash
 python 05-advanced-prompts/python/aoai-assignment.py
 ```
 
-Siin on Python kood, mis näitab, kuidas ehitada lihtne API Flaskiga:
+Siin on Pythoni kood, mis näitab, kuidas Flaski abil lihtsat API-t luua:
 
 ```python
 from flask import Flask, request
@@ -616,18 +616,18 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Kasuta AI assistenti nagu GitHub Copilot või ChatGPT ja rakenda "self-refine" tehnikat koodi parandamiseks.
+Kasuta tehisintellekti assistenti, näiteks GitHub Copilotit või ChatGPT-d, ja rakenda koodi täiustamiseks „self-refine”-tehnikat.
 
 ## Lahendus
 
-Proovi lahendada ülesanne, lisades koodi sobivaid promte.
+Proovi ülesanne lahendada, lisades koodi sobivad viibad.
 
 > [!TIP]
-> Formuleeri prompt nii, et see küsib parendust, on hea piirata, mitu parendust soovid. Võid ka paluda parandust konkreetsest vaatenurgast, näiteks arhitektuur, jõudlus, turvalisus jne.
+> Sõnasta viip, milles palud koodi täiustada. Hea mõte on piirata täiustuste arvu. Võid paluda koodi täiustada ka kindlal viisil, näiteks parandada arhitektuuri, jõudlust või turvalisust.
 
 [Lahendus](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-Pärast starteri serveri peatamist käivita lahendus samas Python keskkonnas.
+Pärast alustusrakenduse serveri seiskamist käivita lahendus samas Pythoni keskkonnas.
 
 ```bash
 python 05-advanced-prompts/python/aoai-solution.py
@@ -635,23 +635,23 @@ python 05-advanced-prompts/python/aoai-solution.py
 
 ## Teadmiste kontroll
 
-Miks kasutaksin chain-of-thought promptimist? Näita 1 õiget ja 2 valet vastust.
+Miks kasutada mõttekäigu-põhist viipamist? Näita mulle üht õiget ja kaht valet vastust.
 
-1. Et õpetada LLM-ile, kuidas probleem lahendada.
-1. B, Et õpetada LLM-i koodis vigu leidma.
-1. C, Et juhendada LLM-i leidma erinevaid lahendusi.
+1. LLM-ile probleemi lahendamise õpetamiseks.
+1. B. LLM-ile koodis vigade leidmise õpetamiseks.
+1. C. Selleks, et LLM pakuks välja erinevaid lahendusi.
 
-A: 1, sest chain-of-thought tähendab näitamist LLM-ile, kuidas probleem lahendatakse, pakkudes samm-sammult ning sarnaseid probleeme ja lahendusi.
+A: 1, sest mõttekäigu-põhine viipamine tähendab LLM-ile probleemi lahendamise õpetamist, esitades talle sammude jada ning sarnaseid probleeme ja nende lahenduskäike.
 
 ## 🚀 Väljakutse
 
-Kasutasid just ülesandes self-refine tehnikat. Võta üks suvaline programm, mida oled ehitanud, ja mõtle, milliseid parandusi tahaksid rakendada. Kasuta self-refine tehnikat ettepanekute rakendamiseks. Kuidas arvasid, kas tulemus oli parem või halvem?
+Kasutasid ülesandes just self-refine-tehnikat. Vali üks enda loodud programm ja mõtle, milliseid täiustusi sooviksid selles teha. Seejärel kasuta self-refine-tehnikat, et kavandatud muudatused ellu viia. Mida arvad tulemusest – kas see oli parem või halvem?
 
-## Suurepärane töö! Jätka õppimist
+## Tubli töö! Jätka õppimist
 
-Pärast selle tunni lõpetamist tutvu meie [Generative AI õppekogumikuga](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata oma Generative AI teadmiste täiendamist!
+Pärast selle õppetunni läbimist tutvu ka meie [generatiivse tehisintellekti õppematerjalide kogumikuga](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) et oma teadmisi generatiivsest tehisintellektist veelgi täiendada!
 
-Mine edasi 6. tunni juurde, kus rakendame promptimise teadmisi, [ehitades tekstigeneraatori rakendusi](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Liigu edasi 6. õppetunni juurde, kus rakendame oma viipade koostamise teadmisi, luues [teksti genereerivaid rakendusi](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

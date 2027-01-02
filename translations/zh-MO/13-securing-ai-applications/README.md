@@ -119,7 +119,6 @@ AI 安全對確保 AI 系統和資料的完整性、可用性及機密性至關�
 
 ### 模擬真實世界威脅 - AI 紅隊測試
 
-
 模擬現實世界的威脅現已被視為建立具韌性 AI 系統的標準做法，透過採用相似的工具、策略、程序來識別系統風險並測試防禦者的應對能力。
 
 > AI 紅隊實務已演變為更擴展的意義：它不僅涵蓋對安全漏洞的探測，還包括探測其他系統故障，例如生成潛在有害內容。AI 系統帶來新的風險，紅隊是理解這些新穎風險（例如提示注入與產生無根據內容）的核心。 - [Microsoft AI Red Team building future of safer AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)

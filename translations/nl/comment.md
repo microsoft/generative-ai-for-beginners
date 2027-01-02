@@ -1,9 +1,9 @@
-# Controleer kapotte URL's
+# Controleren op kapotte URL's
 
-We hebben automatisch de volgende kapotte URL's in je bestanden gevonden. Controleer en herstel de paden om dit probleem op te lossen.
+We hebben automatisch de volgende kapotte URL's in je bestanden gedetecteerd. Controleer en herstel de paden om dit probleem op te lossen.
 
 Controleer de bestandspaden en de bijbehorende kapotte URL's erin.
- Raadpleeg onze Handleiding voor bijdragen voor meer informatie.
+ Raadpleeg onze bijdragerichtlijnen voor meer informatie.
 
 | Volledig bestandspad | Problemen |
 |--------|--------|

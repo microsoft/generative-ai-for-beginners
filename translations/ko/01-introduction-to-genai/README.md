@@ -133,7 +133,6 @@ AI 분야의 수십 년 연구 끝에, _Transformer_라 불리는 새로운 모�
 
 이 수업을 마친 후 [생성형 AI 학습 컬렉션](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)을 확인하여 생성형 AI 지식을 계속 발전시키세요!
 
-
 2과로 이동하여 [다양한 LLM 유형을 탐색하고 비교하는 방법](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)을 살펴보겠습니다!
 
 ---

@@ -10,26 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-Linux sistemoje „Playwright“ gali reikėti ir naršyklės sistemos priklausomybių. Įdiekite jas
+Linux sistemoje Playwright taip pat gali reikėti naršyklės sistemos priklausomybių. Įdiekite jas
 naudodami `npx playwright install --with-deps chromium`.
 
 Konverteris skaito Markdown skyrių nuorodas faile `docs/_sidebar.md`, eilės tvarka,
 ir įrašo `pdf/readme.pdf`. Redaguokite `docsifytopdf.js` norėdami pakeisti turinio failus,
-išvesties kelią, spausdinimo paraštes arba medijos režimą. Santykinių skyrių paveikslėlių ieškoma
-jų pradiniuose kataloguose. Laikinasis HTML visada pašalinamas, net ir įvykus klaidai.
+išvesties kelią, spausdinimo paraštes arba medijos režimą. Santykinių skyrių vaizdų keliai nustatomi pagal
+jų pradinius katalogus. Laikinas HTML visada pašalinamas, net jei įvyksta klaida.
 
-Eksportuojant naudojami Markdown-it ir „Playwright“ Chromium, o ne nebenaudojamas
-docsify-to-pdf įrankių rinkinys. Atvaizduotame dokumente JavaScript išjungtas.
+Eksportuojant naudojami Markdown-it ir Playwright Chromium, o ne pasenusios
+docsify-to-pdf įrankių grandinės. Atvaizduojamame dokumente JavaScript išjungtas.
 
 ## TypeScript pamokų priklausomybės
 
-TypeScript pamokų programėlėms reikia Node.js 20 arba 22 ar naujesnės versijos. Jos laikinai
-pakeičia tik nodemon priklausomybės minimatch versiją į 11, nes nodemon 3.1.14
-vis dar reikalauja 10 versijos. Užtikrinkite, kad kiekviena užrakinta minimatch kopija būtų 11.0.10 arba
-naujesnė, įskaitant glob tranzityvinę priklausomybę, kuriai nodemon pakeitimas
-netaikomas. 11.0.6–11.0.9 versijos yra paveiktos
+TypeScript pamokų programoms reikia Node.js 20 arba 22 ar naujesnės versijos. Jos laikinai
+nustato tik nodemon minimatch priklausomybės 11 versiją, nes nodemon 3.1.14
+vis dar reikalauja 10 versijos. Visos užrakintos minimatch kopijos turi būti 11.0.10 arba
+vėlesnės, įskaitant glob tranzityviąją priklausomybę, kurios nodemon perrašymas neįtraukia į
+aprėptį.
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
-Pašalinkite pakeitimą, kai nodemon pagrindinėje saugykloje palaikys pataisytą minimatch versiją.
+Pašalinkite perrašymą, kai nodemon pagrindiniame projekte palaikys pataisytą minimatch versiją.
 
 ---
 

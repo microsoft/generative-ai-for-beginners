@@ -1,142 +1,148 @@
-[![Open Source Models](../../../translated_images/ms/18-lesson-banner.f30176815b1a5074.webp)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
+[![Model Sumber Terbuka](../../../translated_images/ms/18-lesson-banner.f30176815b1a5074.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
 
-# Menalaan Semula LLM Anda
+# Penalaan Halus LLM Anda
 
-Menggunakan model bahasa besar untuk membina aplikasi AI generatif datang dengan cabaran baru. Isu utama adalah memastikan kualiti respons (ketepatan dan relevan) dalam kandungan yang dijana oleh model untuk permintaan pengguna tertentu. Dalam pelajaran sebelum ini, kita membincangkan teknik seperti kejuruteraan prompt dan penjanaan dipertingkat dengan pengambilan yang cuba menyelesaikan masalah dengan _mengubah input prompt_ kepada model sedia ada.
+Penggunaan model bahasa besar untuk membina aplikasi AI generatif membawa cabaran baharu. Isu utamanya ialah memastikan kualiti respons (ketepatan dan kerelevanan) dalam kandungan yang dijana oleh model untuk permintaan pengguna tertentu. Dalam pelajaran terdahulu, kita membincangkan teknik seperti kejuruteraan gesaan dan penjanaan diperkaya dapatan yang cuba menyelesaikan masalah ini dengan _mengubah suai input gesaan_ kepada model sedia ada.
 
-Dalam pelajaran hari ini, kita membincangkan teknik ketiga, **menalaan semula**, yang cuba menangani cabaran itu dengan _melatih semula model itu sendiri_ dengan data tambahan. Mari kita lihat butirannya.
+Dalam pelajaran hari ini, kita membincangkan teknik ketiga, iaitu **penalaan halus**, yang cuba menangani cabaran ini dengan _melatih semula model itu sendiri_ menggunakan data tambahan. Mari kita teliti butirannya.
 
 ## Objektif Pembelajaran
 
-Pelajaran ini memperkenalkan konsep menalaan semula untuk model bahasa yang telah dilatih sebelumnya, meneroka faedah dan cabaran pendekatan ini, serta memberikan panduan bila dan bagaimana menggunakan menalaan semula untuk meningkatkan prestasi model AI generatif anda.
+Pelajaran ini memperkenalkan konsep penalaan halus untuk model bahasa pralatih, meneroka manfaat dan cabaran pendekatan ini, serta memberikan panduan tentang masa dan cara menggunakan penalaan halus untuk meningkatkan prestasi model AI generatif anda.
 
-Pada akhir pelajaran ini, anda harus dapat menjawab soalan berikut:
+Pada akhir pelajaran ini, anda sepatutnya dapat menjawab soalan berikut:
 
-- Apa itu menalaan semula untuk model bahasa?
-- Bila, dan mengapa, menalaan semula berguna?
-- Bagaimana saya boleh menala semula model yang telah dilatih sebelumnya?
-- Apakah had menalaan semula?
+- Apakah penalaan halus untuk model bahasa?
+- Bilakah dan mengapakah penalaan halus berguna?
+- Bagaimanakah saya boleh menala halus model pralatih?
+- Apakah batasan penalaan halus?
 
-Sedia? Mari kita mula.
+Bersedia? Mari kita mulakan.
 
 ## Panduan Bergambar
 
-Mahu mendapat gambaran besar tentang apa yang akan kita kupas sebelum mula? Lihat panduan bergambar ini yang menggambarkan perjalanan pembelajaran untuk pelajaran ini - dari mempelajari konsep teras dan motivasi untuk menalaan semula, kepada memahami proses dan amalan terbaik untuk melaksanakan tugas menalaan semula. Ini topik yang menarik untuk diterokai, jadi jangan lupa semak halaman [Sumber](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) untuk pautan sokongan tambahan bagi perjalanan pembelajaran kendiri anda!
+Ingin mendapatkan gambaran menyeluruh tentang perkara yang akan kita pelajari sebelum kita mendalaminya? Lihat panduan bergambar ini yang menerangkan perjalanan pembelajaran dalam pelajaran ini - daripada mempelajari konsep teras dan sebab penalaan halus diperlukan, hinggalah memahami proses dan amalan terbaik untuk melaksanakan tugas penalaan halus. Topik ini menarik untuk diterokai, jadi jangan lupa melihat halaman [Sumber](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) untuk pautan tambahan yang menyokong perjalanan pembelajaran kendiri anda!
 
-![Panduan Bergambar Menalaan Semula Model Bahasa](../../../translated_images/ms/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp)
+![Panduan Bergambar untuk Penalaan Halus Model Bahasa](../../../translated_images/ms/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp?WT.mc_id=academic-105485-koreyst)
 
-## Apa itu menalaan semula untuk model bahasa?
+## Apakah penalaan halus untuk model bahasa?
 
-Secara definisi, model bahasa besar adalah _dilatih sebelumnya_ pada sejumlah besar teks yang diperoleh dari pelbagai sumber termasuk internet. Seperti yang telah kita pelajari dalam pelajaran sebelum ini, kita memerlukan teknik seperti _kejuruteraan prompt_ dan _penjanaan dipertingkat dengan pengambilan_ untuk meningkatkan kualiti respons model kepada soalan pengguna ("prompt").
+Mengikut definisi, model bahasa besar telah _dipralatih_ menggunakan sejumlah besar teks daripada pelbagai sumber termasuk internet. Seperti yang telah kita pelajari dalam pelajaran terdahulu, kita memerlukan teknik seperti _kejuruteraan gesaan_ dan _penjanaan diperkaya dapatan_ untuk meningkatkan kualiti respons model terhadap soalan pengguna ("gesaan").
 
-Teknik kejuruteraan prompt yang popular melibatkan memberikan model lebih banyak panduan tentang apa yang diharapkan dalam respons sama ada dengan menyediakan _arahan_ (panduan eksplisit) atau _memberikannya beberapa contoh_ (panduan implisit). Ini dikenali sebagai _pembelajaran beberapa contoh_ tetapi ia mempunyai dua had:
+Teknik kejuruteraan gesaan yang popular melibatkan pemberian panduan tambahan kepada model tentang respons yang diharapkan, sama ada dengan memberikan _arahan_ (panduan yang jelas) atau _memberikan beberapa contoh_ (panduan tersirat). Ini dikenali sebagai _pembelajaran beberapa contoh_ tetapi teknik ini mempunyai dua batasan:
 
-- Had token model boleh mengehadkan jumlah contoh yang anda boleh beri, dan mengehadkan keberkesanan.
-- Kos token model boleh menyebabkan mahal untuk menambah contoh pada setiap prompt, dan mengehadkan fleksibiliti.
+- Had token model boleh mengehadkan bilangan contoh yang boleh anda berikan, sekali gus mengurangkan keberkesanannya.
+- Kos token model boleh menjadikan pemberian contoh dalam setiap gesaan mahal dan mengehadkan fleksibiliti.
 
-Menalaan semula ialah amalan biasa dalam sistem pembelajaran mesin di mana kita mengambil model yang dilatih sebelum ini dan melatih semula dengan data baru untuk meningkatkan prestasinya pada tugas khusus. Dalam konteks model bahasa, kita boleh menala semula model yang dilatih sebelumnya _dengan set contoh yang dikurasi untuk tugas atau domain aplikasi tertentu_ untuk mencipta **model khusus** yang mungkin lebih tepat dan relevan untuk tugas atau domain tertentu itu. Manfaat sampingan menalaan semula adalah ia juga boleh mengurangkan jumlah contoh yang diperlukan untuk pembelajaran beberapa contoh - mengurangkan penggunaan token dan kos berkaitan.
+Penalaan halus ialah amalan lazim dalam sistem pembelajaran mesin: kita mengambil model pralatih dan melatihnya semula dengan data baharu untuk meningkatkan prestasinya bagi tugas tertentu. Dalam konteks model bahasa, kita boleh menala halus model pralatih _dengan set contoh terpilih untuk tugas atau domain aplikasi tertentu_ untuk mencipta **model tersuai** yang mungkin lebih tepat dan relevan untuk tugas atau domain khusus itu. Manfaat sampingan penalaan halus ialah ia juga boleh mengurangkan bilangan contoh yang diperlukan untuk pembelajaran beberapa contoh - sekali gus mengurangkan penggunaan token dan kos berkaitan.
 
-## Bila dan mengapa kita harus menala semula model?
+## Bilakah dan mengapakah kita patut menala halus model?
 
-Dalam _konteks ini_, apabila kita bercakap tentang menalaan semula, kita merujuk kepada menalaan semula **terarah** di mana latihan semula dilakukan dengan **menambah data baru** yang bukan sebahagian daripada set data latihan asal. Ini berbeza dengan pendekatan menalaan semula tanpa pengawasan di mana model dilatih semula pada data asal, tetapi dengan hiperparameter yang berbeza.
+Dalam _konteks_ ini, apabila kita bercakap tentang penalaan halus, yang dimaksudkan ialah penalaan halus **terselia** yang melibatkan latihan semula dengan **menambahkan data baharu** yang bukan sebahagian daripada set data latihan asal. Ini berbeza daripada pendekatan penalaan halus tanpa seliaan, yang melatih semula model menggunakan data asal tetapi dengan hiperparameter yang berbeza.
 
-Perkara penting untuk diingat adalah menalaan semula ialah teknik lanjutan yang memerlukan tahap kepakaran tertentu untuk mendapatkan hasil yang diingini. Jika dilakukan dengan tidak betul, ia mungkin tidak memberikan peningkatan yang dijangka, malah boleh merendahkan prestasi model untuk domain sasaran anda.
+Perkara utama yang perlu diingat ialah penalaan halus merupakan teknik lanjutan yang memerlukan tahap kepakaran tertentu untuk mendapatkan hasil yang diingini. Jika dilakukan dengan tidak betul, teknik ini mungkin tidak memberikan peningkatan yang dijangkakan malah boleh merendahkan prestasi model untuk domain sasaran anda.
 
-Jadi, sebelum anda belajar "bagaimana" menala semula model bahasa, anda perlu tahu "mengapa" anda harus mengambil laluan ini, dan "bila" untuk memulakan proses menalaan semula. Mula dengan bertanya kepada diri anda soalan berikut:
+Jadi, sebelum anda mempelajari "cara" menala halus model bahasa, anda perlu tahu "mengapa" anda patut memilih pendekatan ini dan "bila" proses penalaan halus patut dimulakan. Mulakan dengan bertanya soalan berikut kepada diri sendiri:
 
-- **Kes Penggunaan**: Apakah _kes penggunaan_ anda untuk menalaan semula? Aspek manakah model yang telah dilatih sebelumnya yang anda mahu tingkatkan?
-- **Alternatif**: Adakah anda telah mencuba _teknik lain_ untuk mencapai hasil yang diingini? Gunakannya untuk membuat asas perbandingan.
-  - Kejuruteraan prompt: Cuba teknik seperti prompt beberapa contoh dengan contoh respons prompt yang relevan. Nilai kualiti respons.
-  - Penjanaan Dipertingkat dengan Pengambilan: Cuba tambahkan prompt dengan hasil carian yang diambil dari data anda. Nilai kualiti respons.
-- **Kos**: Adakah anda mengenal pasti kos untuk menalaan semula?
-  - Kebolehtalaan - adakah model yang dilatih sebelumnya tersedia untuk menalaan semula?
-  - Usaha - untuk menyediakan data latihan, menilai & memperhalusi model.
-  - Komputer - untuk menjalankan kerja menalaan semula, dan menyebarkan model yang telah ditala semula
-  - Data - akses kepada contoh berkualiti mencukupi untuk impak menalaan semula
-- **Faedah**: Adakah anda telah mengesahkan faedah menalaan semula?
-  - Kualiti - adakah model yang ditala semula mengatasi asas?
-  - Kos - adakah ia mengurangkan penggunaan token dengan mempermudah prompt?
-  - Kebolehluasan - bolehkah anda menggunakan model asas untuk domain baru?
+- **Kes penggunaan**: Apakah _kes penggunaan_ anda untuk penalaan halus? Aspek manakah pada model pralatih semasa yang ingin anda tingkatkan?
+- **Alternatif**: Adakah anda telah mencuba _teknik lain_ untuk mencapai hasil yang diingini? Gunakannya untuk menyediakan garis dasar perbandingan.
+  - Kejuruteraan gesaan: Cuba teknik seperti gesaan beberapa contoh dengan contoh respons gesaan yang relevan. Nilai kualiti respons.
+  - Penjanaan Diperkaya Dapatan: Cuba memperkaya gesaan dengan hasil pertanyaan yang diperoleh melalui carian data anda. Nilai kualiti respons.
+- **Kos**: Adakah anda telah mengenal pasti kos penalaan halus?
+  - Kebolehtalaan - adakah model pralatih tersedia untuk penalaan halus?
+  - Usaha - untuk menyediakan data latihan, menilai dan memperhalus model.
+  - Pengkomputeran - untuk menjalankan tugas penalaan halus dan menggunakan model yang ditala halus
+  - Data - akses kepada contoh berkualiti yang mencukupi untuk memberikan kesan melalui penalaan halus
+- **Manfaat**: Adakah anda telah mengesahkan manfaat penalaan halus?
+  - Kualiti - adakah model yang ditala halus mengatasi garis dasar?
+  - Kos - adakah penggunaan token berkurang apabila gesaan dipermudah?
+  - Kebolehlanjutan - bolehkah model asas digunakan semula untuk domain baharu?
 
-Dengan menjawab soalan-soalan ini, anda harus dapat memutuskan sama ada menalaan semula adalah pendekatan yang betul untuk kes penggunaan anda. Idealnya, pendekatan ini sah hanya jika faedah melebihi kos. Setelah anda memutuskan untuk meneruskan, tiba masanya untuk berfikir tentang _bagaimana_ anda boleh menala semula model yang dilatih sebelumnya.
+Dengan menjawab soalan-soalan ini, anda sepatutnya dapat menentukan sama ada penalaan halus ialah pendekatan yang sesuai untuk kes penggunaan anda. Sebaik-baiknya, pendekatan ini hanya wajar jika manfaatnya melebihi kos. Setelah membuat keputusan untuk meneruskannya, tiba masanya untuk memikirkan _bagaimana_ anda boleh menala halus model pralatih tersebut.
 
-Mahu mendapatkan lebih banyak maklumat tentang proses membuat keputusan? Tonton [Memperhalusi atau tidak memperhalusi](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
+Ingin mengetahui lebih lanjut tentang proses membuat keputusan? Tonton [Perlukah Menala Halus atau Tidak](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
 
-## Bagaimana kita boleh menala semula model yang telah dilatih sebelumnya?
+## Bagaimanakah kita boleh menala halus model pralatih?
 
-Untuk menala semula model yang telah dilatih sebelumnya, anda perlu mempunyai:
+Untuk menala halus model pralatih, anda perlu mempunyai:
 
-- model yang telah dilatih sebelumnya untuk ditala semula
-- set data untuk digunakan bagi menalaan semula
-- persekitaran latihan untuk menjalankan kerja menalaan semula
-- persekitaran penghosan untuk menyebarkan model yang telah ditala semula
+- model pralatih untuk ditala halus
+- set data untuk penalaan halus
+- persekitaran latihan untuk menjalankan tugas penalaan halus
+- persekitaran pengehosan untuk menggunakan model yang ditala halus
 
-## Menalaan Semula di Microsoft Foundry
+## Penalaan Halus pada Microsoft Foundry
 
-[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) ialah tempat anda menala semula, menyebarkan, dan mengurus model khusus di Azure hari ini (ia menggabungkan apa yang dulu dikenali sebagai Azure OpenAI Studio dan Azure AI Studio). Sebelum anda memulakan kerja, adalah baik untuk memahami pilihan yang diberikan Foundry - dan amalan terbaik yang disyorkan oleh platform itu. Di bawah hud, Foundry menggunakan **LoRA (adaptasi pangkat rendah)** untuk menala semula model dengan cekap, yang memastikan latihan lebih pantas dan lebih mampu milik daripada melatih semula setiap berat.
+[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) ialah tempat anda menala halus, menggunakan dan mengurus model tersuai di Azure hari ini (platform ini menghimpunkan fungsi yang sebelum ini terdapat dalam Azure OpenAI Studio dan Azure AI Studio). Sebelum memulakan tugas, anda perlu memahami pilihan yang disediakan oleh Foundry serta amalan terbaik yang disyorkan oleh platform ini. Di sebalik tabir, Foundry menggunakan **LoRA (penyesuaian berpangkat rendah)** untuk menala halus model dengan cekap, menjadikan latihan lebih pantas dan berpatutan berbanding latihan semula setiap pemberat.
 
 ### Langkah 1: Pilih teknik latihan
 
-Foundry menyokong tiga teknik menalaan semula. **Mulakan dengan SFT** - ia merangkumi pelbagai senario paling luas.
+Foundry menyokong tiga teknik penalaan halus. **Mulakan dengan SFT** - teknik ini meliputi julat senario yang paling luas.
 
-| Teknik | Apa yang dilakukan | Bila digunakan |
+| Teknik | Fungsinya | Masa untuk menggunakannya |
 | --- | --- | --- |
-| **Menalaan Semula Terarah (SFT)** | Melatih pada pasangan contoh input/output supaya model belajar menghasilkan respons yang anda mahukan. | Lalai untuk kebanyakan tugas: pengkhususan domain, prestasi tugas, gaya dan nada, mengikuti arahan, dan penyesuaian bahasa. |
-| **Pengoptimuman Keutamaan Terus (DPO)** | Belajar daripada pasangan respons _yang dipilih vs. tidak dipilih_ untuk menyelaraskan output dengan keutamaan manusia. | Meningkatkan kualiti respons, keselamatan, dan penjajaran apabila anda mempunyai maklum balas perbandingan. |
-| **Penalaan Semula Penguatan (RFT)** | Menggunakan isyarat ganjaran dari _penilai_ untuk mengoptimumkan tingkah laku kompleks dengan pembelajaran penguatan. | Domain objektif, berat pemikiran (matematik, kimia, fizik) dengan jawapan yang jelas betul/salah. Memerlukan lebih kepakaran ML. |
+| **Penalaan Halus Terselia (SFT)** | Melatih model menggunakan pasangan contoh input/output supaya model belajar menghasilkan respons yang anda inginkan. | Pilihan lalai untuk kebanyakan tugas: pengkhususan domain, prestasi tugas, gaya dan nada, pematuhan arahan serta penyesuaian bahasa. |
+| **Pengoptimuman Keutamaan Langsung (DPO)** | Belajar daripada pasangan respons yang _diutamakan berbanding yang tidak diutamakan_ untuk menyelaraskan output dengan keutamaan manusia. | Meningkatkan kualiti respons, keselamatan dan penjajaran apabila anda mempunyai maklum balas perbandingan. |
+| **Penalaan Halus Pengukuhan (RFT)** | Menggunakan isyarat ganjaran daripada _penilai_ untuk mengoptimumkan tingkah laku yang kompleks melalui pembelajaran pengukuhan. | Domain objektif yang memerlukan penaakulan intensif (matematik, kimia, fizik) dengan jawapan betul dan/salah yang jelas. Memerlukan kepakaran ML yang lebih tinggi. |
 
-### Langkah 2: Pilih tahap latihan
+### Langkah 2: Pilih peringkat latihan
 
-Foundry membenarkan anda memilih bagaimana dan di mana latihan dijalankan:
+Foundry membolehkan anda memilih cara dan tempat latihan dijalankan:
 
-- **Standard** - melatih dalam wilayah sumber anda dan menjamin kediaman data. Gunakan bila data mesti kekal dalam wilayah tertentu.
-- **Global** - lebih murah dan lebih cepat untuk beratur dengan menggunakan kapasiti di luar wilayah anda (data dan berat disalin ke wilayah latihan). Lalai yang baik apabila kediaman data bukan keperluan.
-- **Pembangun** - kos terendah, menggunakan kapasiti menganggur tanpa jaminan latensi/SLA (kerja boleh diberhentikan dan disambung semula). Ideal untuk eksperimen.
+- **Standard** - latihan dijalankan di rantau sumber anda dan menjamin penyetempatan data. Gunakannya apabila data mesti kekal di rantau tertentu.
+- **Global** - lebih murah dan lebih pantas untuk mendapat giliran dengan menggunakan kapasiti di luar rantau anda (data dan pemberat disalin ke rantau latihan). Pilihan lalai yang baik apabila penyetempatan data bukan keperluan.
+- **Developer** - kos paling rendah, menggunakan kapasiti terbiar tanpa jaminan/SLA (tugas boleh dihentikan sementara dan disambung semula). Sesuai untuk percubaan.
 
 ### Langkah 3: Pilih model asas
 
-Model yang boleh ditala semula termasuk OpenAI `gpt-4o-mini`, `gpt-4o`, `gpt-4.1`, `gpt-4.1-mini`, dan `gpt-4.1-nano` (SFT; keluarga 4o/4.1 juga menyokong DPO), model penalaran `o4-mini` dan `gpt-5` (RFT), serta model sumber terbuka seperti `Ministral-3B`, `Qwen-32B`, `Llama-3.3-70B-Instruct`, dan `gpt-oss-20b` (SFT pada sumber Foundry). Sentiasa semak [Senarai model menalaan semula](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?WT.mc_id=academic-105485-koreyst#fine-tuning-models) semasa untuk kaedah yang disokong, wilayah, dan ketersediaan.
+> **Sekatan kitar hayat (disemak pada 11 Disember 2026):** Latihan `gpt-4.1-mini` SFT tidak diperakui sehingga **11 Jun 2027**. Azure menetapkan tarikh persaraan latihan (tidak lebih awal daripada **14 April 2027** untuk pelanggan sedia ada) secara berasingan daripada persaraan penggunaan model yang ditala halus (**14 Oktober 2027**). Khidmat penalaan halus layan diri OpenAI secara langsung ditamatkan pada **15 Disember 2026**. Kekalkan objektif pembelajaran SFT: model yang menyokong inferens atau penalaan halus pengukuhan tidak semestinya pengganti SFT secara automatik. Semak [semakan kitar hayat penyedia](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) sebelum memulakan tugas.
 
-> Foundry menawarkan dua mod: **tanpa pelayan** (penetapan harga berdasarkan penggunaan, tiada kuota GPU untuk diurus, model OpenAI dan terpilih) dan **komputer terurus** (bawa VM sendiri melalui Azure Machine Learning untuk rangkaian model paling luas). Kebanyakan orang harus bermula dengan tanpa pelayan.
+Jadual sokongan latihan [semasa](https://learn.microsoft.com/azure/foundry/fine-tuning/overview?WT.mc_id=academic-105485-koreyst#supported-models) menyenaraikan sokongan SFT, DPO dan RFT mengikut model. Sokongan untuk latihan berbeza daripada sokongan untuk menyediakan hasilnya: tarikh persaraan model inferens bukan jaminan sokongan latihan.
+
+Model OpenAI `gpt-oss-20b` ialah laluan migrasi SFT yang berpotensi, bukan pengganti yang telah disahkan. Foundry mendokumenkan Latihan Terurus dengan zon Data atau latihan Global serta **penggunaan tanpa pelayan Global Standard sahaja**; anda tidak perlu menyediakan GPU latihan. Walau bagaimanapun, jadual persaraan yang disemak tidak mengesahkan tempoh sokongan latihan dan penyediaan model terlatih ini sehingga **11 Jun 2027**. Tarikh tawaran `gpt-oss-120b` inferens tidak terpakai kepada `gpt-oss-20b`.
+
+Sebelum memigrasikan buku nota, penyelenggara perlu mengesahkan tempoh kitar hayat tersebut, sumber dan rantau latihan yang layak, akses kepada model yang dipilih serta belanjawan untuk latihan dan penyediaan. Panduan [Python SFT](https://learn.microsoft.com/azure/foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst) mendokumenkan API muat naik dan tugas v1 Azure. Migrasi juga memerlukan langkah penggunaan yang jelas sebelum inferens; ID model terlaras OpenAI secara langsung bukan nama penggunaan Azure. Kekalkan latihan sedia ada sebagai disekat sehingga semakan ini selesai, bukannya menukar SFT kepada RFT secara senyap.
+
+> Foundry menawarkan dua mod: **tanpa pelayan** (harga berasaskan penggunaan, tiada kuota GPU untuk diurus, OpenAI dan model terpilih) dan **pengkomputeran terurus** (VM milik anda sendiri melalui Azure Machine Learning untuk julat model yang paling luas). Kebanyakan pengguna patut bermula dengan pilihan tanpa pelayan.
 
 ### Amalan terbaik Foundry
 
-- **Asas dahulu.** Ukur model asas dengan kejuruteraan prompt dan RAG _sebelum_ anda menala semula, supaya anda dapat membuktikan peningkatan.
-- **Mula kecil, kemudian skala.** Mula dengan 50-100 contoh berkualiti tinggi untuk mengesahkan pendekatan, kemudian bertambah kepada 500+ untuk pengeluaran. Kualiti mengatasi kuantiti - buang contoh berkualiti rendah.
-- **Format data dengan betul.** Fail latihan dan pengesahan mesti JSONL, UTF-8 **dengan BOM**, kurang daripada 512 MB, menggunakan format mesej chat-completions. Sentiasa sertakan fail pengesahan supaya anda boleh mengawasi overfitting.
-- **Pastikan prompt sistem semasa inferens.** Gunakan mesej sistem yang sama apabila anda memanggil model yang anda gunakan semasa latihan.
-- **Nilai checkpoint - jangan terus gunakan yang terakhir.** Foundry menyimpan tiga epoch terakhir sebagai checkpoint boleh diedar; pilih yang paling umum dengan memerhati `train_loss` / `valid_loss` dan ketepatan token.
-- **Ukur kos token bersama kualiti** apabila membandingkan model yang ditala semula dengan asas.
-- **Iterasi dengan menalaan semula berterusan.** Anda boleh menala semula model yang sudah ditala semula pada data baru (disokong untuk model OpenAI).
-- **Perhatikan kos penghosan.** Model khusus yang disebarkan mengenakan bayaran setiap jam, dan penyebaran tidak aktif akan dikeluarkan selepas 15 hari - bersihkan apa yang tidak anda perlukan.
+- **Tetapkan garis dasar dahulu.** Ukur model asas menggunakan kejuruteraan gesaan dan RAG _sebelum_ anda menala halus, supaya peningkatan dapat dibuktikan.
+- **Mulakan dengan kecil, kemudian tingkatkan skala.** Mulakan dengan 50-100 contoh berkualiti tinggi untuk mengesahkan pendekatan, kemudian tingkatkan kepada 500+ untuk kegunaan produksi. Kualiti lebih penting daripada kuantiti - singkirkan contoh berkualiti rendah.
+- **Formatkan data dengan betul.** Fail latihan dan pengesahan mestilah dalam format JSONL, UTF-8 **dengan BOM**, dan bersaiz kurang daripada 512 MB, menggunakan format mesej chat-completions. Sentiasa sertakan fail pengesahan supaya anda dapat memantau pemadanan berlebihan.
+- **Kekalkan gesaan sistem latihan semasa inferens.** Gunakan mesej sistem yang sama semasa memanggil model seperti yang digunakan semasa latihan.
+- **Nilai titik semak - jangan gunakan titik terakhir tanpa pertimbangan.** Foundry menyimpan tiga epoch terakhir sebagai titik semak yang boleh digunakan; pilih titik yang paling baik membuat generalisasi dengan memantau `train_loss` / `valid_loss` dan ketepatan token.
+- **Ukur kos token bersama kualiti** apabila membandingkan model yang ditala halus dengan garis dasar.
+- **Lakukan lelaran melalui penalaan halus berterusan.** Anda boleh menala halus model yang telah ditala halus menggunakan data baharu (disokong untuk model OpenAI).
+- **Ambil kira kos pengehosan.** Model tersuai yang digunakan dikenakan caj setiap jam, dan penggunaan yang tidak aktif akan dialih keluar selepas 15 hari - bersihkan penggunaan yang tidak diperlukan.
 
-Ikuti panduan secara menyeluruh dalam [Sesuaikan model dengan menalaan semula](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst), dan lihat panduan untuk [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) dan [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) apabila anda bersedia untuk teknik lain.
+Ikuti panduan menyeluruh dari awal hingga akhir dalam [Sesuaikan model dengan penalaan halus](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst), dan lihat panduan untuk [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) dan [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) apabila anda bersedia mencuba teknik lain.
 
-## Menalaan Semula Dalam Tindakan
+## Penalaan Halus dalam Amalan
 
-Sumber berikut menyediakan tutorial langkah demi langkah yang membimbing anda melalui contoh sebenar pada model yang disokong sekarang dengan dataset yang dikurasi. Untuk menggunakannya, anda perlu mempunyai akaun pada penyedia khusus, bersama akses ke model dan dataset yang berkaitan.
+Sumber berikut menunjukkan aliran kerja penalaan halus menggunakan set data terpilih. Semak model dan perkhidmatan pengehosan setiap tutorial berdasarkan semakan kitar hayat di atas sebelum memulakan tugas berbayar. Anda memerlukan akaun dengan penyedia tertentu serta akses kepada model dan set data yang berkaitan.
 
 | Penyedia     | Tutorial                                                                                                                                                                       | Penerangan                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OpenAI       | [Cara menala semula model chat](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Belajar menala semula model chat OpenAI terkini untuk domain khusus ("pembantu resipi") dengan menyediakan data latihan, menjalankan kerja menalaan semula, dan menggunakan model yang telah ditala semula untuk inferens.                                                                                                                                                                                                                                              |
-| Microsoft Foundry | [Sesuaikan model dengan menalaan semula](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | Belajar menala semula model yang disokong sekarang seperti `gpt-4.1-mini` **di Azure** dengan Microsoft Foundry: sediakan & muat naik data latihan dan pengesahan, jalankan kerja menalaan semula, kemudian sebarkan & gunakan model baru.                                                                                                                                                                                                                                                                 |
-| Hugging Face | [Fine-tuning LLMs with Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Catatan blog ini membimbing anda menyelaraskan halus _open LLM_ (cth: `CodeLlama 7B`) menggunakan perpustakaan [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) & [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) dengan [datasets](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) terbuka di Hugging Face. |
+| OpenAI       | [Cara menala halus model sembang](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Pelajari cara menala halus model sembang OpenAI terkini untuk domain tertentu ("pembantu resipi") dengan menyediakan data latihan, menjalankan tugas penalaan halus dan menggunakan model yang ditala halus untuk inferens.                                                                                                                                                                                                                                              |
+| Microsoft Foundry | [Sesuaikan model dengan penalaan halus](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | Pelajari cara menala halus model yang kini disokong seperti `gpt-4.1-mini` **di Azure** dengan Microsoft Foundry: sediakan dan muat naik data latihan serta pengesahan, jalankan tugas penalaan halus, kemudian gunakan model baharu itu.                                                                                                                                                                                                                                                                 |
+| Hugging Face | [Penalaan Halus LLM dengan Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Catatan blog ini membimbing anda untuk memperhalus sebuah _LLM terbuka_ (contohnya: `CodeLlama 7B`) dengan menggunakan [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) pustaka dan [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) dengan [set data](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) di Hugging Face. |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🤗 AutoTrain | [Fine-tuning LLMs with AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (atau AutoTrain Advanced) adalah perpustakaan python yang dibangunkan oleh Hugging Face yang membolehkan penyelarasan halus untuk banyak tugasan berbeza termasuk penyelarasan halus LLM. AutoTrain adalah penyelesaian tanpa kod dan penyelarasan halus boleh dilakukan di awan anda sendiri, di Hugging Face Spaces atau secara tempatan. Ia menyokong GUI berasaskan web, CLI dan latihan melalui fail konfigurasi yaml.                                                                               |
+| 🤗 AutoTrain | [Penalaan Halus LLM dengan AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (atau AutoTrain Advanced) ialah pustaka python yang dibangunkan oleh Hugging Face yang membolehkan penalaan halus untuk pelbagai tugas, termasuk penalaan halus LLM. AutoTrain ialah penyelesaian tanpa kod dan penalaan halus boleh dilakukan dalam awan anda sendiri, di Hugging Face Spaces atau secara setempat. Ia menyokong GUI berasaskan web, CLI dan latihan melalui fail konfigurasi yaml.                                                                               |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🦥 Unsloth | [Fine-tuning LLMs with Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth adalah rangka kerja sumber terbuka yang menyokong penyelarasan halus LLM dan pembelajaran pengukuhan (RL). Unsloth mempermudah latihan tempatan, penilaian, dan penyebaran dengan [notebook](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst) yang sedia digunakan. Ia juga menyokong teks-ke-pertuturan (TTS), BERT dan model multimodal. Untuk memulakan, baca panduan langkah demi langkah mereka [Fine-tuning LLMs Guide](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
+| 🦥 Unsloth | [Penalaan Halus LLM dengan Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth ialah rangka kerja sumber terbuka yang menyokong penalaan halus LLM dan pembelajaran pengukuhan (RL). Unsloth memudahkan latihan, penilaian dan penggunaan setempat dengan [notebook](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). Ia juga menyokong penjanaan pertuturan daripada teks (TTS), BERT dan model multimodal. Untuk bermula, baca panduan langkah demi langkah mereka [Panduan Penalaan Halus LLM](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 ## Tugasan
 
-Pilih salah satu tutorial di atas dan lalui mereka. _Kami mungkin akan menyalin versi tutorial ini dalam Jupyter Notebooks dalam repositori ini sebagai rujukan sahaja. Sila gunakan sumber asal terus untuk mendapatkan versi terkini_.
+Pilih salah satu tutorial di atas dan ikuti langkah-langkahnya. _Kami mungkin menghasilkan semula versi tutorial ini dalam Jupyter Notebooks dalam repositori ini untuk rujukan sahaja. Sila gunakan sumber asal secara langsung untuk mendapatkan versi terkini_.
 
-## Kerja Hebat! Teruskan Pembelajaran Anda.
+## Syabas! Teruskan Pembelajaran Anda.
 
-Selepas menyiapkan pelajaran ini, semak koleksi [Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kami untuk terus meningkatkan pengetahuan AI Generatif anda!
+Selepas melengkapkan pelajaran ini, lihat [koleksi Pembelajaran AI Generatif kami](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan AI Generatif anda!
 
-Tahniah!! Anda telah menyiapkan pelajaran terakhir dari siri v2 untuk kursus ini! Jangan berhenti belajar dan membina. \*\*Semak halaman [SUMBER](RESOURCES.md?WT.mc_id=academic-105485-koreyst) untuk senarai cadangan tambahan khusus untuk topik ini.
+Tahniah!! Anda telah melengkapkan pelajaran terakhir daripada siri v2 untuk kursus ini! Jangan berhenti belajar dan membina. \*\*Lihat halaman [SUMBER](RESOURCES.md?WT.mc_id=academic-105485-koreyst) untuk mendapatkan senarai cadangan tambahan khusus bagi topik ini.
 
-Siri pelajaran v1 kami juga telah dikemas kini dengan lebih banyak tugasan dan konsep. Jadi luangkan masa seketika untuk menyegarkan pengetahuan anda - dan sila [kongsi soalan dan maklum balas anda](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) untuk membantu kami memperbaiki pelajaran ini untuk komuniti.
+Siri pelajaran v1 kami juga telah dikemas kini dengan lebih banyak tugasan dan konsep. Jadi, luangkan sedikit masa untuk menyegarkan pengetahuan anda — dan sila [kongsi soalan dan maklum balas anda](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) untuk membantu kami menambah baik pelajaran ini untuk komuniti.
 
 ---
 

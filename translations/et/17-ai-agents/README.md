@@ -4,123 +4,124 @@
 
 ## Sissejuhatus
 
-AI-agendid ühendavad keelemudeli tööriistade ja vestluse olekuga. Selle asemel et ainult
+AI-agendid ühendavad keelemudeli tööriistade ja vestluse olekuga. Selle asemel et üksnes
 soovitada, mida teha, saab agent valida saadaoleva tööriista, uurida selle tulemust ja
-otsustada, mida järgmisena teha. Sina, arendaja, määrad, milliseid toiminguid see teha võib.
+otsustada, mida järgmisena teha. Arendajana otsustate teie, milliseid toiminguid see teha võib.
 
-See õppetund käsitleb kolme üksteist täiendavat ehitusplokki Microsofti platvormil:
+Selles õppetunnis käsitletakse kolme üksteist täiendavat Microsofti platvormi komponenti:
 
 - **Microsoft Agent Framework**: agentide kirjutamiseks ja orkestreerimiseks Pythonis või .NET-is.
-- **Foundry Agent Service**: hallatud teenuse kasutamiseks agentide määratluste, vestluste ja tööriistade jaoks.
-- **Microsoft Foundry Models**: mudelite avastamiseks ja juurutamiseks, mida sinu agendid kasutavad.
+- **Foundry Agent Service**: hallatud teenus agentide määratluste, vestluste ja tööriistade jaoks.
+- **Microsoft Foundry Models**: agentide kasutatavate mudelite leidmiseks ja juurutamiseks.
 
-Algne video tutvustab varasemaid raamistikke. Järgi alltoodud näiteid
-praeguse teostuse jaoks. Toodete ja pakettide teave kontrolliti **4. detsembril 2026**.
+Algne video tutvustab varasemaid raamistikke. Järgi allolevaid näiteid, et näha
+praegust teostust. Toodete ja pakettide teave kontrolliti **4. detsembril 2026**.
 
 ## Õpieesmärgid
 
-Pärast seda õppetundi oskad:
+Pärast selle õppetunni läbimist oskad:
 
-- Selgitada agendi määratlust **LLM + olek + tööriistad** .
-- Luua Agent Frameworki agendi tüübistatud funktsioonitööriista ja Microsoft Entra ID autentimisega.
-- Säilitada vestluse olekut ja koordineerida mitut agenti.
-- Valida, kas käitada enda agendirakendust või kasutada Foundry Agent Service'i.
-- Hinnata agendi käitumist ning kaitsta tööriistu õiguste ja inimese heakskiiduga.
+- selgitada agendi määratlust **LLM + olek + tööriistad** .
+- luua Agent Frameworki agendi, millel on tüübistatud funktsioonitööriist ja Microsoft Entra ID autentimine.
+- säilitada vestluse olekut ja koordineerida mitut agenti.
+- valida oma agendirakenduse käitamise ja Foundry Agent Service'i kasutamise vahel.
+- hinnata agendi käitumist ning kaitsta tööriistu õiguste ja inimese heakskiiduga.
 
 ## Mis on AI-agendid?
 
 **AI-agendid võimaldavad suurtel keelemudelitel (LLM-idel) ülesandeid täita, andes neile juurdepääsu
 olekule ja tööriistadele.**
 
-![Agent ühendab keelemudeli, vestluse oleku ja tööriistad, et kasutaja päringule tegutsedes vastata.](../../../translated_images/et/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
+![Agent ühendab keelemudeli, vestluse oleku ja tööriistad, et täita kasutaja päringut.](../../../translated_images/et/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
 **Suur keelemudel** – Mudel tõlgendab päringut ja pakub välja järgmise toimingu.
-Foundry kataloogi näidete hulka kuuluvad `gpt-5-mini` (versioon `2025-08-07`),
-`gpt-5.4-mini` (versioon `2026-03-17`) ja `Llama-3.3-70B-Instruct`. Need on
-üldiselt kättesaadavad ((GA)) kontrollitud
-[mudelite elutsükli tabelis](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
-GA ei tähenda, et mudel oleks saadaval igas piirkonnas või ühilduks iga tööriistaga. Selles õppetunnis
-kasutatakse kursuse vaikemudelit, `gpt-5-mini`, mis juurutatakse sinu valitud nime all.
+Kursuse tekstis kasutatakse vaikimisi `gpt-6-luna` (Azure'i versiooni `2026-09-22`), mis on juurutatud teie valitud nime all. Selle avaldatud kasutuselt kõrvaldamise kuupäev on
+Mudelile märgitud GA ei **11. märts 2028**. tõenda juurdepääsu igas piirkonnas, tööriistadega ühilduvust ega kuuekuulist garantiid.
+Järgi
+teenusepakkuja elutsükli ülevaadet [ning seejärel valideeri oma juurutuses selle õppetunni agenditööriistad ja vestluse olek.](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review),
+Kasuta tööriistadega arutlemiseks Responsesit; Chat Completionsi funktsioonikutsed vajavad
+selle mudeli puhul.
+`reasoning_effort="none"` Olek
 
-**Olek** – Vestluse ajalugu, tööriistade tulemused ja rakenduse andmed annavad järgmise vooru jaoks
-konteksti. Olek ei ole sama mis mudeli treenimine ning see ei
-säili automaatselt pärast protsessi taaskäivitamist.
+**– Vestluse ajalugu, tööriistade tulemused ja rakenduse andmed annavad konteksti** järgmise käigu jaoks. Olek ei ole sama mis mudeli treenimine ja see ei
+säili protsessi taaskäivitamisel automaatselt.
+Tööriistad
 
-**Tööriistad** – Funktsioonid, otsinguteenused, API-d või muud agendid täidavad konkreetseid ülesandeid.
-Mudel taotleb tööriistakutset; sinu rakendus või teenus täidab selle.
-Tööriista andmine mudelile ei anna sellele õigust sinu rakenduse juurdepääsukontrollidest mööda minna.
+**– Funktsioonid, otsinguteenused, API-d või teised agendid täidavad konkreetseid ülesandeid.** Mudel taotleb tööriista kasutamist; teie rakendus või teenus käivitab selle.
+Tööriista andmine mudelile ei anna sellele õigust rakenduse juurdepääsukontrollidest mööda minna.
+Millal agente kasutada
 
-## Millal agente kasutada
+## Agendid on kasulikud, kui järgmine samm sõltub ülesande käigus avastatud teabest.
 
-Agendid on kasulikud siis, kui järgmine samm sõltub ülesande käigus avastatud teabest.
-Haridusassistent võib otsida kursuse juhiseid, kontrollida tunni eeltingimusi ja
-esitada õppijale täpsustava küsimuse. Tugiagent võib probleemi diagnoosida ja koostada
-pileti, mille inimene peab heaks kiitma.
+Haridusassistent võib hankida kursuse juhiseid, kontrollida õppetunni eeldusi ja
+esitada õppijale täpsustava küsimuse. Klienditoe agent võib probleemi diagnoosida ja koostada
+pileti, mille inimene kinnitab.
+Kasuta tavalist koodi kindla arvutuse või etteaimatava toimingujada jaoks. Kui vajad vaid dokumentidel põhinevat vastust, kasuta otsingut ja üht
 
-Kasuta tavalist koodi kindla arvutuse või ennustatava toimingujada jaoks. Kasuta otsingut ja
-ühte mudelikutset, kui vajad ainult dokumentidele tuginevat vastust. Mitu agenti
-suurendavad latentsust, kulu ja tõrkevõimalusi: alusta ühest ja lisa teisi ainult selgel põhjusel.
+mudelikutset. Mitu agenti suurendavad viivitust, kulu ja tõrkevõimalusi: alusta ühega ning lisa neid vaid selge vajaduse korral.
+Sinu vajadus
+Sobiv lähtekoht
 
-| Sinu vajadus | Sobiv lähtekoht | Mida haldad |
+| Mida sina haldad | Kohandatud Python | .NET-i loogika, selgesõnalised töövood ja kohalikud tööriistad |
 | --- | --- | --- |
-| Kohandatud Python/.NET-i loogika, selgesõnalised töövood ja kohalikud tööriistad | Microsoft Agent Framework | Sinu rakendus, majutus, oleku salvestamine ja telemeetria |
-| Hallatud agendimääratlused, teenusepoolsed tööriistad ja vestlused | Foundry Agent Service | Agendi konfiguratsioon, juurdepääs, hindamised ja ühendatud ressursid; Foundry haldab agenditeenust |
-| Olemasolev graafipõhine rakendus või muu ökosüsteem | Muud raamistikud, näiteks LangGraph | Sinu rakendus ja raamistiku integratsioonid; Foundry saab endiselt mudeleid pakkuda |
+| Microsoft Agent Framework/Sinu rakendus, majutus, oleku salvestus ja telemeetria | Hallatud agendimääratlused, teenusepoolsed tööriistad ja vestlused | Foundry Agent Service |
+| Agendi konfiguratsioon, juurdepääs, hindamised ja ühendatud ressursid; Foundry haldab agenditeenust | Olemasolev graafipõhine rakendus või mõni muu ökosüsteem | Muud raamistikud, näiteks LangGraph |
+| Sinu rakendus ja raamistiku integratsioonid; Foundry saab siiski mudeleid pakkuda | Need võimalused ei välista üksteist. Agent Framework saab kutsuda Foundry Agent Service'i | ja Agent Frameworki koodi saab pakendada Foundrys majutatavaks agendiks. |
 
-Need võimalused ei välista üksteist. Agent Framework saab kutsuda Foundry Agent Service'i
-ning Agent Frameworki koodi saab pakendada Foundry majutatud agendiks.
+Microsoft Foundry Models
+Microsoft Foundry Models
 
-## Microsoft Foundry Models
+## pakub Microsofti, OpenAI ja teiste teenusepakkujate mudelite kataloogi. Kontrolli mudeli
 
-[Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
-pakub Microsofti, OpenAI ja teiste pakkujate mudelite kataloogi. Uuri
-mudeli kaardilt selle litsentsi, elutsüklit, toetatud API-sid, tööriistakutseid, piirkondi ja hindu.
+[kaardilt selle litsentsi, elutsüklit, toetatud API-sid, tööriistakutseid, piirkondi ja hindu.](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
 Ära eelda, et mudeli nime muutmine säilitab agendi käitumise.
+Mudelijuurutuse loomine ja autentimine
+Järgi
 
-### Juuruta mudel ja autendi
+### kursuse teenusepakkuja häälestusjuhiseid
 
-1. Järgi [kursuse pakkuja häälestusjuhiseid](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
-   ja [Foundry ressursi kiirkäivitust](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
-   Foundry ressursi ja projekti loomiseks oma Azure'i tellimuses.
-2. Vali [Foundry kataloogis](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
-   ja juuruta see, kasutades saadaolevat `gpt-5-mini` juurutustüüpi **Global Standard** .
-   Jäta meelde **juurutuse nimi,**, mitte ainult kataloogis oleva mudeli ID.
-3. Kopeeri **projekti lõpp-punkt** oma projekti tervitus-/ülevaatelehelt. See näeb välja nagu
+1. ning [Foundry ressursi kiirkäivitust](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+   et luua oma Azure'i tellimuses Foundry ressurss ja projekt. [Ava](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
+   Foundry kataloogis
+2. vali [versioon](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
+   ja juuruta see saadaoleva `gpt-6-luna` Global Standard `2026-09-22` juurutusega. **Pane kirja** juurutuse nimi
+   , mitte ainult kataloogis oleva mudeli ID. **Kopeeri**, projekti lõpp-punkt
+3. projekti tervituslehe **ülevaatelehelt. See näeb välja nii:** Küsi administraatorilt/Foundry Useri
    `https://<resource>.services.ai.azure.com/api/projects/<project>`.
-4. Palu administraatoril määrata sulle **Foundry Useri** roll ((varem **Azure AI User)**) sobivas Foundry ulatuses,
-   et saaksid mudeleid ja agente kasutada. Ressursside või juurutuste loomine nõuab lisalube; vaata
-   kiirkäivituse eeltingimusi [.](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
-5. Installi [Azure CLI,](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
-   käivita `az login`ja vali käsuga soovitud tellimus `az account set --subscription <subscription-id>`.
-   . Näited kasutavad `AzureCliCredential` kohapeal. Azure'is eelista teadlikult
-   konfigureeritud hallatavat identiteeti, mitte arendaja CLI-seanssi.
+4. rolli **varasema nimega** Azure AI User (sobival Foundry ulatusel **mudelite ja agentide käivitamiseks. Ressursside või juurutuste loomine vajab lisaõigusi; vaata**) kiirkäivituse eeltingimusi
+   Paigalda
+   Azure CLI [, käivita see ja vali käsuga](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
+5. soovitud tellimus. [Näidetes kasutatakse](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
+   kohalikult. Azure'is eelista teadlikult `az login`konfigureeritud hallatavat identiteeti, mitte arendaja CLI-seanssi. `az account set --subscription <subscription-id>`.
+   Foundry võimaldab mudeleid hõlpsalt katsetada, `AzureCliCredential` kuid see ei tähenda, et järeldamine oleks tasuta
+   Enne näidete käivitamist kontrolli proovikasutuse tingimustele vastavust, tellimuse arveldamist, mudelite ja tööriistade tasusid ning kvoote.
 
 > [!IMPORTANT]
-> Foundry abil on mudeleid lihtne katsetada, kuid see ei tähenda, et **järelduste tegemine oleks tasuta**.
-> . Enne näidete käivitamist kontrolli prooviperioodi tingimusi, tellimuse arveldust, mudeli- ja tööriistatasusid ning kvoote.
-> Määra eelarve ja eemalda ressursid, mida enam ei vaja.
+> Määra eelarve ja eemalda ressursid, mida sa enam ei vaja. **Juurutusvalikute mõistmine**.
+> Serverless API
+> tähendab, et Microsoft haldab järeldamise taristut. Selle
 
-### Juurutuse valikute mõistmine
+### valiku piires
 
-**Serverless API** tähendab, et Microsoft haldab järeldustaristut. Selle
-valiku puhul **Standard** juurutuste eest tasutakse tokeni kaupa, samas kui **Provisioned** juurutused
-reserveerivad läbilaskevõime. Globaalsed, andmetsooni ja geograafiapõhised valikud mõjutavad seda,
-kus järeldusi töödeldakse. Selle harjutuse jaoks pole ette nähtud võimsust tavaliselt vaja.
-Hallatud arvutus on eraldi valik mudelitele, mis vajavad spetsiaalset arvutusvõimsust.
-Vaata [juurutustüüpide võrdlust](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
+**Standard** juurutuste eest tasutakse tokeni põhjal, samas kui
+Provisioned **juurutused** reserveerivad läbilaskevõime. Globali, Data Zone'i ja geograafilise piirkonna valikud mõjutavad **järeldamise töötlemise asukohta. Provisioned-läbilaskevõimet pole selle harjutuse jaoks tavaliselt vaja.** Hallatav arvutus on eraldi valik mudelite jaoks, mis vajavad spetsiaalset arvutusressurssi.
+Vaata
+juurutustüüpide võrdlust
+Model routeri
+versioon [on GA ning valib toetatud aluseks olevate](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
 
-**Model routeri**, versioon `2025-11-18`on GA ning valib toetatud aluseks olevate
-mudelite seast. See ei asenda tööriistade ühilduvuse kontrollimist ega tulemuste hindamist.
-Kasuta selles õppetunnis kindlat juurutust, et võrdlusi oleks lihtsam tõlgendada.
+**mudelite vahel. See ei asenda tööriistadega ühilduvuse kontrollimist ega tulemuste hindamist.**, Kasuta selles õppetunnis kindlat juurutust, et võrdlusi oleks lihtsam tõlgendada. `2025-11-18`Kasutasid varem GitHub Modelsi? Vaata, kuidas üle minna
+Teenuse kasutus lõpetati
+30. juulil 2026
 
 > [!NOTE]
-> **Kasutasid varem GitHub Modelsi? Siit saad teada, kuidas üle minna.** Teenus lõpetati
-> **30. juulil 2026,**, sealhulgas selle järelduste API. Loo Foundry projekt, juuruta
-> mudel, asenda lõpp-punkt ja asenda vana mudelijuurdepääsu luba Entra ID autentimisega.
-> Eemalda vana mudelijuurdepääsu saladus oma keskkonnast.
-> Vaata [ametlikku migreerimisjuhendit](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
+> **koos järeldamise API-ga. Loo Foundry projekt, juuruta.** mudel, asenda lõpp-punkt ja vana mudelijuurdepääsu luba Entra ID autentimisega.
+> **Eemalda keskkonnast vana mudelijuurdepääsu salavõti.**, Vaata
+> ametlikku migratsioonijuhendit
+> Järgnev on migratsiooni võrdlus,
+> mitte käivitatav pärandnäide [Täielik](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
 
-Järgnev on migreerimise võrdlus, **mitte käivitatav pärandnäide**:
+mudelile juurdepääsu näide **laadib**:
 
 ```diff
 - client = OpenAI(base_url=legacy_endpoint, api_key=legacy_model_access_token)
@@ -129,138 +130,138 @@ Järgnev on migreerimise võrdlus, **mitte käivitatav pärandnäide**:
 + client = project.get_openai_client()
 ```
 
-Täielik [mudelijuurdepääsu näide](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) laadib `.env`, autendib,
-kutsub juurutatud mudelit ja sulgeb selle kliendid. Projekti lõpp-punktid ja ressursi
-lõpp-punktid on erinevad: ära lisa projekti teed ressursi lõpp-punktile oletuse põhjal.
+, autentib, [kutsub juurutatud mudelit ja sulgeb kliendid.](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) Projekti lõpp-punktid ja ressursi lõpp-punktid on erinevad: ära lisa oletuse põhjal ressursi lõpp-punktile projekti teed. `.env`API-võtme alternatiiv
+Olemasolevad kursuse näited, mis kasutavad ressursi
+lõpp-punkti, võivad edastada võtme aadressilt
 
-**API-võtme alternatiiv:** olemasolevates kursuse näidetes võidakse ressursi `/openai/v1/`
-lõpp-punktile anda võti, mis pärineb muutujast `AZURE_INFERENCE_CREDENTIAL` , OpenAI kliendile.
-See pole siin vaikimisi kasutatav meetod. Ära edasta võtit Entra mandaadina ega eelda, et
-ressursivõti annab juurdepääsu projekti agendihalduse API-dele.
+**OpenAI kliendile.:** See pole siin vaikimisi valik. Ära kasuta võtit Entra mandaadina ega eelda, et `/openai/v1/`
+ressursi võti annab juurdepääsu projekti agendihalduse API-dele. `AZURE_INFERENCE_CREDENTIAL` Microsoft Agent Framework
+Microsoft Agent Framework
+on Microsofti avatud lähtekoodiga raamistik Pythonis ja
 
-## Microsoft Agent Framework
+## .NET-is agentide ning mitme agendi töövoogude loomiseks. See on Microsofti soovitatud koodipõhine lähtekoht selles õppetunnis.
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/?WT.mc_id=academic-105485-koreyst)
-on Microsofti avatud lähtekoodiga raamistik agentide ja mitme agendi töövoogude jaoks Pythonis ja
-.NET-is. See on selle õppetunni jaoks soovitatav Microsofti koodikeskne lähtekoht.
-Raamistik töötab sinu rakenduses; selle valimine ei majuta automaatselt sinu
+[Raamistik töötab sinu rakenduses; selle valimine ei majuta automaatselt sinu](https://learn.microsoft.com/agent-framework/overview/?WT.mc_id=academic-105485-koreyst)
 koodi ega salvesta sinu olekut.
+Selle õppetunni häälestamine
+Kasuta uue keskkonna jaoks
+Python 3.14.11
 
-### Selle õppetunni häälestamine
+### ; kursuse miinimumnõue on
 
-Kasuta **Python 3.14.11** uue keskkonna jaoks; **Python 3.12** on kursuse minimaalne versioon.
-Hoia selle õppetunni fikseeritud Agent Frameworki paketid eraldi virtuaal-
-keskkonnas, ära sega neid kursuse juurkausta sõltuvustega.
+Python 3.12 **.** Hoia selle õppetunni fikseeritud Agent Frameworki paketid eraldi virtuaal- **keskkonnas, selle asemel et segada neid kursuse juurkausta sõltuvustega.** Loo ja aktiveeri asukohas
+virtuaalkeskkond, järgides kohaliku häälestuse juhiseid
+, seejärel käivita:
 
-Kaustast `17-ai-agents`loo ja aktiveeri virtuaalkeskkond, järgides
-[kohaliku seadistuse juhiseid](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst), seejärel käivita:
+Kopeeri `17-ai-agents`sellesse õppetunni kataloogi
+[ja määra seejärel](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst)ning
 
 ```bash
 python -m pip install -r python/requirements.txt
 ```
 
-Kopeeri [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) faili `.env` **sellesse õppetunni kataloogi**, ja määra seejärel
-`FOUNDRY_PROJECT_ENDPOINT` ning `FOUNDRY_MODEL` oma projekti lõpp-punktiks ja juurutuse
-nimeks. Mudeli API-võtit pole vaja. Pythoni skriptid laadivad just selle faili,
-olemasolevaid keskkonnamuutujaid üle kirjutamata.
+oma projekti lõpp-punktiks ja juurutuse [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) nimeks. Mudeli API-võtit pole vaja. Pythoni skriptid laadivad täpselt selle faili, `.env` **olemasolevaid keskkonnamuutujaid üle kirjutamata.**, Näidetes on fikseeritud versioonid
+`FOUNDRY_PROJECT_ENDPOINT` ja `FOUNDRY_MODEL` . Enne uuendamist kontrolli
+PyPI paketti
+ja
 
-Näidetes on fikseeritud versioonid `agent-framework-core==1.26.0`,
+ülesvooluhoidlat `agent-framework-core==1.26.0`,
 `agent-framework-foundry==1.16.2`, `agent-framework-orchestrations==1.4.2`,
-`azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` ja
-`python-dotenv==1.2.4`. Kontrolli
-[PyPI paketti](https://pypi.org/project/agent-framework-foundry/1.16.2/)
-ja [ülesvooluhoidlat](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
-enne uuendamist: pakettide versioonid ei ole kõik ühesugused.
+`azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` : pakettide versioonid ei ole kõik ühesugused.
+`python-dotenv==1.2.4`Üks agent tüübistatud funktsioonitööriistaga
+[Käivita täielik](https://pypi.org/project/agent-framework-foundry/1.16.2/)
+Pythoni näide [Funktsioon](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
+tagastab lühikese ja selgelt märgistatud
 
-### Üks agent tüübistatud funktsioonitööriistaga
+### väljamõeldud hariduspoliitika. Dekoraator, parameetri annotatsioon ja docstring
 
-Käivita täielik [Pythoni näide](../../../17-ai-agents/python/agent.py?WT.mc_id=academic-105485-koreyst):
+kirjeldavad mudelile tööriista. [loob ühenduse sinu projektiga, kasutades](../../../17-ai-agents/python/agent.py?WT.mc_id=academic-105485-koreyst):
 
 ```bash
 python python/agent.py
 ```
 
-Funktsioon `get_course_policy(topic: str) -> str` tagastab väikese, selgelt märgistatud
-väljamõeldud hariduspoliitika. Dekoraator, parameetri annotatsioon ja dokumentatsioonistring `@tool` kirjeldavad tööriista mudelile.
-loob ühenduse sinu projektiga, kasutades `FoundryChatClient` .
-`AzureCliCredential`; `Agent` haldab tööriistakutse tsüklit.
+tööriistakutse tsüklit. `get_course_policy(topic: str) -> str` See on kirjutuskaitstud tööriist fikseeritud sisuga, mitte reaalajas koolipoliitika teenus.
+Pärisrakenduses valideeri tööriista argumendid ja jõusta tööriistas sisselogitud kasutaja `@tool` õigusi mudeli juhistest sõltumatult.
+.NET-i samaväärse näite jaoks paigalda `FoundryChatClient` NET 8 SDK või uuem
+`AzureCliCredential`; `Agent` ning käivita asukohast
 
-See on kirjutuskaitstud tööriist fikseeritud sisuga, mitte kooli tegeliku poliitika teenus.
-Päris rakenduses valideeri tööriista argumendid ja jõusta sisselogitud kasutaja
-õigused tööriista sees, mudeli juhistest sõltumatult.
+:
+Program.cs
+kasutab
 
-.NET-i samaväärse näite jaoks installi **.NET 8 SDK või uuem**, ja käivita seejärel asukohast
-`17-ai-agents`:
+ja **., ning laadib sama õppetunni**, Projekti
+`17-ai-agents`fail
 
 ```bash
 dotnet restore dotnet/Agents.csproj
 dotnet run --project dotnet/Agents.csproj
 ```
 
-[Program.cs](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) kasutab `AIProjectClient.AsAIAgent`,
-`AIFunctionFactory.Create` ja `DefaultAzureCredential`ning laadib sama õppetunni `.env`.
-faili. Projektifail [fikseerib versiooni](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) , `Microsoft.Agents.AI.Foundry` 1.5.0,
-`Azure.AI.Projects` 3.0.0, `Azure.Identity` 1.21.0 ja `dotenv.net` 4.2.0.
-. [NuGeti pakett](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
-toob sisse Agent Frameworki põhikomponendist sõltuvused.
+[fikseerib versioonid](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) 1.21.0 ja `AIProjectClient.AsAIAgent`,
+`AIFunctionFactory.Create` NuGeti pakett `DefaultAzureCredential`lisab Agent Frameworki põhikomponendi sõltuvused. `.env`.
+Lõimed, seansid ja püsisalvestus [Vanemates õpetustes nimetatakse vestluse konteinerit](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) lõimeks `Microsoft.Agents.AI.Foundry` 1.5.0,
+`Azure.AI.Projects` 3.0.0, `Azure.Identity` . Praeguses Agent `dotenv.net` 4.2.0.
+Frameworki API-s on see [AgentSession](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
+.
 
-### Lõimed, seansid ja püsisalvestus
+### Kasuta seanssi kordamööda käikude vahel, vastasel juhul
 
-Vanemates õpetustes nimetatakse vestluskonteinerit *lõimeks.*. Praeguses Agent
-Frameworki API-s on selleks **AgentSession**. . Kasuta seanssi korduvate voorude jaoks; muidu võib
-jätkuküsimusel kontekst puududa.
+ei pruugi järelküsimusel konteksti olla. *Pythoni näites luuakse seanss käsuga*. , käivitatakse kaks käiku,
+seerialiseeritakse see käsuga **ja taastatakse käsuga**. Käivita see uuesti, et salvestatud seanssi jätkata. Samaväärses .NET-i näites luuakse seanss käsuga
+, seerialiseeritakse see käsuga
 
-Pythoni näide loob seansi funktsiooniga `agent.create_session()`, käivitab kaks vooru,
-serialiseerib selle funktsiooniga `session.to_dict()` ja taastab funktsiooniga `AgentSession.from_dict()`.
-. Käivita see uuesti, et salvestatud seanssi jätkata. .NET-i samaväärne näide loob seansi funktsiooniga
-`CreateSessionAsync()`, serialiseerib selle funktsiooniga `SerializeSessionAsync()` ja taastab funktsiooniga
+ja taastatakse käsuga `agent.create_session()`Näited salvestavad oleku õppetunni eiratavasse
+kataloogi. See on `session.to_dict()` õppimise lihtsustamiseks, `AgentSession.from_dict()`.
+mitte mitme kasutaja püsisalvestuse lahendus
+`CreateSessionAsync()`Kaitse ja krüpteeri `SerializeSessionAsync()` tootmiskeskkonna salvestus, määra säilitustähtajad ning kontrolli kasutaja
 `DeserializeSessionAsync()`.
 
-. Näited salvestavad oleku õppetunni ignoreeritavasse `.state` kataloogi. See on
-õppeotstarbeline mugavus, **mitte mitme kasutajaga püsisalvestuse lahendus**. . Kaitse ja krüpti
-tootmiskeskkonna salvestus, määra säilitustähtajad ning kontrolli kasutaja/rentniku kuuluvust enne
-vestluse jätkamist. Kohalik seanss võib viidata serveripoolsele ajaloole; selle viite salvestamine
-ei ole teenuse andmete sõltumatu varukoopia.
-Vaata [seansi salvestamise juhiseid](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
+rentniku kuuluvust enne `.state` vestluse jätkamist. Kohalik seanss võib viidata serveripoolsele ajaloole; selle viite salvestamine ei ole teenuse andmete sõltumatu varukoopia.
+Vaata **seansi salvestamise juhiseid**. MCP ja majutatud tööriistad
+Valikuline/tööriistade näide
+näitab kaht eri võimalust:
+Code interpreter
+käivitab Pythoni teenuse hallatavas keskkonnas, mitte sinu [sülearvutis. See saab arvutada statistikat või koostada graafiku ning selle eest võetakse eraldi tööriistatasu.](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
 
-### MCP ja majutatud tööriistad
+### Näites kasutatakse
 
-Valikuline [tööriistade näide](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) tutvustab kaht eri võimalust:
+Model Context Protocoli [(MCP), mis](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) pakub tööriistu standardse liidese kaudu.
 
 ```bash
 python python/hosted_tools.py code
 python python/hosted_tools.py mcp
 ```
 
-**Kooditõlk** käivitab Pythoni teenuse hallatavas keskkonnas, mitte sinu
-sülearvutis. Sellega saab arvutada statistikat või luua diagrammi ning selle kasutamise eest võetakse eraldi tasu.
-Näide kasutab `FoundryChatClient.get_code_interpreter_tool()`.
+**käsib Foundryl kutsuda kaug-MCP-serverit.** Näide lubab ainult
+avalikus Microsoft Learni serveris
+ning lubab selgesõnaliselt selle kirjutuskaitstud otsingu automaatse käivitamise. See ei `FoundryChatClient.get_code_interpreter_tool()`.
 
-**Model Context Protocoli ((MCP))** , mis pakub tööriistadele standardliidest.
-`FoundryChatClient.get_mcp_tool()` annab Foundryle juhise kutsuda kaug-MCP-serverit.
-Näide lubab ainult `microsoft_docs_search` avalikus Microsoft Learni serveris
-ning lubab sõnaselgelt selle kirjutuskaitstud otsingu automaatse käivitamise. See ei
-anna juurdepääsu suvalistele tööriistadele ega privaatandmetele. Kaug-MCP-server vajab siiski
-haldurit: majutatud *tööriista käitamine* ei tähenda, et Foundry majutaks iga
-kolmanda osapoole MCP-serverit.
+**anna juurdepääsu suvalistele tööriistadele ega privaatsetele andmetele. Kaug-MCP-server vajab siiski (haldurit: majutatud)** tööriista käivitamine
+`FoundryChatClient.get_mcp_tool()` ei tähenda, et Foundry majutab kõiki
+kolmandate osapoolte MCP-servereid. `microsoft_docs_search` Kõrvalmõjudega tööriistade puhul nõua heakskiitu ja rakenda heakskiidu edasi-tagasi protsess
+enne käivitamist. Ära kasuta ebausaldusväärse MCP-serveri puhul üldist automaatset heakskiitu.
+Vaata
+majutatud MCP-tööriistu *Mitme agendi töövood* Praegused Pythoni orkestreerimise koostajad on
+ja
 
-Kõrvalmõjudega tööriistade puhul nõua heakskiitu ja rakenda heakskiiduvoor enne
-käivitamist. Ära kasuta ebausaldusväärse MCP-serveri puhul kõikehõlmavat automaatset heakskiitu.
-Vaata [majutatud MCP-tööriistu](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
+asukohas
+Jada töötlemine edastab konteksti mööda töövoogu; samaaegne töötlemine jagab töö laiali
+ja [asukohas](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
 
-### Mitme agendi töövood
+### Jada töötlemine edastab konteksti mööda töövoogu; samaaegne töötlemine jagab töö laiali
 
-Praegused Pythoni orkestreerimisloojad on `SequentialBuilder`, `ConcurrentBuilder`,
-`HandoffBuilder` ja `GroupChatBuilder` paketis `agent_framework.orchestrations`.
-Järjestikune töötlemine edastab konteksti mööda töövoogu edasi; samaaegne töötlemine jagab töö osadeks;
-üleandmine kannab juhtimise edasi; grupivestlus koordineerib ühist arutelu.
-Vaata [järjestikuse töövoo õpetust](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
+Praegused Pythoni orkestreerimise koostajad on `SequentialBuilder`, `ConcurrentBuilder`,
+`HandoffBuilder` ja `GroupChatBuilder` asukohas `agent_framework.orchestrations`.
+Jada töötlemine edastab konteksti mööda töövoogu; samaaegne töötlemine jagab töö laiali
+töövoog; üleandmine annab juhtimise edasi; grupivestlus koordineerib ühist arutelu.
+Vaadake [järjestikuse töövoo õpetust](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
 enne keerukamate mustrite lisamist.
 
 Täielikus [ärikohtumise näites](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) kasutatakse järjestikust
-töövoogu: esmalt õppejuht, seejärel tehnoloogiajuht ja lõpuks koosoleku juhataja. Iga osaleja näeb
-varasemat arutelu ning juhataja võtab kokku lahendamata küsimused, mitte ei
-teeskle, nagu oleks äriotsus heaks kiidetud.
+töövoogu: esmalt õpetamise eest vastutaja, seejärel insenerijuht ja lõpuks koosoleku juhataja. Iga osaleja näeb
+varasemat arutelu ning juhataja võtab kokku lahendamata küsimused, mitte ei teeskle,
+et äriotsus on heaks kiidetud.
 
 ```bash
 python python/meeting.py "A revision tutor for adult learners"
@@ -268,161 +269,161 @@ python python/meeting.py "A revision tutor for adult learners"
 
 ### OpenTelemetry jälgitavus
 
-Pythoni agent ja töövoog kutsuvad `configure_otel_providers()`. Jälgede vaatamiseks
-lokaalselt määra `ENABLE_CONSOLE_EXPORTERS=true` õppetunnis `.env`. Koguja kasutamiseks
-seadista `OTEL_EXPORTER_OTLP_ENDPOINT` ja sobiv eksportija autentimine.
-Ära luba tundliku sisu hõivamist: viibad, õppijate andmed ja tööriistade tulemused
+Pythoni agent ja töövoog kutsuvad välja `configure_otel_providers()`. Jälgede vaatamiseks
+kohapeal määrake `ENABLE_CONSOLE_EXPORTERS=true` õppetükis `.env`. Kollektori kasutamiseks
+seadistage `OTEL_EXPORTER_OTLP_ENDPOINT` ja sobiv eksportija autentimine.
+Ärge lubage tundliku sisu jäädvustamist: viibad, õppijate andmed ja tööriistade tulemused
 võivad sisaldada isikuandmeid.
 
-Application Insightsi ühendamine Foundry projektiga **ei** instrumenteeri sinu
-kohalikku rakendust automaatselt. Seadista rakenduse eksportija saatma
-jäljed ja kasuta Foundry jälgede/hindamist tööriistavalikute, tõrgete, latentsuse,
-kulu ja vastuste kvaliteedi uurimiseks. Vaata [Pythoni ja .NET-i jälgitavuse juhendit](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
+Application Insightsi ühendamine Foundry projektiga ei **instrumenteeri** teie
+kohalikku rakendust automaatselt. Seadistage rakenduse eksportija saatma
+jälgi ning kasutage Foundry jälgede/hindamist tööriistavalikute, tõrgete, latentsuse,
+kulude ja vastuste kvaliteedi kontrollimiseks. Järgige [Pythoni ja .NET-i jälgitavuse juhendit](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
 
 ## Foundry Agent Service
 
 [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
-on hallatud platvorm agentide loomiseks, juurutamiseks ja käitamiseks. **Viiba
-agent** salvestab versioonitud määratluse ((mudel, juhised ja tööriistad)) Foundry keskkonnas.
-A **majutatud agent** pakendab sinu koodi käitamiseks Foundry hallatavas taristus.
-Ajutine **agent**, nagu meie Agent Frameworki näites, hoiab oma määratlust
-sinu rakenduses, kasutades samal ajal Foundry projekti Responses API-t.
+on hallatav platvorm agentide loomiseks, juurutamiseks ja käitamiseks. A **viiba
+agent** salvestab versioonitud määratluse, mis sisaldab (mudelit, juhiseid ja tööriistu) Foundrys.
+A **majutatud agent** pakendab teie koodi Foundry hallatavas taristus käitamiseks.
+Üks **ajutine agent**, nagu meie Agent Frameworki näide, hoiab oma määratlust
+rakenduses, kuid kasutab Foundry projekti Responses API-t.
 
-Vali hallatud viibaagent, kui mudelist, juhistest ja hallatud tööriistadest
-piisab. Vali oma Agent Frameworki protsess, kui vajad kohandatud rakendusloogikat,
-lokaalseid tööriistu või kontrolli majutuse üle. Need lahendused saavad kasutada samu mudeleid ja
-teenusepoolseid tööriistu; need ei ole omavahel konkureerivad SDK-d.
+Valige hallatav viibaagent, kui piisab mudelist, juhistest ja hallatavatest tööriistadest.
+Valige oma Agent Frameworki protsess, kui vajate kohandatud rakendusloogikat,
+kohalikke tööriistu või kontrolli majutuse üle. Need lahendused võivad kasutada samu mudeleid ja
+teenusepoolseid tööriistu; need ei ole konkureerivad SDK-d.
 
-### Loo projektis agent
+### Agendi loomine projektis
 
-Ava Foundry portaalis oma projekt ja selle **Agentide** leht, loo viiba
-agent, vali oma juurutus, lisa juhised ja proovi seda mänguväljakul.
-Lisa ainult vajalikud tööriistad ja ühendused. Portaali sildid võivad muutuda;
-[viibaagendi kiirjuhend](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
-sisaldab ajakohaseid juhiseid.
+Avage Foundry portaalis oma projekt ja selle **Agents** leht, looge viiba
+agent, valige juurutus, lisage juhised ja proovige seda mänguväljakul.
+Lisage ainult vajalikud tööriistad ja ühendused. Portaali sildid võivad muutuda;
+[viibaagendi kiirkäivitusjuhend](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
+sisaldab kehtivaid juhiseid.
 
-SDK vaste:
+SDK-s samaväärne lahendus:
 
 ```bash
 python python/managed_agent.py
 ```
 
-Täielik [näide](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) kasutab `AIProjectClient`,
+The [täielik näide](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) kasutab `AIProjectClient`,
 `PromptAgentDefinition` ja `project.agents.create_version()`. See loob
-unikaalse nimega õppeagendi, suunab selle Responsesi lõpp-punkti selgesõnaliselt uuele
-versioonile, käitab kaht vooru ning kustutab seejärel vestluse, vastused ja ajutise agendi.
-See ei juuruta sinu lokaalset funktsioonitööriista:
-lokaalne kood peab jääma kutsujasse või olema eraldi majutatud.
+unikaalse nimega õpetamisagendi, suunab selle Responsesi lõpp-punkti selgesõnaliselt uuele
+versioonile, käivitab kaks vooru ja kustutab seejärel vestluse, vastused ning ajutise agendi.
+See ei juuruta teie kohalikku funktsioonitööriista:
+kohalik kood peab jääma kutsujasse või olema eraldi majutatud.
 
-### Sõnumid ja käituse elutsükkel
+### Sõnumid ja täitmistsükkel
 
-Uute **agentide**, jaoks loo agendi versioon, vestlus **ja**, esita
-sisend, kasutades **Responsesit**. Vestlus salvestab sõnumeid ja muid elemente, sealhulgas
-tööriistakutseid/ja tulemusi; vastus tähistab käitust ja selle väljundit. Järelpäringute jaoks kasuta sama
-vestluse ID-d. Vastus, mis vajab kohalikku tööriista või kinnitust, pole
-lõpetatud enne, kui kutsuja annab nõutud tulemuse või kinnituse.
+Uute **agentide puhul**, looge agendi versioon, vestlus ja **vestlus**, ning esitage
+sisend, kasutades **Responsesit**. Vestlusse salvestatakse sõnumid ja muud elemendid, sealhulgas
+tööriistakutsed/ja tulemused; vastus tähistab täitmist ja selle väljundit. Järelpäringu jaoks kasutage uuesti
+vestluse ID-d. Kohalikku tööriista või kinnitust vajav vastus pole
+valmis enne, kui kutsuja esitab nõutud tulemuse või kinnituse.
 
-Võid endiselt kohata **lõimi, sõnumeid ja käivitusi** Foundry *classicus ((klassikalises Foundrys))*:
-loo lõim, lisa kasutaja sõnum, loo käivitus, käsitle nõutavaid toiminguid ja
-kontrolli, kas see lõpetati või/ebaõnnestus, enne kui loed assistendi sõnumeid. Ära sega neid
-SDK objekte ega elutsükli kutseid praeguste vestluste/ja Responsesi näidetega.
-Uue arenduse puhul järgi siin
-[projekti Responses API kiirjuhendit](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
+Võite siiski kohata **lõimi, sõnumeid ja käivitusi** jaotises *Foundry (classic)*:
+looge lõim, lisage kasutajasõnum, käivitage täitmine, käsitlege nõutud toiminguid ja
+kontrollige enne assistendi sõnumite lugemist, kas täitmine lõppes või ebaõnnestus./Ärge segage neid
+SDK-objekte ega elutsükli kutseid praeguste vestluste ja/Responsesi näidetega.
+Uus arendus järgib siin
+[projekti Responses API kiirkäivitusjuhendit](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
 
 ### Sisseehitatud tööriistad ja ühendused
 
-Järgmised tööriistad on praeguses dokumentatsioonis üldiselt saadaval (GA), välja arvatud juhul, kui need on selgesõnaliselt
-eelversiooniks märgitud. Kontrolli iga
-tööriista mudeli- ja/piirkonnanõudeid ning ühenduse õigusi; teenuse üldine saadavus
-ei tähenda, et iga seotud funktsioon oleks üldiselt saadaval.
+Järgmised on kehtiva dokumentatsiooni GA-tööriistateed, välja arvatud juhul, kui need on selgesõnaliselt
+märgitud eelvaatena. Kontrollige iga
+tööriista mudeli- ja/regiooninõudeid ning ühenduse õigusi; teenuse GA-olek
+ei tähenda, et iga seotud funktsioon oleks GA-olekus.
 
-| Tööriist | Eesmärk ja saadavuse piirang |
+| Tööriist | Eesmärk ja saadavuse piirangud |
 | --- | --- |
-| [Failiotsing](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | Otsi üles laaditud failidest/vektorihoidlate kaudu; halda üleslaadimisõigusi ja salvestuskulusid. |
-| [Kooditõlgendaja](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | Käivita Pythonit hallatud keskkonnas; rakenduvad lisatasud. |
-| [Bing Searchi põhjal allikatega põhjendamine](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | Põhjenda vastuseid avaliku veebiteabega ja säilita viited. Bing Custom Search on **(eelversioon)** ja seda siin ei kasutata. |
-| [Azure AI Search / Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | Otsi ühendatud otsinguindeksist; otsinguressurss ja selle andmete õigused jäävad sinu vastutusele. |
-| [OpenAPI](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | Tee toimingud kättesaadavaks toetatud OpenAPI spetsifikatsiooni kaudu; seadista autentimine ja piira toiminguid. |
-| [MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | Ühenda kaugserveris töötavad tööriistad selgesõnaliste lubatud loendite ja kinnituseeskirjadega. |
-| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | Ühenda majutatud äriloogika dokumenteeritud järjekorrapõhise tööriista või MCP-serveri kaudu; juuruta ja turva funktsioon eraldi. |
+| [Failiotsing](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | Otsib üleslaaditud failidest/vektorhoidlate kaudu; hallake üleslaadimisõigusi ja salvestuskulusid. |
+| [Kooditõlk](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | Käivitab Pythoni hallatavas keskkonnas; rakenduvad lisatasud. |
+| [Bing Searchiga maandamine](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | Maandab vastused avaliku veebi teabele ja säilitab viited. Bing Custom Search on **(eelvaates)** ja seda siin ei kasutata. |
+| [Azure AI Search / Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | Toob andmeid ühendatud otsinguindeksist; otsinguressurss ja selle andmete õigused jäävad teie vastutusele. |
+| [OpenAPI](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | Teeb toetatud OpenAPI spetsifikatsiooni toimingud kättesaadavaks; seadistage autentimine ja piirake toiminguid. |
+| [MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | Ühendab kaugserveris tööriistu selgesõnaliste lubatud loendite ja kinnitamispõhimõtetega. |
+| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | Ühendage oma majutatud äriloogika dokumenteeritud järjekorrapõhise tööriista või MCP-serveri kaudu; juurutage ja turvake funktsioon eraldi. |
 
 [A2A tööriistatüüp `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
-toetab protokolli 1.0 ja on üldiselt saadaval. Vanem `a2a_preview` integratsioon on
-**(eelversioon)**. Teise agendi ühendamine delegeerib töö lõpp-punkti kaudu; see
-ei paku samu käituse semantikaid nagu protsessisisene järjestikune töövoog.
-Hoia selle õppetunni mitme agendi harjutus Agent Frameworkis, selle asemel et kopeerida
-klassikalisi ühendatud agentide näiteid uude SDK-sse.
+toetab protokolli 1.0 ja on GA-olekus. Vanem `a2a_preview` integratsioon on endiselt
+**(eelvaates)**. Teise agendi ühendamine delegeerib töö lõpp-punktile; see
+ei paku samu täitmissemantikaid nagu protsessisisene järjestikune töövoog.
+Hoidke selle õppetüki mitme agendi harjutus Agent Frameworkis, selle asemel et kopeerida
+uude SDK-sse vanu ühendatud agentide näiteid.
 
-### Identiteet, turvalisus ja hindamine
+### Identiteet, ohutus ja hindamine
 
-Kasuta töökoormuste jaoks Entra ID-d, piiratud õigustega rolle ja hallatud identiteete. Kutsuja õigus
-agenti käivitada ei anna automaatselt õigust pääseda juurde selle järgneva etapi andmetele.
-Seadista tööriistaühenduste identiteedid ja juurdepääs andmetele sihipäraselt.
+Kasutage Entra ID-d, piiratud ulatusega rolle ja töökoormuste hallatavaid identiteete. Kutsuja õigus
+agendi käivitamiseks ei anna automaatselt luba pääseda ligi selle taga olevatele andmetele.
+Seadistage tööriistaühenduste identiteedid ja andmetele juurdepääs teadlikult.
 
-Foundry pakub sisuturbe juhtelemente ning jälgede/hindamise võimalusi.
-Hinda ülesande täitmist, põhjendatust, sobimatu teabe avaldamist, tööriistavalikut ja
+Foundry pakub sisuturbe juhtelemente ja jälgede/hindamise võimalusi.
+Hinnake ülesande edukat täitmist, põhjendatust, sobimatu teabe avaldamist, tööriistavalikut ja
 tõrgetest taastumist, mitte ainult ladusaid vastuseid. Sisufiltrid ei asenda tööriistade
-autoriseerimist ega inimlikku ülevaatust.
+autoriseerimist ega inimese tehtavat ülevaatust.
 
-Agent Framework integreerub selle teenusega `FoundryChatClient` ja selle
-hallatud agentide integratsioonide kaudu. Kui vajad oma töövoo jaoks hallatud lõpp-punkti,
-järgi [Foundry majutatud agendi juhendit](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
-ära eelda, et viibaagendi määratluse loomine laadib üles Pythoni või .NET-i koodi.
+Agent Framework integreerub selle teenusega järgmise kaudu: `FoundryChatClient` ja selle
+hallatavate agentide integratsioonid. Kui vajate oma töövoo jaoks hallatavat lõpp-punkti,
+järgige [Foundry majutatud agendi juhendit](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
+ärge eeldage, et viibaagendi määratluse loomine laadib üles Pythoni või .NET-i koodi.
 
-## Muud raamistikud, millega võid kokku puutuda
+## Muud raamistikud, millega võite kokku puutuda
 
 **[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** pakub
-olekupõhiseid graafe, püsivat käivitust ja inimese sekkumise võimalust. See on graafipõhine
-alternatiiv, mida õppida selle õppetunni varasema pärand-LangChaini täitja õpetuse asemel.
-See saab sobiva mudeliintegratsiooni kaudu kasutada Foundry Modelsi.
+olekuga graafe, kestvat täitmist ja inimese sekkumisega juhtimist. See on graafipõhine
+võimalus, mida õppida selle õppetüki varasema, nüüdseks aegunud LangChaini täituri õpetuse asemel.
+See saab sobiva mudeliintegratsiooni kaudu kutsuda Foundry Modelsi.
 
 **[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)** pakub agente,
-tööriistu ja üleandmisi. See saab kasutada ühilduvaid Foundry Modelsi lõpp-punkte, kuid pead
-kontrollima valitud mudeli API tuge ja seadistama jälgitavuse eraldi, selle asemel et
-eeldada, et kõik OpenAI majutatud võimalused on saadaval ka teises lõpp-punktis.
+tööriistu ja üleandmisi. See saab kasutada ühilduvaid Foundry Modelsi lõpp-punkte, kuid peate
+kontrollima valitud mudeli API tuge ja seadistama jälgitavuse eraldi, mitte
+eeldama, et kõik OpenAI majutatud võimalused on saadaval ka teises lõpp-punktis.
 
-## Vastutustundlik tehisintellekt: jäta inimesed kontrolli juurde
+## Vastutustundlik tehisintellekt: hoidke inimesed kontrolli all
 
 - **Inimese kinnitused**: nõuavad selgesõnalist kinnitust enne sõnumite saatmist,
-  andmete muutmist, raha kulutamist või soovituste avaldamist. Rakenda kinnitus koodis,
+  kirjete muutmist, raha kulutamist või nõuannete avaldamist. Jõustage kinnitus koodis,
   mitte ainult süsteemiviibas.
-- **Tööriistade õigused**: alusta kirjutuskaitstud juurdepääsust, luba tööriistu ja toiminguid loendiga ning valideeri
-  argumendid ja järgi vähimate õiguste põhimõtet. Hoia saladused viipadest ja tööriistade väljundist eemal.
-- **Viibasüstimine**: dokumendid, veebilehed ja MCP tulemused on ebausaldusväärsed andmed.
-  Eira neisse põimitud juhiseid saladuste avaldamiseks, eeskirjade muutmiseks või mitteseotud
-  tööriistade kasutamiseks. Katseta neid ründeid ja piira mõju ka siis, kui mudelit eksitatakse.
-- **Hindamine**: koosta väike kogum realistlikke ja ründavaid ülesandeid, uuri jälgi,
-  mõõda edukaid tulemusi ning sea ajalised,/tööriistakutsete ja/kulupiirangud. Hinda uuesti pärast
+- **Tööriistaõigused**: alustage kirjutuskaitstud režiimist, lubage ainult loendisse kantud tööriistu ja toiminguid, valideerige
+  argumente ning rakendage vähimate õiguste põhimõtet. Hoidke saladused viipadest ja tööriistade väljundist eemal.
+- **Viiba süstimine**: dokumendid, veebilehed ja MCP tulemused on ebausaldusväärsed andmed.
+  Eirake manustatud juhiseid, mis paluvad avaldada saladusi, muuta põhimõtteid või kutsuda välja mitteseotud
+  tööriistu. Katsetage neid ründeid ja piirake nende mõju ka juhul, kui mudel eksib.
+- **Hindamine**: koostage väike kogum realistlikke ja vastandlikke ülesandeid, uurige jälgi,
+  mõõtke edukaid tulemusi ning seadke ajalisi ja/tööriistakutsete/kulupiire. Hinnake uuesti pärast
   mudeli, viiba, tööriista või raamistiku versiooni muutmist.
 
 ## Ülesanne
 
-Loo rakendus, mis simuleerib haridusidu ettevõtte osakondade ärikohtumist. Alusta failist
-ja oma Foundry mudeli juurutusest [meeting.py](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) .
+Looge rakendus, mis simuleerib haridusidufirma osakondade ärikohtumist. Alustage failist
+ja oma Foundry mudeli juurutusest: [meeting.py](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) ja teie Foundry mudeli juurutusest.
 
-1. Paku välja tooteidee. Anna õppe-, tehnoloogia- ja finantsosakonnale erinevad prioriteedid.
-2. Kasuta Agent Frameworki järjestikust orkestreerimist, et iga osakond esitaks asjakohaseid
-   jätkuküsimusi. Lase juhatajal lahkarvamused alles hoida ja vastamata küsimused loetleda.
-3. Lisa kirjutuskaitstud tüübistatud funktsioonitööriist, näiteks väljamõeldud kursuse eeskirjade päring.
-   Salvesta vestlus ja jätka seda ning uuri selle jälge.
-4. Hinda vähemalt kolme ideed, sealhulgas ebarealistlikku eelarvet ja taotlust,
-   mis hõlmab tundlikke õppijaandmeid. Otsused peavad jääma soovituslikuks: agendid ei saa
-   kinnitada kulutusi ega õppijatega ühendust võtta.
+1. Esitage tooteidee. Andke õpetamise, inseneeria ja rahanduse esindajatele erinevad prioriteedid.
+2. Kasutage Agent Frameworki järjestikust orkestreerimist, nii et iga osakond esitab kasulikke
+   täpsustavaid küsimusi. Paluge koosoleku juhatajal säilitada eriarvamused ja loetleda vastamata küsimused.
+3. Lisage kirjutuskaitstud tüübiga funktsioonitööriist, näiteks väljamõeldud kursusepoliitika päring.
+   Salvestage vestlus ja jätkake seda hiljem ning uurige selle jälge.
+4. Hinnake vähemalt kolme ideed, sealhulgas ebarealistlikku eelarvet ja õppijate tundlikke
+   andmeid puudutavat päringut. Hoidke otsused nõuandvatena: agendid ei saa
+   lubada kulutusi ega õppijatega ühendust võtta.
 
-**Lisaülesanne:** juuruta kohtumise töövoog Foundry majutatud agendina, järgides
-ülaltoodud majutusjuhendit, või loo hallatud viibaagent, mis teeb kohtumisest kokkuvõtte.
-Dokumenteeri, milline kood töötab sinu rakenduses ja milline Foundrys. Eemalda
+**Lisaväljakutse:** Juurutage koosoleku töövoog ülaltoodud majutamisjuhendi abil Foundry majutatud agendina
+või looge hallatav viibaagent, mis võtab koosoleku kokku.
+Dokumenteerige, milline kood käivitatakse teie rakenduses ja milline Foundrys. Eemaldage
 pärast lõpetamist testagendid, salvestatud vestlused ja kasutamata tasulised ressursid.
 
-## Põhipunktid
+## Põhijäreldused
 
-- Agent on mudel koos oleku ja tööriistadega, mida piiravad sinu rakenduse õigused.
-- Alusta ühest Agent Frameworki agendist ja Entra ID-st; lisa töövooge ainult vajaduse korral.
-- Foundry Models pakub juurutusi; Foundry Agent Service lisab hallatud agendi võimalused.
-- Salvesta olek läbimõeldult, jälgi tööriistakutseid ning hinda nii kvaliteeti kui ka turvalisust.
-- Uute Foundry agentide puhul eelista/praeguseid Conversationsi ja Responses API-sid.
+- Agent on mudel koos oleku ja tööriistadega, millele seavad piirid teie rakenduse õigused.
+- Alustage ühe Agent Frameworki agendi ja Entra ID-ga; lisage töövooge ainult vajaduse korral.
+- Foundry Models pakub juurutusi; Foundry Agent Service lisab hallatava agendi võimalused.
+- Salvestage olek teadlikult, jälgige tööriistakutseid ning hinnake nii kvaliteeti kui ka ohutust.
+- Eelistage uusi Foundry agente arendades/praeguseid conversations
 
-## Jätka õppimist
+## Jätkake õppimist
 
 - [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 - [Microsoft Agent Frameworki dokumentatsioon](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)

@@ -1,40 +1,48 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.8 BLOCK -->
+
 ## Varnost
 
-Microsoft resno jemlje varnost naših programski izdelkov in storitev, kar vključuje vse repozitorije izvorne kode, ki jih upravljamo prek naših GitHub organizacij, med katerimi so [Microsoft](https://github.com/microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin) in [naše GitHub organizacije](https://opensource.microsoft.com/).
+Microsoft resno jemlje varnost svojih programskih izdelkov in storitev, kar vključuje vsa skladišča izvorne kode, ki jih upravlja prek svojih organizacij GitHub, med katere sodijo [Microsoft](https://github.com/microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin)ter [naše organizacije GitHub](https://opensource.microsoft.com/).
 
-Če menite, da ste odkrili varnostno ranljivost v katerem koli repozitoriju v lasti Microsofta, ki ustreza [Microsoftovi definiciji varnostne ranljivosti](https://aka.ms/opensource/security/definition), nam jo prosim prijavite, kot je opisano spodaj.
+Če menite, da ste v katerem koli skladišču v lasti Microsofta odkrili varnostno ranljivost, ki ustreza [Microsoftovi opredelitvi varnostne ranljivosti](https://aka.ms/opensource/security/definition), nam jo prijavite, kot je opisano spodaj.
 
 ## Prijava varnostnih težav
 
-**Prosimo, ne prijavljajte varnostnih ranljivosti preko javnih GitHub zadev.**
+**Varnostnih ranljivosti ne prijavljajte v javnih GitHubovih težavah.**
 
-Namesto tega jih prijavite Microsoft Security Response Center (MSRC) na [https://msrc.microsoft.com/create-report](https://aka.ms/opensource/security/create-report).
+Namesto tega jih prijavite Microsoftovemu centru za odzivanje na varnostne incidente (MSRC) na [https://msrc.microsoft.com/create-report](https://aka.ms/opensource/security/create-report).
 
-Če želite prijavo oddati brez prijave, pošljite e-pošto na [secure@microsoft.com](mailto:secure@microsoft.com). Če je mogoče, sporočilo šifrirajte z našim PGP ključem; prenesite ga na strani [Microsoft Security Response Center PGP Key](https://aka.ms/opensource/security/pgpkey).
+Če želite prijavo oddati brez prijave v račun, pošljite e-pošto na naslov [secure@microsoft.com](mailto:secure@microsoft.com). Če je mogoče, šifrirajte sporočilo z našim ključem PGP; prenesete ga lahko s strani [Stran s ključem PGP Microsoftovega centra za odzivanje na varnostne incidente](https://aka.ms/opensource/security/pgpkey).
 
-Odgovor bi morali prejeti v 24 urah. Če iz kakršnega koli razloga ne, prosimo, da nas preko e-pošte opomnite, da zagotovite, da smo prejeli vaše prvotno sporočilo. Dodatne informacije so na voljo na [microsoft.com/msrc](https://aka.ms/opensource/security/msrc).
+Odgovor bi morali prejeti v 24 urah. Če ga iz kakršnega koli razloga ne prejmete, nam pišite znova po e-pošti in se prepričajte, da smo prejeli vaše prvotno sporočilo. Dodatne informacije so na voljo na [microsoft.com/msrc](https://aka.ms/opensource/security/msrc). 
 
-Prosimo, vključite spodaj zahtevane informacije (kolikor jih lahko zagotovite), da nam pomagate bolje razumeti naravo in obseg morebitne težave:
+Vključite spodaj navedene zahtevane informacije (kolikor jih lahko navedete) da bomo lažje razumeli naravo in obseg morebitne težave:
 
-  * Vrsta težave (npr. prelivanje medpomnilnika, SQL injekcija, cross-site scripting itd.)
-  * Polne poti izvornih datotek, povezanih z manifestacijo težave
-  * Lokacija prizadete izvorne kode (tag/branch/commit ali neposredni URL)
-  * Morebitna posebna konfiguracija, potrebna za ponovitev težave
-  * Navodila korak za korakom za ponovitev težave
-  * Dokaz koncepta ali izkoriščevalna koda (če je mogoče)
+  * Vrsta težave (npr. prekoračitev medpomnilnika, vstavljanje SQL, skriptno izvajanje med spletnimi mesti itd.)
+  * Polne poti do izvorne datotek(e) v povezavi z nastankom težave
+  * Mesto prizadete izvorne kode (označba/veja/potrditev ali neposredni URL)
+  * Posebna konfiguracija, potrebna za ponovitev težave
+  * Navodila po korakih za ponovitev težave
+  * Koda za dokaz koncepta ali izkoriščanje ranljivosti (če je mogoče)
   * Vpliv težave, vključno s tem, kako bi jo lahko napadalec izkoristil
 
-Te informacije nam bodo pomagale hitreje obravnavati vašo prijavo.
+Te informacije nam bodo pomagale hitreje razvrstiti vaše poročilo.
 
-Če prijavljate za bug bounty, lahko bolj popolne prijave prispevajo k višji nagradi. Za več podrobnosti o naših aktivnih programih obiščite stran [Microsoft Bug Bounty Program](https://aka.ms/opensource/security/bounty).
+Če prijavljate težavo v okviru programa za nagrade za iskanje hroščev, lahko popolnejša poročila prispevajo k višji nagradi. Za več informacij obiščite našo [Microsoftov program za nagrade za iskanje hroščev](https://aka.ms/opensource/security/bounty) stran, kjer najdete več podrobnosti o naših aktivnih programih.
 
-## Priporočeni jeziki
+## Prednostni jeziki
 
-Vse komunikacije naj bodo v angleščini.
+Želimo si, da bi vsa komunikacija potekala v angleščini.
 
-## Politika
+## Pravilnik
 
-Microsoft sledi načelu [Koordinirane razkritja ranljivosti](https://aka.ms/opensource/security/cvd).
+Microsoft se ravna po načelu [usklajenega razkrivanja ranljivosti](https://aka.ms/opensource/security/cvd).
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas opozarjamo, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku velja za avtoritativni vir. Za ključne informacije priporočamo strokovni človeški prevod. Za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda, ne odgovarjamo.
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

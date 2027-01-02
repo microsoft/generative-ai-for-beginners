@@ -1,126 +1,126 @@
 # Mencipta prompt lanjutan
 
-[![Creating Advanced Prompts](../../../translated_images/ms/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Mencipta Prompt Lanjutan](../../../translated_images/ms/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Mari kita imbas kembali beberapa perkara yang telah dipelajari dalam bab sebelumnya:
+Mari kita imbas kembali beberapa perkara yang dipelajari dalam bab sebelumnya:
 
-> _Kejuruteraan_ prompt ialah proses **membimbing model ke arah respons yang lebih relevan** dengan memberikan arahan atau konteks yang lebih berguna.
+> Kejuruteraan _prompt_ ialah proses yang membolehkan kita **membimbing model ke arah respons yang lebih relevan** dengan memberikan arahan atau konteks yang lebih berguna.
 
-Terdapat juga dua langkah untuk menulis prompt: membina prompt dengan memberikan konteks yang relevan, dan _pengoptimuman_, iaitu cara untuk menambah baik prompt secara beransur-ansur.
+Terdapat juga dua langkah dalam penulisan prompt: membina prompt dengan memberikan konteks yang relevan, dan _pengoptimuman_, iaitu cara menambah baik prompt secara beransur-ansur.
 
-Setakat ini, kita mempunyai pemahaman asas tentang cara menulis prompt, tetapi kita perlu mendalaminya. Dalam bab ini, anda akan beralih daripada mencuba pelbagai prompt kepada memahami sebab satu prompt lebih baik daripada yang lain. Anda akan belajar cara membina prompt dengan mengikuti beberapa teknik asas yang boleh digunakan pada mana-mana LLM.
+Setakat ini, kita sudah mempunyai pemahaman asas tentang cara menulis prompt, tetapi kita perlu mendalaminya lagi. Dalam bab ini, anda akan beralih daripada mencuba pelbagai prompt kepada memahami sebab sesuatu prompt lebih baik daripada yang lain. Anda akan mempelajari cara membina prompt dengan mengikuti beberapa teknik asas yang boleh digunakan pada mana-mana LLM.
 
 ## Pengenalan
 
 Dalam bab ini, kita akan membincangkan topik berikut:
 
-- Luaskan pengetahuan anda tentang kejuruteraan prompt dengan menggunakan teknik yang berbeza pada prompt anda.
-- Mengkonfigurasi prompt anda untuk mempelbagaikan output.
+- Kembangkan pengetahuan anda tentang kejuruteraan prompt dengan menggunakan teknik yang berbeza pada prompt anda.
+- Konfigurasikan prompt anda untuk mempelbagaikan output.
 
 ## Matlamat pembelajaran
 
 Selepas melengkapkan pelajaran ini, anda akan dapat:
 
 - Menggunakan teknik kejuruteraan prompt yang meningkatkan hasil prompt anda.
-- Melaksanakan prompting yang sama ada pelbagai atau deterministik.
+- Menghasilkan prompt yang mempunyai output berbeza-beza atau deterministik.
 
 ## Kejuruteraan prompt
 
-Kejuruteraan prompt ialah proses mencipta prompt yang akan menghasilkan hasil yang diingini. Kejuruteraan prompt bukan sekadar menulis prompt teks. Kejuruteraan prompt bukanlah disiplin kejuruteraan, sebaliknya merupakan satu set teknik yang boleh anda gunakan untuk mendapatkan hasil yang diingini.
+Kejuruteraan prompt ialah proses mencipta prompt yang akan menghasilkan hasil yang diingini. Kejuruteraan prompt bukan sekadar menulis prompt teks. Kejuruteraan prompt bukanlah disiplin kejuruteraan, sebaliknya lebih merupakan satu set teknik yang boleh anda gunakan untuk mendapatkan hasil yang diingini.
 
 ### Contoh prompt
 
-Mari kita lihat prompt asas seperti ini:
+Mari kita ambil prompt asas seperti ini:
 
-> Hasilkan 10 soalan tentang geografi.
+> Jana 10 soalan tentang geografi.
 
-Dalam prompt ini, anda sebenarnya menggunakan satu set teknik prompt yang berbeza.
+Dalam prompt ini, anda sebenarnya menggunakan beberapa teknik prompt yang berbeza.
 
 Mari kita huraikan perkara ini.
 
-- **Konteks**, anda menetapkan bahawa topiknya ialah "geografi".
+- **Konteks**, anda menyatakan bahawa soalan itu perlu berkaitan dengan "geografi".
 - **Mengehadkan output**, anda mahukan tidak lebih daripada 10 soalan.
 
-### Batasan prompting ringkas
+### Keterbatasan prompting mudah
 
-Anda mungkin mendapat atau tidak mendapat hasil yang diingini. Soalan anda akan dijana, tetapi geografi ialah topik yang luas dan anda mungkin tidak mendapat apa yang anda mahukan atas sebab-sebab berikut:
+Anda mungkin mendapat atau mungkin tidak mendapat hasil yang diingini. Soalan anda akan dijana, tetapi geografi ialah topik yang luas dan anda mungkin tidak mendapat apa yang diingini atas sebab-sebab berikut:
 
-- **Topik yang luas**, anda tidak tahu sama ada soalan itu akan berkaitan negara, ibu kota, sungai dan sebagainya.
-- **Format**, bagaimana jika anda mahu soalan diformatkan dengan cara tertentu?
+- **Topik yang luas**, anda tidak tahu sama ada soalan itu akan berkaitan dengan negara, ibu kota, sungai dan sebagainya.
+- **Format**, bagaimana pula jika anda mahu soalan diformatkan dengan cara tertentu?
 
 Seperti yang anda lihat, terdapat banyak perkara yang perlu dipertimbangkan semasa mencipta prompt.
 
-Setakat ini, kita telah melihat contoh prompt ringkas, tetapi AI generatif mampu melakukan lebih banyak perkara untuk membantu orang ramai dalam pelbagai peranan dan industri. Mari kita terokai beberapa teknik asas seterusnya.
+Setakat ini, kita telah melihat contoh prompt yang mudah, tetapi AI generatif mampu melakukan lebih banyak lagi untuk membantu orang dalam pelbagai peranan dan industri. Mari kita terokai beberapa teknik asas seterusnya.
 
-### Teknik prompting
+### Teknik untuk prompting
 
-Pertama, kita perlu memahami bahawa prompting ialah sifat _emergen_ bagi LLM, yang bermaksud bahawa ini bukan ciri yang dibina ke dalam model, sebaliknya sesuatu yang kita temui apabila menggunakan model tersebut.
+Pertama, kita perlu memahami bahawa prompting ialah _sifat terbitan_ LLM, yang bermaksud ciri ini bukan terbina dalam model, sebaliknya sesuatu yang kita temui apabila menggunakan model.
 
 Terdapat beberapa teknik asas yang boleh kita gunakan untuk memberikan prompt kepada LLM. Mari kita terokainya.
 
 - **Prompting zero-shot**, ini ialah bentuk prompting yang paling asas. Ia merupakan satu prompt yang meminta respons daripada LLM berdasarkan data latihannya sahaja.
-- **Prompting few-shot**, jenis prompting ini membimbing LLM dengan memberikan 1 atau lebih contoh yang boleh dijadikan sandaran untuk menjana responsnya.
-- **Rantaian pemikiran**, jenis prompting ini memberitahu LLM cara membahagikan masalah kepada beberapa langkah.
-- **Pengetahuan yang dijana**, untuk meningkatkan respons kepada sesuatu prompt, anda boleh memberikan fakta atau pengetahuan yang dijana sebagai tambahan kepada prompt anda.
-- **Daripada paling mudah kepada paling sukar**, seperti rantaian pemikiran, teknik ini membahagikan masalah kepada satu siri langkah dan kemudian meminta langkah-langkah tersebut dilaksanakan mengikut turutan.
-- **Penambahbaikan kendiri**, teknik ini melibatkan kritikan terhadap output LLM dan kemudian memintanya untuk menambah baik output tersebut.
-- **Prompting maieutik**. Tujuan anda di sini adalah untuk memastikan jawapan LLM betul dan meminta LLM menerangkan pelbagai bahagian jawapan tersebut. Ini ialah satu bentuk penambahbaikan kendiri.
+- **Prompting few-shot**, jenis prompting ini membimbing LLM dengan memberikan satu atau lebih contoh yang boleh dijadikan sandaran untuk menjana responsnya.
+- **Rantaian pemikiran**, jenis prompting ini memberitahu LLM cara memecahkan masalah kepada beberapa langkah.
+- **Pengetahuan yang dijana**, untuk menambah baik respons kepada prompt, anda boleh menambahkan fakta atau pengetahuan yang dijana pada prompt anda.
+- **Daripada paling mudah kepada paling sukar**, seperti rantaian pemikiran, teknik ini melibatkan pemecahan masalah kepada beberapa langkah, kemudian meminta langkah-langkah tersebut dilaksanakan mengikut turutan.
+- **Penambahbaikan kendiri**, teknik ini melibatkan kritikan terhadap output LLM, kemudian meminta LLM menambah baiknya.
+- **Prompting maieutik**. Matlamatnya di sini ialah memastikan jawapan LLM betul dengan meminta LLM menerangkan pelbagai bahagian jawapan itu. Ini ialah satu bentuk penambahbaikan kendiri.
 
 ### Prompting zero-shot
 
-Gaya prompting ini sangat ringkas, ia terdiri daripada satu prompt sahaja. Teknik ini mungkin yang anda gunakan semasa mula belajar tentang LLM. Berikut ialah contohnya:
+Gaya prompting ini sangat mudah dan terdiri daripada satu prompt sahaja. Teknik ini mungkin yang anda gunakan ketika mula mempelajari LLM. Berikut ialah contohnya:
 
 - Prompt: "Apakah itu Algebra?"
-- Jawapan: "Algebra ialah cabang matematik yang mengkaji simbol matematik dan peraturan untuk memanipulasi simbol-simbol ini."
+- Jawapan: "Algebra ialah cabang matematik yang mengkaji simbol matematik dan peraturan untuk memanipulasi simbol tersebut."
 
 ### Prompting few-shot
 
 Gaya prompting ini membantu model dengan memberikan beberapa contoh bersama-sama permintaan. Ia terdiri daripada satu prompt dengan data tambahan yang khusus untuk tugas tersebut. Berikut ialah contohnya:
 
-- Prompt: "Tulis sebuah puisi dalam gaya Shakespeare. Berikut ialah beberapa contoh soneta Shakespeare:
-  Soneta 18: 'Haruskah aku membandingkanmu dengan hari musim panas? Kau lebih indah dan lebih nyaman...'
-  Soneta 116: 'Jangan biarkan aku menghalang perkahwinan dua jiwa yang tulus. Cinta bukanlah cinta jika berubah apabila perubahan ditemui...'
-  Soneta 132: 'Matamu kucintai, dan mata itu, seolah-olah mengasihaniku, Mengetahui hatimu menyiksaku dengan rasa hina,...'
+- Prompt: "Tulis sebuah puisi dengan gaya Shakespeare. Berikut ialah beberapa contoh soneta Shakespeare.:
+  Soneta 18: 'Haruskah kubandingkan dirimu dengan hari musim panas? Engkau lebih indah dan lebih sederhana...'
+  Soneta 116: 'Jangan biarkan halangan mengganggu penyatuan dua jiwa yang tulus. Cinta bukanlah cinta jika berubah apabila perubahan ditemui...'
+  Soneta 132: 'Matamu kucintai, dan mata itu, seolah-olah mengasihaniku, mengetahui hatimu menyeksaku dengan sikap menghina,...'
   Sekarang, tulis sebuah soneta tentang keindahan bulan."
-- Jawapan: "Di langit, bulan bersinar lembut, Dalam cahaya keperakan yang memancarkan keanggunannya,..."
+- Jawapan: "Di langit, bulan bersinar lembut, dalam cahaya perak yang menyebarkan keindahannya dengan penuh kelembutan,..."
 
-Contoh memberikan konteks, format atau gaya output yang diingini kepada LLM. Contoh membantu model memahami tugas khusus dan menjana respons yang lebih tepat dan relevan.
+Contoh memberikan konteks, format atau gaya output yang dikehendaki kepada LLM. Contoh membantu model memahami tugas khusus dan menjana respons yang lebih tepat dan relevan.
 
 ### Rantaian pemikiran
 
-Rantaian pemikiran ialah teknik yang sangat menarik kerana teknik ini membimbing LLM melalui satu siri langkah. Tujuannya adalah untuk memberikan arahan kepada LLM dengan cara yang membolehkannya memahami cara melakukan sesuatu. Pertimbangkan contoh berikut, dengan dan tanpa rantaian pemikiran:
+Rantaian pemikiran ialah teknik yang sangat menarik kerana teknik ini membimbing LLM melalui beberapa langkah. Ideanya adalah untuk memberikan arahan kepada LLM dengan cara yang membantunya memahami cara melakukan sesuatu. Pertimbangkan contoh berikut, dengan dan tanpa rantaian pemikiran:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
 LLM menjawab 5, yang tidak betul. Jawapan yang betul ialah 1 biji epal, berdasarkan pengiraan (5 -3 -2 + 1 = 1).
 
-Jadi, bagaimana kita boleh mengajar LLM untuk melakukannya dengan betul?
+Jadi, bagaimana kita boleh mengajar LLM melakukan perkara ini dengan betul?
 
-Mari kita cuba rantaian pemikiran. Menggunakan rantaian pemikiran bermaksud:
+Mari cuba rantaian pemikiran. Menggunakan rantaian pemikiran bermaksud:
 
-1. Berikan contoh yang serupa kepada LLM.
-1. Tunjukkan pengiraan dan cara mengiranya dengan betul.
+1. Berikan LLM contoh yang serupa.
+1. Tunjukkan pengiraan dan cara membuat pengiraan dengan betul.
 1. Berikan prompt asal.
 
-Beginilah caranya:
+Begini caranya:
 
-- Prompt: "Lisa mempunyai 7 biji epal, membuang 1 biji epal, memberikan 4 biji epal kepada Bart dan Bart memberikan satu biji semula:
+- Prompt: "Lisa mempunyai 7 biji epal, membuang 1 biji epal, memberikan 4 biji epal kepada Bart dan Bart memberikan sebiji kembali:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice mempunyai 5 biji epal, membuang 3 biji epal, memberikan 2 biji kepada Bob dan Bob memberikan satu biji semula, berapa biji epal yang dimiliki Alice?"
+  Alice mempunyai 5 biji epal, membuang 3 biji epal, memberikan 2 biji kepada Bob dan Bob memberikan sebiji kembali. Berapakah jumlah epal yang dimiliki Alice?"
   Jawapan: 1
 
-Perhatikan bahawa kita menulis prompt yang jauh lebih panjang dengan contoh lain, pengiraan dan kemudian prompt asal, lalu kita memperoleh jawapan yang betul, iaitu 1.
+Perhatikan bahawa kita menulis prompt yang jauh lebih panjang dengan contoh lain, pengiraan, kemudian prompt asal, dan akhirnya kita mendapat jawapan yang betul, iaitu 1.
 
-Seperti yang anda lihat, rantaian pemikiran ialah teknik yang sangat berkesan.
+Seperti yang anda lihat, rantaian pemikiran ialah teknik yang sangat berkuasa.
 
 ### Pengetahuan yang dijana
 
-Selalunya, apabila anda ingin membina prompt, anda mahu melakukannya menggunakan data syarikat anda sendiri. Anda mahu sebahagian daripada prompt berasal daripada syarikat dan bahagian yang satu lagi ialah prompt sebenar yang anda perlukan.
+Sering kali, apabila anda mahu membina prompt, anda mahu menggunakan data syarikat anda sendiri. Sebahagian prompt perlu datang daripada syarikat, manakala bahagian yang lain ialah prompt sebenar yang ingin anda gunakan.
 
-Sebagai contoh, beginilah rupa prompt anda jika anda bekerja dalam perniagaan insurans:
+Sebagai contoh, jika anda berada dalam perniagaan insurans, prompt anda mungkin kelihatan seperti ini:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,7 +131,7 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Di atas, anda dapat melihat cara prompt dibina menggunakan templat. Dalam templat itu terdapat beberapa pemboleh ubah, yang ditandakan dengan `{{variable}}`, yang akan digantikan dengan nilai sebenar daripada API syarikat.
+Di atas, anda dapat melihat cara prompt dibina menggunakan templat. Dalam templat itu terdapat beberapa pemboleh ubah, yang ditandakan dengan `{{variable}}`, dan akan digantikan dengan nilai sebenar daripada API syarikat.
 
 Berikut ialah contoh rupa prompt selepas pemboleh ubah digantikan dengan kandungan daripada syarikat anda:
 
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Menjalankan prompt ini melalui LLM akan menghasilkan respons seperti ini:
+Menjalankan prompt ini melalui LLM akan menghasilkan respons seperti berikut:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Seperti yang anda lihat, prompt itu turut mencadangkan insurans Hayat, sedangkan ia tidak sepatutnya. Hasil ini menunjukkan bahawa kita perlu mengoptimumkan prompt dengan menjadikannya lebih jelas tentang perkara yang boleh dibenarkan. Selepas beberapa _percubaan dan kesilapan_, kita memperoleh prompt berikut:
+Seperti yang anda lihat, prompt itu juga mencadangkan insurans Hayat, sedangkan ia tidak sepatutnya. Hasil ini menunjukkan bahawa kita perlu mengoptimumkan prompt dengan menjadikannya lebih jelas tentang perkara yang dibenarkan. Selepas beberapa kali _percubaan dan kesilapan_, kita memperoleh prompt berikut:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Perhatikan bahawa penambahan _jenis_ dan _kos_, serta penggunaan kata kunci _hadkan_, membantu LLM memahami perkara yang kita mahukan.
+Perhatikan bahawa penambahan perkataan _jenis_ dan _kos_ serta penggunaan kata kunci _hadkan_ membantu LLM memahami perkara yang kita kehendaki.
 
 Kini kita mendapat respons berikut:
 
@@ -182,15 +182,15 @@ Kini kita mendapat respons berikut:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Tujuan contoh ini adalah untuk menunjukkan bahawa walaupun kita menggunakan teknik asas seperti _pengetahuan yang dijana_, kita masih perlu mengoptimumkan prompt dalam kebanyakan keadaan untuk mendapatkan hasil yang diingini.
+Tujuan contoh ini adalah untuk menunjukkan bahawa walaupun kita menggunakan teknik asas seperti _pengetahuan yang dijana_, kita masih perlu mengoptimumkan prompt dalam kebanyakan kes untuk mendapatkan hasil yang diingini.
 
 ### Daripada paling mudah kepada paling sukar
 
-Idea prompting daripada paling mudah kepada paling sukar adalah untuk membahagikan masalah yang lebih besar kepada submasalah. Dengan cara itu, anda membantu membimbing LLM tentang cara "menakluki" masalah yang lebih besar. Contoh yang baik ialah sains data, yang membolehkan anda meminta LLM membahagikan masalah seperti berikut:
+Idea prompting daripada paling mudah kepada paling sukar adalah untuk memecahkan masalah yang lebih besar kepada submasalah. Dengan cara itu, anda membantu membimbing LLM tentang cara "menakluki" masalah yang lebih besar. Contoh yang baik ialah sains data, yang membolehkan anda meminta LLM membahagikan masalah seperti berikut:
 
 > Prompt: Bagaimanakah cara menjalankan sains data dalam 5 langkah?
 
-Pembantu AI anda menjawab:
+Pembantu AI anda akan menjawab:
 
 1. Kumpulkan data
 1. Bersihkan data
@@ -198,16 +198,16 @@ Pembantu AI anda menjawab:
 1. Plotkan data
 1. Bentangkan data
 
-### Penambahbaikan kendiri, mengkritik hasil
+### Penambahbaikan kendiri, kritik hasil
 
-Dengan AI generatif dan LLM, anda tidak boleh mempercayai outputnya. Anda perlu mengesahkannya. Lagipun, LLM hanya memberikan perkara yang paling mungkin disebut seterusnya, bukannya perkara yang betul. Oleh itu, idea yang baik ialah meminta LLM mengkritik dirinya sendiri, yang membawa kita kepada teknik penambahbaikan kendiri.
+Dengan AI generatif dan LLM, anda tidak boleh mempercayai output begitu sahaja. Anda perlu mengesahkannya. Lagipun, LLM hanya memberikan perkara yang paling berkemungkinan untuk dikatakannya seterusnya, bukan perkara yang betul. Oleh itu, langkah yang baik adalah meminta LLM mengkritik dirinya sendiri, dan inilah yang membawa kita kepada teknik penambahbaikan kendiri.
 
 Cara teknik ini berfungsi adalah dengan mengikuti langkah-langkah berikut:
 
 1. Prompt awal yang meminta LLM menyelesaikan masalah
 1. LLM menjawab
 1. Anda mengkritik jawapan itu dan meminta AI menambah baiknya
-1. LLM menjawab sekali lagi, kali ini dengan mempertimbangkan kritikan dan mencadangkan penyelesaian yang dihasilkannya
+1. LLM menjawab sekali lagi, kali ini dengan mengambil kira kritikan dan mencadangkan penyelesaian yang difikirkannya
 
 Anda boleh mengulangi proses ini seberapa banyak kali yang anda mahu.
 
@@ -261,17 +261,17 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Seperti yang anda lihat, respons AI di atas menambah baik kod yang dicadangkan pada awalnya hasil daripada kritikan terhadap jawapan pertama.
+Seperti yang anda lihat, respons AI di atas menambah baik kod pertama yang dicadangkan hasil daripada kritikan terhadap jawapan pertama.
 
 ### Prompting maieutik
 
-Prompting maieutik ialah teknik yang serupa dengan penambahbaikan kendiri, tetapi lebih menumpukan pada meminta LLM menerangkan dirinya sendiri. Matlamatnya adalah untuk mengurangkan ketidakselarasan dalam output LLM bagi memastikan ia memberikan jawapan yang betul. Aliran kerja yang perlu diikuti ialah:
+Prompting maieutik ialah teknik yang serupa dengan penambahbaikan kendiri, tetapi lebih tertumpu pada meminta LLM menerangkan dirinya. Matlamatnya adalah untuk mengurangkan ketidakselarasan dalam output LLM bagi memastikan LLM memperoleh jawapan yang betul. Aliran kerja yang perlu diikuti ialah:
 
 1. Minta LLM menjawab soalan
-1. Untuk setiap bahagian jawapan, minta LLM menerangkannya dengan lebih terperinci.
-1. Jika terdapat ketidakselarasan, buang bahagian yang tidak selaras.
+1. Bagi setiap bahagian jawapan, minta LLM menerangkannya dengan lebih terperinci.
+1. Jika terdapat ketidakselarasan, abaikan bahagian yang tidak selaras itu.
 
-Ulangi langkah 2 dan 3 sehingga anda meneliti semua bahagian dan berpuas hati dengan jawapannya.
+Ulangi langkah 2 dan 3 sehingga anda telah meneliti semua bahagian dan berpuas hati dengan jawapannya.
 
 Berikut ialah contoh prompt:
 
@@ -286,9 +286,9 @@ Berikut ialah contoh prompt:
 1. Identify the communication channels
 ```
 
-LLM telah mengenal pasti 5 langkah, tetapi bolehkah kita menentukan sama ada langkah ini betul? Mari kita minta LLM menerangkan setiap langkah:
+LLM telah mengenal pasti 5 langkah, tetapi bolehkah kita memastikan langkah-langkah ini betul? Mari minta LLM menerangkan setiap langkah:
 
-> prompt: Terangkan langkah pertama dengan lebih terperinci, apakah risiko pandemik secara terperinci?
+> prompt: Terangkan langkah pertama dengan lebih terperinci. Apakah risiko pandemik secara terperinci?
 
 ```text
 The risks are the following:
@@ -300,9 +300,9 @@ The risks are the following:
 - Loss of employees
 ```
 
-Pada ketika ini, kita mahu memastikan LLM memberikan jawapan yang betul, jadi kita memintanya menerangkan risiko pertama dengan lebih terperinci dan berharap penerangannya selaras dengan jawapan di atas:
+Pada tahap ini, kita mahu memastikan LLM betul. Jadi, kita meminta LLM menerangkan risiko pertama dengan lebih terperinci dan berharap penjelasannya selaras dengan jawapan di atas:
 
-> prompt: Dalam pandemik, apakah risiko yang paling besar dan mengapa?
+> prompt: Dalam pandemik, apakah risiko terbesar dan mengapa?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
@@ -314,11 +314,11 @@ The biggest risk is loss of life because it's the most important thing to protec
 The two biggest risks are loss of life and loss of business.
 ```
 
-Pada ketika ini, jawapan LLM selaras dan menyebut "nyawa" dan "perniagaan" sebagai dua risiko utama. Kini kita boleh meneruskan ke langkah seterusnya dengan agak yakin. Walau bagaimanapun, kita tidak sepatutnya mempercayai LLM secara membuta tuli; kita harus sentiasa mengesahkan outputnya.
+Pada tahap ini, LLM konsisten dan menyebut "nyawa" dan "perniagaan" sebagai dua risiko utama. Kini kita boleh beralih ke langkah seterusnya dengan keyakinan yang agak tinggi. Walau bagaimanapun, kita tidak sepatutnya mempercayai LLM secara membuta tuli; kita harus sentiasa mengesahkan outputnya.
 
 ## Pelbagaikan output anda
 
-LLM secara semula jadi bersifat tidak deterministik, yang bermaksud anda akan mendapat hasil yang berbeza setiap kali menjalankan prompt yang sama. Cuba prompt berikut sebagai contoh:
+LLM sememangnya tidak deterministik, bermakna anda akan mendapat hasil yang berbeza setiap kali menjalankan prompt yang sama. Cuba prompt berikut sebagai contoh:
 
 > "Jana kod untuk API Web Python"
 
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Menjalankan prompt yang sama sekali lagi akan menghasilkan respons yang sedikit berbeza:
+Menjalankan prompt yang sama sekali lagi akan menjana respons yang sedikit berbeza:
 
 ```python
 #import necessary packages
@@ -424,15 +424,15 @@ def api_id():
 app.run()
 ```
 
-> Jadi, adakah output yang pelbagai menjadi masalah?
+> Jadi, adakah output yang berbeza-beza itu suatu masalah?
 
-Bergantung pada perkara yang ingin anda lakukan. Jika anda mahukan respons tertentu, maka hal ini menjadi masalah. Jika anda tidak kisah dengan output yang pelbagai seperti "Jana mana-mana 3 soalan tentang geografi", maka hal ini bukan masalah.
+Bergantung pada perkara yang ingin anda lakukan. Jika anda mahukan respons tertentu, maka hal itu menjadi masalah. Jika anda tidak kisah dengan output yang berbeza-beza seperti "Jana sebarang 3 soalan tentang geografi", maka hal itu bukan masalah.
 
-### Menggunakan suhu untuk mempelbagaikan output anda
+### Menggunakan suhu untuk mempelbagaikan output
 
-Baiklah, kita telah memutuskan bahawa kita mahu mengehadkan output supaya lebih mudah dijangka, iaitu lebih deterministik. Bagaimanakah kita melakukannya?
+Baiklah, kita telah memutuskan bahawa kita mahu mengehadkan output agar lebih mudah diramal, iaitu lebih deterministik. Bagaimanakah caranya?
 
-Suhu ialah nilai antara 0 hingga 1, dengan 0 paling deterministik dan 1 paling pelbagai. Nilai lalai ialah 0.7. Mari lihat apa yang berlaku apabila prompt yang sama dijalankan dua kali dengan suhu ditetapkan kepada 0.1:
+Suhu ialah nilai antara 0 hingga 1, dengan 0 paling deterministik dan 1 paling pelbagai. Nilai lalainya ialah 0.7. Mari lihat hasil dua kali menjalankan prompt yang sama dengan suhu ditetapkan kepada 0.1:
 
 > "Jana kod untuk API Web Python"
 
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Menjalankan prompt sekali lagi memberikan hasil ini:
+Menjalankan prompt sekali lagi memberikan hasil berikut:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Hanya terdapat perbezaan kecil antara kedua-dua output ini. Kali ini, mari kita lakukan sebaliknya dan tetapkan suhu kepada 0.9:
+Hanya terdapat sedikit perbezaan antara kedua-dua output ini. Kali ini, mari kita lakukan sebaliknya dan tetapkan suhu kepada 0.9:
 
 ```python
 # Import necessary libraries
@@ -570,31 +570,31 @@ def home():
 
 Seperti yang anda lihat, hasilnya sangat berbeza antara satu sama lain.
 
-> Nota, terdapat lebih banyak parameter yang boleh anda ubah untuk mempelbagaikan output, seperti top-k, top-p, penalti pengulangan, penalti panjang dan penalti kepelbagaian, tetapi semua ini di luar skop kurikulum ini.
+> Perhatikan bahawa terdapat parameter lain yang boleh anda ubah untuk mempelbagaikan output, seperti top-k, top-p, penalti pengulangan, penalti panjang dan penalti kepelbagaian, tetapi parameter ini di luar skop kurikulum ini.
 
 ## Amalan yang baik
 
-Terdapat banyak amalan yang boleh anda gunakan untuk cuba mendapatkan apa yang anda mahukan. Anda akan menemukan gaya anda sendiri apabila semakin kerap menggunakan prompting.
+Terdapat banyak amalan yang boleh anda gunakan untuk cuba mendapatkan hasil yang diinginkan. Anda akan menemukan gaya anda sendiri apabila semakin kerap menggunakan prompting.
 
-Selain teknik yang telah kita pelajari, terdapat beberapa amalan baik yang perlu dipertimbangkan apabila memberikan prompt kepada LLM.
+Selain teknik yang telah kita bahas, terdapat beberapa amalan baik yang perlu dipertimbangkan apabila memberikan prompt kepada LLM.
 
 Berikut ialah beberapa amalan baik yang perlu dipertimbangkan:
 
-- **Nyatakan konteks**. Konteks penting; lebih banyak perkara yang dapat anda nyatakan seperti domain, topik dan sebagainya, lebih baik.
-- Hadkan output. Jika anda mahukan bilangan item tertentu atau panjang tertentu, nyatakannya.
-- **Nyatakan perkara yang dimahukan dan cara melakukannya**. Ingat untuk menyebut perkara yang anda mahukan dan cara anda mahukannya, contohnya "Cipta API Web Python dengan laluan products dan customers, bahagikannya kepada 3 fail".
-- **Gunakan templat**. Selalunya, anda mungkin mahu memperkaya prompt anda dengan data daripada syarikat anda. Gunakan templat untuk berbuat demikian. Templat boleh mempunyai pemboleh ubah yang anda gantikan dengan data sebenar.
+- **Nyatakan konteks**. Konteks penting. Lebih banyak perkara yang dapat anda nyatakan, seperti domain, topik dan sebagainya, lebih baik.
+- Hadkan output. Jika anda mahukan bilangan item atau panjang tertentu, nyatakannya.
+- **Nyatakan perkara yang dimahukan dan caranya**. Ingat untuk menyatakan perkara yang anda mahukan dan cara anda mahukannya, contohnya "Cipta API Web Python dengan laluan produk dan pelanggan, dan bahagikannya kepada 3 fail".
+- **Gunakan templat**. Selalunya, anda mungkin mahu memperkaya prompt dengan data daripada syarikat anda. Gunakan templat untuk melakukannya. Templat boleh mengandungi pemboleh ubah yang anda gantikan dengan data sebenar.
 - **Eja dengan betul**. LLM mungkin memberikan respons yang betul, tetapi jika anda mengeja dengan betul, anda akan mendapat respons yang lebih baik.
 
 ## Tugasan
 
-Dari akar repositori, pasang kebergantungan untuk tugasan Flask dan penyelesaian rujukan.
+Dari direktori akar repositori, pasang kebergantungan untuk tugasan Flask dan penyelesaian rujukan.
 
 ```bash
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
 ```
 
-Jalankan aplikasi permulaan dari akar repositori.
+Jalankan program permulaan dari direktori akar repositori.
 
 ```bash
 python 05-advanced-prompts/python/aoai-assignment.py
@@ -616,40 +616,40 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Gunakan pembantu AI seperti GitHub Copilot atau ChatGPT dan gunakan teknik "self-refine" untuk menambah baik kod tersebut.
+Gunakan pembantu AI seperti GitHub Copilot atau ChatGPT dan gunakan teknik "self-refine" untuk menambah baik kod.
 
 ## Penyelesaian
 
-Cuba selesaikan tugasan ini dengan menambahkan prompt yang sesuai pada kod.
+Sila cuba selesaikan tugasan dengan menambahkan prompt yang sesuai pada kod.
 
 > [!TIP]
-> Rangka prompt untuk meminta AI menambah baik kod tersebut; mengehadkan bilangan penambahbaikan ialah idea yang baik. Anda juga boleh meminta AI menambah baiknya dengan cara tertentu, contohnya dari segi seni bina, prestasi, keselamatan dan sebagainya.
+> Rangka prompt yang memintanya membuat penambahbaikan. Sebaiknya, hadkan bilangan penambahbaikan. Anda juga boleh meminta penambahbaikan dengan cara tertentu, contohnya dari segi seni bina, prestasi, keselamatan dan sebagainya.
 
 [Penyelesaian](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-Selepas menghentikan pelayan aplikasi permulaan, jalankan penyelesaian menggunakan persekitaran Python yang sama.
+Selepas menghentikan pelayan program permulaan, jalankan penyelesaian menggunakan persekitaran Python yang sama.
 
 ```bash
 python 05-advanced-prompts/python/aoai-solution.py
 ```
 
-## Semakan pengetahuan
+## Uji pengetahuan
 
-Mengapakah saya perlu menggunakan prompting rantaian pemikiran? Tunjukkan kepada saya 1 respons yang betul dan 2 respons yang salah.
+Mengapakah saya harus menggunakan prompting rantaian pemikiran? Tunjukkan 1 respons yang betul dan 2 respons yang salah.
 
 1. Untuk mengajar LLM cara menyelesaikan masalah.
 1. B, Untuk mengajar LLM mencari ralat dalam kod.
 1. C, Untuk mengarahkan LLM menghasilkan penyelesaian yang berbeza.
 
-A: 1, kerana rantaian pemikiran adalah tentang menunjukkan kepada LLM cara menyelesaikan masalah dengan memberikannya satu siri langkah, serta masalah yang serupa dan cara masalah tersebut diselesaikan.
+A: 1, kerana rantaian pemikiran adalah tentang menunjukkan kepada LLM cara menyelesaikan masalah dengan memberikan satu siri langkah, serta masalah yang serupa dan cara masalah tersebut diselesaikan.
 
 ## 🚀 Cabaran
 
-Anda baru sahaja menggunakan teknik self-refine dalam tugasan ini. Pilih mana-mana program yang telah anda bina dan fikirkan penambahbaikan yang ingin anda lakukan padanya. Kemudian gunakan teknik self-refine untuk melaksanakan perubahan yang dicadangkan. Apakah pendapat anda tentang hasilnya, lebih baik atau lebih buruk?
+Anda baru sahaja menggunakan teknik self-refine dalam tugasan. Pilih mana-mana program yang telah anda bina dan fikirkan penambahbaikan yang ingin anda lakukan padanya. Kemudian gunakan teknik self-refine untuk menerapkan perubahan yang dicadangkan. Apakah pendapat anda tentang hasilnya—lebih baik atau lebih buruk?
 
 ## Syabas! Teruskan Pembelajaran Anda
 
-Selepas melengkapkan pelajaran ini, lihat [koleksi Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kami untuk terus meningkatkan pengetahuan AI Generatif anda!
+Selepas menyelesaikan pelajaran ini, lihat [Koleksi Pembelajaran AI Generatif kami](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan AI Generatif anda!
 
 Pergi ke Pelajaran 6, tempat kita akan menggunakan pengetahuan Kejuruteraan Prompt dengan [membina aplikasi penjanaan teks](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 

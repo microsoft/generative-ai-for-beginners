@@ -1,123 +1,123 @@
-# Oblikovanje UX za AI aplikacije
+# Oblikovanje uporabniške izkušnje za aplikacije UI
 
-[![Oblikovanje UX za AI aplikacije](../../../translated_images/sl/12-lesson-banner.c53c3c7c802e8f56.webp)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
+[![Oblikovanje uporabniške izkušnje za aplikacije UI](../../../translated_images/sl/12-lesson-banner.c53c3c7c802e8f56.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
 
-> _(Kliknite na zgornjo sliko za ogled videa te lekcije)_
+> _(Kliknite zgornjo sliko za ogled videoposnetka te lekcije)_
 
-Uporabniška izkušnja je zelo pomemben vidik pri izdelavi aplikacij. Uporabniki morajo lahko vašo aplikacijo uporabljati učinkovito za izvajanje nalog. Učinkovitost je ena stvar, vendar morate tudi oblikovati aplikacije tako, da jih lahko uporabljajo vsi, da so _dostopne_. Ta poglavje se bo osredotočilo na to področje, da boste upajmo končali z oblikovanjem aplikacije, ki jo ljudje lahko in hočejo uporabljati.
+Uporabniška izkušnja je zelo pomemben vidik razvoja aplikacij. Uporabniki morajo imeti možnost učinkovito uporabljati vašo aplikacijo za opravljanje nalog. Učinkovitost je pomembna, vendar morate aplikacije oblikovati tudi tako, da jih lahko uporabljajo vsi, in jih s tem narediti _dostopne_. To poglavje se bo osredotočilo na to področje, da boste, upajmo, na koncu zasnovali aplikacijo, ki jo ljudje lahko in želijo uporabljati.
 
 ## Uvod
 
-Uporabniška izkušnja je način, kako uporabnik komunicira in uporablja določen izdelek ali storitev, naj bo to sistem, orodje ali oblikovanje. Pri razvoju AI aplikacij se razvijalci ne osredotočajo samo na učinkovito uporabniško izkušnjo, ampak tudi na etično. V tej lekciji bomo obravnavali, kako zgraditi aplikacije umetne inteligence (AI), ki zadovoljujejo potrebe uporabnikov.
+Uporabniška izkušnja je način, kako uporabnik komunicira z določenim izdelkom ali storitvijo in ju uporablja, naj gre za sistem, orodje ali zasnovo. Pri razvoju aplikacij umetne inteligence se razvijalci ne osredotočajo le na zagotavljanje učinkovite uporabniške izkušnje, temveč tudi na etičnost. V tej lekciji bomo obravnavali, kako razvijati aplikacije (UI) ki zadovoljujejo potrebe uporabnikov.
 
-Lekcija bo zajemala naslednja področja:
+Lekcija bo obravnavala naslednja področja:
 
 - Uvod v uporabniško izkušnjo in razumevanje potreb uporabnikov
-- Oblikovanje AI aplikacij za zaupanje in preglednost
-- Oblikovanje AI aplikacij za sodelovanje in povratne informacije
+- Oblikovanje aplikacij UI za zaupanje in preglednost
+- Oblikovanje aplikacij UI za sodelovanje in povratne informacije
 
-## Cilji učenja
+## Učni cilji
 
-Po opravljenem tečaju boste lahko:
+Po tej lekciji boste znali:
 
-- Razumeli, kako zgraditi AI aplikacije, ki izpolnjujejo potrebe uporabnikov.
-- Oblikovali AI aplikacije, ki spodbujajo zaupanje in sodelovanje.
+- Razumeti, kako razviti aplikacije UI, ki ustrezajo potrebam uporabnikov.
+- Oblikovati aplikacije UI, ki spodbujajo zaupanje in sodelovanje.
 
 ### Predpogoj
 
-Vzemite si čas in preberite več o [uporabniški izkušnji in oblikovalskem razmišljanju.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
+Vzemite si nekaj časa in preberite več o [uporabniški izkušnji in oblikovalskem razmišljanju.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
 
 ## Uvod v uporabniško izkušnjo in razumevanje potreb uporabnikov
 
-V našem izmišljenem izobraževalnem start-upu imamo dva glavna uporabnika, učitelje in študente. Vsak od teh uporabnikov ima edinstvene potrebe. Dizajn, osredotočen na uporabnika, daje prednost uporabniku in zagotavlja, da so izdelki relevantni in koristni za tiste, za katere so namenjeni.
+V našem izmišljenem izobraževalnem zagonskem podjetju imamo dve glavni skupini uporabnikov: učitelje in učence. Vsaka od teh skupin ima svoje posebne potrebe. Zasnova, osredotočena na uporabnika, daje prednost uporabniku ter zagotavlja, da so izdelki ustrezni in koristni za tiste, ki jim bodo namenjeni.
 
-Aplikacija mora biti **uporabna, zanesljiva, dostopna in prijetna**, da zagotovi dobro uporabniško izkušnjo.
+Aplikacija bi morala biti **uporabna, zanesljiva, dostopna in prijetna** za zagotavljanje dobre uporabniške izkušnje.
 
 ### Uporabnost
 
-Biti uporaben pomeni, da ima aplikacija funkcionalnost, ki ustreza njenemu namenu, na primer avtomatizacijo postopka ocenjevanja ali generiranje kartic za ponavljanje. Aplikacija, ki avtomatizira proces ocenjevanja, mora biti zmožna natančno in učinkovito dodeljevati ocene študentskim delom na podlagi vnaprej določenih kriterijev. Podobno mora aplikacija, ki generira kartice za ponavljanje, ustvariti ustrezna in raznolika vprašanja na podlagi svojih podatkov.
+Uporabna aplikacija ponuja funkcionalnosti, ki ustrezajo njenemu namenu, na primer avtomatizacijo ocenjevanja ali ustvarjanje kartic za ponavljanje. Aplikacija, ki avtomatizira ocenjevanje, bi morala znati natančno in učinkovito oceniti delo učencev na podlagi vnaprej določenih meril. Podobno bi morala aplikacija za ustvarjanje kartic za ponavljanje na podlagi svojih podatkov ustvarjati ustrezna in raznolika vprašanja.
 
 ### Zanesljivost
 
-Biti zanesljiv pomeni, da aplikacija nalogo izvaja dosledno in brez napak. Vendar pa AI, tako kot ljudje, ni popolna in je dovzetna za napake. Aplikacije lahko naletijo na napake ali nepričakovane situacije, ki zahtevajo človeško posredovanje ali popravek. Kako ravnate z napakami? V zadnjem delu te lekcije bomo obravnavali, kako so AI sistemi in aplikacije zasnovani za sodelovanje in povratne informacije.
+Zanesljiva aplikacija lahko svojo nalogo opravlja dosledno in brez napak. Vendar umetna inteligenca, tako kot ljudje, ni popolna in lahko dela napake. Aplikacije lahko naletijo na napake ali nepredvidene okoliščine, ki zahtevajo človeško posredovanje ali popravek. Kako obravnavate napake? V zadnjem delu te lekcije bomo obravnavali, kako so sistemi in aplikacije UI zasnovani za sodelovanje in povratne informacije.
 
 ### Dostopnost
 
-Biti dostopen pomeni razširiti uporabniško izkušnjo tudi na uporabnike z raznolikimi zmožnostmi, vključno z invalidnostmi, in zagotoviti, da nihče ni izključen. Sledenje smernicam in principom dostopnosti naredi AI rešitve bolj vključujoče, uporabne in koristne za vse uporabnike.
+Dostopna aplikacija omogoča dobro uporabniško izkušnjo tudi uporabnikom z različnimi zmožnostmi, vključno z osebami z invalidnostmi, ter zagotavlja, da nihče ni izključen. Z upoštevanjem smernic in načel dostopnosti postanejo rešitve UI bolj vključujoče, uporabne in koristne za vse uporabnike.
 
 ### Prijetnost
 
-Biti prijeten pomeni, da je uporaba aplikacije prijetna. Privlačna uporabniška izkušnja ima lahko pozitiven vpliv na uporabnika, ga spodbuja, da se vrne k aplikaciji, in povečuje poslovni prihodek.
+Prijetna aplikacija je taka, ki jo je užitek uporabljati. Privlačna uporabniška izkušnja lahko pozitivno vpliva na uporabnika, ga spodbudi, da se vrne k aplikaciji, in poveča prihodke podjetja.
 
-![slika, ki prikazuje razmisleke o UX pri AI](../../../translated_images/sl/uxinai.d5b4ed690f5cefff.webp)
+![Slika prikazuje vidike uporabniške izkušnje pri UI](../../../translated_images/sl/uxinai.d5b4ed690f5cefff.webp?WT.mc_id=academic-105485-koreyst)
 
-Ne vsakega izziva ni mogoče rešiti z AI. AI pride v poštev za dopolnitev vaše uporabniške izkušnje, naj bo to avtomatizacija ročnih opravil ali personalizacija uporabniških izkušenj.
+Vsakega izziva ni mogoče rešiti z UI. UI izboljša uporabniško izkušnjo, na primer z avtomatizacijo ročnih opravil ali prilagajanjem uporabniške izkušnje posamezniku.
 
-## Oblikovanje AI aplikacij za zaupanje in preglednost
+## Oblikovanje aplikacij UI za zaupanje in preglednost
 
-Gradnja zaupanja je ključna pri oblikovanju AI aplikacij. Zaupanje zagotavlja, da uporabnik zaupa, da bo aplikacija opravila delo, dosledno dostavila rezultate in da rezultati ustrezajo potrebam uporabnika. Tveganje v tem področju predstavljata nezaupanje in preveliko zaupanje. Nezaupanje nastane, ko uporabnik zaupa malo ali nič v AI sistem, kar vodi do zavrnitve aplikacije. Preveliko zaupanje nastane, ko uporabnik preceni zmogljivost AI sistema, zaradi česar uporabniki preveč zaupajo AI sistemu. Na primer, avtomatiziran sistem ocenjevanja pri prevelikem zaupanju lahko privede do tega, da učitelj ne pregleda nekaterih nalog, da preveri, ali sistem ocenjevanja deluje dobro. To lahko povzroči nepravične ali netočne ocene za študente ali zamujene priložnosti za povratne informacije in izboljšave.
+Zaupanje je pri oblikovanju aplikacij UI ključnega pomena. Uporabnik, ki zaupa aplikaciji, je prepričan, da bo opravila delo, dosledno zagotavljala rezultate in da bodo ti ustrezali njegovim potrebam. Na tem področju obstajata tveganji nezaupanja in pretiranega zaupanja. Do nezaupanja pride, ko uporabnik sistemu UI zaupa malo ali sploh ne; zaradi tega lahko aplikacijo zavrne. Do pretiranega zaupanja pride, ko uporabnik preceni zmogljivosti sistema UI in mu zato preveč zaupa. Če bi na primer pri avtomatiziranem ocenjevanju prišlo do pretiranega zaupanja, učitelj morda ne bi preveril nekaterih nalog, da bi se prepričal, ali sistem za ocenjevanje deluje pravilno. Posledica bi bile lahko nepoštene ali netočne ocene za učence oziroma zamujene priložnosti za povratne informacije in izboljšave.
 
-Dva načina za zagotovitev, da je zaupanje postavljeno v središče oblikovanja, sta razložljivost in nadzor.
+Dva načina, kako zaupanje postaviti v samo središče zasnove, sta pojasnljivost in nadzor.
 
-### Razložljivost
+### Pojasnljivost
 
-Ko AI pomaga pri informiranju odločitev, na primer pri posredovanju znanja prihodnjim generacijam, je ključno, da učitelji in starši razumejo, kako so sprejete odločitve AI. To je razložljivost - razumevanje, kako AI aplikacije sprejemajo odločitve. Oblikovanje za razložljivost vključuje dodajanje podrobnosti, ki poudarjajo, kako je AI prišel do izida. Publika mora vedeti, da je izhod ustvaril AI in ne človek. Na primer, namesto «Začni zdaj klepetati s svojim tutorjem» recite «Uporabljaj AI tutorja, ki se prilagaja tvojim potrebam in ti pomaga učiti se s tvojim tempom.»
+Kadar UI pomaga pri odločanju, na primer pri posredovanju znanja prihodnjim generacijam, je ključnega pomena, da učitelji in starši razumejo, kako se sprejemajo odločitve UI. To je pojasnljivost – razumevanje, kako aplikacije UI sprejemajo odločitve. Zasnova, ki upošteva pojasnljivost, vključuje dodajanje podrobnosti, ki pojasnjujejo, kako je UI prišla do rezultata. Uporabniki morajo vedeti, da je rezultat ustvarila UI in ne človek. Namesto »Začnite klepetati s svojim tutorjem« na primer recite »Uporabite tutorja z UI, ki se prilagaja vašim potrebam in vam pomaga pri učenju v vašem tempu.«
 
-![začetna stran aplikacije z jasno ilustracijo razložljivosti v AI aplikacijah](../../../translated_images/sl/explanability-in-ai.134426a96b498fbf.webp)
+![Začetna stran aplikacije z jasno ponazoritvijo pojasnljivosti v aplikacijah UI](../../../translated_images/sl/explanability-in-ai.134426a96b498fbf.webp?WT.mc_id=academic-105485-koreyst)
 
-Drug primer je, kako AI uporablja uporabniške in osebne podatke. Na primer, uporabnik s persono študenta lahko ima omejitve glede na svojo persono. AI morda ne more razkriti odgovorov na vprašanja, lahko pa pomaga uporabnika usmeriti, kako lahko reši problem.
+Drug primer je uporaba uporabniških in osebnih podatkov v UI. Uporabnik s profilom učenca ima lahko na primer omejitve, ki izhajajo iz njegovega profila. UI morda ne bo mogla razkriti odgovorov na vprašanja, lahko pa uporabnika usmerja pri razmisleku o tem, kako rešiti težavo.
 
-![AI odgovarja na vprašanja na podlagi persone](../../../translated_images/sl/solving-questions.b7dea1604de0cbd2.webp)
+![UI odgovarja na vprašanja glede na profil uporabnika](../../../translated_images/sl/solving-questions.b7dea1604de0cbd2.webp?WT.mc_id=academic-105485-koreyst)
 
-Zadnji ključen del razložljivosti je poenostavitev razlag. Študenti in učitelji morda niso AI strokovnjaki, zato morajo biti pojasnila o tem, kaj aplikacija lahko ali ne more narediti, poenostavljena in enostavna za razumevanje.
+Še en ključni del pojasnljivosti je poenostavitev razlag. Učenci in učitelji morda niso strokovnjaki za UI, zato morajo biti razlage o tem, kaj aplikacija zmore in česa ne, poenostavljene in lahko razumljive.
 
-![poenostavljene razlage zmogljivosti AI](../../../translated_images/sl/simplified-explanations.4679508a406c3621.webp)
+![Poenostavljene razlage zmogljivosti UI](../../../translated_images/sl/simplified-explanations.4679508a406c3621.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Nadzor
 
-Generativna AI ustvarja sodelovanje med AI in uporabnikom, kjer lahko na primer uporabnik spreminja pozive za različne rezultate. Poleg tega, ko je izhod ustvarjen, bi morali uporabniki lahko spreminjali rezultate in tako pridobili občutek nadzora. Na primer, pri uporabi Microsoft Copilot (prej Bing Chat) lahko prilagodite svoj poziv glede na obliko, ton in dolžino. Poleg tega lahko dodate spremembe svojemu izhodu in ga spreminjate, kot je prikazano spodaj:
+Generativna UI omogoča sodelovanje med UI in uporabnikom; uporabnik lahko na primer prilagodi pozive, da dobi različne rezultate. Poleg tega bi morali uporabniki po ustvarjanju rezultata imeti možnost, da ga spremenijo, s čimer pridobijo občutek nadzora. Pri uporabi Microsoft Copilota (prej Bing Chat)lahko poziv prilagodite glede na obliko, ton in dolžino. Poleg tega lahko spremenite svoj poziv in prilagodite rezultat, kot je prikazano spodaj:
 
-![Rezultati iskanja Bing z možnostmi za spremembo poziva in izhoda](../../../translated_images/sl/bing1.293ae8527dbe2789.webp)
+![Rezultati iskanja Bing z možnostmi za spreminjanje poziva in rezultata](../../../translated_images/sl/bing1.293ae8527dbe2789.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-Druga funkcija v Microsoft Copilot, ki uporabniku omogoča nadzor nad aplikacijo, je možnost vključitve in izključitve uporabe podatkov AI. Za šolsko aplikacijo bi študent morda želel uporabljati svoje zapiske ter tudi učiteljeve vire kot gradivo za ponavljanje.
+Druga funkcija Microsoft Copilota, ki uporabniku omogoča nadzor nad aplikacijo, je možnost, da dovoli ali zavrne uporabo podatkov, ki jih uporablja UI. Učenec bi na primer pri šolski aplikaciji morda želel uporabiti svoje zapiske in gradiva učiteljev za ponavljanje.
 
-![Rezultati iskanja Bing z možnostmi za spremembo poziva in izhoda](../../../translated_images/sl/bing2.309f4845528a88c2.webp)
+![Rezultati iskanja Bing z možnostmi za spreminjanje poziva in rezultata](../../../translated_images/sl/bing2.309f4845528a88c2.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-> Pri oblikovanju AI aplikacij je nameren pristop ključnega pomena, da uporabniki ne zaupajo preveč in ne postavijo nerealnih pričakovanj glede zmogljivosti. En način je ustvariti trenje med pozivi in rezultati. Spomniti uporabnika, da gre za AI in ne za sogovornika človeka.
+> Pri oblikovanju aplikacij UI je ključnega pomena premišljena zasnova, ki uporabnikom preprečuje pretirano zaupanje in ustvarjanje nerealnih pričakovanj glede zmogljivosti aplikacije. To lahko dosežemo tako, da med pozive in rezultate vnesemo določeno trenje. Uporabnika opomnimo, da gre za UI in ne za sočloveka.
 
-## Oblikovanje AI aplikacij za sodelovanje in povratne informacije
+## Oblikovanje aplikacij UI za sodelovanje in povratne informacije
 
-Kot je bilo že omenjeno, generativna AI ustvarja sodelovanje med uporabnikom in AI. Največ interakcij je, ko uporabnik vnese poziv, AI pa generira izhod. Kaj pa, če je izhod napačen? Kako aplikacija ravna z napakami, če se pojavijo? Ali AI krivi uporabnika ali si vzame čas, da pojasni napako?
+Kot smo že omenili, generativna UI omogoča sodelovanje med uporabnikom in UI. Večina interakcij poteka tako, da uporabnik vnese poziv, UI pa ustvari rezultat. Kaj pa, če je rezultat napačen? Kako aplikacija obravnava morebitne napake? Ali UI za napako krivi uporabnika ali si vzame čas in jo pojasni?
 
-AI aplikacije bi morale biti zasnovane tako, da prejmejo in dajo povratne informacije. To ne pomaga le izboljšati AI sistem, ampak tudi gradi zaupanje z uporabniki. V oblikovanje je treba vključiti povratno zanko, kot je enostavna palec gor ali dol ocena za izhod.
+Aplikacije UI bi morale biti zasnovane tako, da sprejemajo in podajajo povratne informacije. To ne pomaga le izboljšati sistema UI, temveč tudi krepi zaupanje uporabnikov. Zasnova bi morala vključevati povratno zanko; primer je preprost gumb za pozitivno ali negativno oceno rezultata.
 
-Drugi način za reševanje tega je jasno komuniciranje zmogljivosti in omejitev sistema. Ko uporabnik naredi napako z zahtevkom, ki presega zmogljivosti AI, mora biti tudi način za spopadanje s tem, kot je prikazano spodaj.
+To lahko obravnavamo tudi tako, da jasno sporočimo zmogljivosti in omejitve sistema. Če uporabnik naredi napako in zahteva nekaj, kar presega zmogljivosti UI, bi moral obstajati tudi način za obravnavo tega, kot je prikazano spodaj.
 
-![Dajanje povratnih informacij in ravnanje z napakami](../../../translated_images/sl/feedback-loops.7955c134429a9466.webp)
+![Podajanje povratnih informacij in obravnavanje napak](../../../translated_images/sl/feedback-loops.7955c134429a9466.webp?WT.mc_id=academic-105485-koreyst)
 
-Sistemske napake so pogoste pri aplikacijah, kjer uporabnik potrebuje pomoč z informacijami izven obsega AI ali pa aplikacija omejuje, koliko vprašanj/predmetov lahko uporabnik generira povzetke za. Na primer, AI aplikacija, usposobljena z podatki o omejenih predmetih, na primer zgodovini in matematiki, morda ne zmore odgovoriti na vprašanja iz geografije. Za omilitev tega lahko AI sistem odgovori: "Oprostite, naš izdelek je bil usposobljen z podatki za naslednje predmete....., ne morem odgovoriti na vaše vprašanje."
+Sistemske napake so pri aplikacijah pogoste. Uporabnik bo morda potreboval pomoč pri informacijah zunaj področja delovanja UI ali pa bo aplikacija omejevala število vprašanj/ali predmetov, za katere lahko uporabnik ustvari povzetke. Aplikacija UI, usposobljena na podatkih o omejenem številu predmetov, na primer zgodovini in matematiki, morda ne bo znala odgovoriti na vprašanja o geografiji. Da bi to preprečili, se lahko sistem UI odzove na primer tako: »Žal je bil naš izdelek usposobljen na podatkih iz naslednjih predmetov: … Na vaše vprašanje ne morem odgovoriti.«
 
-AI aplikacije niso popolne, zato bodo zagotovo naredile napake. Pri oblikovanju svojih aplikacij morate zagotoviti prostor za povratne informacije uporabnikov in načine ravnanja z napakami na preprost in razumljiv način.
+Aplikacije UI niso popolne, zato bodo delale napake. Pri oblikovanju aplikacij poskrbite, da bodo uporabniki lahko podali povratne informacije in da bodo napake obravnavane na preprost in razumljiv način.
 
 ## Naloga
 
-Vzemite katero koli AI aplikacijo, ki ste jo do zdaj zgradili, in razmislite o uvedbi spodnjih korakov v vaši aplikaciji:
+Vzemite katero koli aplikacijo UI, ki ste jo doslej ustvarili, in razmislite o uvedbi naslednjih korakov:
 
-- **Prijetnost:** Razmislite, kako lahko naredite svojo aplikacijo bolj prijetno. Ali dodajate povsod razlage? Ali spodbujate uporabnika k raziskovanju? Kako oblikujete sporočila o napakah?
+- **Prijetnost:** Razmislite, kako lahko svojo aplikacijo naredite prijetnejšo. Ali povsod dodajate razlage? Ali spodbujate uporabnike k raziskovanju? Kako oblikujete sporočila o napakah?
 
-- **Uporabnost:** Gradite spletno aplikacijo. Poskrbite, da bo vašo aplikacijo mogoče upravljati tako z miško kot tipkovnico.
+- **Uporabnost:** Izdelava spletne aplikacije: poskrbite, da bo po njej mogoče krmariti z miško in tipkovnico.
 
-- **Zaupanje in preglednost:** Ne zaupajte AI popolnoma in njegovim rezultatom, razmislite, kako dodati človeka v proces za preverjanje rezultatov. Tudi razmislite in izvedite druge načine za dosego zaupanja in preglednosti.
+- **Zaupanje in preglednost:** Ne zaupajte v celoti UI in njenim rezultatom; razmislite, kako bi v postopek vključili človeka, ki bi preveril rezultat. Razmislite tudi o drugih načinih za vzpostavitev zaupanja in preglednosti ter jih uvedite.
 
-- **Nadzor:** Dajte uporabniku nadzor nad podatki, ki jih daje aplikaciji. Vzpostavite način, da se uporabnik lahko odloči za vklop ali izklop zbiranja podatkov v AI aplikaciji.
+- **Nadzor:** Uporabniku omogočite nadzor nad podatki, ki jih posreduje aplikaciji. V aplikaciji UI uvedite možnost, da uporabnik dovoli ali zavrne zbiranje podatkov.
 
-<!-- ## [Post-predavanje kviz](../../../12-designing-ux-for-ai-applications/quiz-url) -->
+<!-- ## [Post-lecture quiz](../../../12-designing-ux-for-ai-applications/quiz-url) -->
 
 ## Nadaljujte z učenjem!
 
-Po končani tej lekciji si oglejte našo [Generativno AI zbirko učenja](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), da nadaljujete z nadgradnjo svojega znanja o generativni AI!
+Po zaključku te lekcije si oglejte našo zbirko [gradiv za učenje o generativni UI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še naprej poglabljajte svoje znanje o generativni UI!
 
-Pojdite na Lekcijo 13, kjer bomo pogledali, kako [zagotoviti varnost AI aplikacij](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Pojdite na 13. lekcijo, kjer si bomo ogledali, kako [zavarovati aplikacije UI](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

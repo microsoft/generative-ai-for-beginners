@@ -1,6 +1,6 @@
-# Introduktion til Neurale Netværk: Perceptron
+# Introduktion til neurale netværk: Perceptron
 
-Et af de første forsøg på at implementere noget, der lignede et moderne neuralt netværk, blev lavet af Frank Rosenblatt fra Cornell Aeronautical Laboratory i 1957. Det var en hardware-implementering kaldet "Mark-1", designet til at genkende primitive geometriske figurer som trekanter, firkanter og cirkler.
+Et af de første forsøg på at implementere noget, der minder om et moderne neuralt netværk, blev gjort af Frank Rosenblatt fra Cornell Aeronautical Laboratory i 1957. Det var en hardwareimplementering kaldet "Mark-1", der var designet til at genkende primitive geometriske figurer såsom trekanter, firkanter og cirkler.
 
 |      |      |
 |--------------|-----------|
@@ -8,40 +8,40 @@ Et af de første forsøg på at implementere noget, der lignede et moderne neura
 
 > Billeder fra Wikipedia
 
-Et inputbillede blev repræsenteret af et 20x20 fotocelle-array, så det neurale netværk havde 400 inputs og én binær output. Et simpelt netværk indeholdt én neuron, også kaldet en **threshold logic unit**. Vægtene i det neurale netværk fungerede som potentiometre, der krævede manuel justering under træningsfasen.
+Et inputbillede blev repræsenteret af et 20x20-fotocellearray, så det neurale netværk havde 400 input og ét binært output. Et simpelt netværk indeholdt én neuron, også kaldet en **tærskellogikenhed**. Vægtene i det neurale netværk fungerede som potentiometre, der krævede manuel justering under træningsfasen.
 
-> ✅ Et potentiometer er en enhed, der tillader brugeren at justere modstanden i en kreds.
+> ✅ Et potentiometer er en enhed, der gør det muligt for brugeren at justere modstanden i et kredsløb.
 
-> The New York Times skrev om perceptron på det tidspunkt: *embryoet af en elektronisk computer, som [Navy] forventer vil kunne gå, tale, se, skrive, reproducere sig selv og være bevidst om sin eksistens.*
+> The New York Times skrev dengang om perceptronen: *det spirende elektroniske computerapparat, som [the Navy] man forventer vil kunne gå, tale, se, skrive, reproducere sig selv og være bevidst om sin egen eksistens.*
 
-## Perceptron Model
+## Perceptronmodel
 
-Antag, at vi har N features i vores model, i hvilket tilfælde inputvektoren vil være en vektor af størrelse N. En perceptron er en **binær klassifikations**model, dvs. den kan skelne mellem to klasser af inputdata. Vi antager, at for hver inputvektor x vil outputtet fra vores perceptron være enten +1 eller -1, afhængigt af klassen. Outputtet beregnes ved hjælp af formlen:
+Antag, at vi har N egenskaber i vores model. I så fald vil inputvektoren være en vektor af størrelse N. En perceptron er en **binær klassifikations** model, dvs. den kan skelne mellem to klasser af inputdata. Vi antager, at outputtet fra vores perceptron for hver inputvektor x enten er +1 eller -1, afhængigt af klassen. Outputtet beregnes ved hjælp af formlen:
 
 y(x) = f(w<sup>T</sup>x)
 
-hvor f er en step-aktiveringsfunktion
+hvor f er en trinaktiveringsfunktion
 
-## Træning af Perceptron
+## Træning af perceptronen
 
-For at træne en perceptron skal vi finde en vægtvektor w, der klassificerer de fleste værdier korrekt, dvs. resulterer i den mindste **fejl**. Denne fejl defineres af **perceptron-kriteriet** på følgende måde:
+For at træne en perceptron skal vi finde en vægtvektor w, der klassificerer flest mulige værdier korrekt, dvs. giver den mindste **fejl**. Denne fejl defineres ved hjælp af **perceptronkriteriet** på følgende måde:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 hvor:
 
-* summen tages over de træningsdata i, der resulterer i forkert klassifikation
-* x<sub>i</sub> er inputdata, og t<sub>i</sub> er enten -1 eller +1 for henholdsvis negative og positive eksempler.
+* summen beregnes over de træningsdatapunkter i, der klassificeres forkert
+* x<sub>i</sub> er inputdataene, og t<sub>i</sub> er enten -1 eller +1 for henholdsvis negative og positive eksempler.
 
-Dette kriterium betragtes som en funktion af vægtene w, og vi skal minimere det. Ofte bruges en metode kaldet **gradient descent**, hvor vi starter med nogle initiale vægte w<sup>(0)</sup>, og så opdaterer vægtene ved hvert trin efter formlen:
+Dette kriterium betragtes som en funktion af vægtene w, og vi skal minimere det. Ofte bruges en metode kaldet **gradientnedstigning** hvor vi starter med nogle begyndelsesvægte w<sup>(0)</sup>, og derefter opdaterer vægtene ved hvert trin i henhold til formlen:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Her er η den såkaldte **læringsrate**, og ∇E(w) betegner **gradienten** af E. Efter vi har beregnet gradienten, ender vi med
+Her &eta; er den såkaldte **indlæringsrate**, og &nabla;E(w) betegner **gradienten** af E. Når vi har beregnet gradienten, får vi
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Algoritmen i Python ser således ud:
+Algoritmen i Python ser sådan ud:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -65,24 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Konklusion
 
-I denne lektion har du lært om en perceptron, som er en binær klassifikationsmodel, og hvordan man træner den ved hjælp af en vægtvektor.
+I denne lektion har du lært om en perceptron, som er en binær klassifikationsmodel, og hvordan du træner den ved hjælp af en vægtvektor.
 
 ## 🚀 Udfordring
 
-Hvis du vil prøve at bygge din egen perceptron, kan du prøve dette lab på Microsoft Learn, som bruger Azure ML designer.
+Hvis du vil prøve at bygge din egen perceptron, kan du prøve denne øvelse på Microsoft Learn, hvor Azure ML designer bruges
 
-## Gennemgang & Selvstudie
 
-For at se, hvordan vi kan bruge perceptron til at løse både et simpelt problem og virkelige problemer, og for at fortsætte læringen – gå til Perceptron-notebooken.
+## Gennemgang og selvstudium
 
-Her er også en interessant artikel om perceptrons.
+Hvis du vil se, hvordan vi kan bruge perceptronen til at løse et lille problem såvel som virkelige problemer, og fortsætte med at lære, skal du gå til Perceptron notebook.
+
+Her er også en interessant artikel om perceptroner.
 
 ## Opgave
 
-I denne lektion har vi implementeret en perceptron til en binær klassifikationsopgave, og vi har brugt den til at klassificere mellem to håndskrevne cifre. I dette lab skal du løse problemet med cifferklassifikation fuldstændigt, dvs. bestemme hvilket ciffer der mest sandsynligt svarer til et givet billede.
+I denne lektion har vi implementeret en perceptron til en binær klassifikationsopgave, og vi har brugt den til at klassificere håndskrevne cifre i to kategorier. I denne øvelse skal du løse hele problemet med talklassifikation, dvs. afgøre, hvilket ciffer der mest sandsynligt svarer til et givet billede.
 
-* Instruktioner  
-* Notebook
+* Instruktioner
+* Notesbog
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, bedes du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det oprindelige dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

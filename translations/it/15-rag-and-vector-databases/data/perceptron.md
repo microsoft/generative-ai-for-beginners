@@ -1,6 +1,6 @@
-# Introduzione alle Reti Neurali: Perceptron
+# Introduzione alle reti neurali: percettrone
 
-Uno dei primi tentativi di implementare qualcosa di simile a una rete neurale moderna fu fatto da Frank Rosenblatt del Cornell Aeronautical Laboratory nel 1957. Si trattava di un'implementazione hardware chiamata "Mark-1", progettata per riconoscere figure geometriche primitive, come triangoli, quadrati e cerchi.
+Uno dei primi tentativi di implementare qualcosa di simile a una moderna rete neurale fu realizzato da Frank Rosenblatt del Cornell Aeronautical Laboratory nel 1957. Si trattava di un'implementazione hardware chiamata «Mark-1», progettata per riconoscere figure geometriche primitive, come triangoli, quadrati e cerchi.
 
 |      |      |
 |--------------|-----------|
@@ -8,40 +8,40 @@ Uno dei primi tentativi di implementare qualcosa di simile a una rete neurale mo
 
 > Immagini da Wikipedia
 
-Un'immagine di input era rappresentata da una matrice di fotocellule 20x20, quindi la rete neurale aveva 400 ingressi e un'uscita binaria. Una rete semplice conteneva un solo neurone, chiamato anche **unità logica a soglia**. I pesi della rete neurale agivano come potenziometri che richiedevano una regolazione manuale durante la fase di addestramento.
+Un'immagine di input era rappresentata da una matrice di 20x20 fotocellule, quindi la rete neurale aveva 400 input e un output binario. Una rete semplice conteneva un neurone, chiamato anche **unità logica a soglia**. I pesi della rete neurale funzionavano come potenziometri che richiedevano una regolazione manuale durante la fase di addestramento.
 
-> ✅ Un potenziometro è un dispositivo che permette all'utente di regolare la resistenza di un circuito.
+> ✅ Un potenziometro è un dispositivo che consente all'utente di regolare la resistenza di un circuito.
 
-> Il New York Times scrisse del perceptron in quel periodo: *l'embrione di un computer elettronico che [la Marina] si aspetta sarà in grado di camminare, parlare, vedere, scrivere, riprodursi e essere consapevole della propria esistenza.*
+> Il New York Times scrisse allora del percettrone: *l'embrione di un computer elettronico che [the Navy] la Marina si aspetta sarà in grado di camminare, parlare, vedere, scrivere, riprodursi ed essere consapevole della propria esistenza.*
 
-## Modello di Perceptron
+## Modello del percettrone
 
-Supponiamo di avere N caratteristiche nel nostro modello, in tal caso il vettore di input sarà un vettore di dimensione N. Un perceptron è un modello di **classificazione binaria**, cioè può distinguere tra due classi di dati di input. Assumeremo che per ogni vettore di input x l'output del nostro perceptron sia +1 o -1, a seconda della classe. L'output sarà calcolato usando la formula:
+Supponiamo di avere N caratteristiche nel nostro modello; in tal caso, il vettore di input sarebbe un vettore di dimensione N. Un percettrone è un **modello di classificazione binaria** , cioè può distinguere tra due classi di dati di input. Supporremo che, per ogni vettore di input x, l'output del nostro percettrone sia +1 oppure -1, a seconda della classe. L'output verrà calcolato usando la formula:
 
 y(x) = f(w<sup>T</sup>x)
 
 dove f è una funzione di attivazione a gradino
 
-## Addestramento del Perceptron
+## Addestramento del percettrone
 
-Per addestrare un perceptron dobbiamo trovare un vettore di pesi w che classifichi correttamente la maggior parte dei valori, cioè che produca il più piccolo **errore** possibile. Questo errore è definito dal **criterio del perceptron** nel modo seguente:
+Per addestrare un percettrone dobbiamo trovare un vettore dei pesi w che classifichi correttamente la maggior parte dei valori, cioè che produca il valore più basso possibile di **errore**. Questo errore è definito dal **criterio del percettrone** nel modo seguente:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 dove:
 
-* la somma è calcolata sui punti dati di addestramento i che risultano in una classificazione errata
-* x<sub>i</sub> è il dato di input, e t<sub>i</sub> è -1 o +1 per esempi negativi e positivi rispettivamente.
+* la somma viene calcolata sui punti dati di addestramento i classificati in modo errato
+* x<sub>i</sub> è il dato di input, e t<sub>i</sub> è -1 o +1 rispettivamente per gli esempi negativi e positivi.
 
-Questo criterio è considerato come una funzione dei pesi w, e dobbiamo minimizzarlo. Spesso si usa un metodo chiamato **discesa del gradiente**, in cui si parte da un vettore di pesi iniziale w<sup>(0)</sup>, e poi ad ogni passo si aggiornano i pesi secondo la formula:
+Questo criterio è considerato una funzione dei pesi w e dobbiamo minimizzarlo. Spesso si usa un metodo chiamato **discesa del gradiente** , in cui si parte da alcuni pesi iniziali w<sup>(0)</sup>, per poi aggiornare i pesi a ogni passaggio secondo la formula:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Qui η è il cosiddetto **tasso di apprendimento**, e ∇E(w) indica il **gradiente** di E. Dopo aver calcolato il gradiente, otteniamo
+Qui &eta; è il cosiddetto **tasso di apprendimento**, e &nabla;E(w) indica il **gradiente** di E. Dopo aver calcolato il gradiente, otteniamo
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-L'algoritmo in Python è il seguente:
+L'algoritmo in Python è simile a questo:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -65,25 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Conclusione
 
-In questa lezione hai imparato cos'è un perceptron, un modello di classificazione binaria, e come addestrarlo usando un vettore di pesi.
+In questa lezione hai imparato cos'è un percettrone, un modello di classificazione binaria, e come addestrarlo usando un vettore dei pesi.
 
 ## 🚀 Sfida
 
-Se vuoi provare a costruire il tuo perceptron, prova questo laboratorio su Microsoft Learn che utilizza Azure ML designer
+Se vuoi provare a costruire il tuo percettrone, prova questo laboratorio su Microsoft Learn, che utilizza Azure ML designer
 
 
-## Revisione e Autoapprendimento
+## Ripasso e studio autonomo
 
-Per vedere come possiamo usare il perceptron per risolvere un problema semplice così come problemi reali, e per continuare a imparare - vai al notebook Perceptron.
+Per vedere come usare il percettrone per risolvere un problema semplice e problemi reali, e per continuare a imparare, vai al notebook sul percettrone.
 
-Ecco anche un articolo interessante sui perceptron.
+Ecco anche un articolo interessante sui percettroni.
 
-## Compito
+## Esercizio
 
-In questa lezione abbiamo implementato un perceptron per un compito di classificazione binaria, e lo abbiamo usato per classificare due cifre scritte a mano. In questo laboratorio, ti viene chiesto di risolvere completamente il problema della classificazione delle cifre, cioè determinare quale cifra corrisponde più probabilmente a una data immagine.
+In questa lezione abbiamo implementato un percettrone per un'attività di classificazione binaria e lo abbiamo usato per classificare due cifre scritte a mano. In questo laboratorio ti viene chiesto di risolvere completamente il problema della classificazione delle cifre, cioè di determinare quale cifra ha maggiori probabilità di corrispondere a una determinata immagine.
 
 * Istruzioni
 * Notebook
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Pur impegnandoci per garantire accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un umano. Non ci assumiamo alcuna responsabilità per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

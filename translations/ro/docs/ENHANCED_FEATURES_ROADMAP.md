@@ -1,147 +1,147 @@
-# Plan de Dezvoltare pentru Caracteristici și Îmbunătățiri
+# Foaie de parcurs pentru funcționalități și îmbunătățiri
 
-Acest document conturează îmbunătățiri recomandate pentru curriculumul Generative AI for Beginners, bazate pe o revizuire cuprinzătoare a codului și analiza celor mai bune practici din industrie.
+Acest document prezintă îmbunătățirile și optimizările recomandate pentru programa Generative AI for Beginners, pe baza unei analize complete a codului și a celor mai bune practici din industrie.
 
-## Rezumat Executiv
+## Rezumat executiv
 
-Baza de cod a fost analizată pentru securitate, calitatea codului și eficiența educațională. Acest document oferă recomandări pentru remedieri imediate, îmbunătățiri pe termen scurt și extinderi viitoare.
+Baza de cod a fost analizată din perspectiva securității, calității codului și eficienței educaționale. Acest document oferă recomandări pentru remedieri imediate, îmbunătățiri pe termen scurt și optimizări viitoare.
 
 ---
 
-## 1. Îmbunătățiri de Securitate (Prioritate: Critică)
+## 1. Îmbunătățiri de securitate (Prioritate: critică)
 
-### 1.1 Remedieri Imediate (Finalizate)
+### 1.1 Remedieri imediate (Finalizate)
 
-| Problemă | Fișiere Afectate | Status |
+| Problemă | Fișiere afectate | Stare |
 |-------|----------------|--------|
-| SECRET_KEY hardcodat | `05-advanced-prompts/python/aoai-solution.py` | Remediat |
-| Validare mediu lipsă | Mai multe fișiere JS/TS | Remediat |
-| Apeluri de funcții nesigure | `11-integrating-with-function-calling/js-githubmodels/app.js` | Remediat |
-| Scurgeri de handle pentru fișiere | `08-building-search-applications/scripts/` | Remediat |
-| Timeout-uri request lipsă | `09-building-image-applications/python/` | Remediat |
+| Valoare codificată direct SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Remediată |
+| Lipsește validarea variabilelor de mediu | Mai multe fișiere JS/TS | Remediată |
+| Apeluri nesigure de funcții | `11-integrating-with-function-calling/js-githubmodels/app.js` | Remediată |
+| Scurgeri de handle-uri de fișiere | `08-building-search-applications/scripts/` | Remediată |
+| Lipsesc timeout-urile pentru solicitări | `09-building-image-applications/python/` | Remediată |
 
-### 1.2 Caracteristici Suplimentare Recomandate de Securitate
+### 1.2 Funcționalități de securitate suplimentare recomandate
 
-1. **Exemple Rate Limiting**
-   - Adăugați cod exemplu care arată cum se implementează limitarea ratelor pentru apeluri API
-   - Demonstrați modele de backoff exponențial
+1. **Exemple de limitare a ratei**
+   - Adăugați cod exemplificativ care arată cum se implementează limitarea ratei pentru apelurile API
+   - Prezentați modele de backoff exponențial
 
 2. **Rotirea cheilor API**
    - Adăugați documentație despre cele mai bune practici pentru rotirea cheilor API
-   - Includeți exemple de utilizare a Azure Key Vault sau servicii similare
+   - Includeți exemple de utilizare a Azure Key Vault sau a unor servicii similare
 
 3. **Integrarea siguranței conținutului**
-   - Adăugați exemple folosind API-ul Azure Content Safety
-   - Demonstrați modele de moderare input/output
+   - Adăugați exemple care utilizează Azure Content Safety API
+   - Prezentați modele de moderare a intrărilor/și ieșirilor
 
 ---
 
-## 2. Îmbunătățiri ale Calității Codului
+## 2. Îmbunătățirea calității codului
 
-### 2.1 Fișiere de Configurare Adăugate
+### 2.1 Fișiere de configurare adăugate
 
 | Fișier | Scop |
 |------|---------|
-| `.eslintrc.json` | Reguli de linting pentru JavaScript/TypeScript |
-| `.prettierrc` | Standardele de formatare a codului |
-| `pyproject.toml` | Configurare instrumente Python (Black, Ruff, mypy) |
+| `.eslintrc.json` | Reguli de linting pentru JavaScript/și TypeScript |
+| `.prettierrc` | Standarde de formatare a codului |
+| `pyproject.toml` | Configurare pentru instrumentele Python (Black, Ruff, mypy) |
 
-### 2.2 Utilitare Comune Create
+### 2.2 Utilitare comune create
 
 Modul nou `shared/python/` cu:
-- `env_utils.py` - Gestionarea variabilelor de mediu
-- `input_validation.py` - Validare și sanitizare input
-- `api_utils.py` - Wrapper-e sigure pentru cereri API
+- `env_utils.py` Gestionarea variabilelor de mediu
+- `input_validation.py` Validarea și sanitizarea intrărilor
+- `api_utils.py` Învelișuri sigure pentru solicitările API
 
-### 2.3 Îmbunătățiri Recomandate ale Codului
+### 2.3 Îmbunătățiri recomandate pentru cod
 
-1. **Acoperirea anotărilor de tip**
-   - Adăugați tipuri la toate fișierele Python
-   - Activați modul TypeScript strict în toate proiectele TS
+1. **Acoperirea cu indicii de tip**
+   - Adăugați indicii de tip în toate fișierele Python
+   - Activați modul strict TypeScript în toate proiectele TS
 
-2. **Standardele de documentație**
-   - Adăugați docstring-uri pentru toate funcțiile Python
-   - Adăugați comentarii JSDoc pentru toate funcțiile JavaScript/TypeScript
+2. **Standarde de documentare**
+   - Adăugați docstring-uri la toate funcțiile Python
+   - Adăugați comentarii JSDoc pentru toate funcțiile/JavaScript și TypeScript
 
-3. **Framework de testare**
-   - Adăugați configurația pytest și teste exemplu _(efectuat: config pytest în `pyproject.toml`; teste exemplu pentru utilitarele comune în [`tests/`](../../../tests) rulate în CI)_
-   - Adăugați configurația Jest pentru JavaScript/TypeScript
+3. **Cadru de testare**
+   - Adăugați configurarea pytest și teste exemplificative _(realizat: configurarea pytest în `pyproject.toml`; teste exemplificative pentru utilitarele comune în [`tests/`](../../../tests) rulate în CI)_
+   - Adăugați configurarea Jest pentru JavaScript/și TypeScript
 
 ---
 
-## 3. Îmbunătățiri Educaționale
+## 3. Îmbunătățiri educaționale
 
-### 3.1 Subiecte noi de lecție
+### 3.1 Subiecte pentru lecții noi
 
-1. **Securitate în aplicațiile AI** (Lecția propusă 22)
-   - Atacuri și apărări împotriva injecțiilor de prompt
+1. **Securitatea aplicațiilor AI** (Lecția propusă 22)
+   - Atacuri de tip prompt injection și măsuri de apărare
    - Gestionarea cheilor API
    - Moderarea conținutului
-   - Limitarea ratei și prevenirea abuzului
+   - Limitarea ratei și prevenirea abuzurilor
 
-2. **Dezvoltare în producție** (Lecția propusă 23)
+2. **Implementarea în producție** (Lecția propusă 23)
    - Containerizare cu Docker
-   - Pipeline-uri CI/CD
-   - Monitorizare și logare
-   - Managementul costurilor
+   - Fluxuri CI/și CD
+   - Monitorizare și înregistrare în jurnal
+   - Gestionarea costurilor
 
-3. **Tehnici avansate RAG** (Lecția propusă 24)
-   - Căutare hibridă (chei + semantică)
-   - Strategii de re-ranking
+3. **Tehnici RAG avansate** (Lecția propusă 24)
+   - Căutare hibridă (pe bază de cuvinte-cheie + semantică)
+   - Strategii de reordonare
    - RAG multimodal
-   - Metrice de evaluare
+   - Metrici de evaluare
 
-### 3.2 Îmbunătățiri pentru lecțiile existente
+### 3.2 Îmbunătățiri ale lecțiilor existente
 
-| Lecție | Îmbunătățirea Recomandată |
+| Lecție | Îmbunătățire recomandată |
 |--------|------------------------|
-| 06 - Generare text | Adăugați exemple de răspuns în streaming |
-| 07 - Aplicații Chat | Adăugați modele de memorie pentru conversație |
-| 08 - Aplicații de căutare | Adăugați comparație bază de date vectorială |
-| 09 - Generare imagine | Adăugați exemple de editare/variație imagine |
-| 11 - Apelare funcții | Adăugați apelarea paralelă a funcțiilor |
-| 15 - RAG | Adăugați comparație strategie de fragmentare |
-| 17 - Agenți AI | Adăugați orchestrare multi-agent |
+| 06 - Generarea textului | Adăugați exemple de răspunsuri în flux |
+| 07 - Aplicații de chat | Adăugați modele pentru memoria conversațională |
+| 08 - Aplicații de căutare | Adăugați o comparație între bazele de date vectoriale |
+| 09 - Generarea de imagini | Adăugați exemple de editare/și variație a imaginilor |
+| 11 - Apelarea funcțiilor | Adăugați apelarea paralelă a funcțiilor |
+| 15 - RAG | Adăugați o comparație între strategiile de segmentare |
+| 17 - Agenți AI | Adăugați orchestrarea mai multor agenți |
 
 ---
 
-## 4. Modernizarea API-ului
+## 4. Modernizarea API-urilor
 
-### 4.1 Modele API depreciate (Migrare Finalizată)
+### 4.1 Modele API depreciate (Migrare finalizată)
 
-Toate exemplele Python și TypeScript pentru **chat** au fost migrate de la Chat Completions API la **Responses API** (`client.responses.create(...)` → `response.output_text`).
+Toate exemplele Python și TypeScript pentru **chat** au fost migrate de la API-ul Chat Completions la **API-ul Responses** (`client.responses.create(...)` → `response.output_text`).
 
-| Model Vechi | Model Nou | Status |
+| Model vechi | Model nou | Stare |
 |-------------|-------------|--------|
-| `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Finalizat |
-| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Finalizat |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | Pachet `openai` `client.responses.create()` → `response.output_text` | Finalizat |
-| `df.append()` (pandas) | `pd.concat()` | Finalizat |
+| `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (API-ul Responses) | Finalizată |
+| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Finalizată |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` pachet `client.responses.create()` → `response.output_text` | Finalizată |
+| `df.append()` (pandas) | `pd.concat()` | Finalizată |
 
-> **Notă:** SDK-ul beta `azure-ai-inference` / `@azure-rest/ai-inference` (`client.complete()`) a fost retras la data de 2026-08-26. Exemplele Microsoft Foundry Models folosesc acum SDK-ul `openai` împotriva endpointului Foundry `/openai/v1/`: `client.responses.create()` pentru modelele OpenAI cum ar fi `gpt-5-mini`, și `client.chat.completions.create()` pentru modelele non-OpenAI (de ex. Llama) și demo-urile `temperature`. `AzureOpenAI()` este păstrat intenționat când este încă valid (încorporări și generare de imagini).
+> **Notă:** Versiunea beta a SDK-ului `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) a fost retrasă la 2026-08-26. Exemplele Microsoft Foundry Models utilizează acum `openai` SDK-ul cu endpoint-ul Foundry `/openai/v1/` : `client.responses.create()` pentru modele OpenAI precum `gpt-5-mini`, și `client.chat.completions.create()` pentru modele non-OpenAI (de exemplu, Llama) și pentru `temperature` demonstrații. `AzureOpenAI()` este păstrat intenționat acolo unde este încă valabil (pentru embeddings și generarea de imagini).
 
-### 4.2 Funcționalități noi API de demonstrat
+### 4.2 Funcționalități API noi de demonstrat
 
 1. **Ieșiri structurate** (OpenAI)
    - Mod JSON
-   - Apelare funcții cu scheme stricte
+   - Apelarea funcțiilor cu scheme stricte
 
-2. **Capabilități de vedere**
-   - Analiza imaginilor cu GPT-4o (vedere)
+2. **Capabilități de viziune**
+   - Analiza imaginilor cu GPT-4o (Vision)
    - Prompturi multimodale
 
-3. **Instrumente încorporate în Responses API** (înlocuiește API-ul legacy Assistants)
-   - Interpret de cod
+3. **Instrumente integrate în Responses API** (înlocuiește vechiul Assistants API)
+   - Interpretare de cod
    - Căutare de fișiere
    - Căutare web și instrumente personalizate
 
 ---
 
-## 5. Îmbunătățiri ale Infrastructurii
+## 5. Îmbunătățiri ale infrastructurii
 
-### 5.1 Îmbunătățiri CI/CD
+### 5.1 CI/și îmbunătățiri CD
 
-Implementat în [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Linting/formatare Python (Ruff + Black) este **impusă** pe modulul de utilitare menținut `shared/` și rulează **consultativ** în restul curriculumului, plus un pas consultativ ESLint pentru JavaScript/TypeScript. Baza ilustrativă a fost:
+Implementat în [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): linting Python/și formatare (Ruff + Black) este **impusă** pentru modulul `shared/` de utilitare întreținut și rulează **cu caracter consultativ** în restul programei, împreună cu o verificare ESLint consultativă pentru JavaScript/și TypeScript. Configurația de bază ilustrativă a fost:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -172,9 +172,9 @@ jobs:
       - run: npx eslint .
 ```
 
-### 5.2 Scanare de securitate
+### 5.2 Scanarea de securitate
 
-Implementat în [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): Analiză CodeQL pentru Python și JavaScript/TypeScript (la push, pull request și program săptămânal) plus revizuire de dependențe la pull requests. Baza ilustrativă a fost:
+Implementată în [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): analiză CodeQL pentru Python și JavaScript/și TypeScript (la push, la solicitările de tragere și conform unui program săptămânal) plus o verificare a dependențelor pentru solicitările de tragere. Configurația de bază ilustrativă a fost:
 
 ```yaml
 # .github/workflows/security.yml
@@ -201,11 +201,11 @@ jobs:
 
 ---
 
-## 6. Îmbunătățiri ale Experienței Dezvoltatorului
+## 6. Îmbunătățiri ale experienței dezvoltatorilor
 
-### 6.1 Îmbunătățiri DevContainer
+### 6.1 Îmbunătățiri pentru DevContainer
 
-Implementat în [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) și [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): containerul livrează acum extensiile Pylance, formatterul Black, Ruff, ESLint, Prettier și Copilot, activează format-on-save legat la configurația Black/Prettier a repo-ului, și instalează uneltele dezvoltatorului (`ruff`, `black`, `mypy`, `pytest`) astfel încât [workflow-ul de calitate codului](../../../.github/workflows/code-quality.yml) să poată fi reprodus local. Imaginea de bază `mcr.microsoft.com/devcontainers/universal` include deja Python și Node, deci nu sunt necesare alte funcționalități. Baza ilustrativă a fost:
+Implementat în [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) și [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): containerul include acum extensiile Pylance, formatterul Black, Ruff, ESLint, Prettier și Copilot, activează formatarea la salvare configurată cu setările Black/și Prettier din depozit și instalează instrumentele pentru dezvoltatori (`ruff`, `black`, `mypy`, `pytest`) astfel încât [fluxul de lucru pentru calitatea codului](../../../.github/workflows/code-quality.yml) să poată fi reprodus local. Imaginea de `mcr.microsoft.com/devcontainers/universal` bază include deja Python și Node, deci nu sunt necesare funcționalități suplimentare. Configurația de bază ilustrativă a fost:
 
 ```json
 {
@@ -239,113 +239,113 @@ Implementat în [`.devcontainer/devcontainer.json`](../../../.devcontainer/devco
 }
 ```
 
-### 6.2 Playground Interactiv
+### 6.2 Mediu de testare interactiv
 
-Luați în considerare adăugarea:
-- Notebook-uri Jupyter cu chei API precompletate (prin mediu)
-- Demo-uri Gradio/Streamlit pentru cursanți vizuali
+Luați în considerare adăugarea următoarelor:
+- Notebook-uri Jupyter cu chei API precompletate (prin variabile de mediu)
+- Demonstrații Gradio/și Streamlit pentru cursanții vizuali
 - Chestionare interactive pentru evaluarea cunoștințelor
 
 ---
 
-## 7. Suport Multilingv
+## 7. Suport multilingv
 
-### 7.1 Acoperirea curentă a limbajelor
+### 7.1 Acoperirea actuală a limbilor
 
-| Tehnologie | Lecții acoperite | Status |
+| Tehnologie | Lecții acoperite | Stare |
 |------------|-----------------|--------|
-| Python | Toate | Complet |
-| TypeScript | 06-09, 11 | Parțial |
-| JavaScript | 06-08, 11 | Parțial |
-| .NET/C# | Unele | Parțial |
+| Python | Toate | Completă |
+| TypeScript | 06-09, 11 | Parțială |
+| JavaScript | 06-08, 11 | Parțială |
+| .NET/C# | Unele | Parțială |
 
-### 7.2 Extinderi recomandate
+### 7.2 Adăugiri recomandate
 
-1. **Go** - Creștere în uneltele AI/ML
-2. **Rust** - Aplicații critice de performanță
-3. **Java/Kotlin** - Aplicații enterprise
+1. **Go** - În creștere în domeniul instrumentelor AI/și ML
+2. **Rust** - Aplicații critice din punctul de vedere al performanței
+3. **Java/și Kotlin** - Aplicații enterprise
 
 ---
 
-## 8. Optimizări de Performanță
+## 8. Optimizări de performanță
 
 ### 8.1 Optimizări la nivel de cod
 
-1. **Modele Async/Await**
-   - Adăugați exemple async pentru procesare în batch
-   - Demonstrați apeluri concurente API
+1. **Modele async/și await**
+   - Adăugați exemple async pentru procesarea în loturi
+   - Prezentați apeluri API concurente
 
-2. **Strategii de caching**
-   - Adăugați exemple de caching pentru embedding-uri
-   - Demonstrați modele de caching pentru răspunsuri
+2. **Strategii de memorare în cache**
+   - Adăugați exemple de memorare în cache a embedding-urilor
+   - Prezentați modele de memorare în cache a răspunsurilor
 
-3. **Optimizarea tokenilor**
-   - Adăugați exemple pentru utilizarea tiktoken
-   - Demonstrați tehnici de compresie a prompturilor
+3. **Optimizarea tokenurilor**
+   - Adăugați exemple de utilizare a tiktoken
+   - Prezentați tehnici de comprimare a prompturilor
 
 ### 8.2 Exemple de optimizare a costurilor
 
 Adăugați exemple care demonstrează:
-- Selectarea modelului bazată pe complexitatea sarcinii
-- Ingineria prompturilor pentru eficiența tokenilor
-- Procesare în batch pentru operațiuni în volum
+- Selectarea modelului în funcție de complexitatea sarcinii
+- Ingineria prompturilor pentru utilizarea eficientă a tokenurilor
+- Procesarea în loturi pentru operațiuni de volum mare
 
 ---
 
-## 9. Accesibilitate și Internaționalizare
+## 9. Accesibilitate și internaționalizare
 
-### 9.1 Stadiul actual al traducerii
+### 9.1 Starea actuală a traducerilor
 
-Toate traducerile sunt **complete** și generate automat de către [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), care produce și sincronizează peste 50 de versiuni lingvistice ale curriculumului cu sursa în engleză. Conținutul tradus se află sub `translations/` și imaginile localizate sub `translated_images/`; lista completă a limbilor disponibile este publicată în README-ul principal al depozitului.
+Toate traducerile sunt **complete** și generate automat de [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), care produce și menține sincronizate cu sursa în engleză peste 50 de versiuni lingvistice ale programei. Conținutul tradus se află în `translations/` iar imaginile localizate în `translated_images/`; lista completă a limbilor disponibile este publicată în partea de sus a fișierului README din depozit.
 
-| Aspect | Status |
+| Aspect | Stare |
 |--------|--------|
-| Acoperirea traducerii | Complet — 50+ limbi, toate lecțiile |
-| Metoda de traducere | Automat prin [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| Păstrat sincronizat cu sursa în engleză | Da — regenerat automat |
+| Acoperirea traducerilor | Completă — peste 50 de limbi, toate lecțiile |
+| Metoda de traducere | Automatizată prin [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Menținută sincronizată cu sursa în engleză | Da — regenerată automat |
 
-### 9.2 Îmbunătățiri pentru accesibilitate
+### 9.2 Îmbunătățiri ale accesibilității
 
-1. Adăugați text alternativ pentru toate imaginile
-2. Asigurați-vă că exemplele de cod au evidențiere sintactică corectă
-3. Adăugați transcrieri video pentru tot conținutul video
-4. Asigurați contrastul culorilor conform liniilor directoare WCAG
+1. Adăugați text alternativ la toate imaginile
+2. Asigurați-vă că exemplele de cod au evidențierea sintaxei corespunzătoare
+3. Adăugați transcrieri pentru toate materialele video
+4. Asigurați-vă că raportul de contrast al culorilor respectă recomandările WCAG
 
 ---
 
-## 10. Prioritatea Implementării
+## 10. Prioritățile implementării
 
-### Faza 1: Imediat (Săptâmânile 1-2)
-- [x] Remediați probleme critice de securitate
-- [x] Adăugați configurație pentru calitatea codului
+### Faza 1: Imediat (Săptămânile 1-2)
+- [x] Remediați problemele critice de securitate
+- [x] Adăugați configurarea pentru calitatea codului
 - [x] Creați utilitare comune
-- [x] Documentați liniile directoare de securitate
+- [x] Documentați recomandările de securitate
 
-### Faza 2: Pe termen scurt (Săptâmânile 3-4)
+### Faza 2: Pe termen scurt (Săptămânile 3-4)
 - [x] Actualizați modelele API depreciate (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Adăugați tipuri la toate fișierele Python (efectuat pentru modulul menținut `shared/`; exemplele lecțiilor păstrate simple)
-- [x] Adăugați workflow-uri CI/CD pentru calitatea codului
-- [x] Creați workflow pentru scanare de securitate
+- [ ] Adăugați indicii de tip în toate fișierele Python (realizat pentru modulul `shared/` întreținut; exemplele din lecții au rămas simple)
+- [x] Adăugați fluxuri CI/și CD pentru calitatea codului
+- [x] Creați fluxul de lucru pentru scanarea de securitate
 
 ### Faza 3: Pe termen mediu (Lunile 2-3)
-- [ ] Adăugați lecție nouă de securitate
-- [ ] Adăugați lecție despre dezvoltarea în producție
-- [x] Îmbunătățiți setup-ul DevContainer
-- [ ] Adăugați demo-uri interactive
+- [ ] Adăugați o lecție nouă despre securitate
+- [ ] Adăugați o lecție despre implementarea în producție
+- [x] Îmbunătățiți configurarea DevContainer
+- [ ] Adăugați demonstrații interactive
 
-### Faza 4: Pe termen lung (Lunile 4+)
-- [ ] Adăugați lecție avansată RAG
-- [ ] Extindeți acoperirea limbajelor
-- [ ] Adăugați suită cuprinzătoare de teste
-- [ ] Creați program de certificare
+### Faza 4: Pe termen lung (Luna 4+)
+- [ ] Adăugați o lecție avansată despre RAG
+- [ ] Extindeți acoperirea lingvistică
+- [ ] Adăugați o suită completă de teste
+- [ ] Creați un program de certificare
 
 ---
 
 ## Concluzie
 
-Acest plan oferă o abordare structurată pentru îmbunătățirea curriculumului Generative AI for Beginners. Prin abordarea problemelor de securitate, modernizarea API-urilor și adăugarea de conținut educațional, cursul va pregăti mai bine studenții pentru dezvoltarea aplicațiilor AI în lumea reală.
+Această foaie de parcurs oferă o abordare structurată pentru îmbunătățirea programei Generative AI for Beginners. Prin abordarea problemelor de securitate, modernizarea API-urilor și adăugarea de conținut educațional, cursul îi va pregăti mai bine pe cursanți pentru dezvoltarea de aplicații AI în situații reale.
 
-Pentru întrebări sau contribuții, vă rugăm să deschideți un issue în depozitul GitHub.
+Pentru întrebări sau contribuții, deschideți o problemă în depozitul GitHub.
 
 ---
 

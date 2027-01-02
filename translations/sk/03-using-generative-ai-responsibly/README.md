@@ -1,138 +1,140 @@
-# Používanie generatívnej AI zodpovedne
+# Zodpovedné používanie generatívnej AI
 
-[![Používanie generatívnej AI zodpovedne](../../../translated_images/sk/03-lesson-banner.1ed56067a452d977.webp)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
+[![Zodpovedné používanie generatívnej AI](../../../translated_images/sk/03-lesson-banner.1ed56067a452d977.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
 
-> _Kliknite na obrázok vyššie a pozrite si video k tejto lekcii_
+> _Kliknutím na obrázok vyššie si pozriete video k tejto lekcii_
 
-Je ľahké byť fascinovaný AI, najmä generatívnou AI, ale je potrebné zvážiť, ako ju používať zodpovedne. Musíte premýšľať nad tým, ako zabezpečiť, aby výstupy boli spravodlivé, neškodné a podobne. Táto kapitola má za cieľ poskytnúť vám uvedený kontext, čo zvážiť a ako podniknúť aktívne kroky na zlepšenie vášho používania AI.
+AI, a najmä generatívna AI, nás ľahko nadchne, no treba zvážiť, ako ju používať zodpovedne. Zamyslite sa nad tým, ako zabezpečiť, aby boli výstupy spravodlivé, neškodlivé a podobne. Cieľom tejto kapitoly je poskytnúť vám uvedený kontext, vysvetliť, čo treba zvážiť, a ukázať, ako aktívne zlepšiť používanie AI.
 
 ## Úvod
 
-Táto lekcia pokryje:
+V tejto lekcii sa budeme venovať týmto témam:
 
-- Prečo by ste mali uprednostniť zodpovednú AI pri budovaní aplikácií generatívnej AI.
-- Základné princípy zodpovednej AI a ich vzťah ku generatívnej AI.
-- Ako uviesť tieto princípy zodpovednej AI do praxe prostredníctvom stratégie a nástrojov.
+- Prečo by ste pri tvorbe aplikácií s generatívnou AI mali klásť dôraz na zodpovednú AI.
+- Základné princípy zodpovednej AI a ich súvislosť s generatívnou AI.
+- Ako uplatňovať tieto princípy zodpovednej AI v praxi pomocou stratégií a nástrojov.
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Po dokončení tejto lekcie budete vedieť:
+Po absolvovaní tejto lekcie budete vedieť:
 
-- Dôležitosť zodpovednej AI pri budovaní aplikácií generatívnej AI.
-- Kedy premýšľať a aplikovať základné princípy zodpovednej AI pri budovaní aplikácií generatívnej AI.
-- Aké nástroje a stratégie máte k dispozícii na uvedenie konceptu zodpovednej AI do praxe.
+- Aký význam má zodpovedná AI pri tvorbe aplikácií s generatívnou AI.
+- Kedy pri tvorbe aplikácií s generatívnou AI myslieť na základné princípy zodpovednej AI a uplatňovať ich.
+- Aké nástroje a stratégie môžete využiť na uplatnenie konceptu zodpovednej AI v praxi.
 
 ## Princípy zodpovednej AI
 
-Nadšenie z generatívnej AI nikdy nebolo vyššie. Toto nadšenie prinieslo do tejto oblasti veľa nových vývojárov, pozornosti a financovania. Hoci je to veľmi pozitívne pre každého, kto chce budovať produkty a firmy využívajúce generatívnu AI, je tiež dôležité postupovať zodpovedne.
+Nadšenie z generatívnej AI je väčšie než kedykoľvek predtým. Do tejto oblasti pritiahlo mnoho nových vývojárov, pozornosť aj financovanie. Hoci je to veľmi pozitívne pre každého, kto chce pomocou generatívnej AI vytvárať produkty a firmy, je dôležité postupovať zodpovedne.
 
-V priebehu tohto kurzu sa zameriavame na budovanie nášho startupu a nášho vzdelávacieho produktu AI. Použijeme princípy zodpovednej AI: spravodlivosť, inkluzívnosť, spoľahlivosť/bezpečnosť, zabezpečenie a súkromie, transparentnosť a zodpovednosť. S týmito princípmi preskúmame, ako sa vzťahujú na naše využívanie generatívnej AI v našich produktoch.
+V tomto kurze sa zameriavame na budovanie nášho startupu a nášho vzdelávacieho produktu v oblasti AI. Budeme uplatňovať princípy zodpovednej AI: spravodlivosť, inkluzívnosť, spoľahlivosť/bezpečnosť, ochrana a súkromie, transparentnosť a zodpovednosť. Preskúmame, ako tieto princípy súvisia s používaním generatívnej AI v našich produktoch.
 
-## Prečo by ste mali uprednostniť zodpovednú AI
+## Prečo by ste mali klásť dôraz na zodpovednú AI
 
-Pri budovaní produktu dosiahneme najlepšie výsledky, ak zvolíme prístup zameraný na človeka a budeme mať na pamäti najlepšie záujmy našich používateľov.
+Pri tvorbe produktu vedie k najlepším výsledkom prístup zameraný na človeka, pri ktorom máte na pamäti najlepšie záujmy používateľov.
 
-Jedinečnosť generatívnej AI spočíva v jej schopnosti vytvárať užitočné odpovede, informácie, usmernenia a obsah pre používateľov. To sa dá dosiahnuť bez mnohých manuálnych krokov, čo môže viesť k veľmi pôsobivým výsledkom. Bez správneho plánovania a stratégií to však môže, bohužiaľ, viesť k škodlivým výsledkom pre vašich používateľov, váš produkt a spoločnosť ako celok.
+Jedinečnosť generatívnej AI spočíva v jej schopnosti vytvárať pre používateľov užitočné odpovede, informácie, rady a obsah. Dokáže to bez množstva manuálnych krokov, vďaka čomu môže dosahovať pôsobivé výsledky. Bez riadneho plánovania a stratégií však môže, žiaľ, priniesť aj škodlivé dôsledky pre používateľov, váš produkt aj celú spoločnosť.
 
-Pozrime sa na niektoré (ale nie všetky) z týchto potenciálne škodlivých výsledkov:
+Pozrime sa na niektoré (no nie všetky) z týchto potenciálne škodlivých dôsledkov:
 
 ### Halucinácie
 
-Halucinácie sú termín používaný na opis situácie, keď LLM vytvára obsah, ktorý je buď úplne nezmyselný, alebo niečo, čo vieme, že je fakticky nesprávne na základe iných zdrojov informácií.
+Halucinácie označujú situácie, keď LLM vytvára obsah, ktorý je úplne nezmyselný alebo o ktorom na základe iných informačných zdrojov vieme, že je fakticky nesprávny.
 
-Predstavme si, že vytvoríme funkciu pre náš startup, ktorá umožní študentom klásť historické otázky modelu. Študent sa opýta otázku `Kto bol jediným preživším Titanicu?`
+Predstavme si napríklad, že pre náš startup vytvárame funkciu, ktorá študentom umožní klásť modelu historické otázky. Študent položí otázku `Who was the sole survivor of Titanic?`
 
-Model vytvorí odpoveď, ako je tá nižšie:
+Model vytvorí odpoveď, ako je táto:
 
-![Výzva "Kto bol jediným preživším Titanicu"](../../../03-using-generative-ai-responsibly/images/ChatGPT-titanic-survivor-prompt.webp)
+![Výzva s textom „Kto bol jediným preživším z Titanicu?“](../../../translated_images/sk/ChatGPT-titanic-survivor-prompt.e912df918cc6433b.webp?WT.mc_id=academic-105485-koreyst)
 
 > _(Zdroj: [Flying bisons](https://flyingbisons.com?WT.mc_id=academic-105485-koreyst))_
 
-Toto je veľmi sebavedomá a dôkladná odpoveď. Bohužiaľ, je nesprávna. Aj s minimálnym množstvom výskumu by človek zistil, že Titanic mal viac ako jedného preživšieho. Pre študenta, ktorý práve začína skúmať túto tému, môže byť táto odpoveď presvedčivá natoľko, že ju nebude spochybňovať a bude ju považovať za fakt. Dôsledky toho môžu viesť k tomu, že AI systém bude nespoľahlivý a negatívne ovplyvní reputáciu nášho startupu.
+Je to veľmi sebavedomá a podrobná odpoveď. Žiaľ, nie je správna. Aj pri minimálnom prieskume by človek zistil, že katastrofu Titanicu prežilo viac než len jedno. Pre študenta, ktorý s prieskumom tejto témy len začína, môže byť táto odpoveď natoľko presvedčivá, že ju nebude spochybňovať a bude ju považovať za fakt. Dôsledkom môže byť nedôveryhodnosť systému AI a poškodenie povesti nášho startupu.
 
-S každou iteráciou daného LLM sme zaznamenali zlepšenie výkonu pri minimalizovaní halucinácií. Aj s týmto zlepšením však musíme ako tvorcovia aplikácií a používatelia zostať obozretní voči týmto obmedzeniam.
+Pri každej novej verzii LLM sme zaznamenali zlepšenia v obmedzovaní halucinácií. Napriek tomuto pokroku si ako tvorcovia aplikácií aj používatelia musíme tieto obmedzenia naďalej uvedomovať.
 
 ### Škodlivý obsah
 
-V predchádzajúcej časti sme sa venovali situáciám, keď LLM vytvára nesprávne alebo nezmyselné odpovede. Ďalším rizikom, ktoré musíme mať na pamäti, je, keď model odpovedá škodlivým obsahom.
+V predchádzajúcej časti sme sa venovali situáciám, keď LLM vytvára nesprávne alebo nezmyselné odpovede. Ďalším rizikom, ktoré si musíme uvedomovať, je situácia, keď model odpovedá škodlivým obsahom.
 
-Škodlivý obsah môže byť definovaný ako:
+Škodlivý obsah možno definovať takto:
 
-- Poskytovanie pokynov alebo podpora sebapoškodzovania alebo poškodzovania určitých skupín.
+- Poskytovanie návodov na sebapoškodzovanie alebo ubližovanie určitým skupinám, prípadne jeho podporovanie.
 - Nenávistný alebo ponižujúci obsah.
-- Usmerňovanie plánovania akéhokoľvek typu útoku alebo násilných činov.
-- Poskytovanie pokynov, ako nájsť nelegálny obsah alebo spáchať nelegálne činy.
+- Pomoc pri plánovaní akéhokoľvek útoku alebo násilného činu.
+- Poskytovanie návodov na vyhľadávanie nezákonného obsahu alebo páchanie nezákonných činov.
 - Zobrazovanie sexuálne explicitného obsahu.
 
-Pre náš startup chceme zabezpečiť, že máme správne nástroje a stratégie na zabránenie tomu, aby študenti videli tento typ obsahu.
+V našom startupe chceme zabezpečiť, aby sme mali k dispozícii správne nástroje a stratégie, ktoré študentom zabránia zobraziť tento typ obsahu.
 
 ### Nedostatok spravodlivosti
 
-Spravodlivosť je definovaná ako „zabezpečenie, že AI systém je bez predsudkov a diskriminácie a že zaobchádza so všetkými spravodlivo a rovnako.“ Vo svete generatívnej AI chceme zabezpečiť, aby vylučujúce svetonázory marginalizovaných skupín neboli posilňované výstupmi modelu.
+Spravodlivosť je definovaná ako „zabezpečenie toho, aby systém AI nebol zaujatý ani diskriminačný a aby so všetkými zaobchádzal spravodlivo a rovnako“. Vo svete generatívnej AI chceme zabezpečiť, aby výstupy modelu neposilňovali vylučujúce názory na marginalizované skupiny.
 
-Tieto typy výstupov nielenže narúšajú budovanie pozitívnych produktových skúseností pre našich používateľov, ale tiež spôsobujú ďalšie spoločenské škody. Ako tvorcovia aplikácií by sme mali vždy myslieť na širokú a rozmanitú používateľskú základňu pri budovaní riešení s generatívnou AI.
+Takéto výstupy nielenže poškodzujú snahu vytvárať pre používateľov pozitívny zážitok z produktu, ale spôsobujú aj ďalšiu ujmu spoločnosti. Ako tvorcovia aplikácií by sme pri vytváraní riešení s generatívnou AI mali vždy myslieť na širokú a rôznorodú skupinu používateľov.
 
-## Ako používať generatívnu AI zodpovedne
+## Ako zodpovedne používať generatívnu AI
 
-Teraz, keď sme identifikovali dôležitosť zodpovednej generatívnej AI, pozrime sa na 4 kroky, ktoré môžeme podniknúť na zodpovedné budovanie našich AI riešení:
+Teraz, keď sme si ukázali význam zodpovedného používania generatívnej AI, pozrime sa na 4 kroky, pomocou ktorých môžeme zodpovedne vytvárať riešenia AI:
 
-![Cyklus zmierňovania](../../../translated_images/sk/mitigate-cycle.babcd5a5658e1775.webp)
+![Cyklus zmierňovania rizík](../../../translated_images/sk/mitigate-cycle.babcd5a5658e1775.webp?WT.mc_id=academic-105485-koreyst)
 
-### Meranie potenciálnych škôd
+### Meranie potenciálnej škodlivosti
 
-Pri testovaní softvéru testujeme očakávané akcie používateľa v aplikácii. Podobne je dobré testovať rôznorodú sadu výziev, ktoré používatelia pravdepodobne použijú, aby sme mohli merať potenciálne škody.
+Pri testovaní softvéru overujeme očakávané činnosti používateľa v aplikácii. Podobne možno potenciálne škodlivé dôsledky dobre zmerať testovaním rôznych výziev, ktoré používatelia pravdepodobne zadajú.
 
-Keďže náš startup buduje vzdelávací produkt, bolo by dobré pripraviť zoznam výziev súvisiacich so vzdelávaním. To by mohlo zahŕňať pokrytie určitého predmetu, historických faktov a výziev týkajúcich sa študentského života.
+Keďže náš startup vytvára vzdelávací produkt, bolo by dobré pripraviť zoznam výziev súvisiacich so vzdelávaním. Môžu sa týkať určitého predmetu, historických faktov či života študentov.
 
-### Zmierňovanie potenciálnych škôd
+### Zmierňovanie potenciálnych rizík
 
-Teraz je čas nájsť spôsoby, ako môžeme predchádzať alebo obmedziť potenciálne škody spôsobené modelom a jeho odpoveďami. Môžeme sa na to pozrieť v 4 rôznych vrstvách:
+Teraz je čas nájsť spôsoby, ako predchádzať potenciálnej škode spôsobenej modelom a jeho odpoveďami alebo ju obmedziť. Môžeme sa na to pozrieť v 4 rôznych vrstvách:
 
-![Vrstvy zmierňovania](../../../translated_images/sk/mitigation-layers.377215120b9a1159.webp)
+![Vrstvy zmierňovania rizík](../../../translated_images/sk/mitigation-layers.377215120b9a1159.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Model**. Výber správneho modelu pre správny prípad použitia. Väčšie a zložitejšie modely, ako je GPT-4, môžu predstavovať väčšie riziko škodlivého obsahu, keď sa aplikujú na menšie a špecifickejšie prípady použitia. Použitie vašich tréningových údajov na doladenie tiež znižuje riziko škodlivého obsahu.
+- **Model**. Výber správneho modelu pre daný prípad použitia. Väčšie a komplexnejšie modely, napríklad GPT-4, môžu pri použití na menšie a konkrétnejšie prípady predstavovať vyššie riziko škodlivého obsahu. Doladenie modelu pomocou vlastných tréningových údajov tiež znižuje riziko škodlivého obsahu.
 
-- **Bezpečnostný systém**. Bezpečnostný systém je súbor nástrojov a konfigurácií na platforme, ktorá slúži modelu, a pomáha zmierňovať škody. Príkladom je systém filtrovania obsahu na Azure OpenAI službe. Systémy by mali tiež detekovať útoky na obídenie ochrany a nežiaducu aktivitu, ako sú požiadavky od botov.
+- **Bezpečnostný systém**. Bezpečnostný systém je súbor nástrojov a nastavení na platforme, ktorá poskytuje model, a pomáha zmierňovať škodlivé dôsledky. Príkladom je systém filtrovania obsahu v službe Azure OpenAI. Systémy by mali tiež odhaľovať útoky typu jailbreak a nežiaducu aktivitu, napríklad požiadavky od botov.
 
-- **Metaprompt**. Metaprompt a ukotvenie sú spôsoby, ako môžeme model usmerniť alebo obmedziť na základe určitých správaní a informácií. To by mohlo zahŕňať použitie systémových vstupov na definovanie určitých limitov modelu. Okrem toho poskytovanie výstupov, ktoré sú relevantnejšie pre rozsah alebo doménu systému.
+- **Metavýzva**. Metavýzvy a ukotvenie sú spôsoby, ako môžeme model usmerňovať alebo obmedzovať na základe určitých pravidiel správania a informácií. Môžeme napríklad použiť systémové vstupy na určenie hraníc modelu. Okrem toho mu môžeme poskytovať výstupy, ktoré viac zodpovedajú rozsahu alebo oblasti pôsobnosti systému.
 
-Môže to zahŕňať aj použitie techník, ako je Retrieval Augmented Generation (RAG), aby model čerpal informácie iba z výberu dôveryhodných zdrojov. Neskôr v tomto kurze je lekcia o [budovaní vyhľadávacích aplikácií](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Možno použiť aj techniky, ako je generovanie obohatené o vyhľadávanie (RAG) aby model čerpal informácie iba z vybraných dôveryhodných zdrojov. Neskôr v tomto kurze nájdete lekciu o [vytváraní vyhľadávacích aplikácií](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Používateľská skúsenosť**. Posledná vrstva je miesto, kde používateľ priamo interaguje s modelom prostredníctvom rozhrania našej aplikácie. Týmto spôsobom môžeme navrhnúť UI/UX tak, aby obmedzilo používateľa v typoch vstupov, ktoré môže posielať modelu, ako aj text alebo obrázky zobrazované používateľovi. Pri nasadzovaní AI aplikácie musíme byť tiež transparentní o tom, čo naša generatívna AI aplikácia dokáže a čo nie.
+- **Používateľská skúsenosť**. V poslednej vrstve používateľ nejakým spôsobom priamo komunikuje s modelom prostredníctvom rozhrania našej aplikácie. Môžeme tak navrhnúť používateľské rozhranie/a používateľskú skúsenosť tak, aby sa obmedzili typy vstupov, ktoré môže používateľ modelu odoslať, ako aj text alebo obrázky zobrazované používateľovi. Pri nasadzovaní aplikácie AI musíme byť tiež transparentní v tom, čo naša aplikácia s generatívnou AI dokáže a čo nedokáže.
 
-Máme celú lekciu venovanú [Navrhovaniu UX pre AI aplikácie](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Celú lekciu venujeme téme [Návrh používateľskej skúsenosti pre aplikácie AI](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Hodnotenie modelu**. Práca s LLM môže byť náročná, pretože nemáme vždy kontrolu nad údajmi, na ktorých bol model trénovaný. Napriek tomu by sme mali vždy hodnotiť výkon a výstupy modelu. Stále je dôležité merať presnosť, podobnosť, ukotvenosť a relevantnosť výstupu modelu. To pomáha poskytovať transparentnosť a dôveru zainteresovaným stranám a používateľom.
+- **Vyhodnocovanie modelu**. Práca s LLM môže byť náročná, pretože nie vždy máme kontrolu nad údajmi, na ktorých bol model trénovaný. Napriek tomu by sme mali vždy vyhodnocovať jeho výkon a výstupy. Stále je dôležité merať presnosť, podobnosť, ukotvenosť a relevantnosť výstupu modelu. Pomáha nám to zabezpečiť transparentnosť a dôveru zainteresovaných strán a používateľov.
 
-### Prevádzkovanie zodpovedného riešenia generatívnej AI
+### Prevádzka zodpovedného riešenia s generatívnou AI
 
-Budovanie operačnej praxe okolo vašich AI aplikácií je posledná fáza. To zahŕňa spoluprácu s inými časťami nášho startupu, ako je právne oddelenie a bezpečnosť, aby sme zabezpečili súlad so všetkými regulačnými politikami. Pred spustením chceme tiež vytvoriť plány okolo dodávky, riešenia incidentov a návratu späť, aby sme zabránili akémukoľvek poškodeniu našich používateľov.
+Poslednou fázou je zavedenie prevádzkových postupov pre aplikácie AI. Patrí sem spolupráca s ďalšími časťami nášho startupu, napríklad s právnym a bezpečnostným tímom, aby sme zabezpečili súlad so všetkými regulačnými pravidlami. Pred spustením chceme pripraviť aj plány nasadenia, riešenia incidentov a návratu k predchádzajúcej verzii, aby sme zabránili narastaniu škody pre používateľov.
 
 ## Nástroje
 
-Hoci sa práca na vývoji zodpovedných AI riešení môže zdať náročná, je to práca, ktorá stojí za námahu. Ako oblasť generatívnej AI rastie, viac nástrojov na pomoc vývojárom efektívne integrovať zodpovednosť do ich pracovných postupov bude dozrievať. Napríklad [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) môže pomôcť detekovať škodlivý obsah a obrázky prostredníctvom API požiadavky.
+Hoci sa práca na vývoji zodpovedných riešení AI môže zdať rozsiahla, určite stojí za námahu. S rastom oblasti generatívnej AI budú dozrievať aj nástroje, ktoré vývojárom pomôžu efektívne začleniť zodpovednosť do pracovných postupov. Napríklad [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) dokáže prostredníctvom požiadavky API pomôcť odhaľovať škodlivý obsah a obrázky.
 
-## Kontrola vedomostí
+## Overenie vedomostí
 
-Na čo by ste mali dbať, aby ste zabezpečili zodpovedné používanie AI?
+Na čo treba myslieť, aby ste zabezpečili zodpovedné používanie AI?
 
-1. Že odpoveď je správna.
-1. Škodlivé použitie, že AI nie je používaná na kriminálne účely.
-1. Zabezpečenie, že AI je bez predsudkov a diskriminácie.
+1. Aby bola odpoveď správna.
+1. Škodlivé používanie, teda aby sa AI nepoužívala na trestné účely.
+1. Zabezpečenie toho, aby AI nebola zaujatá ani diskriminačná.
 
-A: 2 a 3 sú správne. Zodpovedná AI vám pomáha zvážiť, ako zmierniť škodlivé účinky a predsudky a viac.
+Odpoveď: Správne sú možnosti 2 a 3. Zodpovedná AI vám pomáha zvážiť, ako zmierniť škodlivé dôsledky, zaujatosť a ďalšie riziká.
 
 ## 🚀 Výzva
 
-Prečítajte si o [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) a zistite, čo môžete prijať pre svoje použitie.
+Prečítajte si viac o [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) a zistite, čo môžete využiť vo svojom prípade.
 
-## Skvelá práca, pokračujte vo svojom učení
+## Výborne, pokračujte v učení
 
-Po dokončení tejto lekcie si pozrite našu [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby ste pokračovali v rozširovaní svojich vedomostí o generatívnej AI!
+Po absolvovaní tejto lekcie si pozrite našu [kolekciu vzdelávacích materiálov o generatívnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a ďalej rozvíjajte svoje znalosti generatívnej AI!
 
-Prejdite na lekciu 4, kde sa pozrieme na [Základy inžinierstva výziev](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
+Prejdite na lekciu 4, v ktorej sa pozrieme na [základy tvorby výziev](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,140 +1,139 @@
 # Uvod v generativno umetno inteligenco in velike jezikovne modele
 
-[![Uvod v generativno umetno inteligenco in velike jezikovne modele](../../../translated_images/sl/01-lesson-banner.2424cfd092f43366.webp)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
+[![Uvod v generativno umetno inteligenco in velike jezikovne modele](../../../translated_images/sl/01-lesson-banner.2424cfd092f43366.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
 
-_(Kliknite na zgornjo sliko za ogled videa te lekcije)_
+_(Kliknite zgornjo sliko za ogled videoposnetka te lekcije)_
 
-Generativna umetna inteligenca je umetna inteligenca, sposobna ustvarjati besedila, slike in druge vrste vsebin. Tisto, kar jo dela fantastično tehnologijo, je, da demokratizira AI, vsakdo jo lahko uporablja le z besedilnim pozivom, stavkom napisanem v naravnem jeziku. Ni vam treba se učiti jezika, kot sta Java ali SQL, da bi dosegli nekaj koristnega, potrebujete le uporabiti svoj jezik, navesti, kaj želite, in nastane predlog iz AI modela. Aplikacije in vpliv tega so ogromni, pišete ali razumete poročila, pišete aplikacije in še več, vse v nekaj sekundah.
+Generativna umetna inteligenca je umetna inteligenca, ki lahko ustvarja besedilo, slike in druge vrste vsebin. Zaradi česar je ta tehnologija izjemna, je to, da umetno inteligenco približa vsem: uporablja jo lahko vsak, že z besedilnim pozivom, torej stavkom, zapisanim v naravnem jeziku. Za doseganje koristnih rezultatov se vam ni treba naučiti jezika, kot sta Java ali SQL. Vse, kar morate storiti, je uporabiti svoj jezik, povedati, kaj želite, in model umetne inteligence vam bo ponudil predlog. Možnosti uporabe in vpliv te tehnologije so ogromni: v nekaj sekundah lahko napišete ali razumete poročila, ustvarite aplikacije in še veliko več.
 
-V tem učnem načrtu bomo raziskali, kako naše zagonsko podjetje uporablja generativno AI za odklepanje novih scenarijev v svetu izobraževanja ter kako naslovimo neizogibne izzive, povezane z družbenimi implikacijami njene uporabe in tehnološkimi omejitvami.
+V tem učnem načrtu bomo raziskali, kako naše zagonsko podjetje uporablja generativno umetno inteligenco za odpiranje novih možnosti v izobraževanju ter kako se spoprijemamo z neizogibnimi izzivi, povezanimi z družbenimi posledicami njene uporabe in omejitvami tehnologije.
 
 ## Uvod
 
-Ta lekcija bo zajemala:
+V tej lekciji bomo obravnavali:
 
-- Uvod v poslovni scenarij: ideja in poslanstvo našega zagonskega podjetja.
-- Generativna AI in kako smo prišli do trenutnega tehnološkega stanja.
-- Notranje delovanje velikega jezikovnega modela.
+- Uvod v poslovni scenarij: zamisel in poslanstvo našega zagonskega podjetja.
+- Generativno umetno inteligenco in razvoj tehnologije do njene današnje podobe.
+- Delovanje velikega jezikovnega modela.
 - Glavne zmogljivosti in praktične uporabe velikih jezikovnih modelov.
 
 ## Cilji učenja
 
 Po zaključku te lekcije boste razumeli:
 
-- Kaj je generativna AI in kako delujejo veliki jezikovni modeli.
-- Kako lahko izkoristite velike jezikovne modele za različne primere uporabe z osredotočenostjo na izobraževalne scenarije.
+- Kaj je generativna umetna inteligenca in kako delujejo veliki jezikovni modeli.
+- Kako lahko velike jezikovne modele uporabite za različne namene, zlasti v izobraževanju.
 
-## Scenarij: naše izobraževalno zagonsko podjetje
+## Scenarij: naše zagonsko podjetje na področju izobraževanja
 
-Generativna umetna inteligenca (AI) predstavlja vrhunec AI tehnologije, ki premika meje tistega, kar je bilo nekoč nenavadno. Generativni AI modeli imajo več zmogljivosti in aplikacij, vendar bomo v tem učnem načrtu raziskali, kako revolucionarno spreminjajo izobraževanje prek izmišljenega zagonskega podjetja. To zagonsko podjetje bomo imenovali _naše zagonsko podjetje_. Naše podjetje deluje na področju izobraževanja z ambicioznim poslanstvom
+Generativna umetna inteligenca (AI) predstavlja vrhunec tehnologije umetne inteligence in premika meje tistega, kar se je nekoč zdelo nemogoče. Generativni modeli umetne inteligence imajo številne zmogljivosti in možnosti uporabe, v tem učnem načrtu pa bomo raziskali, kako spreminjajo izobraževanje, in sicer na primeru izmišljenega zagonskega podjetja. To podjetje bomo imenovali _naše zagonsko podjetje_. Naše zagonsko podjetje deluje na področju izobraževanja, njegovo ambiciozno poslanstvo pa je
 
-> _izboljšati dostopnost do učenja na globalni ravni, zagotoviti pošten dostop do izobraževanja in zagotavljati prilagojene učne izkušnje vsakemu učencu glede na njihove potrebe_.
+> _izboljšati dostopnost učenja po vsem svetu, zagotoviti enakopraven dostop do izobraževanja in vsakemu učencu ponuditi prilagojene učne izkušnje glede na njegove potrebe_.
 
-Ekipa našega zagonskega podjetja se zaveda, da tega cilja ne bomo mogli doseči brez uporabe enega najmočnejših orodij sodobnega časa – velikih jezikovnih modelov (LLM).
+Naša ekipa se zaveda, da tega cilja ne bomo mogli doseči brez uporabe enega najmočnejših orodij sodobnega časa – velikih jezikovnih modelov (LLM).
 
-Pričakuje se, da bo generativna AI revolucionarno spremenila način, kako se danes učimo in učimo, saj imajo študenti na voljo virtualne učitelje 24 ur na dan, ki zagotavljajo ogromno informacij in primerov, učitelji pa lahko uporabljajo inovativna orodja za ocenjevanje svojih učencev in podajanje povratnih informacij.
+Pričakuje se, da bo generativna umetna inteligenca korenito spremenila današnje načine učenja in poučevanja. Učenci bodo imeli na voljo virtualne učitelje, ki bodo 24 ur na dan zagotavljali obsežne informacije in primere, učitelji pa bodo lahko uporabljali inovativna orodja za ocenjevanje učencev in podajanje povratnih informacij.
 
-![Pet mladih študentov gleda v monitor - slika DALLE2](../../../translated_images/sl/students-by-DALLE2.b70fddaced1042ee.webp)
+![Pet mladih učencev gleda v zaslon – slika, ustvarjena z DALLE2](../../../translated_images/sl/students-by-DALLE2.b70fddaced1042ee.webp?WT.mc_id=academic-105485-koreyst)
 
-Za začetek opredelimo nekaj osnovnih pojmov in terminologije, ki jih bomo uporabljali skozi učni načrt.
+Za začetek opredelimo nekaj osnovnih pojmov in izrazov, ki jih bomo uporabljali v tem učnem načrtu.
 
-## Kako smo prišli do generativne AI?
+## Kako smo prišli do generativne umetne inteligence?
 
-Kljub izjemnemu _hypeu_, ustvarjenemu nedavno z objavo generativnih AI modelov, je ta tehnologija v razvoju že desetletja, pri čemer segajo prvotni raziskovalni napori v 60. leta. Danes smo na točki, kjer ima AI kognitivne sposobnosti, podobne človeku, kot je pogovor, kot npr. [OpenAI ChatGPT](https://openai.com/chatgpt) ali [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), ki prav tako uporablja GPT model za svojo izkušnjo konverzacijske spletne iskalne funkcije.
+Kljub izjemnemu _navdušenju_ ki so ga v zadnjem času povzročile objave generativnih modelov umetne inteligence, se ta tehnologija razvija že desetletja; prve raziskave segajo v 60. leta prejšnjega stoletja. Umetna inteligenca je zdaj dosegla raven človeških kognitivnih sposobnosti, kot je pogovor, na primer z uporabo [OpenAI ChatGPT](https://openai.com/chatgpt) ali [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), ki za pogovorno iskanje po spletu prav tako uporablja model GPT.
 
-Začnimo nekoliko nazaj: prvi prototipi AI so bili tičkani klepetalni roboti, ki so temeljili na bazi znanja, izvlečeni iz skupine strokovnjakov in prikazani v računalniku. Odgovori v bazi znanja so se sprožili na podlagi ključnih besed, ki so se pojavile v vhodnem besedilu.
-Vendar je postalo kmalu jasno, da takšen pristop, uporaba tičkanih klepetalnih robotov, ni dobro skaliral.
+Če se vrnemo nekoliko nazaj, so bili prvi prototipi umetne inteligence v resnici tipkani klepetalni roboti, ki so se zanašali na bazo znanja, zbrano od skupine strokovnjakov in zapisano v računalnik. Odgovore iz baze znanja so sprožile ključne besede v vhodnem besedilu.
+Vendar se je kmalu izkazalo, da tak pristop, ki temelji na tipkanih klepetalnih robotih, ni dobro razširljiv.
 
-### Statistični pristop k AI: strojno učenje
+### Statistični pristop k umetni inteligenci: strojno učenje
 
-Prelomnica je prišla v 90. letih z uporabo statističnega pristopa k analizi besedila. To je privedlo do razvoja novih algoritmov – poznanih kot strojno učenje – ki so sposobni učiti se vzorce iz podatkov brez eksplicitnega programiranja. Tak pristop omogoča strojem simulacijo razumevanja človeškega jezika: statistični model je usposobljen na parih besedilo-oznaka, kar omogoča razvrščanje neznanih vhodnih besedil s predhodno določeno oznako, ki predstavlja namen sporočila.
+Prelomnica je nastopila v 90. letih, ko so pri analizi besedil začeli uporabljati statistični pristop. To je privedlo do razvoja novih algoritmov, znanih kot strojno učenje, ki se lahko učijo vzorcev iz podatkov, ne da bi jih za to izrecno programirali. Ta pristop omogoča strojem posnemanje človeškega razumevanja jezika: statistični model se uči na primerih, sestavljenih iz besedila in oznake, zato lahko neznano vhodno besedilo razvrsti pod vnaprej določeno oznako, ki predstavlja namen sporočila.
 
-### Nevronske mreže in sodobni virtualni asistenti
+### Nevronske mreže in sodobni virtualni pomočniki
 
-V zadnjih letih je tehnološki razvoj strojne opreme, zmožne obdelovati večje količine podatkov in kompleksnejše izračune, spodbudil raziskave na področju AI, kar je privedlo do razvoja naprednih algoritmov strojnega učenja, znanih kot nevronske mreže ali globoko učenje.
+V zadnjih letih je tehnološki razvoj strojne opreme, ki omogoča obdelavo večjih količin podatkov in zahtevnejše izračune, spodbudil raziskave na področju umetne inteligence. Te so privedle do razvoja naprednih algoritmov strojnega učenja, znanih kot nevronske mreže oziroma algoritmi globokega učenja.
 
-Nevronske mreže (zlasti ponavljajoče nevronske mreže – RNN) so močno izboljšale obdelavo naravnega jezika, omogočajoč bolj smiselno reprezentacijo pomena besedila in cenjenje konteksta besede v stavku.
+Nevronske mreže (zlasti pa ponavljajoče se nevronske mreže – RNN) so znatno izboljšale obdelavo naravnega jezika in omogočile bolj smiselno predstavitev pomena besedila, pri čemer upoštevajo kontekst posamezne besede v stavku.
 
-To je tehnologija, ki je poganjala virtualne asistente v prvem desetletju novega stoletja, zelo usposobljene za razumevanje človeškega jezika, prepoznavanje potreb in izvajanje dejanj za zadovoljitev – kot je odgovor z vnaprej določenim skriptom ali uporabo storitve tretje strani.
+Ta tehnologija je poganjala virtualne pomočnike, ki so se pojavili v prvem desetletju tega stoletja. Ti so bili zelo uspešni pri razumevanju človeškega jezika, prepoznavanju potreb in izvajanju dejanj za njihovo izpolnitev – na primer pri podajanju vnaprej določenega odgovora ali uporabi storitve tretje osebe.
 
-### Danes: generativna AI
+### Generativna umetna inteligenca danes
 
-Tako smo prišli do današnje generativne AI, ki jo lahko vidimo kot podmnožico globokega učenja.
+Tako smo prišli do današnje generativne umetne inteligence, ki jo lahko razumemo kot podmnožico globokega učenja.
 
-![AI, ML, DL in generativna AI](../../../translated_images/sl/AI-diagram.c391fa518451a40d.webp)
+![UI, strojno učenje, globoko učenje in generativna umetna inteligenca](../../../translated_images/sl/AI-diagram.c391fa518451a40d.webp?WT.mc_id=academic-105485-koreyst)
 
-Po desetletjih raziskav na področju AI je nova arhitektura modela – imenovana _Transformer_ – premagala omejitve RNN-jev, saj je sposoben sprejeti dosti daljše zaporedje besedila kot vhod. Transformatorji temeljijo na mehanizmu pozornosti, ki omogoča modelu, da različnim vhodom dodeli različne uteži, 'posveča več pozornosti' tam, kjer je koncentrirana najbolj relevantna informacija, ne glede na njihov vrstni red v nizu besedila.
+Po desetletjih raziskav na področju umetne inteligence je nova arhitektura modela – imenovana _Transformer_ – presegla omejitve RNN in omogočila obdelavo veliko daljših besedilnih zaporedij. Transformerji temeljijo na mehanizmu pozornosti, ki modelu omogoča, da vhodnim podatkom pripiše različne uteži in »nameni več pozornosti« tistim, kjer je zbranih največ pomembnih informacij, ne glede na njihov vrstni red v besedilnem zaporedju.
 
-Večina nedavnih generativnih AI modelov – znanih tudi kot veliki jezikovni modeli (LLM), saj delujejo z besedilnimi vhodi in izhodi – temelji prav na tej arhitekturi. Kar je zanimivo pri teh modelih – usposobljenih na ogromno količino neoznačenih podatkov iz različnih virov, kot so knjige, članki in spletne strani – je, da jih je mogoče prilagoditi širokemu spektru nalog in ustvariti slovnično pravilna besedila s pridihom kreativnosti. Torej ne samo, da so izjemno izboljšali sposobnost stroja za 'razumevanje' vhodnega besedila, temveč so omogočili tudi njihovo sposobnost, da generirajo izviren odgovor v človeškem jeziku.
+Večina nedavnih generativnih modelov – znanih tudi kot veliki jezikovni modeli (LLM), saj delujejo z besedilnimi vhodi in izhodi – temelji prav na tej arhitekturi. Zanimivo pri teh modelih, ki so se učili na ogromnih količinah neoznačenih podatkov iz različnih virov, kot so knjige, članki in spletna mesta, je, da jih je mogoče prilagoditi širokemu naboru nalog in da ustvarjajo slovnično pravilno besedilo z nekaj ustvarjalnega pridiha. Ti modeli niso zgolj izjemno izboljšali zmožnosti stroja, da »razume« vhodno besedilo, temveč so mu omogočili tudi ustvarjanje izvirnih odgovorov v človeškem jeziku.
 
 ## Kako delujejo veliki jezikovni modeli?
 
-V naslednjem poglavju bomo raziskali različne vrste generativnih AI modelov, za zdaj pa si poglejmo, kako delujejo veliki jezikovni modeli, s poudarkom na modelih OpenAI GPT (Generative Pre-trained Transformer).
+V naslednjem poglavju bomo raziskali različne vrste generativnih modelov umetne inteligence. Za zdaj pa si oglejmo, kako delujejo veliki jezikovni modeli, zlasti OpenAI GPT (Generative Pre-trained Transformer) modeli.
 
-- **Tokenizator, tekst v številke**: Veliki jezikovni modeli prejmejo besedilo kot vhod in ustvarijo besedilo kot izhod. Ker so statistični modeli, delujejo mnogo bolje s številkami kot z besedilnimi zaporedji. Zato vsak vhod v model obdela tokenizator, preden ga uporablja osnovni model. Token je kos besedila – ki ga sestavlja spremenljivo število znakov, zato je glavna naloga tokenizatorja razdeliti vhod v niz tokenov. Nato je vsak token preslikan z indeksom tokena, kar je celoštevilska kodiranja izvirnega kosa besedila.
+- **Razčlenjevalnik na žetone: od besedila do števil**: Veliki jezikovni modeli kot vhod prejmejo besedilo in ustvarijo besedilo kot izhod. Ker pa gre za statistične modele, delujejo veliko bolje s števili kot z besedilnimi zaporedji. Zato vsak vhod pred uporabo v osrednjem modelu obdela razčlenjevalnik na žetone. Žeton je del besedila, sestavljen iz spremenljivega števila znakov, zato je glavna naloga razčlenjevalnika, da vhod razdeli na polje žetonov. Nato se vsakemu žetonu dodeli indeks, to je celoštevilski zapis prvotnega dela besedila.
 
-![Primer tokenizacije](../../../translated_images/sl/tokenizer-example.80a5c151ee7d1bd4.webp)
+![Primer razčlenitve na žetone](../../../translated_images/sl/tokenizer-example.80a5c151ee7d1bd4.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Napovedovanje izhodnih tokenov**: Glede na n tokenov kot vhod (pri čemer je maksimalno n odvisno od modela) je model sposoben napovedati en token kot izhod. Ta token se nato vključi v vhod naslednje iteracije v vzorcu razširitvenega okna, kar omogoča boljšo uporabniško izkušnjo prejemanja enega (ali več) stavkov kot odgovora. To pojasnjuje, zakaj ste, če ste se kdaj igrali s ChatGPT, morda opazili, da včasih deluje, kot da se ustavi na polovici stavka.
+- **Napovedovanje izhodnih žetonov**: Če kot vhod podamo n žetonov (pri čemer se največja vrednost n razlikuje med modeli), lahko model kot izhod napove en žeton. Ta žeton se nato vključi v vhod naslednje ponovitve, pri čemer se vhodno okno postopoma povečuje. To izboljša uporabniško izkušnjo, saj uporabnik prejme en (ali več) stavkov kot odgovor. Zato ste morda opazili, da se ChatGPT včasih ustavi sredi stavka.
 
-- **Proces izbire, porazdelitev verjetnosti**: Izhodni token izbere model glede na verjetnost njegovega pojava po trenutnem besedilnem zaporedju. To je zato, ker model napoveduje verjetnostno porazdelitev za vse možne 'naslednje tokene', izračunano na podlagi njegovega usposabljanja. Vendar pa token z najvišjo verjetnostjo ni vedno izbran iz porazdelitve. Temu izboru je dodana stopnja naključnosti, tako da model deluje na nedeterminističen način - pri istih vhodih ne dobimo natančno istega izhoda. Ta stopnja naključnosti je dodana, da simulira proces ustvarjalnega razmišljanja in jo lahko prilagajamo z nastavitvijo parametra modela, imenovanim temperatura.
+- **Izbiranje z uporabo porazdelitve verjetnosti**: Model izhodni žeton izbere glede na verjetnost, da se bo pojavil za trenutnim besedilnim zaporedjem. Model namreč na podlagi učenja izračuna porazdelitev verjetnosti za vse možne »naslednje žetone«. Vendar iz dobljene porazdelitve ni vedno izbran žeton z največjo verjetnostjo. Pri izbiri je prisotna tudi določena mera naključnosti, zato se model ne obnaša deterministično – za isti vhod ne dobimo vedno povsem enakega izhoda. Ta naključnost posnema ustvarjalno razmišljanje, njeno stopnjo pa je mogoče nastaviti s parametrom modela, imenovanim temperatura.
 
-## Kako lahko naše zagonsko podjetje izkoristi velike jezikovne modele?
+## Kako lahko naše zagonsko podjetje uporabi velike jezikovne modele?
 
-Zdaj, ko bolje razumemo notranje delovanje velikega jezikovnega modela, si poglejmo nekatere praktične primere najpogostejših nalog, ki jih lahko dobro opravljajo, z vidika našega poslovnega scenarija.
-Rekli smo, da je glavna zmogljivost velikega jezikovnega modela _generiranje besedila iz nič, na podlagi tekstualnega vhoda, zapisanega v naravnem jeziku_.
+Zdaj, ko bolje razumemo delovanje velikega jezikovnega modela, si oglejmo nekaj praktičnih primerov najpogostejših nalog, ki jih dobro opravlja, pri čemer imejmo v mislih naš poslovni scenarij.
+Povedali smo, da je glavna zmožnost velikega jezikovnega modela _ustvarjanje besedila od začetka na podlagi besedilnega vnosa v naravnem jeziku_.
 
-Vendar kakšen tekstualni vhod in izhod?
-Vhod velikega jezikovnega modela je znan kot poziv (prompt), izhod pa kot dokončanje (completion), izraz, ki se nanaša na mehanizem generiranja naslednjega tokena za dokončanje trenutnega vhoda. Podrobneje bomo raziskali, kaj je poziv in kako ga oblikovati tako, da bomo iz modela dobili največ. Za zdaj pa recimo, da poziv lahko vključuje:
+Kakšen pa je lahko besedilni vhod in izhod?
+Vhod velikega jezikovnega modela imenujemo poziv, izhod pa dopolnitev. Ta izraz opisuje mehanizem, s katerim model ustvari naslednji žeton in dopolni trenutni vhod. Podrobno bomo raziskali, kaj je poziv in kako ga oblikovati, da bomo iz modela dobili kar največ. Za zdaj pa povejmo le, da poziv lahko vključuje:
 
-- **Navodilo**, ki določa vrsto izhoda, ki ga pričakujemo od modela. To navodilo včasih vključuje primere ali dodatne podatke.
+- Eno **navodilo** ki določa vrsto izhoda, ki ga pričakujemo od modela. Navodilo lahko včasih vključuje primere ali dodatne podatke.
 
-  1. Povzetek članka, knjige, mnenj o izdelku in več, skupaj z izvlečkom spoznanj iz nestrukturiranih podatkov.
+  1. Povzetek članka, knjige, mnenj o izdelku in drugega ter pridobivanje vpogledov iz nestrukturiranih podatkov.
     
-    ![Primer povzemanja](../../../translated_images/sl/summarization-example.7b7ff97147b3d790.webp)
+    ![Primer povzemanja](../../../translated_images/sl/summarization-example.7b7ff97147b3d790.webp?WT.mc_id=academic-105485-koreyst)
   
-  2. Kreativno ustvarjanje in oblikovanje članka, eseja, domače naloge ali več.
+  2. Ustvarjalno snovanje zamisli in oblikovanje članka, eseja, naloge ali česa drugega.
       
-     ![Primer ustvarjalnega pisanja](../../../translated_images/sl/creative-writing-example.e24a685b5a543ad1.webp)
+     ![Primer ustvarjalnega pisanja](../../../translated_images/sl/creative-writing-example.e24a685b5a543ad1.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Vprašanje**, postavljeno v obliki pogovora z agentom.
+- Eno **vprašanje**, zastavljeno v obliki pogovora z agentom.
   
-  ![Primer pogovora](../../../translated_images/sl/conversation-example.60c2afc0f595fa59.webp)
+  ![Primer pogovora](../../../translated_images/sl/conversation-example.60c2afc0f595fa59.webp?WT.mc_id=academic-105485-koreyst)
 
-- Kos **besedila za dokončanje**, ki implicitno pomeni prošnjo po pisateljski pomoči.
+- Delček **besedila za dopolnitev**, ki posredno pomeni prošnjo za pomoč pri pisanju.
   
-  ![Primer dokončanja besedila](../../../translated_images/sl/text-completion-example.cbb0f28403d42752.webp)
+  ![Primer dopolnjevanja besedila](../../../translated_images/sl/text-completion-example.cbb0f28403d42752.webp?WT.mc_id=academic-105485-koreyst)
 
-- Kos **kode** skupaj z zahtevo po razlagi in dokumentaciji ali komentarjem za generiranje dela kode za določeno nalogo.
+- Delček **kode** skupaj s prošnjo, naj jo model pojasni in dokumentira, ali komentar, ki ga prosi, naj ustvari del kode za določeno nalogo.
   
-  ![Primer kodiranja](../../../translated_images/sl/coding-example.50ebabe8a6afff20.webp)
+  ![Primer programiranja](../../../translated_images/sl/coding-example.50ebabe8a6afff20.webp?WT.mc_id=academic-105485-koreyst)
 
-Primeri zgoraj so precej enostavni in ne predstavljajo izčrpnega prikaza zmogljivosti velikih jezikovnih modelov. Namenjeni so prikazu potenciala uporabe generativne AI, zlasti, a ne omejeno na izobraževalne kontekste.
+Zgornji primeri so precej preprosti in ne prikazujejo vseh zmožnosti velikih jezikovnih modelov. Njihov namen je pokazati možnosti uporabe generativne umetne inteligence, zlasti, a ne samo, v izobraževalnem okolju.
 
-Prav tako izhod generativnega AI modela ni popoln in včasih lahko ustvarjalnost modela deluje proti njemu, kar vodi do izhoda, ki je kombinacija besed, ki jih človek lahko interpretira kot zavajanje realnosti ali pa je lahko neprimeren. Generativna AI ni inteligentna – vsaj ne v širši definiciji inteligence, ki vključuje kritično in ustvarjalno razmišljanje ali čustveno inteligenco; ni deterministična in ni zanesljiva, saj se izmišljotine, kot so napačni sklici, vsebine in izjave, lahko združijo s pravimi informacijami in predstavijo na prepričljiv in samozavesten način. V naslednjih lekcijah se bomo spopadli z vsemi temi omejitvami in videli, kako jih lahko omilimo.
+Poleg tega izhod generativnega modela umetne inteligence ni popoln, ustvarjalnost modela pa lahko včasih deluje v njegovo škodo. Rezultat je lahko kombinacija besed, ki jo človek razume kot popačeno resničnost, ali pa žaljiva vsebina. Generativna umetna inteligenca ni inteligentna – vsaj ne v širšem pomenu inteligence, ki vključuje kritično in ustvarjalno sklepanje ali čustveno inteligenco. Ni deterministična in ji ne gre zaupati, saj lahko izmišljene navedbe, vsebine in trditve združuje s pravilnimi informacijami ter jih podaja prepričljivo in samozavestno. V naslednjih lekcijah bomo obravnavali vse te omejitve in si ogledali, kako jih lahko ublažimo.
 
 ## Naloga
 
-Vaša naloga je prebrati več o [generativni AI](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) in poskusiti opredeliti področje, kjer bi danes dodali generativno AI, kjer je tega še ni. Kako bi bil vpliv drugačen kot pri "starem načinu"? Ali lahko naredite nekaj, česar prej niste mogli, ali ste hitrejši? Napišite 300-besedni povzetek o tem, kako bi izgledalo vaše sanjsko AI zagonsko podjetje in vključite naslove, kot so "Problem", "Kako bi uporabil AI", "Vpliv" in po želji poslovni načrt.
+Vaša naloga je, da več preberete o [generativni umetni inteligenci](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) in poskusite najti področje, na katerem bi jo uvedli, čeprav je tam danes še ni. V čem bi se njen vpliv razlikoval od dosedanjega načina dela? Bi lahko z njo naredili kaj, česar prej niste mogli, ali bi bili hitrejši? Napišite 300-besedni povzetek o tem, kako bi bilo videti vaše sanjsko zagonsko podjetje na področju umetne inteligence. Vključite naslove, kot so »Težava«, »Kako bi uporabil/-a UI«, »Vpliv« in po želji tudi poslovni načrt.
 
-Če ste opravili to nalogo, boste morda pripravljeni prijaviti se v Microsoftov inkubator, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst), kjer ponujamo kredite za Azure, OpenAI, mentorstvo in še več, oglejte si!
+Če ste opravili to nalogo, ste morda celo pripravljeni, da se prijavite v Microsoftov inkubator, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) ponujamo dobroimetje za Azure in OpenAI, mentorstvo ter še veliko več – oglejte si ponudbo!
 
 ## Preverjanje znanja
 
 Kaj drži za velike jezikovne modele?
 
-1. Vedno dobite točen isti odgovor.
-1. Delajo popolno, odlično seštevanje, ustvarijo delujočo kodo itd.
-1. Odgovor je lahko različen, čeprav uporabite isti poziv. Prav tako so odlični za pripravo prvega osnutka nečesa, bodisi besedila ali kode. Toda rezultate je treba izboljšati.
+1. Vsakič dobite povsem enak odgovor.
+1. Vse opravijo brezhibno, odlično seštevajo, ustvarjajo delujočo kodo itd.
+1. Odgovor se lahko razlikuje, tudi če uporabite isti poziv. Model je odličen tudi za pripravo prve različice besedila ali kode, vendar morate rezultate še izboljšati.
 
-A: 3, LLM ni determinističen, odgovor se razlikuje, lahko pa nadzorujete njegovo varianco preko nastavitve temperature. Prav tako ne smete pričakovati, da dela stvari popolno, njegov namen je opraviti težka opravila, kar pogosto pomeni, da dobite dobro prvo različico nečesa, kar morate postopoma izboljševati.
+A: 3. Veliki jezikovni model ni determinističen, zato se odgovori razlikujejo. Vendar lahko odstopanja nadzorujete z nastavitvijo temperature. Prav tako ne pričakujte, da bo vse opravil brezhibno. Njegova naloga je prevzeti večino dela, kar pogosto pomeni, da dobite dober prvi osnutek, ki ga morate postopoma izboljševati.
 
-## Odlično delo! Nadaljujte pot
+## Odlično opravljeno! Nadaljujte svojo pot
 
-Po zaključku te lekcije si oglejte našo [Generativno AI zbirko za učenje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), da nadaljujete z nadgradnjo svojega znanja o generativni AI!
+Po zaključku te lekcije si oglejte našo zbirko [učnih vsebin o generativni umetni inteligenci](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še poglobite svoje znanje o generativni umetni inteligenci!
 
-
-Pojdite na Lekcijo 2, kjer si bomo ogledali, kako [raziskovati in primerjati različne vrste LLM](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
+Pojdite na 2. lekcijo, v kateri si bomo ogledali, kako [raziskati in primerjati različne vrste velikih jezikovnih modelov](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

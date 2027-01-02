@@ -1,48 +1,48 @@
 # Usanidi wa Wingu ☁️ – GitHub Codespaces
 
-**Tumia mwongozo huu ikiwa hutaki kusakinisha chochote ndani ya mfumo wako.**  
-Codespaces inakupa toleo la VS Code linalotumia kivinjari, lisilo na malipo, lenye utegemezi wote tayari kusakinishwa.
+**Tumia mwongozo huu ikiwa hutaki kusakinisha chochote kwenye kompyuta yako.**  
+Codespaces hukupa mazingira ya VS Code ya bure yanayotumia kivinjari, yenye vitegemezi vyote vilivyosakinishwa mapema.
 
 ---
 
-## 1.  Kwa nini Codespaces?
+## 1. Kwa nini Codespaces?
 
 | Faida | Inamaanisha nini kwako |
 |---------|----------------------|
-| ✅ Hakuna usakinishaji | Inaweza kutumika kwenye Chromebook, iPad, kompyuta za maabara shuleni… |
-| ✅ Kontena la maendeleo lililojengiwa tayari | Python 3, Node.js, .NET, Java tayari ndani |
-| ✅ Kiasi cha bure cha matumizi | Akaunti binafsi hupata **masaa 120 ya cores / masaa 60 ya GB kwa mwezi** |
+| ✅ Hakuna usakinishaji | Hufanya kazi kwenye Chromebook, iPad, kompyuta za maabara ya shule… |
+| ✅ Kontena la uendelezaji lililojengwa mapema | Python 3, Node.js, .NET, Java tayari vimo ndani |
+| ✅ Kiwango cha matumizi ya bila malipo | Akaunti za kibinafsi hupata **saa 120 za msingi / saa 60 za GB kwa mwezi** |
 
-> 💡 **Shauri**  
-> Weka kiasi chako kuwa kizuri kwa **kusitisha** au **kufuta** codespaces zisizotumika  
-> (Tazama ▸ Command Palette ▸ *Codespaces: Stop Codespace*).
+> 💡 **Kidokezo**  
+> Dumisha kiwango chako cha matumizi kwa **kusimamisha** au **kufuta** Codespaces zisizotumika  
+> (View ▸ Command Palette ▸ *Codespaces: Stop Codespace*).
 
 ---
 
-## 2.  Tengeneza Codespace (bonyeza moja)
+## 2. Unda Codespace (kwa kubofya mara moja)
 
-1. **Fanya Fork** kwenye repo hii (kitufe cha juu-kulia **Fork**).  
-2. Katika fork yako, bonyeza **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialog showing buttons to create a codespace](../../../translated_images/sw/who-will-pay.4c0609b1c7780f44.webp)
+1. **Fork** hazina hii (kona ya juu kulia **Fork** kitufe).  
+2. Katika fork yako, bofya **Code ▸ Codespaces ▸ Create codespace on main**.  
+   ![Kisanduku cha mazungumzo kinachoonyesha vitufe vya kuunda Codespace](../../../translated_images/sw/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Dirisha la VS Code katika kivinjari linafunguka na kontena la maendeleo linaanza kujengwa.
-Hili huchukua takriban **dakika 2** mara ya kwanza.
+✅ Dirisha la VS Code kwenye kivinjari hufunguka na kontena la uendelezaji huanza kujengwa.
+Hii huchukua **~dakika 2** mara ya kwanza.
 
-## 3. Ongeza ufunguo wako wa API (njia salama)
+## 3. Ongeza ufunguo wako wa API (kwa njia salama)
 
-### Chaguo A Siri za Codespaces — Inapendekezwa
+### Chaguo A: Codespaces Secrets — Inapendekezwa
 
-1. ⚙️ Ikoni ya gia -> Command Palette -> Codespaces : Manage user secret -> Ongeza siri mpya.
+1. ⚙️ Aikoni ya gia -> Command Pallete-> Codespaces : Manage user secret -> Ongeza siri mpya.
 2. Jina: OPENAI_API_KEY
 3. Thamani: bandika ufunguo wako → Ongeza siri
 
-Hilo ndilo tu—msimbo wetu utaichukua moja kwa moja.
+Ni hayo tu—msimbo wetu utaitumia kiotomatiki.
 
-### Chaguo B Faili la .env (ikiwa unahitaji kwa dhati)
+### Chaguo B: faili ya .env (ikiwa unahitaji faili hiyo kweli)
 
 ```bash
 cp .env.copy .env
-code .env         # jaza OPENAI_API_KEY=ufunguo_wako_hapa
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

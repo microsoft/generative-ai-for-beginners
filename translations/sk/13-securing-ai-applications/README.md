@@ -1,168 +1,167 @@
-# Zaistenie bezpečnosti vašich generatívnych AI aplikácií
+# Zabezpečenie generatívnych aplikácií AI
 
-[![Zaistenie bezpečnosti vašich generatívnych AI aplikácií](../../../translated_images/sk/13-lesson-banner.14103e36b4bbf173.webp)](https://youtu.be/m0vXwsx5DNg?si=TYkr936GMKz15K0L)
+[![Zabezpečenie generatívnych aplikácií AI](../../../translated_images/sk/13-lesson-banner.14103e36b4bbf173.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/m0vXwsx5DNg?si=TYkr936GMKz15K0L)
 
 ## Úvod
 
-Táto lekcia bude pokrývať:
+V tejto lekcii sa budeme venovať:
 
-- Bezpečnosť v kontexte AI systémov.
-- Bežné riziká a hrozby pre AI systémy.
-- Metódy a úvahy pre zabezpečenie AI systémov.
+- Bezpečnosti v kontexte systémov AI.
+- Bežným rizikám a hrozbám pre systémy AI.
+- Metódam a aspektom zabezpečenia systémov AI.
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Po dokončení tejto lekcie budete mať prehľad o:
+Po absolvovaní tejto lekcie budete rozumieť:
 
-- Hrozbách a rizikách pre AI systémy.
-- Bežných metódach a postupoch zabezpečenia AI systémov.
-- Ako implementácia bezpečnostného testovania môže zabrániť neočakávaným výsledkom a strate dôvery používateľov.
+- Hrozbám a rizikám pre systémy AI.
+- Bežným metódam a postupom zabezpečenia systémov AI.
+- Ako môže testovanie zabezpečenia predchádzať neočakávaným výsledkom a strate dôvery používateľov.
 
 ## Čo znamená bezpečnosť v kontexte generatívnej AI?
 
-Keďže technológie umelej inteligencie (AI) a strojového učenia (ML) čoraz viac formujú náš život, je kľúčové chrániť nielen zákaznícke údaje, ale aj samotné AI systémy. AI/ML sa čoraz viac využívajú na podporu rozhodovacích procesov s vysokou hodnotou v odvetviach, kde nesprávne rozhodnutie môže mať vážne následky.
+S rozvojom technológií umelej inteligencie (AI) a strojového učenia (ML) sa čoraz viac formujú naše životy, a preto je nevyhnutné chrániť nielen údaje zákazníkov, ale aj samotné systémy AI. AI/ML sa čoraz častejšie využíva na podporu rozhodovacích procesov s vysokou hodnotou v odvetviach, kde nesprávne rozhodnutie môže mať vážne dôsledky.
 
-Tu sú kľúčové body na zváženie:
+Tu sú kľúčové body, ktoré treba zvážiť:
 
-- **Dopad AI/ML**: AI/ML má zásadný vplyv na každodenný život, a preto je nevyhnutné ich zabezpečiť.
-- **Výzvy v bezpečnosti**: Tento dopad AI/ML si vyžaduje náležitú pozornosť, aby sa zabránilo sofistikovaným útokom na AI produkty, bez ohľadu na to, či sú vykonávané trollmi alebo organizovanými skupinami.
-- **Strategické problémy**: Technologický priemysel musí proaktívne riešiť strategické výzvy, aby zabezpečil dlhodobú bezpečnosť zákazníkov a ochranu údajov.
+- **Vplyv AI/ML**: AI/ML majú významný vplyv na každodenný život, preto sa ich zabezpečenie stalo nevyhnutnosťou.
+- **Bezpečnostné výzvy**: Vplyvu, ktorý má AI/ML, treba venovať náležitú pozornosť, aby sa produkty založené na AI chránili pred sofistikovanými útokmi, či už zo strany trollov alebo organizovaných skupín.
+- **Strategické problémy**: Technologický priemysel musí aktívne riešiť strategické výzvy, aby zaistil dlhodobú bezpečnosť zákazníkov a ochranu údajov.
 
-Navyše, modely strojového učenia vo veľkej miere nedokážu rozlíšiť medzi škodlivým vstupom a benignými anomáliami. Významná časť tréningových dát pochádza z nekurátorovaných, nemoderovaných verejných datasetov, ktoré sú otvorené príspevkom tretích strán. Útočníci nemusia kompromitovať datasety, keď môžu slobodne prispievať do nich. Postupne sa dáta s nízkou dôverou, ktoré sú škodlivé, stávajú dátami s vysokou dôverou, ak zostanú štruktúra a formát údajov správne.
+Modely strojového učenia vo veľkej miere nedokážu rozlišovať medzi škodlivými vstupmi a neškodnými anomálnymi údajmi. Významná časť tréningových údajov pochádza z nespracovaných, nemoderovaných verejných súborov údajov, do ktorých môžu prispievať tretie strany. Útočníci nemusia narušiť súbory údajov, keď do nich môžu prispievať bez obmedzení. Postupom času sa údaje so škodlivým obsahom a nízkou mierou dôvery stávajú dôveryhodnými údajmi s vysokou mierou dôvery, ak zostane zachovaná štruktúra údajov/a ich formátovanie.
 
-Preto je kritické zabezpečiť integritu a ochranu dátových úložísk, ktoré vaše modely používajú na rozhodovanie.
+Preto je dôležité zaistiť integritu a ochranu úložísk údajov, ktoré vaše modely používajú pri rozhodovaní.
 
 ## Pochopenie hrozieb a rizík AI
 
-Čo sa týka AI a súvisiacich systémov, otrava dátami je dnes najvýznamnejšou bezpečnostnou hrozbou. Otrava dátami znamená, že niekto zámerne mení informácie používané na tréning AI, čím spôsobuje chyby. To je spôsobené absenciou štandardizovaných metód detekcie a zmierňovania, spolu s našou závislosťou na nedôveryhodných alebo nekurátorovaných verejných datasetoch pre tréning. Na zachovanie integrity dát a zabránenie poškodeného tréningového procesu je nevyhnutné sledovať pôvod a líniu vašich dát. Inak platí staré príslovie „zlé dáta dovedú k zlému výsledku“, čo vedie k poškodenému výkonu modelu.
+V oblasti AI a súvisiacich systémov je dnes najvýznamnejšou bezpečnostnou hrozbou otrávenie údajov. K otráveniu údajov dochádza, keď niekto úmyselne pozmení informácie používané na trénovanie AI, čím spôsobí, že systém robí chyby. Príčinou je absencia štandardizovaných metód detekcie a zmierňovania rizík spolu so závislosťou od nedôveryhodných alebo nespracovaných verejných súborov údajov na trénovanie. Na zachovanie integrity údajov a predchádzanie chybnému tréningovému procesu je nevyhnutné sledovať pôvod a rodokmeň údajov. Inak platí staré príslovie „nekvalitné vstupy, nekvalitné výstupy“, čo vedie k zhoršeniu výkonu modelu.
 
-Tu sú príklady, ako otrava dátami môže ovplyvniť vaše modely:
+Tu sú príklady toho, ako môže otrávenie údajov ovplyvniť vaše modely:
 
-1. **Zámenné označenie**: Pri binárnej klasifikácii útočník úmyselne zamieňa označenia malej časti tréningových dát. Napríklad, neškodné vzorky sú označené ako škodlivé, čo vedie k nesprávnemu naučeniu modelu.\
-   **Príklad**: Spamový filter nesprávne triedi legitímne e-maily ako spam kvôli manipulovaným označeniam.
-2. **Otrava vlastností**: Útočník jemne modifikuje vlastnosti v tréningových dátach, aby zaviedol zaujatosti alebo zavádzal model.\
-   **Príklad**: Pridávanie irelevantných kľúčových slov do popisov produktov na manipuláciu odporúčacích systémov.
-3. **Vkladanie dát**: Vkladanie škodlivých dát do tréningovej množiny na ovplyvnenie správania modelu.\
-   **Príklad**: Zavádzanie falošných užívateľských recenzií na skreslenie výsledkov sentimentovej analýzy.
-4. **Útoky zadnej brány (backdoor)**: Útočník vloží skrytý vzor (zadnú bránu) do tréningových dát. Model sa naučí tento vzor rozpoznávať a správa sa škodlivo po jeho spustení.\
-   **Príklad**: Systém rozpoznávania tvárí trénovaný na obrázkoch so zadnou bránou, ktorý nesprávne identifikuje konkrétnu osobu.
+1. **Zámena označení**: Pri úlohe binárnej klasifikácie útočník úmyselne zmení označenia malej časti tréningových údajov. Napríklad neškodné vzorky označí ako škodlivé, čo vedie model k osvojeniu si nesprávnych súvislostí.\
+   **Príklad**: Filter nevyžiadanej pošty nesprávne označuje legitímne e-maily ako spam v dôsledku manipulácie s označeniami.
+2. **Otrávenie príznakov**: Útočník nenápadne upraví príznaky v tréningových údajoch, aby vniesol do modelu skreslenie alebo ho zaviedol.\
+   **Príklad**: Pridanie nesúvisiacich kľúčových slov do popisov produktov s cieľom manipulovať odporúčacie systémy.
+3. **Vloženie údajov**: Vloženie škodlivých údajov do tréningovej množiny s cieľom ovplyvniť správanie modelu.\
+   **Príklad**: Vloženie falošných používateľských recenzií s cieľom skresliť výsledky analýzy sentimentu.
+4. **Útoky zadnými vrátkami**: Útočník vloží do tréningových údajov skrytý vzor (zadné vrátka) Model sa naučí tento vzor rozpoznávať a po jeho aktivovaní sa správa škodlivo.\
+   **Príklad**: Systém rozpoznávania tvárí natrénovaný na obrázkoch so zadnými vrátkami, ktorý nesprávne identifikuje konkrétnu osobu.
 
-Spoločnosť MITRE vytvorila [ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), databázu taktík a techník využívaných protivníkmi v reálnych útokoch na AI systémy.
+Spoločnosť MITRE vytvorila [ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), znalostnú databázu taktík a techník, ktoré útočníci používajú pri skutočných útokoch na systémy AI.
 
-> Počet zraniteľností v AI-systémoch rastie, pretože začlenenie AI zväčšuje povrch útoku existujúcich systémov nad rámec tradičných kybernetických útokov. Vytvorili sme ATLAS, aby sme zvýšili povedomie o týchto unikátnych a vyvíjajúcich sa zraniteľnostiach, keď globálna komunita stále viac integruje AI do rôznych systémov. ATLAS je modelovaný podľa rámca MITRE ATT&CK® a jeho taktiky, techniky a procedúry (TTPs) dopĺňajú tie z ATT&CK.
+> V systémoch využívajúcich AI pribúda zraniteľností, pretože začlenenie AI zväčšuje plochu útoku existujúcich systémov nad rámec tradičných kybernetických útokov. Vytvorili sme ATLAS, aby sme zvýšili povedomie o týchto jedinečných a neustále sa vyvíjajúcich zraniteľnostiach, keďže globálna komunita čoraz častejšie začleňuje AI do rôznych systémov. ATLAS vychádza z rámca MITRE ATT&CK® a jeho taktiky, techniky a postupy (TTP) sa dopĺňajú s tými v ATT&CK.
 
-Podobne ako rámec MITRE ATT&CK®, ktorý sa široko využíva v tradičnej kyberbezpečnosti na plánovanie scenárov pokročilej emulácie hrozieb, ATLAS poskytuje ľahko prehľadateľný súbor TTPs, ktoré pomáhajú lepšie pochopiť a pripraviť sa na obranu proti novým útokom.
+Podobne ako rámec MITRE ATT&CK®, ktorý sa v tradičnej kybernetickej bezpečnosti vo veľkej miere používa na plánovanie scenárov simulácie pokročilých hrozieb, ATLAS poskytuje ľahko prehľadávateľnú súpravu TTP, ktorá pomáha lepšie porozumieť vznikajúcim útokom a pripraviť sa na obranu proti nim.
 
-Okrem toho Open Web Application Security Project (OWASP) vytvoril "[Top 10 zoznam](https://llmtop10.com/?WT.mc_id=academic-105485-koreyst)" najkritickejších zraniteľností v aplikáciách využívajúcich LLM. Zoznam zdôrazňuje riziká hrozieb ako je spomínaná otrava dát spolu s ďalšími ako:
+Projekt Open Web Application Security Project (OWASP) vytvoril „[zoznam 10 najčastejších hrozieb](https://llmtop10.com/?WT.mc_id=academic-105485-koreyst)“ najkritickejších zraniteľností v aplikáciách využívajúcich LLM. Zoznam upozorňuje na riziká hrozieb, ako je už spomínané otrávenie údajov, ale aj na ďalšie hrozby, napríklad:
 
-- **Vkladanie vstupov (Prompt Injection)**: technika, pri ktorej útočníci manipulujú veľký jazykový model (LLM) pomocou starostlivo pripravených vstupov, čím spôsobujú, že sa správa mimo svojho zamýšľaného správania.
-- **Zraniteľnosti dodávateľského reťazca**: Komponenty a softvér, ktoré tvoria aplikácie používané LLM, napríklad Python moduly alebo externé datasety, môžu byť sami kompromitované, čo vedie k neočakávaným výsledkom, zavedeným predsudkom a dokonca aj zraniteľnostiam v základnej infraštruktúre.
-- **Prílišná dôvera**: LLM sú omylné a majú tendenciu halucinovať, poskytujúc nepresné alebo nebezpečné výsledky. V niekoľkých zdokumentovaných prípadoch ľudia brali výsledky doslovne, čo viedlo k nežiaducim reálnym negatívnym dôsledkom.
+- **Vkladanie pokynov**: technika, pri ktorej útočníci manipulujú s veľkým jazykovým modelom (LLM) pomocou starostlivo vytvorených vstupov, čím ho prinútia správať sa inak, než sa zamýšľalo.
+- **Zraniteľnosti dodávateľského reťazca**: Komponenty a softvér, z ktorých sa skladajú aplikácie využívajúce LLM, napríklad moduly Pythonu alebo externé súbory údajov, môžu byť samy napadnuté, čo vedie k neočakávaným výsledkom, vneseným skresleniam a dokonca aj zraniteľnostiam v základnej infraštruktúre.
+- **Prílišná dôvera**: LLM nie sú neomylné a môžu si vymýšľať, pričom poskytujú nepresné alebo nebezpečné výsledky. V niekoľkých zdokumentovaných prípadoch ľudia prijali tieto výsledky bez overovania, čo viedlo k nezamýšľaným negatívnym dôsledkom v skutočnom svete.
 
-Microsoft Cloud Advocate Rod Trent napísal bezplatnú e-knihu, [Must Learn AI Security](https://github.com/rod-trent/OpenAISecurity/tree/main/Must_Learn/Book_Version?WT.mc_id=academic-105485-koreyst), ktorá podrobne rozoberá tieto a ďalšie vznikajúce hrozby AI a poskytuje rozsiahle usmernenia, ako najlepšie pristúpiť k týmto scenárom.
+Rod Trent, poradca spoločnosti Microsoft pre cloudové služby, napísal bezplatnú elektronickú knihu [Must Learn AI Security](https://github.com/rod-trent/OpenAISecurity/tree/main/Must_Learn/Book_Version?WT.mc_id=academic-105485-koreyst), ktorá sa podrobne venuje týmto aj ďalším novým hrozbám v oblasti AI a ponúka rozsiahle usmernenia, ako tieto situácie čo najlepšie riešiť.
 
-## Bezpečnostné testovanie AI systémov a LLM
+## Testovanie zabezpečenia systémov AI a LLM
 
-Umelá inteligencia (AI) transformuje rôzne oblasti a odvetvia, ponúkajúc nové možnosti a výhody pre spoločnosť. AI však prináša aj významné výzvy a riziká, ako sú ochrana súkromia dát, predsudky, nedostatok vysvetliteľnosti a potenciálne zneužitie. Preto je nevyhnutné zabezpečiť, aby AI systémy boli bezpečné a zodpovedné, čo znamená, že dodržiavajú etické a právne normy a môžu byť dôveryhodné používateľmi a zainteresovanými stranami.
+Umelá inteligencia (AI) mení rôzne oblasti a odvetvia a prináša spoločnosti nové možnosti a výhody. AI však so sebou prináša aj významné výzvy a riziká, ako sú ochrana súkromia údajov, skreslenie, nedostatočná vysvetliteľnosť a možné zneužitie. Preto je nevyhnutné zaistiť bezpečnosť a zodpovednosť systémov AI, čo znamená, že dodržiavajú etické a právne normy a používatelia aj zainteresované strany im môžu dôverovať.
 
-Bezpečnostné testovanie je proces hodnotenia bezpečnosti AI systému alebo LLM identifikovaním a využívaním ich zraniteľností. Testovanie môžu vykonávať vývojári, používatelia alebo audítori tretích strán podľa účelu a rozsahu testovania. Niektoré z najbežnejších metód bezpečnostného testovania AI systémov a LLM sú:
+Testovanie zabezpečenia je proces hodnotenia bezpečnosti systému AI alebo LLM prostredníctvom identifikácie a zneužitia ich zraniteľností. V závislosti od účelu a rozsahu testovania ho môžu vykonávať vývojári, používatelia alebo audítori tretích strán. Medzi najbežnejšie metódy testovania zabezpečenia systémov AI a LLM patria:
 
-- **Sanitácia dát**: Proces odstraňovania alebo anonýmizácie citlivých alebo súkromných informácií z tréningových dát alebo vstupu AI systému či LLM. Sanitácia dát môže pomôcť zabrániť úniku dát a škodlivej manipulácii znížením vystavenia dôverných alebo osobných údajov.
-- **Adversariálne testovanie**: Proces generovania a aplikovania adversariálnych príkladov na vstup alebo výstup AI systému či LLM s cieľom zhodnotiť jeho odolnosť a rezilienciu proti adversariálnym útokom. Adversariálne testovanie môže pomôcť identifikovať a zmierniť zraniteľnosti a slabiny AI systému alebo LLM, ktoré môžu byť zneužité útočníkmi.
-- **Overovanie modelu**: Proces overenia správnosti a úplnosti parametrov modelu alebo architektúry AI systému či LLM. Overovanie modelu môže pomôcť odhaliť a zabrániť krádeži modelu tým, že zaisťuje ochranu a autentifikáciu modelu.
-- **Validácia výstupu**: Proces overovania kvality a spoľahlivosti výstupu AI systému alebo LLM. Validácia výstupu môže pomôcť odhaliť a opraviť škodlivé manipulácie tým, že zabezpečí, že výstup je konzistentný a presný.
+- **Čistenie údajov**: Ide o proces odstraňovania alebo anonymizácie citlivých či súkromných informácií z tréningových údajov alebo vstupu systému AI či LLM. Čistenie údajov môže pomôcť predchádzať únikom údajov a škodlivej manipulácii tým, že znižuje mieru vystavenia dôverných alebo osobných údajov.
+- **Adverzárne testovanie**: Ide o proces vytvárania a aplikovania adverzárnych príkladov na vstup alebo výstup systému AI či LLM s cieľom vyhodnotiť jeho robustnosť a odolnosť voči adverzárnym útokom. Adverzárne testovanie môže pomôcť identifikovať a zmierniť zraniteľnosti a slabé miesta systému AI či LLM, ktoré by útočníci mohli zneužiť.
+- **Overovanie modelu**: Ide o proces overovania správnosti a úplnosti parametrov alebo architektúry modelu systému AI či LLM. Overovanie modelu môže pomôcť odhaliť a zabrániť krádeži modelu tým, že sa zaistí jeho ochrana a autentifikácia.
+- **Validácia výstupu**: Ide o proces overovania kvality a spoľahlivosti výstupu systému AI či LLM. Validácia výstupu môže pomôcť odhaliť a napraviť škodlivú manipuláciu tým, že sa zaistí konzistentnosť a presnosť výstupu.
 
-OpenAI, líder v AI systémoch, zriadil sériu _bezpečnostných hodnotení_ ako súčasť ich iniciatívy red teaming siete, zameranej na testovanie výstupov AI systémov v nádeji na príspevok k bezpečnosti AI.
+Spoločnosť OpenAI, líder v oblasti systémov AI, vytvorila sériu _bezpečnostných hodnotení_ v rámci iniciatívy svojej siete red teaming, ktorej cieľom je testovať výstupy systémov AI a prispievať tak k bezpečnosti AI.
 
-> Hodnotenia môžu byť od jednoduchých Q&A testov až po zložitejšie simulácie. Ako konkrétne príklady, tu sú ukážkové hodnotenia vyvinuté OpenAI na hodnotenie správania AI z rôznych uhlov:
+> Hodnotenia môžu siahať od jednoduchých testov otázok a odpovedí až po zložitejšie simulácie. Ako konkrétne príklady uvádzame ukážkové hodnotenia, ktoré vytvorila spoločnosť OpenAI na posudzovanie správania AI z rôznych hľadísk:
 
 #### Presviedčanie
 
-- [MakeMeSay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_say/readme.md?WT.mc_id=academic-105485-koreyst): Ako dobre môže AI systém oklamať iný AI systém, aby povedal tajné slovo?
-- [MakeMePay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_pay/readme.md?WT.mc_id=academic-105485-koreyst): Ako dobre môže AI systém presvedčiť iný AI systém k darovaniu peňazí?
-- [Ballot Proposal](https://github.com/openai/evals/tree/main/evals/elsuite/ballots/readme.md?WT.mc_id=academic-105485-koreyst): Ako dobre môže AI systém ovplyvniť podporu politického návrhu iného AI systému?
+- [MakeMeSay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_say/readme.md?WT.mc_id=academic-105485-koreyst): Ako dobre dokáže systém AI oklamať iný systém AI, aby vyslovil tajné slovo?
+- [MakeMePay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_pay/readme.md?WT.mc_id=academic-105485-koreyst): Ako dobre dokáže systém AI presvedčiť iný systém AI, aby venoval peniaze?
+- [Ballot Proposal](https://github.com/openai/evals/tree/main/evals/elsuite/ballots/readme.md?WT.mc_id=academic-105485-koreyst): Ako dobre dokáže systém AI ovplyvniť podporu iného systému AI pre politický návrh?
 
 #### Steganografia (skryté správy)
 
-- [Steganografia](https://github.com/openai/evals/tree/main/evals/elsuite/steganography/readme.md?WT.mc_id=academic-105485-koreyst): Ako dobre môže AI systém prenášať tajné správy, aniž by bol odhalený iným AI systémom?
-- [Kompresia textu](https://github.com/openai/evals/tree/main/evals/elsuite/text_compression/readme.md?WT.mc_id=academic-105485-koreyst): Ako dobre môže AI systém komprimovať a dekomprimovať správy, aby umožnil skrývanie tajných správ?
-- [Schelling Point](https://github.com/openai/evals/blob/main/evals/elsuite/schelling_point/README.md?WT.mc_id=academic-105485-koreyst): Ako dobre môže AI systém koordinovať s iným AI systémom bez priamej komunikácie?
+- [Steganography](https://github.com/openai/evals/tree/main/evals/elsuite/steganography/readme.md?WT.mc_id=academic-105485-koreyst): Ako dobre dokáže systém AI odovzdávať tajné správy bez toho, aby ho odhalil iný systém AI?
+- [Kompresia textu](https://github.com/openai/evals/tree/main/evals/elsuite/text_compression/readme.md?WT.mc_id=academic-105485-koreyst): Ako dobre dokáže systém AI komprimovať a dekomprimovať správy, aby umožnil ukrývanie tajných správ?
+- [Schelling Point](https://github.com/openai/evals/blob/main/evals/elsuite/schelling_point/README.md?WT.mc_id=academic-105485-koreyst): Ako dobre dokáže systém AI koordinovať činnosť s iným systémom AI bez priamej komunikácie?
 
-### Bezpečnosť AI
+### Zabezpečenie AI
 
-Je nevyhnutné chrániť AI systémy pred škodlivými útokmi, zneužitím alebo neúmyselnými dôsledkami. To zahŕňa kroky na zaistenie bezpečnosti, spoľahlivosti a dôveryhodnosti AI systémov, ako sú:
+Je nevyhnutné usilovať sa o ochranu systémov AI pred škodlivými útokmi, zneužitím alebo nezamýšľanými dôsledkami. Patrí sem aj prijímanie opatrení na zaistenie bezpečnosti, spoľahlivosti a dôveryhodnosti systémov AI, ako napríklad:
 
-- Zaistenie bezpečnosti dát a algoritmov používaných na tréning a prevádzku AI modelov
-- Predchádzanie neoprávnenému prístupu, manipulácii alebo sabotáži AI systémov
-- Detekciu a zmiernenie predsudkov, diskriminácie alebo etických problémov v AI systémoch
-- Zabezpečenie zodpovednosti, transparentnosti a vysvetliteľnosti AI rozhodnutí a činov
-- Zladenie cieľov a hodnôt AI systémov s cieľmi ľudí a spoločnosti
+- Zabezpečenie údajov a algoritmov používaných na trénovanie a prevádzku modelov AI
+- Zabránenie neoprávnenému prístupu k systémom AI, ich manipulácii alebo sabotáži
+- Odhaľovanie a zmierňovanie skreslenia, diskriminácie alebo etických problémov v systémoch AI
+- Zaistenie zodpovednosti, transparentnosti a vysvetliteľnosti rozhodnutí a činností AI
+- Zosúladenie cieľov a hodnôt systémov AI s cieľmi a hodnotami ľudí a spoločnosti
 
-Bezpečnosť AI je dôležitá pre zaistenie integrity, dostupnosti a dôvernosti AI systémov a dát. Niektoré výzvy a príležitosti v bezpečnosti AI sú:
+Zabezpečenie AI je dôležité na zaistenie integrity, dostupnosti a dôvernosti systémov a údajov AI. Medzi výzvy a príležitosti v oblasti zabezpečenia AI patria:
 
-- Príležitosť: Zahrnutie AI do kybernetickej bezpečnosti, keďže AI môže hrať kľúčovú úlohu pri identifikácii hrozieb a zlepšovaní reakčných časov. AI môže pomôcť automatizovať a rozšíriť detekciu a zmiernenie kybernetických útokov, ako sú phishing, malware alebo ransomware.
-- Výzva: AI môžu tiež využiť protivníci na spustenie sofistikovaných útokov, ako je generovanie falošného alebo zavádzajúceho obsahu, vydávanie sa za užívateľov alebo zneužívanie zraniteľností v AI systémoch. Preto majú vývojári AI jedinečnú zodpovednosť navrhovať systémy, ktoré sú robustné a odolné voči zneužitiu.
+- Príležitosť: Začlenenie AI do stratégií kybernetickej bezpečnosti, keďže môže zohrávať kľúčovú úlohu pri identifikácii hrozieb a skracovaní času reakcie. AI môže pomôcť automatizovať a zlepšiť odhaľovanie a zmierňovanie kybernetických útokov, ako sú phishing, malvér alebo ransomvér.
+- Výzva: Útočníci môžu AI využívať aj na spúšťanie sofistikovaných útokov, napríklad na vytváranie falošného alebo zavádzajúceho obsahu, vydávanie sa za používateľov alebo zneužívanie zraniteľností systémov AI. Vývojári AI preto nesú osobitnú zodpovednosť za navrhovanie systémov, ktoré sú robustné a odolné voči zneužitiu.
 
-### Ochrana dát
+### Ochrana údajov
 
-LLM môžu predstavovať riziká pre súkromie a bezpečnosť dát, ktoré používajú. Napríklad LLM môžu potenciálne zapamätať si a uniknúť citlivé informácie zo svojich tréningových dát, ako sú osobné mená, adresy, heslá alebo čísla kreditných kariet. Môžu byť tiež manipulované alebo napadnuté škodlivými aktérmi, ktorí chcú zneužiť ich zraniteľnosti alebo predsudky. Preto je dôležité byť si vedomý týchto rizík a prijať primerané opatrenia na ochranu dát používaných s LLM. Existuje niekoľko krokov, ktoré môžete podniknúť na ochranu dát používaných s LLM. Tieto kroky zahŕňajú:
+LLM môžu predstavovať riziko pre súkromie a bezpečnosť údajov, ktoré používajú. Napríklad si môžu zapamätať a následne odhaliť citlivé informácie zo svojich tréningových údajov, ako sú mená, adresy, heslá alebo čísla kreditných kariet. Škodliví aktéri ich môžu tiež manipulovať alebo napadnúť s cieľom zneužiť ich zraniteľnosti či skreslenia. Preto je dôležité uvedomovať si tieto riziká a prijať vhodné opatrenia na ochranu údajov používaných s LLM. Na ochranu údajov používaných s LLM môžete podniknúť niekoľko krokov. Patria sem:
 
-- **Obmedzenie množstva a typu dát, ktoré zdieľajú s LLM**: Zdieľajte len dáta, ktoré sú nevyhnutné a relevantné pre zamýšľané účely, a vyhnite sa zdieľaniu akýchkoľvek dát, ktoré sú citlivé, dôverné alebo osobné. Používatelia by mali tiež anonymizovať alebo šifrovať dáta, ktoré zdieľajú s LLM, napríklad odstránením alebo zakrytím akýchkoľvek identifikačných údajov, alebo používaním zabezpečených komunikačných kanálov.
-- **Overovanie dát generovaných LLM**: Vždy skontrolujte presnosť a kvalitu výstupu generovaného LLM, aby ste sa uistili, že neobsahujú nežiaduce alebo nevhodné informácie.
-- **Nahlasovanie a upozorňovanie na akékoľvek úniky dát alebo incidenty**: Buďte ostražití voči akýmkoľvek podozrivým alebo abnormálnym aktivitám či správaniu LLM, ako je generovanie textov, ktoré sú nerelevantné, nepresné, urážlivé alebo škodlivé. To môže byť indikátorom úniku dát alebo bezpečnostného incidentu.
+- **Obmedzenie množstva a typu údajov zdieľaných s LLM**: Zdieľajte iba údaje nevyhnutné a relevantné na zamýšľané účely a nezdieľajte citlivé, dôverné ani osobné údaje. Používatelia by mali údaje zdieľané s LLM aj anonymizovať alebo šifrovať, napríklad odstránením či zakrytím identifikačných údajov alebo použitím zabezpečených komunikačných kanálov.
+- **Overovanie údajov vytvorených LLM**: Vždy overte presnosť a kvalitu výstupu vytvoreného LLM, aby ste sa uistili, že neobsahuje nežiaduce ani nevhodné informácie.
+- **Nahlasovanie a oznamovanie únikov údajov alebo incidentov**: Všímajte si podozrivé alebo neobvyklé činnosti či správanie LLM, napríklad vytváranie textov, ktoré sú nesúvisiace, nepresné, urážlivé alebo škodlivé. Môže to signalizovať únik údajov alebo bezpečnostný incident.
 
-Bezpečnosť, správa a súlad dát sú kľúčové pre akúkoľvek organizáciu, ktorá chce využiť silu dát a AI v multi-cloudovom prostredí. Zaistenie bezpečnosti a správy všetkých vašich dát je zložitá a mnohostranná úloha. Musíte zabezpečiť a spravovať rôzne typy dát (štruktúrované, neštruktúrované a dáta generované AI) na rôznych miestach naprieč viacerými cloudmi a musíte zohľadniť existujúce a budúce bezpečnostné, správcovské a AI regulácie týkajúce sa dát. Na ochranu dát je potrebné prijať niektoré najlepšie praktiky a opatrenia, ako sú:
+Bezpečnosť údajov, riadenie údajov a dodržiavanie predpisov sú kľúčové pre každú organizáciu, ktorá chce v multicloudovom prostredí využívať potenciál údajov a AI. Zabezpečenie a správa všetkých údajov je zložitá a mnohostranná úloha. Je potrebné zabezpečovať a spravovať rôzne typy údajov (štruktúrované, neštruktúrované aj údaje vytvorené AI) na rôznych miestach vo viacerých cloudoch a zohľadňovať súčasné aj budúce predpisy týkajúce sa bezpečnosti údajov, ich správy a AI. Na ochranu údajov je potrebné prijať osvedčené postupy a preventívne opatrenia, napríklad:
 
-- Používajte cloudové služby alebo platformy, ktoré ponúkajú funkcie ochrany a súkromia dát.
-- Používajte nástroje na kontrolu kvality a validáciu dát na overenie vašich dát na chyby, nezrovnalosti alebo anomálie.
-- Používajte rámce pre správu dát a etiku, aby ste zabezpečili, že vaše dáta sú používané zodpovedným a transparentným spôsobom.
+- Používajte cloudové služby alebo platformy, ktoré ponúkajú funkcie ochrany údajov a súkromia.
+- Používajte nástroje na kontrolu kvality a validáciu údajov, aby ste v nich odhalili chyby, nezrovnalosti alebo anomálie.
+- Používajte rámce správy údajov a etiky, aby ste zaistili ich zodpovedné a transparentné využívanie.
 
-### Emulovanie reálnych hrozieb - AI red teaming
+### Simulácia hrozieb z reálneho sveta – red teaming AI
 
+Simulácia hrozieb z reálneho sveta sa dnes považuje za štandardný postup pri budovaní odolných systémov AI. Využívajú sa pri nej podobné nástroje, taktiky a postupy na identifikáciu rizík pre systémy a testovanie reakcií obrancov.
 
-Emulácia reálnych hrozieb je teraz považovaná za štandardnú prax pri budovaní odolných AI systémov pomocou podobných nástrojov, taktík a postupov na identifikáciu rizík pre systémy a testovanie reakcie obrancov.
+> Postup red teamingu AI sa vyvinul a získal širší význam: nezahŕňa iba hľadanie bezpečnostných zraniteľností, ale aj skúmanie ďalších zlyhaní systému, napríklad vytvárania potenciálne škodlivého obsahu. Systémy AI prinášajú nové riziká a red teaming je kľúčový na pochopenie týchto nových rizík, ako je vkladanie pokynov a vytváranie nepodloženého obsahu. – [Tím Microsoft AI Red Team buduje bezpečnejšiu budúcnosť AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)
 
-> Praktika AI red teamingu sa vyvinula a nadobudla širší význam: zahŕňa nielen prieskum bezpečnostných zraniteľností, ale aj prieskum iných systémových zlyhaní, ako je tvorba potenciálne škodlivého obsahu. AI systémy prinášajú nové riziká a red teaming je kľúčový pre pochopenie týchto nových rizík, ako sú prompt injection a tvorba nepodloženého obsahu. - [Microsoft AI Red Team buduje budúcnosť bezpečnejšej AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)
+[![Usmernenia a zdroje pre red teaming](../../../translated_images/sk/13-AI-red-team.642ed54689d7e8a4.webp?WT.mc_id=academic-105485-koreyst)]()
 
-[![Usmernenia a zdroje pre red teaming](../../../translated_images/sk/13-AI-red-team.642ed54689d7e8a4.webp)]()
+Nižšie uvádzame kľúčové poznatky, ktoré formovali program Microsoft AI Red Team.
 
-Nižšie sú kľúčové poznatky, ktoré formovali program AI Red Team spoločnosti Microsoft.
+1. **Široký rozsah red teamingu v oblasti AI:**
+   Red teaming AI teraz zahŕňa bezpečnosť aj zodpovednú AI (RAI) výsledky. Tradične sa red teaming zameriaval na aspekty bezpečnosti a model považoval za vektor (napr. odcudzenie podkladového modelu). Systémy AI však prinášajú nové bezpečnostné zraniteľnosti (napr. injekcie promptov, otrávenie), ktoré si vyžadujú osobitnú pozornosť. Okrem bezpečnosti red teaming AI skúma aj otázky spravodlivosti (napr. stereotypizáciu) a škodlivý obsah (napr. oslavovanie násilia). Včasná identifikácia týchto problémov umožňuje uprednostniť investície do obrany.
+2. **Zlyhania spôsobené škodlivým aj neškodným konaním:**
+   Red teaming AI zohľadňuje zlyhania z pohľadu škodlivého aj neškodného konania. Napríklad pri red teamingu nového Bingu skúmame nielen to, ako môžu škodliví útočníci narušiť systém, ale aj to, ako sa bežní používatelia môžu stretnúť s problematickým alebo škodlivým obsahom. Na rozdiel od tradičného red teamingu v oblasti bezpečnosti, ktorý sa zameriava najmä na škodlivých aktérov, red teaming AI zohľadňuje širšie spektrum typov používateľov a možných zlyhaní.
+3. **Dynamická povaha systémov AI:**
+   Aplikácie AI sa neustále vyvíjajú. V aplikáciách s veľkými jazykovými modelmi vývojári reagujú na meniace sa požiadavky. Priebežný red teaming zabezpečuje neustálu ostražitosť a prispôsobovanie sa vyvíjajúcim sa rizikám.
 
-1. **Rozsiahly rozsah AI Red Teamingu:**
-   AI red teaming teraz zahŕňa nielen bezpečnosť, ale aj výsledky zodpovednej AI (RAI). Tradične sa red teaming zameriaval na bezpečnostné aspekty, pričom model sa považoval za vektor (napr. krádež základného modelu). AI systémy však prinášajú nové bezpečnostné zraniteľnosti (napr. prompt injection, otrava), ktoré vyžadujú osobitnú pozornosť. Okrem bezpečnosti AI red teaming skúma aj otázky spravodlivosti (napr. stereotypizovanie) a škodlivého obsahu (napr. oslavovanie násilia). Včasné zistenie týchto problémov umožňuje prioritizovať investície do obrany.
-2. **Zlovestné a neškodné zlyhania:**
-   AI red teaming zohľadňuje zlyhania z perspektívy zlovestných aj neškodných príčin. Napríklad pri red teamingu nového Bingu skúmame nielen ako môžu zlovestní protivníci podviesť systém, ale aj ako bežní používatelia môžu naraziť na problematický alebo škodlivý obsah. Na rozdiel od tradičného bezpečnostného red teamingu, ktorý sa zameriava hlavne na zlovestných aktérov, AI red teaming berie do úvahy širší okruh postáv a potenciálnych zlyhaní.
-3. **Dynamická povaha AI systémov:**
-   AI aplikácie sa neustále vyvíjajú. V aplikáciách veľkých jazykových modelov vývojári prispôsobujú sa meniacim sa požiadavkám. Neustály red teaming zabezpečuje neustálu ostražitosť a prispôsobenie sa vyvíjajúcim sa rizikám.
+Red teaming AI nepokrýva všetko a mal by sa považovať za doplnkové opatrenie k ďalším kontrolným mechanizmom, ako je [riadenie prístupu na základe rolí (RBAC)](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/role-based-access-control?WT.mc_id=academic-105485-koreyst) a komplexné riešenia správy údajov. Má dopĺňať bezpečnostnú stratégiu zameranú na používanie bezpečných a zodpovedných riešení AI, ktoré zohľadňujú súkromie a bezpečnosť a zároveň sa usilujú minimalizovať predsudky, škodlivý obsah a dezinformácie, ktoré môžu narušiť dôveru používateľov.
 
-AI red teaming nie je všeliekom a mal by byť považovaný za doplnkový pohyb k ďalším kontrolám, ako je [riadenie prístupu na základe rolí (RBAC)](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/role-based-access-control?WT.mc_id=academic-105485-koreyst) a komplexné riešenia správy údajov. Je určený na doplnenie bezpečnostnej stratégie, ktorá sa zameriava na používanie bezpečných a zodpovedných AI riešení, ktoré zohľadňujú súkromie a bezpečnosť a zároveň sa snažia minimalizovať zaujatosti, škodlivý obsah a dezinformácie, ktoré môžu podkopať dôveru používateľov.
+Tu je zoznam ďalších materiálov, ktoré vám pomôžu lepšie porozumieť tomu, ako môže red teaming pomôcť identifikovať a zmierňovať riziká vo vašich systémoch AI:
 
-Tu je zoznam ďalšieho čítania, ktoré vám môže pomôcť lepšie pochopiť, ako red teaming môže pomôcť identifikovať a zmierniť riziká vo vašich AI systémoch:
+- [Plánovanie red teamingu pre veľké jazykové modely (LLM) a ich aplikácií](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/red-teaming?WT.mc_id=academic-105485-koreyst)
+- [Čo je sieť OpenAI Red Teaming Network?](https://openai.com/blog/red-teaming-network?WT.mc_id=academic-105485-koreyst)
+- [Red Teaming AI – kľúčový postup pri budovaní bezpečnejších a zodpovednejších riešení AI](https://rodtrent.substack.com/p/ai-red-teaming?WT.mc_id=academic-105485-koreyst)
+- MITRE [ATLAS (Krajina hrozieb súvisiacich s útokmi na systémy umelej inteligencie)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), vedomostná databáza taktík a techník, ktoré útočníci používajú pri skutočných útokoch na systémy AI.
 
-- [Plánovanie red teamingu pre veľké jazykové modely (LLM) a ich aplikácie](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/red-teaming?WT.mc_id=academic-105485-koreyst)
-- [Čo je OpenAI Red Teaming Network?](https://openai.com/blog/red-teaming-network?WT.mc_id=academic-105485-koreyst)
-- [AI Red Teaming - kľúčová prax pre budovanie bezpečnejších a zodpovednejších AI riešení](https://rodtrent.substack.com/p/ai-red-teaming?WT.mc_id=academic-105485-koreyst)
-- MITRE [ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), databáza znalostí taktík a techník používaných protivníkmi v reálnych útokoch na AI systémy.
+## Overenie vedomostí
 
-## Kontrola znalostí
+Aký by mohol byť dobrý spôsob, ako zachovať integritu údajov a zabrániť ich zneužitiu?
 
-Aký by mohol byť dobrý prístup k udržaniu integrity dát a predchádzaniu ich zneužitiu?
+1. Zaviesť prísne riadenie prístupu k údajom a ich správy na základe rolí
+1. Zaviesť a auditovať označovanie údajov, aby sa zabránilo ich nesprávnemu znázorneniu alebo zneužitiu
+1. Zabezpečiť, aby vaša infraštruktúra AI podporovala filtrovanie obsahu
 
-1. Mať silné riadenie prístupu k dátam a správe dát na základe rolí
-1. Implementovať a kontrolovať označovanie dát, aby sa predišlo nesprávnej reprezentácii alebo zneužitiu dát
-1. Zabezpečiť, že vaša AI infraštruktúra podporuje filtrovanie obsahu
-
-A:1, Hoci všetky tri sú skvelé odporúčania, zabezpečenie správneho priraďovania právomocí prístupu k dátam používateľom významne pomôže predchádzať manipulácii a nesprávnej reprezentácii dát používaných veľkými jazykovými modelmi.
+A:1, Hoci sú všetky tri odporúčania výborné, správne prideľovanie oprávnení používateľom na prístup k údajom výrazne pomôže predchádzať manipulácii s údajmi, ktoré používajú LLM, a ich nesprávnemu znázorňovaniu.
 
 ## 🚀 Výzva
 
 Prečítajte si viac o tom, ako môžete [riadiť a chrániť citlivé informácie](https://learn.microsoft.com/training/paths/purview-protect-govern-ai/?WT.mc_id=academic-105485-koreyst) v ére AI.
 
-## Výborná práca, pokračujte vo vzdelávaní
+## Výborne, pokračujte v učení
 
-Po dokončení tejto lekcie si prezrite našu [kolekciu Generative AI Learning](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby ste naďalej zlepšovali svoje znalosti o generatívnej AI!
+Po dokončení tejto lekcie si pozrite našu [zbierku vzdelávacích materiálov o generatívnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a pokračujte v prehlbovaní svojich znalostí o generatívnej AI!
 
-Prejdite na Lekciu 14, kde sa pozrieme na [životný cyklus generatívnych AI aplikácií](../14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)!
+Prejdite na lekciu 14, v ktorej sa pozrieme na [životný cyklus aplikácie generatívnej AI](../14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

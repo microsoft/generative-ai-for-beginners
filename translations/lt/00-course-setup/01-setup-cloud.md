@@ -1,48 +1,48 @@
-# Debesų nustatymas ☁️ – GitHub Codespaces
+# Debesijos sąranka ☁️ – GitHub Codespaces
 
-**Naudokite šią gaires, jei nenorite nieko diegti vietoje.**  
-Codespaces suteikia nemokamą, naršyklėje veikiančią VS Code versiją su visomis išankstiniais įdiegtais priklausomybėmis.
+**Vadovaukitės šiuo vadovu, jei nenorite nieko diegti savo kompiuteryje.**  
+Codespaces suteikia nemokamą, naršyklėje veikiančią VS Code aplinką su iš anksto įdiegtomis visomis priklausomybėmis.
 
 ---
 
-## 1.  Kodėl Codespaces?
+## 1. Kodėl verta rinktis Codespaces?
 
 | Privalumas | Ką tai reiškia jums |
 |---------|----------------------|
-| ✅ Nuliniai diegimai | Veikia Chromebook'uose, iPaduose, mokyklos laboratorijos kompiuteriuose… |
-| ✅ Iš anksto paruoštas kūrimo konteineris | Python 3, Node.js, .NET, Java jau viduje |
-| ✅ Nemokamas kvotas | Asmeniniai paskyros vartotojai gauna **120 branduolių valandų / 60 GB valandų per mėnesį** |
+| ✅ Nereikia nieko diegti | Veikia „Chromebook“, „iPad“, mokyklos kompiuteriuose… |
+| ✅ Iš anksto paruoštas kūrimo konteineris | Jame jau įdiegti „Python 3“, „Node.js“, „.NET“ ir „Java“ |
+| ✅ Nemokamas limitas | Asmeninėms paskyroms suteikiama **120 branduolio valandų / 60 GB valandų per mėnesį** |
 
 > 💡 **Patarimas**  
-> Išlaikykite savo kvotą sveiką, **sustabdykite** arba **ištrinkite** nenaudojamus codespaces  
-> (Peržiūrėti ▸ Komandų paletė ▸ *Codespaces: Stop Codespace*).
+> Sumažinkite kvotos naudojimą **sustabdydami** arba **ištrindami** neaktyvias Codespaces aplinkas  
+> (Rodinys ▸ Komandų paletė ▸ *Codespaces: sustabdyti Codespace*).
 
 ---
 
-## 2.  Sukurkite Codespace (vienu paspaudimu)
+## 2. Sukurkite Codespace (vienu spustelėjimu)
 
-1. **Sukurti šaką** (dešinėje viršuje mygtukas **Fork**).  
-2. Jūsų šakoje spustelėkite **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialogo langas, rodantis mygtukus codespace kūrimui](../../../translated_images/lt/who-will-pay.4c0609b1c7780f44.webp)
+1. **Fork** šią saugyklą (viršutiniame dešiniajame kampe esantį **Fork** mygtuką).  
+2. Savo šakoje spustelėkite **Code ▸ Codespaces ▸ Create codespace on main**.  
+   ![Dialogo langas su Codespace kūrimo mygtukais](../../../translated_images/lt/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Atsidarys naršyklėje veikiantis VS Code langas ir pradės kasti kūrimo konteinerį.
-Tai užtrunka **~2 minutes** pirmą kartą.
+✅ Atsidaro naršyklės VS Code langas ir pradedamas kurti kūrimo konteineris.
+Pirmą kartą tai užtrunka **~2 minutes** pirmą kartą.
 
-## 3. Pridėkite savo API raktą (saugus būdas)
+## 3. Pridėkite API raktą (saugiu būdu)
 
-### A variantas: Codespaces Secrets — rekomenduojama
+### A parinktis: Codespaces paslaptys — rekomenduojama
 
-1. ⚙️ Pavarėlės ikonėlė -> Komandų paletė -> Codespaces : Valdyti vartotojo slaptus duomenis -> Pridėti naują slaptažodį.
+1. ⚙️ Krumpliaračio piktograma –> Command Palette –> Codespaces: Manage user secret –> Pridėti naują paslaptį.
 2. Pavadinimas: OPENAI_API_KEY
-3. Reikšmė: įdėkite savo raktą → Pridėti slaptažodį
+3. Reikšmė: įklijuokite raktą → Add secret
 
-Viskas — mūsų kodas tai automatiškai paims.
+Štai ir viskas — mūsų kodas jį aptiks automatiškai.
 
-### B variantas: .env failas (jei tikrai reikia)
+### B parinktis: .env failas (jei jo tikrai reikia)
 
 ```bash
 cp .env.copy .env
-code .env         # įrašykite OPENAI_API_KEY=jūsų_atslēga_čia
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

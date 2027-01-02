@@ -1,13 +1,13 @@
 # AGENTS.md
 
-## Ikhtisar Proyek
+## Ringkasan Proyek
 
-Repositori ini berisi kurikulum komprehensif 21 pelajaran yang mengajarkan dasar-dasar AI Generatif dan pengembangan aplikasi. Kursus ini dirancang untuk pemula dan mencakup segala hal, mulai dari konsep dasar hingga pembuatan aplikasi siap produksi.
+Repositori ini berisi kurikulum komprehensif 21 pelajaran yang mengajarkan dasar-dasar AI Generatif dan pengembangan aplikasi. Kursus ini dirancang untuk pemula dan mencakup segala hal, mulai dari konsep dasar hingga membangun aplikasi siap produksi.
 
 **Teknologi Utama:**
 - Python 3.12+ (Python 3.14.11 direkomendasikan) dengan pustaka: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript dengan Node.js dan pustaka: `openai` (Model Azure OpenAI dan Microsoft Foundry, keduanya melalui `/openai/v1/` endpoint)
-- beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK dihentikan pada 2026-08-26; jangan gunakan—pakai `openai` SDK untuk endpoint Foundry `/openai/v1/` sebagai gantinya
+- TypeScript/JavaScript dengan Node.js dan pustaka: `openai` (Azure OpenAI dan Microsoft Foundry Models, keduanya melalui `/openai/v1/` endpoint)
+- Beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK dihentikan pada 2026-08-26; jangan gunakan — gunakan `openai` SDK untuk endpoint Foundry `/openai/v1/` sebagai gantinya
 - Azure OpenAI Service, OpenAI API, dan Microsoft Foundry Models (GitHub Models dihentikan pada akhir Juli 2026)
 - Jupyter Notebooks untuk pembelajaran interaktif
 - Dev Containers untuk lingkungan pengembangan yang konsisten
@@ -35,7 +35,7 @@ cp .env.copy .env
 ### Penyiapan Lingkungan Python
 
 Gunakan Python 3.14.11 untuk lingkungan baru. Python 3.12 adalah versi minimum yang didukung.
-Buat lingkungan terpisah untuk pelajaran yang memiliki file persyaratan tersendiri.
+Buat lingkungan terpisah untuk pelajaran yang memiliki file persyaratannya sendiri.
 
 ```bash
 # Create virtual environment
@@ -51,7 +51,7 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Node.js/Penyiapan TypeScript
+### Penyiapan/Node.js/TypeScript
 
 ```bash
 # Install root-level dependencies (for documentation tooling)
@@ -76,28 +76,35 @@ Repositori ini menyertakan `.devcontainer` konfigurasi untuk GitHub Codespaces a
 
 ### Variabel Lingkungan
 
-Semua pelajaran yang memerlukan akses API menggunakan variabel lingkungan yang ditentukan dalam `.env`:
+Semua pelajaran yang memerlukan akses API menggunakan variabel lingkungan yang ditentukan di `.env`:
 
 - `OPENAI_API_KEY` - Untuk OpenAI API
-- `AZURE_OPENAI_API_KEY` - Untuk Azure OpenAI di Microsoft Foundry (Azure OpenAI Service kini merupakan bagian dari Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL endpoint Azure OpenAI (Endpoint sumber daya Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Nama deployment model penyelesaian obrolan (default kursus: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Nama deployment model embeddings (default kursus: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - Versi API (default: `2024-10-21`)
+- `OPENAI_IMAGE_MODEL` - Penggantian snapshot gambar OpenAI langsung, opsional (bawaan: `gpt-image-2.5-flare-2026-09-08`; gerbang siklus hidup tetap terbuka)
+- `AZURE_OPENAI_API_KEY` - Untuk Azure OpenAI di Microsoft Foundry (Azure OpenAI Service kini menjadi bagian dari Microsoft Foundry: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - URL endpoint Azure OpenAI (endpoint sumber daya Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` - Nama deployment model teks (kandidat kursus: `gpt-6-luna`, versi Azure `2026-09-22`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Nama deployment model embedding (bawaan kursus: `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` - Deployment gambar terpisah untuk pelajaran 09; jangan pernah gunakan deployment teks
+- `AZURE_OPENAI_API_VERSION` - Versi API (bawaan: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Untuk model Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - URL dasar sumber daya Microsoft Foundry (misalnya `https://<resource-name>.services.ai.azure.com`, tanpa `/models` sufiks) untuk katalog model multipenyedia; contoh menambahkan `/openai/v1/` dan menggunakan `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - Kunci API Microsoft Foundry Models (menggantikan yang dihentikan `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Model non-penalaran (misalnya `Llama-3.3-70B-Instruct`) yang digunakan oleh contoh `temperature` , karena model penalaran tidak mendukung kontrol sampling
+- `AZURE_INFERENCE_ENDPOINT` - URL dasar sumber daya Microsoft Foundry (misalnya `https://<resource-name>.services.ai.azure.com`, tanpa `/models` akhiran) untuk katalog model multi-penyedia; contoh menambahkan `/openai/v1/` dan menggunakan SDK `openai` - Kunci API Microsoft Foundry Models
+- `AZURE_INFERENCE_CREDENTIAL` menggantikan (yang telah dihentikan `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_AUTH` - Hanya untuk contoh resep Python mandiri Pelajaran 06: `key` (bawaan) atau `entra` menggunakan kredensial Azure CLI. Contoh lain yang menggunakan kunci tidak membaca pengaturan ini.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` deployment yang digunakan oleh resep mandiri Pelajaran 06 dan `temperature` contoh dengan penalaran dinonaktifkan
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` deployment yang digunakan untuk embedding dokumen dan kueri di pelajaran 20
 
 ### Konvensi Model (penting)
 
-- **Model obrolan default adalah `gpt-5-mini`** - model terkini yang tidak usang dan bukan model **penalaran** model. Pada 2026, model "mini" lama yang mendukung temperature (`gpt-4o-mini`, `gpt-4.1-mini`) sedang *dihentikan*, sehingga kurikulum menstandarkan penggunaan keluarga GPT-5.
-- **Model penalaran menolak `temperature` dan `top_p`**, serta menggunakan `max_output_tokens` (Responses API) / `max_completion_tokens` (penyelesaian obrolan) alih-alih `max_tokens`. Jangan **pernah** menambahkan `temperature`/`top_p`/`max_tokens` ke contoh yang memanggil `gpt-5-mini`.
-- **Untuk menunjukkan `temperature`**, contoh menggunakan model **Llama** melalui endpoint Microsoft Foundry Models (`Llama-3.3-70B-Instruct`) . Arahkan model penalaran dengan rekayasa prompt + kontrol penalaran, bukan pengaturan sampling. (`AZURE_INFERENCE_CHAT_MODEL`)Penyetelan halus
-- **pelajaran 18 (tetap)** : GPT-5 hanya mendukung penyetelan halus penguatan `gpt-4.1-mini`RFT (, bukan penyetelan halus terawasi)SFT (yang ditampilkan di sana.) Pelajaran 20
-- Mistral (dan 21) Meta (tetap menggunakan) karena pelajaran tersebut ditujukan untuk model Mistral `temperature`/`max_tokens` dan Llama, yang mendukungnya./Menjalankan Contoh Python
+- **Tinjau penghentian dukungan dan pengakhiran secara terpisah.** Tinjauan bertanggal **2026-12-11** menargetkan **2027-06-11**. Catat penyedia, jalur hosting, versi persis, jenis deployment, tahap siklus hidup, dan tanggal. Label GA atau tanggal yang tidak dicantumkan bukanlah jaminan dukungan. Lihat [daftar periksa siklus hidup penyedia](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **Kandidat migrasi teks adalah `gpt-6-luna`**, yang menggunakan Responses API. Peluncuran GA Azure terverifikasinya pada `2026-09-22` ditambah kebijakan normal dua belas bulan menghasilkan batas penghentian dukungan turunan kebijakan pada `2027-09-22`; jadwal pengakhiran ditetapkan secara terpisah pada `2028-03-11`. Ini mendukung jendela tinjauan, bukan penyelesaian lab langsung. Jangan menyimpulkan tanggal hanya dari string versi. Tanggal pengakhiran versi embedding 1 tidak membuktikan ketersediaannya bagi langganan baru selama jendela tersebut. OpenAI langsung memiliki siklus hidup tersendiri.
+- **Dukungan sampling berbeda untuk tiap model.** Latihan Pelajaran 04/dan 06 menggunakan `gpt-6-luna` melalui Chat Completions dengan `reasoning_effort="none"`, `temperature`/`top_p` dan `max_completion_tokens`. Jangan mengirim `max_tokens` atau berasumsi bahwa model penalaran lain menerima pengaturan ini.
+- **Pastikan batas keluaran kecil tetap dapat digunakan.** Latihan teks sederhana dengan batas token ketat menonaktifkan penalaran (`reasoning={"effort": "none"}` untuk Responses). Untuk latihan yang memerlukan penalaran, alokasikan token untuk penalaran maupun keluaran yang terlihat. Pertahankan semua item keluaran respons saat mengembalikan hasil fungsi.
+- **Pertahankan tujuan yang terblokir.** Latihan SFT Pelajaran 18 dan pelajaran 20 serta/21 untuk generasi Mistral/dan Meta tetap terblokir selama jendela tinjauan. Dukungan inferensi atau RFT bukan pengganti SFT; penerbit lain bukan padanan untuk lab Mistral/dan Meta. Pelajaran 20 membuat ulang semua vektor dokumen dan/indeks FAISS-nya dengan deployment embedding yang sama.
+- **Gambar menggunakan deployment dan API terpisah.** Kandidat Python Pelajaran 09/serta migrasi TypeScript menggunakan `gpt-image-2.5-flare` dengan Images API v1, kualitas medium, dan keluaran/base64, tanpa versi API bertanggal atau `response_format`lama. Validasi siklus hidup dan gambar langsung yang pasti tetap terblokir; jalur .NET belum divalidasi.
+- **Foundry Local bukan endpoint cloud yang bisa langsung digunakan sebagai pengganti.** Diagnostik teks CLI 0.14.0 yang terverifikasi menggunakan `/v1/chat/completions`, bukan `/openai/v1/responses`cloud. Cakupan dukungan pratinjaunya belum dipastikan. Respons teks Phi yang di-cache tidak memvalidasi embedding, gambar, agen yang dihosting, SFT, Mistral, atau Meta. Jangan pernah menerapkan tanggal pengakhiran yang berlaku untuk hosting Azure pada bobot model yang diunduh.
+- **Batasi diagnostik lokal.** `19-slm/python/foundrylocal-chat.py` menemukan port dinamis server yang sudah ada dan ID model yang di-cache tanpa memulai server atau mengunduh model. Gunakan host asli, bukan antarmuka loopback Codespace atau kontainer.
 
-### Menjalankan Contoh TypeScript
+### Menjalankan Contoh Python
 
 ```bash
 # Navigate to lesson directory
@@ -107,7 +114,7 @@ cd 06-text-generation-apps/python
 python aoai-app.py
 ```
 
-### Menjalankan Jupyter Notebooks
+### Menjalankan Contoh TypeScript
 
 ```bash
 # Navigate to TypeScript app directory
@@ -120,7 +127,7 @@ npm run build
 npm start
 ```
 
-### Bekerja dengan Berbagai Jenis Pelajaran
+### Menjalankan Jupyter Notebooks
 
 ```bash
 # Start Jupyter in the repository root
@@ -129,64 +136,64 @@ jupyter notebook
 # Or use VS Code with Jupyter extension
 ```
 
-### Pelajaran "Learn"
+### Bekerja dengan Berbagai Jenis Pelajaran
 
-- **"Fokus pada dokumentasi README.md dan konsep**: Pelajaran "Build"
-- **"Sertakan contoh kode yang berfungsi dalam Python dan TypeScript**: Setiap pelajaran memiliki README.md berisi teori, panduan kode, dan tautan ke konten video
-- Pedoman Gaya Kode
+- **"Pelajaran "Learn**: Berfokus pada dokumentasi README.md dan konsep
+- **"Pelajaran "Build**: Menyertakan contoh kode yang berfungsi dalam Python dan TypeScript
+- Setiap pelajaran memiliki README.md berisi teori, panduan kode, dan tautan ke konten video
 
-## Python
+## Pedoman Gaya Kode
 
-### Gunakan
+### Python
 
-- untuk pengelolaan variabel lingkungan `python-dotenv` Impor pustaka
-- untuk interaksi API `openai` Gunakan
-- untuk linting `pylint` beberapa contoh menyertakan (demi kesederhanaan `# pylint: disable=all` Ikuti konvensi penamaan PEP 8)
-- Simpan kredensial API di
-- file, jangan pernah di dalam kode `.env` TypeScript
+- Gunakan `python-dotenv` untuk mengelola variabel lingkungan
+- Impor `openai` pustaka untuk interaksi API
+- Gunakan `pylint` untuk linting (beberapa contoh menyertakan `# pylint: disable=all` demi kesederhanaan)
+- Ikuti konvensi penamaan PEP 8
+- Simpan kredensial API di `.env` file, jangan pernah di dalam kode
 
-### Gunakan paket
+### TypeScript
 
-- untuk variabel lingkungan `dotenv` Konfigurasi TypeScript di
-- untuk setiap aplikasi `tsconfig.json` Gunakan paket
-- untuk Azure OpenAI dan Microsoft Foundry Models `openai` arahkan klien ke (endpoint `/openai/v1/` . Panggil)untuk model OpenAI seperti `client.responses.create` ; gunakan `gpt-5-mini`untuk model non-OpenAI `client.chat.completions.create` misalnya Llama, Mistral (dan untuk demo) Gunakan `temperature` untuk pengembangan dengan muat ulang otomatis
-- Bangun sebelum menjalankan: `nodemon` lalu
-- Konvensi Umum `npm run build` Buat contoh kode tetap sederhana dan edukatif `npm start`
+- Gunakan `dotenv` paket untuk variabel lingkungan
+- Konfigurasi TypeScript di `tsconfig.json` untuk setiap aplikasi
+- Gunakan `openai` paket untuk Azure OpenAI dan Microsoft Foundry Models (arahkan klien ke `/openai/v1/` endpoint). Panggil `client.responses.create` untuk contoh teks dan pemanggilan fungsi yang menggunakan `gpt-6-luna`; gunakan `client.chat.completions.create` untuk model khusus penyedia dan demo suhu yang dikonfigurasi secara eksplisit
+- Gunakan `nodemon` untuk pengembangan dengan muat ulang otomatis
+- Bangun sebelum menjalankan: `npm run build` lalu `npm start`
 
-### Sertakan komentar yang menjelaskan konsep utama
+### Konvensi Umum
 
+- Buat contoh kode yang sederhana dan edukatif
+- Sertakan komentar yang menjelaskan konsep utama
 - Kode setiap pelajaran harus mandiri dan dapat dijalankan
-- Gunakan penamaan yang konsisten:
-- prefiks untuk Azure OpenAI,
-- untuk OpenAI API, `aoai-` untuk Microsoft Foundry Models `oai-` prefiks lama yang dipertahankan dari era GitHub Models `githubmodels-` Pedoman Dokumentasi (Gaya Markdown)
+- Gunakan penamaan yang konsisten: `aoai-` awalan untuk Azure OpenAI, `oai-` untuk OpenAI API, `githubmodels-` untuk Microsoft Foundry Models (awalan lama yang dipertahankan dari era GitHub Models)
 
-## Gunakan tautan Markdown yang deskriptif, dengan teks tautan di dalam tanda kurung siku dan URL di dalam tanda kurung
+## Pedoman Dokumentasi
 
-### Tautan relatif harus diawali dengan
+### Gaya Markdown
 
-- atau
-- Semua tautan ke domain Microsoft harus menyertakan ID pelacakan: `./` Tautan ke direktori hasil pembuatan `../`
-- tidak memerlukan ID pelacakan; file tujuannya tetap harus ada `?WT.mc_id=academic-105485-koreyst`
-- Jangan gunakan lokal khusus negara pada URL `translations/` hindari
-- Gambar disimpan di folder (dengan nama yang deskriptif `/en-us/`)
-- Gunakan karakter bahasa Inggris, angka, dan tanda hubung pada nama file `./images` Dukungan Terjemahan
+- Gunakan tautan Markdown yang deskriptif, dengan teks tautan dalam tanda kurung siku dan URL dalam tanda kurung
+- Tautan relatif harus diawali dengan `./` atau `../`
+- Semua tautan ke domain Microsoft harus menyertakan ID pelacakan: `?WT.mc_id=academic-105485-koreyst`
+- Tautan ke dalam direktori `translations/` yang dihasilkan tidak memerlukan ID pelacakan; file tujuan tetap harus tersedia
+- Jangan gunakan lokal khusus negara di URL (hindari `/en-us/`)
+- Gambar disimpan di folder `./images` dengan nama yang deskriptif
+- Gunakan huruf, angka, dan tanda hubung bahasa Inggris pada nama file
+
+### Dukungan Terjemahan
+
 - Repositori mendukung lebih dari 40 bahasa melalui GitHub Actions otomatis
+- Terjemahan disimpan di direktori `translations/` direktori
+- Jangan kirimkan terjemahan parsial
+- Terjemahan mesin tidak diterima
+- Gambar terjemahan disimpan di direktori `translated_images/` direktori
 
-### Terjemahan disimpan di direktori
+## Pengujian dan Validasi
 
-- Jangan kirimkan terjemahan yang tidak lengkap
-- Terjemahan mesin tidak diterima `translations/` Gambar terjemahan disimpan di direktori
-- Pengujian dan Validasi
-- Pemeriksaan Sebelum Pengiriman
-- Repositori ini menggunakan GitHub Actions untuk validasi. Sebelum mengirimkan PR: `translated_images/` Periksa Tautan Markdown
+### Pemeriksaan Sebelum Pengajuan
 
-## Pengujian Manual
+Repositori ini menggunakan GitHub Actions untuk validasi. Sebelum mengirimkan PR:
 
-### Uji contoh Python: Aktifkan venv dan jalankan skrip
-
-Uji contoh TypeScript:
-
-1. **Pastikan variabel lingkungan dikonfigurasi dengan benar**:
+1. **Periksa Tautan Markdown**:
    ```bash
    # The validate-markdown.yml workflow checks:
    # - Broken relative paths
@@ -196,20 +203,20 @@ Uji contoh TypeScript:
    # - Broken external URLs
    ```
 
-2. **Pastikan kunci API berfungsi dengan contoh kode**:
-   - Contoh Kode
-   - Pastikan semua kode berjalan tanpa kesalahan `npm install`, `npm run build`, `npm start`
-   - Uji dengan Azure OpenAI dan OpenAI API jika berlaku
+2. **Pengujian Manual**:
+   - Uji contoh Python: Aktifkan venv dan jalankan skrip
+   - Uji contoh TypeScript: `npm install`, `npm run build`, `npm start`
+   - Pastikan variabel lingkungan dikonfigurasi dengan benar
+   - Periksa apakah kunci API berfungsi dengan contoh kode
+
+3. **Contoh Kode**:
+   - Pastikan semua kode berjalan tanpa kesalahan
+   - Jika berlaku, uji dengan Azure OpenAI dan OpenAI API
    - Pastikan contoh berfungsi dengan Microsoft Foundry Models jika didukung
 
-3. **Pengujian Otomatis**:
-   - Jalankan pengujian utilitas bersama dan pemeriksaan regresi sampel ilmiah dari root repositori:
-   - Pemeriksaan ilmiah menjalankan kode notebook dengan pustaka numerik sungguhan dan respons
-   - penyedia sintetis. Pemeriksaan ini tidak memvalidasi ketersediaan model langsung, kredensial, atau
+### Pengujian Otomatis
 
-### perilaku layanan. Pisahkan pemeriksaan penyedia langsung dan jangan pernah melakukan commit rahasianya.
-
-Pedoman Pull Request
+Jalankan pengujian utilitas bersama dan pemeriksaan regresi contoh ilmiah dari akar repositori:
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -217,121 +224,123 @@ python -m pip check
 python -m pytest tests/
 ```
 
-Sebelum Mengirimkan
-Uji perubahan kode pada Python dan TypeScript jika berlaku
-Jalankan validasi Markdown
+Pemeriksaan ilmiah menjalankan kode notebook dengan pustaka numerik sungguhan dan respons penyedia
+sintetis. Pemeriksaan ini tidak memvalidasi ketersediaan model langsung, kredensial, atau
+perilaku layanan. Pisahkan pemeriksaan penyedia langsung dan jangan pernah mengirimkan rahasianya.
+Pengujian permintaan model menggunakan OpenAI SDK Python yang sesungguhnya dengan transport HTTP tiruan;
+pengujian ini memvalidasi serialisasi permintaan dan penanganan respons, bukan inferensi yang dihosting.
 
-## dipicu secara otomatis pada PR
+## Pedoman Pull Request
 
-### Pastikan ID pelacakan tersedia pada semua URL Microsoft
+### Sebelum Mengirimkan
 
-1. Periksa apakah tautan relatif valid
-2. Pastikan gambar dirujuk dengan benar (Format Judul PR)
-3. Gunakan judul yang deskriptif:
-4. atau
-5. Cantumkan nomor isu jika berlaku:
+1. Jika berlaku, uji perubahan kode dalam Python dan TypeScript
+2. Jalankan validasi Markdown (dipicu secara otomatis pada PR)
+3. Pastikan ID pelacakan disertakan pada semua URL Microsoft
+4. Pastikan tautan relatif valid
+5. Pastikan gambar dirujuk dengan benar
+
+### Format Judul PR
+
+- Gunakan judul yang deskriptif: `[Lesson 06] Fix Python example typo` atau `Update README for lesson 08`
+- Cantumkan nomor issue jika berlaku: `Fixes #123`
 
 ### Deskripsi PR
 
-- Jelaskan apa yang diubah dan alasannya `[Lesson 06] Fix Python example typo` Tautkan ke isu terkait `Update README for lesson 08`
-- Untuk perubahan kode, sebutkan contoh yang telah diuji `Fixes #123`
+- Jelaskan perubahan yang dibuat dan alasannya
+- Tautkan issue terkait
+- Untuk perubahan kode, sebutkan contoh mana yang telah diuji
+- Untuk PR terjemahan, sertakan semua file agar terjemahan lengkap
 
-### Untuk PR terjemahan, sertakan semua file agar terjemahan lengkap
+### Persyaratan Kontribusi
 
-- Persyaratan Kontribusi
-- Tanda tangani Microsoft CLA
-- otomatis pada PR pertama
+- Tanda tangani Microsoft CLA (otomatis pada PR pertama)
 - Fork repositori ke akun Anda sebelum membuat perubahan
+- Satu PR untuk setiap perubahan logis (jangan gabungkan perbaikan yang tidak berkaitan)
+- Jika memungkinkan, buat PR tetap terfokus dan kecil
 
-### Satu PR untuk setiap perubahan logis
+## Alur Kerja Umum
 
-- jangan gabungkan perbaikan yang tidak terkait (Usahakan PR tetap terfokus dan ringkas)
-- Alur Kerja Umum
-- Menambahkan Contoh Kode Baru (Buka direktori pelajaran yang sesuai)
-- Buat contoh di
+### Menambahkan Contoh Kode Baru
 
-## atau
+1. Buka direktori pelajaran yang sesuai
+2. Buat contoh di `python/` atau `typescript/` subdirektori
+3. Ikuti konvensi penamaan: `{provider}-{example-name}.{py|ts|js}`
+4. Uji dengan kredensial API yang sebenarnya
+5. Dokumentasikan variabel lingkungan baru apa pun di README pelajaran
 
-### subdirektori
+### Memperbarui Dokumentasi
 
-1. Ikuti konvensi penamaan:
-2. Uji dengan kredensial API yang sebenarnya `python/` Dokumentasikan variabel lingkungan baru di README pelajaran `typescript/` Memperbarui Dokumentasi
-3. Edit README.md di direktori pelajaran `{provider}-{example-name}.{py|ts|js}`
-4. Ikuti pedoman Markdown
-5. ID pelacakan, tautan relatif
+1. Edit README.md di direktori pelajaran
+2. Ikuti pedoman Markdown (ID pelacakan, tautan relatif)
+3. Pembaruan terjemahan ditangani oleh GitHub Actions (jangan edit secara manual)
+4. Pastikan semua tautan valid
 
-### Pembaruan terjemahan ditangani oleh GitHub Actions
+### Bekerja dengan Dev Containers
 
-1. jangan edit secara manual
-2. Uji validitas semua tautan (Bekerja dengan Dev Containers)
-3. Repositori menyertakan (Skrip pascapembuatan menginstal dependensi Python secara otomatis)
-4. Ekstensi untuk Python dan Jupyter telah dikonfigurasi sebelumnya
+1. Repositori menyertakan `.devcontainer/devcontainer.json`
+2. Skrip pascapembuatan menginstal dependensi Python secara otomatis
+3. Ekstensi untuk Python dan Jupyter telah dikonfigurasi sebelumnya
+4. Lingkungan ini didasarkan pada `mcr.microsoft.com/devcontainers/universal:2.13`, dengan Python 3.14.11 dipilih oleh fitur Python
 
-### Lingkungan ini didasarkan pada
+## Deployment dan Penerbitan
 
-1. , dengan Python 3.14.11 dipilih oleh fitur Python `.devcontainer/devcontainer.json`
-2. Penyebaran dan Penerbitan
-3. Ini adalah repositori pembelajaran—tidak ada proses penyebaran. Kurikulum ini digunakan melalui:
-4. Repositori GitHub `mcr.microsoft.com/devcontainers/universal:2.13`Akses langsung ke kode dan dokumentasi
+Ini adalah repositori pembelajaran — tidak ada proses deployment. Kurikulum ini digunakan melalui:
 
-## GitHub Codespaces
+1. **Repositori GitHub**: Akses langsung ke kode dan dokumentasi
+2. **GitHub Codespaces**: Lingkungan pengembangan instan dengan konfigurasi yang sudah disiapkan
+3. **Microsoft Learn**: Konten dapat disindikasikan ke platform pembelajaran resmi
+4. **docsify**: Situs dokumentasi yang dibuat dari Markdown (lihat `docsifytopdf.js` dan `package.json`)
 
-Lingkungan pengembangan instan dengan penyiapan yang telah dikonfigurasi
-
-1. **Microsoft Learn**: Konten mungkin disindikasikan ke platform pembelajaran resmi
-2. **docsify**: Situs dokumentasi yang dibuat dari Markdown
-3. **lihat**: dan
-4. **Membangun Situs Dokumentasi**: Pemecahan Masalah (Masalah Umum `docsifytopdf.js` Kesalahan Impor Python `package.json`)
-
-### Pastikan lingkungan virtual telah diaktifkan
+### Membangun Situs Dokumentasi
 
 ```bash
 # Generate PDF from documentation (if needed)
 npm run convert
 ```
 
-## Jalankan
+## Pemecahan Masalah
 
-### Pastikan versi Python adalah 3.12 atau lebih baru
+### Masalah Umum
 
-**3.14.11 direkomendasikan**:
-- Kesalahan Build TypeScript
+**Kesalahan Impor Python**:
+- Pastikan lingkungan virtual sudah diaktifkan
 - Jalankan `pip install -r requirements.txt`
-- di direktori aplikasi terkait (Pastikan versi Node.js kompatibel)
+- Pastikan versi Python adalah 3.12 atau lebih baru (direkomendasikan versi 3.14.11)
 
-**Hapus**:
-- dan instal ulang jika diperlukan `npm install` Kesalahan Autentikasi API
-- Pastikan file
-- tersedia dan berisi nilai yang benar `node_modules` Pastikan kunci API valid dan belum kedaluwarsa
+**Kesalahan Build TypeScript**:
+- Jalankan `npm install` di direktori aplikasi yang sesuai
+- Pastikan versi Node.js kompatibel
+- Hapus `node_modules` dan instal ulang jika perlu
 
-**Pastikan URL endpoint benar untuk wilayah Anda**:
-- Variabel Lingkungan Tidak Ada `.env` Salin
-- ke
+**Kesalahan Autentikasi API**:
+- Pastikan `.env` file ada dan memiliki nilai yang benar
+- Pastikan kunci API valid dan belum kedaluwarsa
+- Pastikan URL endpoint sudah benar untuk wilayah Anda
+
+**Variabel Lingkungan yang Hilang**:
+- Salin `.env.copy` ke `.env`
 - Isi semua nilai yang diperlukan untuk pelajaran yang sedang Anda kerjakan
+- Mulai ulang aplikasi setelah memperbarui `.env`
 
-**Mulai ulang aplikasi setelah memperbarui**:
-- Sumber Daya Tambahan `.env.copy` Panduan Penyiapan Kursus `.env`
-- Pedoman Kontribusi
-- Kode Etik `.env`
+## Sumber Daya Tambahan
 
-## Kebijakan Keamanan
+- [Panduan Penyiapan Kursus](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Panduan Kontribusi](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Kode Etik](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Kebijakan Keamanan](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
+- [Discord Azure AI](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [Kumpulan Contoh Kode Tingkat Lanjut](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-- [Discord Azure AI](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Kumpulan Contoh Kode Lanjutan](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
-- [Catatan Khusus Proyek](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
-- [Ini adalah repositori](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
-- [edukasi](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [yang berfokus pada pembelajaran, bukan kode produksi](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+## Catatan Khusus Proyek
 
-## Contoh sengaja dibuat sederhana dan berfokus pada pengajaran konsep
-
-- Kualitas kode diseimbangkan dengan kejelasan edukatif **Setiap pelajaran berdiri sendiri dan dapat diselesaikan secara terpisah** Repositori ini mendukung beberapa penyedia API: Azure OpenAI, OpenAI, Microsoft Foundry Models, serta penyedia offline seperti Foundry Local dan Ollama.
+- Ini adalah **repositori edukasi** yang berfokus pada pembelajaran, bukan kode produksi
 - Contoh sengaja dibuat sederhana dan berfokus pada pengajaran konsep
 - Kualitas kode diseimbangkan dengan kejelasan edukatif
-- Setiap pelajaran berdiri sendiri dan dapat diselesaikan secara terpisah
-- Repositori ini mendukung beberapa penyedia API: Azure OpenAI, OpenAI, Microsoft Foundry Models, serta penyedia offline seperti Foundry Local dan Ollama.
-- Konten multibahasa dengan alur kerja penerjemahan otomatis
-- Komunitas Discord yang aktif untuk pertanyaan dan dukungan
+- Setiap pelajaran berdiri sendiri dan dapat diselesaikan secara mandiri
+- Repositori ini mendukung beberapa penyedia API: Azure OpenAI, OpenAI, Microsoft Foundry Models, serta penyedia offline seperti Foundry Local dan Ollama
+- Konten tersedia dalam berbagai bahasa dengan alur kerja penerjemahan otomatis
+- Komunitas aktif di Discord untuk pertanyaan dan dukungan
 
 ---
 

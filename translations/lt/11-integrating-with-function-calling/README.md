@@ -1,57 +1,57 @@
-# Integracija su funkcijų kvietimu
+# Integravimas su funkcijų iškvietimu
 
-[![Integracija su funkcijų kvietimu](../../../translated_images/lt/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![Integravimas su funkcijų iškvietimu](../../../translated_images/lt/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Iki šiol jūs jau nemažai išmokote ankstesniuose pamokose. Vis dėlto, galime toliau tobulėti. Kai kuriuos dalykus galime spręsti, kaip gauti nuoseklesnį atsakymo formatą, kad būtų lengviau dirbti su atsakymu vėliau. Taip pat galbūt norėsime pridėti duomenų iš kitų šaltinių, kad dar labiau praturtintume mūsų programą.
+Ankstesnėse pamokose jau nemažai išmokote. Tačiau galime dar patobulinti. Galime išspręsti kelias problemas: užtikrinti nuoseklesnį atsakymų formatą, kad gautus atsakymus būtų lengviau apdoroti tolesniuose etapuose. Taip pat galbūt norėsime įtraukti duomenų iš kitų šaltinių, kad mūsų programa būtų dar naudingesnė.
 
-Aukščiau minimos problemos yra tai, ką šis skyrius sieks spręsti.
+Šiame skyriuje siekiama išspręsti pirmiau minėtas problemas.
 
 ## Įvadas
 
-Ši pamoka apims:
+Šioje pamokoje aptarsime:
 
-- Paaiškinti, kas yra funkcijų kvietimas ir kokiose situacijose jis naudojamas.
-- Kaip sukurti funkcijos kvietimą naudojant Azure OpenAI.
-- Kaip integruoti funkcijos kvietimą į programą.
+- Paaiškinsime, kas yra funkcijų iškvietimas ir kokiais atvejais jis naudojamas.
+- Kaip sukurti funkcijos iškvietimą naudojant „Azure OpenAI“.
+- Kaip integruoti funkcijos iškvietimą į programą.
 
 ## Mokymosi tikslai
 
-Šios pamokos pabaigoje jūs gebėsite:
+Baigę šią pamoką galėsite:
 
-- Paaiškinti funkcijų kvietimo naudojimo paskirtį.
-- Sukonfigūruoti funkcijų kvietimą naudojant Azure OpenAI paslaugą.
-- Sukurti efektyvius funkcijų kvietimus pagal jūsų programos poreikius.
+- Paaiškinti, kokiu tikslu naudojamas funkcijų iškvietimas.
+- Nustatyti funkcijos iškvietimą naudojant „Azure OpenAI Service“.
+- Sukurti veiksmingus funkcijų iškvietimus, atitinkančius jūsų programos naudojimo atvejį.
 
-## Scenarijus: mūsų pokalbių roboto patobulinimas naudojant funkcijas
+## Scenarijus: pokalbių roboto tobulinimas naudojant funkcijas
 
-Šiai pamokai norime sukurti funkciją mūsų švietimo startuoliui, leidžiančią naudotojams naudotis pokalbių robotu, kad surastų techninius kursus. Mes rekomenduosime kursus, kurie atitinka jų įgūdžių lygį, dabartinę pareigą ir dominančią technologiją.
+Šioje pamokoje norime sukurti funkciją mūsų švietimo startuoliui, kuri leistų naudotojams rasti techninius kursus naudojantis pokalbių robotu. Rekomenduosime kursus, atitinkančius jų įgūdžių lygį, dabartines pareigas ir dominančias technologijas.
 
-Norėdami įgyvendinti šį scenarijų, naudosime kombinaciją:
+Šiam scenarijui įgyvendinti naudosime šių priemonių derinį:
 
-- `Azure OpenAI`, kad sukurtume pokalbių patirtį naudotojui.
-- `Microsoft Learn Catalog API`, kuris padės naudotojams rasti kursus pagal jų užklausą.
-- `Function Calling`, kuris paims naudotojo užklausą ir išsiųs ją funkcijai, kuri atliks API užklausą.
+- `Azure OpenAI` naudotojo pokalbio patirčiai sukurti.
+- `Microsoft Learn Catalog API` kad padėtume naudotojams rasti kursus pagal jų užklausą.
+- `Function Calling` kad naudotojo užklausą perduotume funkcijai ir pateiktume API užklausą.
 
-Pradėkime nuo to, kodėl iš viso norėtume naudoti funkcijų kvietimą:
+Pradėkime nuo klausimo, kodėl apskritai norėtume naudoti funkcijų iškvietimą:
 
-## Kodėl naudoti funkcijų kvietimą
+## Kodėl verta naudoti funkcijų iškvietimą
 
-Prieš atsirandant funkcijų kvietimui, LLM atsakymai buvo nestruktūruoti ir nesuderinti. Kūrėjams reikėjo rašyti sudėtingą tikrinimo kodą, kad galėtų apdoroti kiekvieną atsakymo variantą. Naudotojai negalėjo gauti atsakymų į klausimus tokio pobūdžio kaip „Koks yra dabartinis oras Stokholme?“. Kadangi modeliai buvo apriboti duomenų apmokymo laikotarpiu.
+Iki atsirandant funkcijų iškvietimui, LLM atsakymai buvo nestruktūruoti ir nenuoseklūs. Kūrėjai turėjo rašyti sudėtingą tikrinimo kodą, kad galėtų apdoroti visus atsakymų variantus. Naudotojai negalėjo gauti atsakymų į tokius klausimus kaip „Koks dabar oras Stokholme?“. Taip buvo todėl, kad modeliai apsiribojo laikotarpiu, kurio duomenimis buvo apmokyti.
 
-Funkcijų kvietimas yra Azure OpenAI paslaugos funkcija, skirta įveikti šiuos apribojimus:
+„Azure OpenAI Service“ funkcijų iškvietimo funkcija padeda įveikti šiuos apribojimus:
 
-- **Vienodas atsakymo formatas**. Jei galime geriau kontroliuoti atsakymo formatą, lengviau integruoti atsakymą į kitų sistemų dalį.
-- **Išoriniai duomenys**. Galimybė naudoti duomenis iš kitų programos šaltinių pokalbio kontekste.
+- **Nuoseklus atsakymo formatas**. Jei galime geriau kontroliuoti atsakymo formatą, gautą atsakymą bus lengviau integruoti į kitas sistemas tolesniuose apdorojimo etapuose.
+- **Išoriniai duomenys**. Galimybė pokalbyje naudoti duomenis iš kitų programos šaltinių.
 
-## Problemos iliustravimas per scenarijų
+## Problemos iliustravimas scenarijumi
 
-> Siūlome naudoti [pridedamą užrašų knygelę](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst), jei norite paleisti žemiau pateiktą scenarijų. Taip pat galite tiesiog skaityti toliau, nes mėginame iliustruoti problemą, kurią funkcijos gali padėti išspręsti.
+> Rekomenduojame naudoti [pridėtą bloknotą](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) jei norite išbandyti toliau pateiktą scenarijų. Taip pat galite tiesiog skaityti toliau – parodysime problemą, kurią gali padėti išspręsti funkcijos.
 
-Pažiūrėkime pavyzdį, kuris iliustruoja problemą dėl atsakymo formato:
+Panagrinėkime pavyzdį, iliustruojantį atsakymo formato problemą:
 
-Tarkime, norime sukurti studentų duomenų bazę, kad galėtume jiems pasiūlyti teisingą kursą. Žemiau pateikiami du studentų aprašymai, kurie yra labai panašūs turimų duomenų atžvilgiu.
+Tarkime, norime sukurti mokinių duomenų bazę, kad galėtume jiems pasiūlyti tinkamus kursus. Toliau pateikiami dviejų mokinių aprašymai, kuriuose nurodyti labai panašūs duomenys.
 
-1. Sukurkite ryšį su mūsų Azure OpenAI ištekliumi:
+1. Užmegzkite ryšį su „Azure OpenAI“ ištekliumi:
 
    ```python
    import os
@@ -71,9 +71,9 @@ Tarkime, norime sukurti studentų duomenų bazę, kad galėtume jiems pasiūlyti
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Žemiau pateiktas Python kodas skirtas konfigūruoti mūsų ryšį su Azure OpenAI. Kadangi naudojame v1 endpointą, mums reikia tik nustatyti `api_key` ir `base_url` (nereikia `api_version`).
+   Toliau pateikiamas „Python“ kodas, skirtas ryšiui su „Azure OpenAI“ konfigūruoti. Kadangi naudojame v1 galinį punktą, tereikia nustatyti `api_key` ir `base_url` (nereikia `api_version` būtinas).
 
-1. Sukurkite du studentų aprašymus naudodami kintamuosius `student_1_description` ir `student_2_description`.
+1. Dviejų mokinių aprašymų kūrimas naudojant kintamuosius `student_1_description` ir `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@ Tarkime, norime sukurti studentų duomenų bazę, kad galėtume jiems pasiūlyti
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Norime išsiųsti aukščiau pateiktus studentų aprašymus LLM, kad jis išanalizuotų duomenis. Šie duomenys vėliau gali būti panaudoti mūsų programoje, išsiųsti į API arba saugomi duomenų bazėje.
+   Norime nusiųsti pirmiau pateiktus mokinių aprašymus LLM, kad jis išanalizuotų duomenis. Vėliau šiuos duomenis galėsime naudoti programoje, siųsti į API arba saugoti duomenų bazėje.
 
-1. Sukurkime du identiškus užklausimus, kuriuose nurodome LLM, kokios informacijos norime:
+1. Sukurkime du vienodus raginimus, kuriuose nurodysime LLM, kokia informacija mus domina:
 
    ```python
    prompt1 = f'''
@@ -113,9 +113,9 @@ Tarkime, norime sukurti studentų duomenų bazę, kad galėtume jiems pasiūlyti
    '''
    ```
 
-   Aukščiau pateikti užklausimai nurodo LLM išgauti informaciją ir pateikti atsakymą JSON formatu.
+   Pirmiau pateiktuose raginimuose nurodoma LLM išgauti informaciją ir grąžinti atsakymą JSON formatu.
 
-1. Po užklausimų ir ryšio su Azure OpenAI sukūrimo, dabar išsiųsime užklausimus LLM naudodami `client.responses.create`. Užklausimą saugome kintamajame `input` ir priskiriame vaidmenį `user`. Tai imituoja naudotojo žinutės rašymą pokalbių robotui.
+1. Paruošę raginimus ir ryšį su „Azure OpenAI“, dabar nusiųsime raginimus LLM naudodami `client.responses.create`. Raginimą saugome `input` kintamajame ir priskiriame vaidmenį `user`. Taip imituojama, kad naudotojas parašo žinutę pokalbių robotui.
 
    ```python
    # response from prompt one
@@ -135,9 +135,9 @@ Tarkime, norime sukurti studentų duomenų bazę, kad galėtume jiems pasiūlyti
    openai_response2.output_text
    ```
 
-Dabar galime išsiųsti abu užklausimus LLM ir išnagrinėti gautą atsakymą, ieškodami kaip `openai_response1.output_text`.
+Dabar galime nusiųsti LLM abi užklausas ir išnagrinėti gautus atsakymus, juos išgaudami taip `openai_response1.output_text`.
 
-1. Galiausiai galime konvertuoti atsakymą į JSON formatą, iškviesdami `json.loads`:
+1. Galiausiai galime konvertuoti atsakymą į JSON formatą iškviesdami `json.loads`:
 
    ```python
    # Loading the response as a JSON object
@@ -145,7 +145,7 @@ Dabar galime išsiųsti abu užklausimus LLM ir išnagrinėti gautą atsakymą, 
    json_response1
    ```
 
-   Atsakymas 1:
+   1 atsakymas:
 
    ```json
    {
@@ -157,7 +157,7 @@ Dabar galime išsiųsti abu užklausimus LLM ir išnagrinėti gautą atsakymą, 
    }
    ```
 
-   Atsakymas 2:
+   2 atsakymas:
 
    ```json
    {
@@ -169,55 +169,55 @@ Dabar galime išsiųsti abu užklausimus LLM ir išnagrinėti gautą atsakymą, 
    }
    ```
 
-   Nors užklausimai yra tie patys ir aprašymai panašūs, matome skirtingai suformatuotas `Grades` savybės reikšmes, pavyzdžiui, kartais gauname `3.7` arba `3.7 GPA` formatą.
+   Nors raginimai vienodi, o aprašymai panašūs, matome, kad ypatybės `Grades` reikšmės suformatuotos skirtingai, nes kartais galime gauti formatą `3.7` arba `3.7 GPA` pavyzdžiui.
 
-   Šis rezultatas atsiranda todėl, kad LLM priima nestruktūruotus duomenis iš užrašyto užklausimo ir taip pat grąžina nestruktūruotus duomenis. Mums reikia turėti struktūruotą formatą, kad žinotume, ko tikėtis saugant ar naudojant šiuos duomenis.
+   Taip nutinka todėl, kad LLM gauna nestruktūruotus duomenis – parašytą raginimą – ir taip pat grąžina nestruktūruotus duomenis. Mums reikia struktūruoto formato, kad žinotume, ko tikėtis saugodami ar naudodami šiuos duomenis
 
-Taigi, kaip išspręsti formatavimo problemą? Naudodami funkcijų kvietimą galime užtikrinti, kad gausime atgal struktūruotus duomenis. Naudojant funkcijų kvietimą, LLM iš tiesų nevykdo jokių funkcijų. Vietoj to sukuriame struktūrą, kurios LLM turi laikytis atsakymuose. Tuomet naudojame šiuos struktūruotus atsakymus, kad žinotume, kurią funkciją vykdyti programose.
+Kaip išspręsti formatavimo problemą? Naudodami funkcijų iškvietimą galime užtikrinti, kad gausime struktūruotus duomenis. Kai naudojamas funkcijų iškvietimas, LLM iš tikrųjų neiškviečia ir nevykdo jokių funkcijų. Vietoj to sukuriame struktūrą, kurios LLM turi laikytis formuodamas atsakymus. Tada pagal tuos struktūruotus atsakymus nustatome, kurią funkciją vykdyti programoje.
 
-![funkcijos srautas](../../../translated_images/lt/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
+![funkcijų eiga](../../../translated_images/lt/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Tada galime paimti, kas grąžinta iš funkcijos, ir atsiųsti tai atgal LLM. LLM tada atsakys natūralia kalba, atsakydamas į naudotojo užklausą.
+Tada galime paimti funkcijos grąžintus duomenis ir nusiųsti juos LLM. Tuomet LLM natūralia kalba atsakys į naudotojo užklausą.
 
-## Funkcijų kvietimų naudojimo atvejai
+## Funkcijų iškvietimo naudojimo atvejai
 
-Yra daugybė įvairių atvejų, kur funkcijų kvietimai gali pagerinti jūsų programą, pavyzdžiui:
+Yra daug atvejų, kai funkcijų iškvietimas gali patobulinti jūsų programą, pavyzdžiui:
 
-- **Išorinių įrankių kvietimas**. Pokalbių robotai puikiai atsako į vartotojų klausimus. Naudodami funkcijų kvietimą, pokalbių robotai gali naudoti vartotojų žinutes tam tikroms užduotims atlikti. Pavyzdžiui, studentas gali paprašyti pokalbių roboto „Išsiųsti el. laišką mano dėstytojui, kad man reikia daugiau pagalbos šia tema“. Tai gali iškviesti funkciją `send_email(to: string, body: string)`
+- **Išorinių įrankių iškvietimas**. Pokalbių robotai puikiai atsako į naudotojų klausimus. Naudodami funkcijų iškvietimą, pokalbių robotai gali pasitelkti naudotojų žinutes tam tikroms užduotims atlikti. Pavyzdžiui, mokinys gali paprašyti pokalbių roboto: „Parašykite mano dėstytojui el. laišką, kad man reikia daugiau pagalbos šia tema.“ Tuomet galima iškviesti funkciją `send_email(to: string, body: string)`
 
-- **API ar duomenų bazės užklausų kūrimas**. Vartotojai gali rasti informaciją naudodami natūralią kalbą, kuri paverčiama į formatuotą užklausą ar API užklausą. Pavyzdžiui, mokytojas gali paprašyti „Kas yra studentai, kurie įvykdė paskutinį užduotį“, kas gali iškviesti funkciją pavadinimu `get_completed(student_name: string, assignment: int, current_status: string)`
+- **API arba duomenų bazės užklausų kūrimas**. Naudotojai gali natūralia kalba paprašyti informacijos, kuri paverčiama suformatuota užklausa arba API užklausa. Pavyzdžiui, mokytojas gali paklausti: „Kurie mokiniai atliko paskutinę užduotį?“ – tokiu atveju galima iškviesti funkciją, pavadintą `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Struktūruotų duomenų kūrimas**. Vartotojai gali imti teksto bloką ar CSV ir naudoti LLM svarbios informacijos išgavimui. Pavyzdžiui, studentas gali konvertuoti Wikipedia straipsnį apie taikos susitarimus, kad sukurtų AI atmintines. Tai galima padaryti naudojant funkciją pavadinimu `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Struktūruotų duomenų kūrimas**. Naudotojai gali pateikti teksto bloką arba CSV failą ir pasitelkti LLM svarbiai informacijai išgauti. Pavyzdžiui, mokinys gali paversti Vikipedijos straipsnį apie taikos susitarimus DI kortelėmis. Tai galima padaryti naudojant funkciją, pavadintą `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
-## Kaip sukurti pirmąjį funkcijos kvietimą
+## Pirmojo funkcijos iškvietimo kūrimas
 
-Funkcijos kvietimo kūrimo procesas apima 3 pagrindinius žingsnius:
+Funkcijos iškvietimą sudaro 3 pagrindiniai žingsniai:
 
-1. **Iškvietimas** Responses API, perduodant funkcijų (įrankių) sąrašą ir naudotojo žinutę.
-2. **Atsakymo** iš modelio skaitymas, norint atlikti veiksmą, t.y. vykdyti funkciją arba API kvietimą.
-3. **Papildomas kvietimas** į Responses API su funkcijos grąžintu atsakymu, kad būtų sukurta atsakymas naudotojui.
+1. **Iškviečiame** „Responses API“, pateikdami funkcijų sąrašą (tools) ir naudotojo žinutę.
+2. **Perskaitome** modelio atsakymą, kad atliktume veiksmą, t. y. įvykdytume funkciją arba API iškvietimą.
+3. **Pateikiame** dar vieną užklausą „Responses API“ su funkcijos atsakymu, kad, pasinaudoję šia informacija, parengtume naudotojui skirtą atsakymą.
 
-![LLM srautas](../../../translated_images/lt/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
+![LLM veiksmų seka](../../../translated_images/lt/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
-### 1 žingsnis – žinučių kūrimas
+### 1 žingsnis – pranešimų kūrimas
 
-Pirmasis žingsnis – sukurti naudotojo žinutę. Tai gali būti dinamiškai priskiriama imant teksto įvesties reikšmę arba galite čia priskirti reikšmę. Jei tai pirmas kartas dirbant su Responses API, turime apibrėžti žinutės laikmeną `role` ir `content`.
+Pirmiausia reikia sukurti naudotojo žinutę. Ją galima nustatyti dinamiškai, paimant teksto įvesties reikšmę, arba čia priskirti reikšmę. Jei „Responses API“ naudojate pirmą kartą, turime apibrėžti `role` ir `content` žinutės dalį.
 
-`role` gali būti arba `system` (taisyklių kūrimas), `assistant` (modelis), arba `user` (galutinis vartotojas). Funkcijų kvietimui priskirsime tai kaip `user` ir pavyzdinį klausimą.
+Vaidmuo `role` gali būti `system` (taisykles kurianti), `assistant` (modelis) arba `user` (galutinis naudotojas). Funkcijų iškvietimo atveju priskirsime jį kaip `user` ir pateiksime klausimo pavyzdį.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Skiriant skirtingus vaidmenis, LLM aišku, ar tai sistemos žinutė, ar naudotojo, kas padeda kurti pokalbio istoriją, ant kurios LLM gali toliau statyti.
+Priskyrus skirtingus vaidmenis, LLM aišku, ar kalba sistema, ar naudotojas. Tai padeda kurti pokalbio istoriją, kuria LLM gali remtis.
 
 ### 2 žingsnis – funkcijų kūrimas
 
-Toliau apibrėšime funkciją ir jos parametrus. Čia naudosime tik vieną funkciją pavadinimu `search_courses`, bet galite kurti kelias funkcijas.
+Toliau apibrėšime funkciją ir jos parametrus. Čia naudosime tik vieną funkciją, pavadintą `search_courses` , tačiau galite sukurti kelias funkcijas.
 
-> **Svarbu**: funkcijos įtraukiamos į sistemos žinutę LLM ir įskaičiuojamos į turimų žetonų kiekį.
+> **Svarbu** : funkcijos įtraukiamos į LLM skirtą sistemos žinutę ir sunaudoja dalį turimų žetonų.
 
-Žemiau sukuriame funkcijas kaip sąrašą. Kiekvienas elementas yra įrankis Responses API formatu, turintis savybes `type`, `name`, `description` ir `parameters`:
+Toliau funkcijas sukuriame kaip elementų masyvą. Kiekvienas elementas yra įrankis plokščiojo „Responses API“ formato struktūroje, turintis ypatybes `type`, `name`, `description` ir `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Toliau aprašome kiekvieną funkcijos instanciją išsamiau:
+Toliau išsamiau aprašysime kiekvieną funkcijos egzempliorių:
 
-- `name` - funkcijos pavadinimas, kurią norime iškviesti.
-- `description` - funkcijos aprašymas. Čia svarbu būti konkrečiu ir aiškiu.
-- `parameters` - reikšmių ir formato, kurį norite, kad modelis grąžintų, sąrašas. Parametrų masyvas susideda iš elementų, kurių elementai turi šias savybes:
-  1. `type` - duomenų tipas, kuriuo ilgalaikiai duomenys bus saugomi.
-  1. `properties` - specifinių reikšmių sąrašas, kurias modelis naudos atsakyme.
-      1. `name` - šio rakto pavadinimas, kurį modelis naudos formatuotame atsakyme, pavyzdžiui, `product`.
-      1. `type` - šios savybės duomenų tipas, pvz., `string`.
-      1. `description` - šios savybės aprašymas.
+- `name` – Funkcijos, kurią norime iškviesti, pavadinimas.
+- `description` – Funkcijos veikimo aprašymas. Svarbu, kad jis būtų konkretus ir aiškus.
+- `parameters` – Reikšmių ir formato, kuriuos norime gauti modelio atsakyme, sąrašas. Parametrų masyvą sudaro elementai, turintys šias ypatybes:
+  1.  `type` – Duomenų tipas, kuriuo bus saugomos ypatybių reikšmės.
+  1.  `properties` – Konkrečių reikšmių, kurias modelis naudos atsakyme, sąrašas
+      1. `name` – Raktas – ypatybės pavadinimas, kurį modelis naudos suformatuotame atsakyme, pavyzdžiui, `product`.
+      1. `type` – Šios ypatybės duomenų tipas, pavyzdžiui, `string`.
+      1. `description` – Konkrečios ypatybės aprašymas.
 
-Taip pat yra pasirenkama savybė `required` - būtina funkcijos kvietimui atlikti.
+Taip pat yra pasirenkama ypatybė `required` – būtina ypatybė, kad funkcijos iškvietimas būtų įvykdytas.
 
-### 3 žingsnis – funkcijos kvietimas
+### 3 žingsnis – funkcijos iškvietimas
 
-Apibrėžę funkciją, turime ją įtraukti į užklausą Responses API. Tai darome pridėdami savybę `tools` užklausai. Šiuo atveju `tools=functions`.
+Apibrėžę funkciją, turime įtraukti ją į „Responses API“ iškvietimą. Tai padarysime prie užklausos pridėdami `tools` . Šiuo atveju `tools=functions`.
 
-Taip pat yra galimybė nustatyti `tool_choice` kaip `auto`. Tai reiškia, kad leisime LLM nuspręsti, kurią funkciją iškviesti pagal naudotojo žinutę, o ne priskirsime ją patys.
+Taip pat galima nustatyti `tool_choice` reikšmę `auto`. Tai reiškia, kad leisime LLM pagal naudotojo žinutę nuspręsti, kurią funkciją iškviesti, užuot pasirinkę ją patys.
 
-Žemiau pateiktas kodas, kuriame kviečiame `client.responses.create`, atkreipkite dėmesį, kaip nustatome `tools=functions` ir `tool_choice="auto"`, suteikdami LLM galimybę pasirinkti, kada iškviesti pateiktas funkcijas:
+Toliau pateiktame kode iškviečiame `client.responses.create`, atkreipkite dėmesį, kad nustatėme `tools=functions` ir `tool_choice="auto"` , taip suteikdami LLM galimybę pasirinkti, kada iškviesti jam pateiktas funkcijas:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Grįžtantis atsakymas dabar turi `function_call` įrašą `response.output`, kuris atrodo taip:
+Dabar grąžintame atsakyme yra `function_call` elementas, esantis `response.output` ir atrodantis taip:
 
 ```json
 {
@@ -291,34 +291,34 @@ Grįžtantis atsakymas dabar turi `function_call` įrašą `response.output`, ku
 }
 ```
 
-Čia matome, kaip buvo iškviesta funkcija `search_courses` ir su kokiais argumentais, išvardytais savybėje `arguments` JSON atsakyme.
+Čia matome, kaip buvo iškviesta funkcija `search_courses` ir su kokiais argumentais, pateiktais JSON atsakymo ypatybėje `arguments` .
 
-Išvada – LLM sugebėjo rasti duomenis, atitinkančius funkcijos argumentus, juos ištraukdama iš reikšmės, pateiktos parametro `input` užklausoje Responses API. Žemiau pateikiama priminimas apie reikšmę `messages`:
+LLM pavyko rasti duomenis, atitinkančius funkcijos argumentus, iš reikšmės, pateiktos `input` parametrui „Responses API“ iškvietime. Toliau primenama `messages` reikšmė:
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Kaip galite matyti, `student`, `Azure` ir `beginner` buvo išgauti iš `messages` ir naudojami kaip funkcijos įvestis. Tokiu būdu naudojant funkcijas yra puikus informacijos išgavimas iš užklausimo, bet taip pat suteikiama struktūra LLM ir turi pakartotinai naudojamą funkcionalumą.
+Kaip matote, `student`, `Azure` ir `beginner` buvo išgauta iš `messages` ir nustatyta kaip funkcijos įvestis. Toks funkcijų naudojimas – puikus būdas iš raginimo išgauti informaciją, suteikti LLM struktūrą ir naudoti funkcijas pakartotinai.
 
-Toliau turime pažiūrėti, kaip tai galime pritaikyti mūsų programoje.
+Toliau pažiūrėsime, kaip tai panaudoti programoje.
 
-## Funkcijų kvietimų integravimas į programą
+## Funkcijų iškvietimų integravimas į programą
 
-Išbandę formatuotą atsakymą iš LLM, dabar galime tai integruoti į programą.
+Išbandę suformatuotą LLM atsakymą, dabar galime jį integruoti į programą.
 
-### Srauto valdymas
+### Eigos valdymas
 
-Norėdami integruoti tai į mūsų programą, atlikime šiuos veiksmus:
+Norėdami tai integruoti į programą, atlikime šiuos veiksmus:
 
-1. Pirma, paskambinkime OpenAI paslaugoms ir ištraukime funkcijų kvietimo elementus iš atsakymo `output`.
+1. Pirmiausia iškvieskime „OpenAI“ paslaugas ir iš atsakymo ištraukime funkcijos iškvietimo elementus `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Dabar apibrėšime funkciją, kuri kvies Microsoft Learn API, norėdama gauti kursų sąrašą:
+1. Dabar apibrėšime funkciją, kuri iškvies „Microsoft Learn“ API ir gaus kursų sąrašą:
 
    ```python
    import requests
@@ -340,11 +340,11 @@ Norėdami integruoti tai į mūsų programą, atlikime šiuos veiksmus:
      return str(results)
    ```
 
-   Atkreipkite dėmesį, kad dabar sukūrėme realią Python funkciją, atitinkančią funkcijų pavadinimus, pateiktus kintamajame `functions`. Taip pat atliekame tikrus išorinius API kvietimus, norėdami gauti reikalingus duomenis. Šiuo atveju kreipiamės į Microsoft Learn API, kad ieškotume mokymo modulių.
+   Atkreipkite dėmesį, kad dabar sukuriame tikrą „Python“ funkciją, atitinkančią kintamajame `functions` nurodytus funkcijų pavadinimus. Taip pat atliekame tikrus išorinius API iškvietimus, kad gautume reikiamus duomenis. Šiuo atveju naudojame „Microsoft Learn“ API mokymo moduliams ieškoti.
 
-Gerai, sukūrėme kintamuosius `functions` ir atitinkamą Python funkciją, kaip pasakyti LLM, kaip juos susieti, kad būtų iškviesta mūsų Python funkcija?
+Gerai, sukūrėme `functions` kintamuosius ir atitinkamą „Python“ funkciją. Kaip nurodyti LLM, kad šie elementai būtų susieti ir iškviesta mūsų „Python“ funkcija?
 
-1. Norėdami patikrinti, ar reikia iškviesti Python funkciją, turime peržiūrėti LLM atsakymą ir pažiūrėti, ar jis turi `function_call` elementą, ir iškviesti nurodytą funkciją. Štai kaip galima atlikti šią patikrą:
+1. Norėdami patikrinti, ar reikia iškviesti „Python“ funkciją, turime peržiūrėti LLM atsakymą ir patikrinti, ar jame yra `function_call` elementas, o tada iškviesti nurodytą funkciją. Toliau parodyta, kaip atlikti šį patikrinimą:
 
    ```python
    # Check if the model wants to call a function
@@ -381,7 +381,7 @@ Gerai, sukūrėme kintamuosius `functions` ir atitinkamą Python funkciją, kaip
      )
    ```
 
-   Šios trys eilutės užtikrina, kad mes išgauname funkcijos pavadinimą, argumentus ir atliekame kvietimą:
+   Šios trys eilutės leidžia ištraukti funkcijos pavadinimą ir argumentus bei ją iškviesti:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,7 +390,7 @@ Gerai, sukūrėme kintamuosius `functions` ir atitinkamą Python funkciją, kaip
    function_response = function_to_call(**function_args)
    ```
 
-   Žemiau pateikiamas išvestis po kodo vykdymo:
+   Toliau pateikiama paleidus kodą gauta išvestis:
 
    **Išvestis**
 
@@ -411,7 +411,7 @@ Gerai, sukūrėme kintamuosius `functions` ir atitinkamą Python funkciją, kaip
    <class 'str'>
    ```
 
-1. Dabar atnaujintą žinutę `messages` išsiųsime LLM, kad galėtume gauti natūralios kalbos atsakymą vietoje API JSON formato atsakymo.
+1. Dabar išsiųsime atnaujintą žinutę, `messages` LLM, kad gautume natūralios kalbos atsakymą, o ne JSON formatu pateiktą API atsakymą.
 
    ```python
    print("Messages in next request:")
@@ -446,19 +446,19 @@ Gerai, sukūrėme kintamuosius `functions` ir atitinkamą Python funkciją, kaip
 
 ## Užduotis
 
-Norėdami toliau mokytis apie Azure OpenAI funkcijų kvietimus, galite sukurti:
+Norėdami toliau mokytis apie „Azure OpenAI Function Calling“, galite sukurti:
 
-- Daugiau funkcijos parametrų, kurie galėtų padėti mokiniams rasti daugiau kursų.
-- Sukurti kitą funkcijos kvietimą, kuris paimtų daugiau informacijos iš mokinio, pvz., jų gimtąją kalbą
-- Sukurti klaidų valdymą, kai funkcijos kvietimas ir/arba API kvietimas negrąžina tinkamų kursų
+- Daugiau funkcijos parametrų, kurie galėtų padėti besimokantiesiems rasti daugiau kursų.
+- Sukurkite kitą funkcijos iškvietimą, kuriam reikia daugiau informacijos iš besimokančiojo, pavyzdžiui, jo gimtosios kalbos
+- Sukurkite klaidų apdorojimą tais atvejais, kai funkcijos iškvietimas ir/arba API iškvietimas negrąžina tinkamų kursų
 
-Užuomina: Sekite [Learn API reference documentation](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) puslapį, kad sužinotumėte, kaip ir kur yra prieinama ši informacija.
+Patarimas: vadovaukitės [„Learn“ API informacine dokumentacija](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) puslapiu, kad sužinotumėte, kokie duomenys čia pateikiami ir kur juos rasti.
 
-## Puikus darbas! Tęskite kelionę
+## Puikiai padirbėjote! Tęskite kelionę
 
-Baigę šią pamoką, peržiūrėkite mūsų [Generatyviosios AI mokymosi kolekciją](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kad toliau keltumėte savo žinias apie generatyviąją AI!
+Baigę šią pamoką, peržiūrėkite mūsų [generatyvinio DI mokymosi rinktinę](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ir toliau gilinkite žinias apie generatyvinį DI!
 
-Eikite į 12 pamoką, kurioje apžvelgsime, kaip [kurti UX AI programoms](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Pereikite prie 12-osios pamokos, kurioje aptarsime, kaip [kurti dirbtinio intelekto programų UX](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

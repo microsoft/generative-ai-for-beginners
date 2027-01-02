@@ -1,47 +1,47 @@
-# Johdanto neuroverkkoihin: Perceptroni
+# Johdanto neuroverkkoihin: perceptroni
 
-Yksi ensimmäisistä yrityksistä toteuttaa jotain nykyaikaisen neuroverkon kaltaista tehtiin vuonna 1957 Frank Rosenblattin toimesta Cornell Aeronautical Laboratoryssa. Se oli laitteistopohjainen toteutus nimeltä "Mark-1", joka oli suunniteltu tunnistamaan primitiivisiä geometrisia kuvioita, kuten kolmioita, neliöitä ja ympyröitä.
+Yksi ensimmäisistä yrityksistä toteuttaa jotain nykyisen neuroverkon kaltaista tehtiin Cornell Aeronautical Laboratoryssa vuonna 1957. Frank Rosenblatt kehitti laitteistototeutuksen, jota kutsuttiin nimellä ”Mark-1”. Se suunniteltiin tunnistamaan yksinkertaisia geometrisia kuvioita, kuten kolmioita, neliöitä ja ympyröitä.
 
 |      |      |
 |--------------|-----------|
 |<img src='../../../../translated_images/fi/Rosenblatt-wikipedia.1d205667acda28c0.webp' alt='Frank Rosenblatt'/> | <img src='../../../../translated_images/fi/Mark_I_perceptron_wikipedia.434e46ca39e2be80.webp' alt='The Mark 1 Perceptron' />|
 
-> Kuvia Wikipediasta
+> Kuvat Wikipediasta
 
-Syötekuva esitettiin 20x20 valosolutaulukolla, joten neuroverkolla oli 400 syötettä ja yksi binäärinen lähtö. Yksinkertainen verkko sisälsi yhden neuronin, jota kutsutaan myös **kynnyslogiikkayksiköksi**. Neuroverkon painot toimivat kuin potentiometrit, joita säädettiin manuaalisesti harjoitteluvaiheessa.
+Syötekuva esitettiin 20 × 20 valokennon matriisina, joten neuroverkossa oli 400 syötettä ja yksi binäärinen tuloste. Yksinkertainen verkko sisälsi yhden neuronin, jota kutsutaan myös **kynnyslogiikkayksiköksi**. Neuroverkon painot toimivat potentiometrien tavoin, ja niitä piti säätää manuaalisesti koulutusvaiheen aikana.
 
-> ✅ Potentiometri on laite, joka mahdollistaa piirin vastuksen säätämisen käyttäjän toimesta.
+> ✅ Potentiometri on laite, jonka avulla käyttäjä voi säätää piirin resistanssia.
 
-> The New York Times kirjoitti tuolloin perceptronista: *elektronisen tietokoneen alkio, jonka [laivasto] odottaa pystyvän kävelemään, puhumaan, näkemään, kirjoittamaan, lisääntymään ja tiedostamaan olemassaolonsa.*
+> The New York Times kirjoitti tuolloin perceptronista: *elektronisen tietokoneen alkio, jonka [the Navy] odottaa pystyvän kävelemään, puhumaan, näkemään, kirjoittamaan, lisääntymään ja tiedostamaan olemassaolonsa.*
 
 ## Perceptron-malli
 
-Oletetaan, että mallissamme on N ominaisuutta, jolloin syötevektori on kooltaan N. Perceptron on **binääriluokittelumalli**, eli se pystyy erottamaan kaksi syöteluokkaa toisistaan. Oletamme, että jokaiselle syötevektorille x perceptronin lähtö on joko +1 tai -1 luokasta riippuen. Lähtö lasketaan kaavalla:
+Oletetaan, että mallissamme on N piirrettä, jolloin syötevektori on kooltaan N:n suuruinen vektori. Perceptroni on **binääriluokittelu** malli, eli se pystyy erottamaan kaksi syötedataluokkaa toisistaan. Oletamme, että perceptronin tuloste on kullekin syötevektorille x joko +1 tai -1 luokasta riippuen. Tuloste lasketaan kaavalla:
 
 y(x) = f(w<sup>T</sup>x)
 
-missä f on askelaktivaatiofunktio
+missä f on askelmainen aktivointifunktio
 
-## Perceptronin opettaminen
+## Perceptronin kouluttaminen
 
-Perceptronin opettamiseksi meidän täytyy löytää painovektori w, joka luokittelee suurimman osan arvoista oikein, eli tuottaa pienimmän **virheen**. Tämä virhe määritellään **perceptronin kriteerinä** seuraavasti:
+Perceptronin kouluttamiseksi meidän on löydettävä painovektori w, joka luokittelee useimmat arvot oikein eli tuottaa pienimmän **virheen**. Tämä virhe määritellään **perceptronikriteerin** seuraavasti:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 missä:
 
-* summa lasketaan niille harjoitusdatan pisteille i, jotka johtavat väärään luokitteluun
-* x<sub>i</sub> on syötedata ja t<sub>i</sub> on joko -1 tai +1 negatiivisille ja positiivisille esimerkeille vastaavasti.
+* summa lasketaan niiden koulutusdatan pisteiden i yli, jotka luokitellaan väärin
+* x<sub>i</sub> on syötedata, ja t<sub>i</sub> on negatiivisille esimerkeille joko -1 ja positiivisille esimerkeille +1.
 
-Tätä kriteeriä pidetään painojen w funktiona, ja meidän täytyy minimoida se. Usein käytetään menetelmää nimeltä **gradienttilasku**, jossa aloitetaan jollain alkuarvolla w<sup>(0)</sup> ja päivitetään painoja jokaisella askeleella kaavan mukaisesti:
+Tätä kriteeriä tarkastellaan painojen w funktiona, ja se on minimoitava. Usein käytetään menetelmää nimeltä **gradienttilasku** jossa aloitetaan joillakin alkuperäisillä painoilla w<sup>(0)</sup>, minkä jälkeen painoja päivitetään jokaisessa vaiheessa seuraavan kaavan mukaisesti:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Tässä η on niin kutsuttu **oppimisnopeus** ja ∇E(w) tarkoittaa E:n **gradienttia**. Kun gradientti on laskettu, päädymme muotoon
+Tässä &eta; on niin sanottu **oppimisnopeus**, ja &nabla;E(w) tarkoittaa **gradienttia** E:stä. Kun gradientti on laskettu, saadaan
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Algoritmi Pythonilla näyttää tältä:
+Algoritmi näyttää Pythonissa tältä:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -65,25 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Yhteenveto
 
-Tässä oppitunnissa opit perceptronista, joka on binääriluokittelumalli, ja miten sitä opetetaan käyttämällä painovektoria.
+Tässä oppitunnissa opit perceptronista, joka on binääriluokittelumalli, ja siitä, miten se koulutetaan painovektorin avulla.
 
 ## 🚀 Haaste
 
-Jos haluat kokeilla oman perceptronin rakentamista, kokeile tätä Microsoft Learn -labraa, joka käyttää Azure ML designeria
+Jos haluat kokeilla oman perceptronin rakentamista, kokeile tätä laboratoriota Microsoft Learnissa. Siinä käytetään Azure ML designeria.
 
 
-## Kertaus & Itsenäinen opiskelu
+## Kertaus ja itseopiskelu
 
-Nähdäksesi, miten perceptronia voidaan käyttää leikkimielisen ongelman sekä todellisten ongelmien ratkaisuun ja jatkaaksesi oppimista - siirry Perceptron-muistikirjaan.
+Jos haluat nähdä, miten perceptronia voidaan käyttää yksinkertaisen ja tosielämän ongelmien ratkaisemiseen, sekä jatkaa oppimista, siirry Perceptron-notebookiin.
 
-Tässä on myös mielenkiintoinen artikkeli perceptroneista.
+Tässä on myös kiinnostava perceptroneja käsittelevä artikkeli.
 
 ## Tehtävä
 
-Tässä oppitunnissa olemme toteuttaneet perceptronin binääriluokittelutehtävään ja käyttäneet sitä kahden käsinkirjoitetun numeron luokitteluun. Tässä labrassa sinun tulee ratkaista numeroluokittelun ongelma kokonaisuudessaan, eli määrittää, mikä numero todennäköisimmin vastaa annettua kuvaa.
+Tässä oppitunnissa toteutimme perceptronin binääriluokittelutehtävää varten ja käytimme sitä kahden käsinkirjoitetun numeron luokitteluun. Tässä laboratoriossa sinun tulee ratkaista numeroluokittelutehtävä kokonaan eli määrittää, mikä numero vastaa todennäköisimmin annettua kuvaa.
 
 * Ohjeet
-* Muistikirja
+* Notebook
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattikäännöksissä saattaa esiintyä virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäiskielellä tulee pitää virallisena lähteenä. Tärkeissä tiedoissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

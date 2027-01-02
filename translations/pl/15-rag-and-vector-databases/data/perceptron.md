@@ -1,6 +1,6 @@
-# Wprowadzenie do sieci neuronowych: Perceptron
+# Wprowadzenie do sieci neuronowych: perceptron
 
-Jedna z pierwszych prób implementacji czegoś podobnego do współczesnej sieci neuronowej została podjęta przez Franka Rosenblatta z Cornell Aeronautical Laboratory w 1957 roku. Była to implementacja sprzętowa nazwana „Mark-1”, zaprojektowana do rozpoznawania prymitywnych figur geometrycznych, takich jak trójkąty, kwadraty i koła.
+Jedną z pierwszych prób wdrożenia czegoś przypominającego współczesną sieć neuronową podjął w 1957 roku Frank Rosenblatt z Cornell Aeronautical Laboratory. Była to sprzętowa implementacja o nazwie „Mark-1”, zaprojektowana do rozpoznawania podstawowych figur geometrycznych, takich jak trójkąty, kwadraty i okręgi.
 
 |      |      |
 |--------------|-----------|
@@ -8,40 +8,40 @@ Jedna z pierwszych prób implementacji czegoś podobnego do współczesnej sieci
 
 > Obrazy z Wikipedii
 
-Obraz wejściowy był reprezentowany przez tablicę 20x20 fotokomórek, więc sieć neuronowa miała 400 wejść i jedno wyjście binarne. Prosta sieć zawierała jeden neuron, zwany również **jednostką logiki progowej**. Wagi sieci neuronowej działały jak potencjometry, które wymagały ręcznej regulacji podczas fazy treningu.
+Obraz wejściowy był reprezentowany przez układ 20 × 20 fotokomórek, dlatego sieć neuronowa miała 400 wejść i jedno wyjście binarne. Prosta sieć zawierała jeden neuron, zwany także **jednostką logiczną progową**. Wagi sieci neuronowej działały jak potencjometry, które wymagały ręcznej regulacji podczas fazy uczenia.
 
-> ✅ Potencjometr to urządzenie pozwalające użytkownikowi na regulację oporu w obwodzie.
+> ✅ Potencjometr to urządzenie, które umożliwia użytkownikowi regulowanie oporu w obwodzie.
 
-> The New York Times pisał wtedy o perceptronie: *zarodek elektronicznego komputera, który [Marynarka Wojenna] spodziewa się, że będzie potrafił chodzić, mówić, widzieć, pisać, rozmnażać się i być świadomy swojego istnienia.*
+> W tamtym czasie „The New York Times” napisał o perceptronie: *zarodek komputera elektronicznego, który [the Navy] spodziewa się, że będzie w stanie chodzić, mówić, widzieć, pisać, rozmnażać się i być świadomy swojego istnienia.*
 
 ## Model perceptronu
 
-Załóżmy, że mamy N cech w naszym modelu, w takim przypadku wektor wejściowy będzie wektorem o rozmiarze N. Perceptron to model **klasyfikacji binarnej**, czyli potrafi rozróżnić dwie klasy danych wejściowych. Założymy, że dla każdego wektora wejściowego x wyjście naszego perceptronu będzie albo +1, albo -1, w zależności od klasy. Wyjście jest obliczane według wzoru:
+Załóżmy, że nasz model ma N cech — w takim przypadku wektor wejściowy będzie wektorem o rozmiarze N. Perceptron to **model klasyfikacji binarnej** , czyli model, który potrafi rozróżniać dwie klasy danych wejściowych. Przyjmiemy, że dla każdego wektora wejściowego x wyjście naszego perceptronu będzie wynosić +1 albo -1, w zależności od klasy. Wyjście oblicza się za pomocą wzoru:
 
 y(x) = f(w<sup>T</sup>x)
 
-gdzie f to funkcja aktywacji skokowej
+gdzie f jest skokową funkcją aktywacji
 
-## Trenowanie perceptronu
+## Uczenie perceptronu
 
-Aby wytrenować perceptron, musimy znaleźć wektor wag w, który sklasyfikuje większość wartości poprawnie, czyli da najmniejszy **błąd**. Ten błąd jest definiowany przez **kryterium perceptronu** w następujący sposób:
+Aby wytrenować perceptron, musimy znaleźć wektor wag w, który poprawnie klasyfikuje większość wartości, czyli daje najmniejszy **błąd**. Ten błąd definiuje **kryterium perceptronu** w następujący sposób:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 gdzie:
 
-* suma jest liczona dla tych punktów treningowych i, które skutkują błędną klasyfikacją
-* x<sub>i</sub> to dane wejściowe, a t<sub>i</sub> to -1 lub +1 dla przykładów negatywnych i pozytywnych odpowiednio.
+* suma obejmuje te punkty danych treningowych i, które zostały błędnie sklasyfikowane
+* x<sub>i</sub> to dane wejściowe, a t<sub>i</sub> wynosi -1 lub +1 odpowiednio dla przykładów negatywnych i pozytywnych.
 
-To kryterium traktujemy jako funkcję wag w, którą musimy zminimalizować. Często stosuje się metodę zwaną **spadkiem gradientu**, w której zaczynamy od pewnych początkowych wag w<sup>(0)</sup>, a następnie na każdym kroku aktualizujemy wagi według wzoru:
+To kryterium traktujemy jako funkcję wag w i musimy je zminimalizować. Często stosuje się metodę zwaną **spadkiem gradientowym** , w której zaczynamy od pewnych początkowych wag w<sup>(0)</sup>, a następnie w każdym kroku aktualizujemy wagi zgodnie ze wzorem:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Tutaj η to tzw. **współczynnik uczenia**, a ∇E(w) oznacza **gradient** funkcji E. Po obliczeniu gradientu otrzymujemy
+Tutaj &eta; η to tak zwana **szybkość uczenia**, a &nabla;E(w) oznacza **gradient** funkcji E. Po obliczeniu gradientu otrzymujemy
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Algorytm w Pythonie wygląda tak:
+Algorytm w Pythonie wygląda następująco:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -65,25 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Podsumowanie
 
-W tej lekcji dowiedziałeś się, czym jest perceptron, model klasyfikacji binarnej, oraz jak go wytrenować, używając wektora wag.
+W tej lekcji poznano perceptron, czyli model klasyfikacji binarnej, oraz sposób jego trenowania za pomocą wektora wag.
 
 ## 🚀 Wyzwanie
 
-Jeśli chcesz spróbować zbudować własny perceptron, wypróbuj to laboratorium na Microsoft Learn, które korzysta z Azure ML designer
+Jeśli chcesz spróbować zbudować własny perceptron, wykonaj to laboratorium w Microsoft Learn, które korzysta z projektanta Azure ML
 
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Aby zobaczyć, jak można użyć perceptronu do rozwiązania prostego problemu oraz problemów z życia codziennego, i kontynuować naukę – przejdź do notatnika Perceptron.
+Aby zobaczyć, jak możemy użyć perceptronu do rozwiązania prostego, a także rzeczywistego problemu, i kontynuować naukę, przejdź do notatnika Perceptron.
 
 Oto również ciekawy artykuł o perceptronach.
 
 ## Zadanie
 
-W tej lekcji zaimplementowaliśmy perceptron do zadania klasyfikacji binarnej i użyliśmy go do rozróżnienia dwóch ręcznie pisanych cyfr. W tym laboratorium masz za zadanie rozwiązać problem klasyfikacji cyfr w całości, czyli określić, która cyfra najprawdopodobniej odpowiada danemu obrazowi.
+W tej lekcji zaimplementowaliśmy perceptron do zadania klasyfikacji binarnej i użyliśmy go do rozróżniania dwóch odręcznie zapisanych cyfr. W tym laboratorium masz rozwiązać cały problem klasyfikacji cyfr, czyli określić, która cyfra najprawdopodobniej odpowiada danemu obrazowi.
 
 * Instrukcje
 * Notatnik
 
-**Zastrzeżenie**:  
-Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mimo że dążymy do jak największej dokładności, prosimy mieć na uwadze, że tłumaczenia automatyczne mogą zawierać błędy lub nieścisłości. Oryginalny dokument w języku źródłowym powinien być uznawany za źródło autorytatywne. W przypadku informacji o kluczowym znaczeniu zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

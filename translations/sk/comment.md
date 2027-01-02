@@ -1,13 +1,13 @@
-# Skontrolujte nefunkčné URL
+# Kontrola nefunkčných URL
 
-Automaticky sme zistili nasledujúce nefunkčné URL vo vašich súboroch. Prezrite si ich a opravte cesty, aby ste vyriešili tento problém.
+V súboroch sme automaticky zistili nasledujúce nefunkčné URL adresy. Skontrolujte a opravte cesty, aby ste tento problém vyriešili.
 
-Skontrolujte cesty k súborom a k nim priradené nefunkčné URL.
- Pre viac podrobností si pozrite náš Sprievodca prispievateľov.
+Skontrolujte cesty k súborom a súvisiace nefunkčné URL adresy v nich.
+ Ďalšie podrobnosti nájdete v našom sprievodcovi prispievaním.
 
-| Celá cesta k súboru | Problémy |
+| Úplná cesta k súboru | Problémy |
 |--------|--------|
-| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Odkaz</th><th>Číslo riadku</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
+| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Odkaz</th><th>Číslo riadka</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 
 ---
 

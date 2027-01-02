@@ -1,40 +1,40 @@
-# Haladó promptok létrehozása
+# Fejlett promptok létrehozása
 
-[![Haladó promptok létrehozása](../../../translated_images/hu/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Fejlett promptok létrehozása](../../../translated_images/hu/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Foglaljuk össze az előző fejezet néhány tanulságát:
+Foglaljuk össze az előző fejezetben tanultakat:
 
-> A prompt _tervezése_ az a folyamat, amelynek során hasznosabb utasítások vagy kontextus megadásával **a relevánsabb válaszok felé tereljük a modellt**.
+> A prompt _tervezés_ az a folyamat, amelynek során **relevánsabb válaszok felé tereljük a modellt** hasznosabb utasítások vagy kontextus megadásával.
 
-A promptok megírásának két lépése van: a prompt összeállítása releváns kontextus megadásával, valamint az _optimalizálás_, vagyis a prompt fokozatos továbbfejlesztése.
+A promptírásnak két lépése is van: a prompt összeállítása releváns kontextus megadásával, valamint a _optimalizálása_, azaz a prompt fokozatos javítása.
 
-Eddigre már van némi alapvető ismeretünk arról, hogyan írjunk promptokat, de mélyebbre kell ásnunk. Ebben a fejezetben a különféle promptok kipróbálásától eljutunk annak megértéséig, hogy miért jobb az egyik prompt a másiknál. Megtanulod, hogyan állíts össze promptokat néhány alapvető technikával, amelyek bármely LLM-re alkalmazhatók.
+Eddigre már megértettük a promptírás alapjait, de mélyebbre kell ásnunk. Ebben a fejezetben a különféle promptok kipróbálásától eljutunk annak megértéséig, hogy miért jobb az egyik prompt a másiknál. Megtanulod, hogyan állíts össze promptokat néhány alapvető technikát követve, amelyek bármely LLM-re alkalmazhatók.
 
 ## Bevezetés
 
-Ebben a fejezetben a következő témákkal foglalkozunk:
+Ebben a fejezetben a következő témákat vesszük át:
 
 - Bővítsd a prompttervezéssel kapcsolatos ismereteidet különböző technikák alkalmazásával a promptjaidban.
-- Állítsd be a promptjaidat úgy, hogy változatos kimenetet adjanak.
+- Állítsd be a promptokat úgy, hogy változatos kimenetet adjanak.
 
 ## Tanulási célok
 
 A lecke elvégzése után képes leszel:
 
-- Olyan prompttervezési technikákat alkalmazni, amelyek javítják a promptjaid eredményét.
+- Olyan prompttervezési technikákat alkalmazni, amelyek javítják a promptok eredményét.
 - Változatos vagy determinisztikus promptolást végezni.
 
 ## Prompttervezés
 
-A prompttervezés olyan promptok létrehozásának folyamata, amelyek a kívánt eredményt adják. A prompttervezés többről szól, mint egy szöveges prompt megírásáról. A prompttervezés nem mérnöki tudományág, inkább olyan technikák összessége, amelyeket a kívánt eredmény eléréséhez alkalmazhatsz.
+A prompttervezés olyan promptok létrehozásának folyamata, amelyek a kívánt eredményt adják. A prompttervezés nem csupán szöveges promptok megírásából áll. Nem mérnöki szakterület, sokkal inkább olyan technikák összessége, amelyeket a kívánt eredmény elérésére alkalmazhatsz.
 
 ### Példa egy promptra
 
-Vegyünk egy ilyen egyszerű promptot:
+Vegyünk egy egyszerű promptot:
 
-> Készíts 10 kérdést földrajzból.
+> Írj 10 kérdést a földrajzról.
 
-Ezzel a prompttal valójában több különböző prompttechnikát alkalmazol.
+Ezzel a prompttal valójában többféle promptolási technikát is alkalmazol.
 
 Bontsuk ezt részekre.
 
@@ -43,84 +43,84 @@ Bontsuk ezt részekre.
 
 ### Az egyszerű promptolás korlátai
 
-Lehet, hogy elérjük a kívánt eredményt, de az is lehet, hogy nem. A kérdéseket megkapod, de a földrajz tág téma, és a következő okok miatt nem biztos, hogy azt kapod, amit szeretnél:
+Lehet, hogy a kívánt eredményt kapod, de az is lehet, hogy nem. A kérdések elkészülnek, de a földrajz tág téma, és a következő okok miatt előfordulhat, hogy nem azt kapod, amit szeretnél:
 
-- **Tág téma**, nem tudod, hogy az országokról, fővárosokról, folyókról vagy másról fognak-e szólni a kérdések.
-- **Formátum**, mi van, ha azt szeretnéd, hogy a kérdések egy bizonyos formátumban jelenjenek meg?
+- **Tág téma**, nem tudhatod, hogy országokról, fővárosokról, folyókról vagy valami másról szólnak-e a kérdések.
+- **Formátum**, mi van akkor, ha azt szeretnéd, hogy a kérdések meghatározott formátumúak legyenek?
 
-Amint láthatod, sok mindent kell figyelembe venni a promptok létrehozásakor.
+Amint láthatod, sok mindent figyelembe kell venni a promptok létrehozásakor.
 
-Eddig egy egyszerű prompt példáját láttuk, de a generatív MI ennél sokkal többre képes, és különféle szerepkörökben és iparágakban dolgozó embereknek segíthet. Nézzünk meg néhány alapvető technikát.
+Eddig egy egyszerű promptpéldát láttunk, de a generatív MI sokkal többre képes, és számos munkakörben, illetve iparágban segíthet az embereknek. Nézzünk meg néhány alapvető technikát.
 
 ### Promptolási technikák
 
-Először is meg kell értenünk, hogy a promptolás az LLM egy _emergens_ tulajdonsága. Ez azt jelenti, hogy nem a modellbe épített funkció, hanem valami, amit a modell használata során fedezünk fel.
+Először is meg kell értenünk, hogy a promptolás egy _kialakulóban lévő_ tulajdonsága az LLM-nek. Ez azt jelenti, hogy nem a modellbe épített funkcióról van szó, hanem valamiről, amit a modell használata közben fedezünk fel.
 
-Néhány alapvető technikával promptolhatunk egy LLM-et. Nézzük meg őket.
+Van néhány alapvető technika, amellyel promptokat adhatunk egy LLM-nek. Nézzük meg ezeket.
 
-- **Zero-shot promptolás**, ez a promptolás legegyszerűbb formája. Egyetlen promptból áll, amely a kizárólag a tanítóadatokon alapuló választ kér az LLM-től.
-- **Few-shot promptolás**, ez a promptolási típus egy vagy több példa megadásával irányítja az LLM-et, amelyekre támaszkodva megalkothatja a válaszát.
-- **Gondolatmenet-lánc**, ez a promptolási típus megmondja az LLM-nek, hogyan bontson egy problémát lépésekre.
-- **Generált tudás**, a prompt válaszának javításához a prompt mellett generált tényeket vagy ismereteket is megadhatsz.
-- **Az egyszerűbbtől a bonyolultabb felé**, a gondolatmenet-lánchoz hasonlóan ez a technika egy probléma lépések sorozatára bontásáról szól, majd ezeknek a lépéseknek a sorrendben történő végrehajtását kéri.
-- **Önfinomítás**, ez a technika az LLM kimenetének bírálatáról és a továbbfejlesztés kéréséről szól.
-- **Maieutikus promptolás**. Ennek során azt szeretnénk biztosítani, hogy az LLM helyesen válaszoljon, ezért arra kérjük, hogy magyarázza el a válasz különböző részeit. Ez az önfinomítás egyik formája.
+- **Zero-shot promptolás**, ez a promptolás legalapvetőbb formája. Egyetlen promptból áll, amely a kizárólag a tanítási adataira támaszkodó LLM-től kér választ.
+- **Few-shot promptolás**, ez a promptolási típus egy vagy több példával irányítja az LLM-et, amelyekre támaszkodva megalkothatja a választ.
+- **Gondolatmenet-lánc**, ez a promptolási típus arra utasítja az LLM-et, hogy bontsa lépésekre a problémát.
+- **Generált ismeretek**, a prompt válaszának javításához a prompt mellé generált tényeket vagy ismereteket is megadhatsz.
+- **A legegyszerűbbtől a legösszetettebbig**, a gondolatmenet-lánchoz hasonlóan ez a technika is egy probléma lépések sorozatára bontásáról szól, majd arra kéri az LLM-et, hogy ezeket a lépéseket sorrendben hajtsa végre.
+- **Önfinomítás**, ennél a technikánál az LLM kimenetét értékeljük, majd arra kérjük, hogy javítsa azt.
+- **Maieutikus promptolás**. Itt azt szeretnéd elérni, hogy az LLM helyes választ adjon, ezért arra kéred, hogy magyarázza el a válasz különböző részeit. Ez az önfinomítás egyik formája.
 
 ### Zero-shot promptolás
 
-Ez a promptolási módszer nagyon egyszerű, egyetlen promptból áll. Valószínűleg ezt a technikát használod, amikor elkezdesz ismerkedni az LLM-ekkel. Íme egy példa:
+Ez a promptolási módszer nagyon egyszerű: egyetlen promptból áll. Valószínűleg ezt a technikát használod, amikor elkezdesz ismerkedni az LLM-ekkel. Íme egy példa:
 
 - Prompt: „Mi az algebra?”
 - Válasz: „Az algebra a matematika egyik ága, amely a matematikai szimbólumokat és az ezek átalakítására vonatkozó szabályokat tanulmányozza.”
 
 ### Few-shot promptolás
 
-Ez a promptolási módszer néhány példa megadásával segíti a modellt a kérés teljesítésében. Egyetlen, további, feladatspecifikus adatokat tartalmazó promptból áll. Íme egy példa:
+Ez a promptolási módszer néhány példa megadásával segíti a modellt. Egyetlen, további, feladatspecifikus adatokat tartalmazó promptból áll. Íme egy példa:
 
-- Prompt: „Írj egy verset Shakespeare stílusában. Íme néhány példa Shakespeare szonettjeire:
-  18. szonett: „Hasonlítsalak egy nyári naphoz? Te bájosabb vagy, szelídebb...”
-  116. szonett: „Ne álljon semmi akadály az igaz szívek frigye elé. Nem szerelem az, amely változik, ha változást lát...”
-  132. szonett: „Szeretlek, szemed, mely rám szánakozva néz, s tudja, hogy szíved megvetése kínoz engem,...”
-  Most írj egy szonettet a hold szépségéről.”
-- Válasz: „Az égbolton a hold szelíden ragyog, ezüstös fénye gyengéd bájjal árad,...”
+- Prompt: „Írj verset Shakespeare stílusában. Íme néhány példa Shakespeare szonettjeire:
+  18. szonett: „Hasonlítsalak-e egy nyári naphoz? Te kedvesebb és szelídebb vagy...”
+  116. szonett: „Ne álljon akadály az igaz szívek házasságának útjába. Nem szerelem az, amely megváltozik, ha változást lát...”
+  132. szonett: „Szeretem szemed, mely, mintha szánna engem, tudja, hogy szíved megvetése kínoz...”
+  Most írj szonettet a hold szépségéről.”
+- Válasz: „Az égen lágyan ragyog a hold, ezüstös fénye gyengéd bájjal árad...”
 
-A példák megadják az LLM-nek a kívánt kimenet kontextusát, formátumát vagy stílusát. Segítenek a modellnek megérteni a konkrét feladatot, és pontosabb, relevánsabb válaszokat generálni.
+A példák megadják az LLM-nek a kívánt kimenet kontextusát, formátumát vagy stílusát. Segítenek a modellnek megérteni az adott feladatot, és pontosabb, relevánsabb válaszokat létrehozni.
 
 ### Gondolatmenet-lánc
 
-A gondolatmenet-lánc nagyon érdekes technika, mivel lépések sorozatán vezeti végig az LLM-et. Az a cél, hogy úgy adjunk utasítást az LLM-nek, hogy megértse, hogyan kell elvégeznie valamit. Nézzük meg a következő példát gondolatmenet-lánccal és anélkül:
+A gondolatmenet-lánc egy nagyon érdekes technika, amelynek során egy lépéssorozaton vezetjük végig az LLM-et. Az a cél, hogy úgy utasítsuk az LLM-et, hogy megértse, hogyan kell valamit elvégezni. Nézzük meg a következő példát gondolatmenet-lánccal és anélkül:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
-Az LLM válasza 5, ami helytelen. A helyes válasz 1 alma, a számítás alapján (5 -3 -2 + 1 = 1).
+Az LLM 5-öt válaszol, ami helytelen. A helyes válasz 1 alma, a számítás alapján (5 -3 -2 + 1 = 1).
 
-Hogyan taníthatjuk meg tehát az LLM-nek, hogy helyesen végezze el ezt?
+Hogyan taníthatjuk meg tehát az LLM-et arra, hogy helyesen végezze el ezt a feladatot?
 
-Próbáljuk meg a gondolatmenet-láncot. Ennek alkalmazása a következőket jelenti:
+Próbáljuk ki a gondolatmenet-láncot. Alkalmazása a következőket jelenti:
 
 1. Adjunk az LLM-nek egy hasonló példát.
-1. Mutassuk be a számítást, és azt, hogyan kell helyesen elvégezni.
+1. Mutassuk be a számítást és annak helyes elvégzését.
 1. Adjuk meg az eredeti promptot.
 
 Így néz ki:
 
-- Prompt: „Lisának 7 almája van, eldob 1 almát, ad 4 almát Bartnak, Bart pedig visszaad neki egyet:
+- Prompt: „Lisának 7 almája van, eldob 1 almát, ad 4 almát Bartnak, Bart pedig visszaad egyet:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alicenek 5 almája van, eldob 3 almát, 2-t ad Bobnak, Bob pedig visszaad neki egyet. Hány almája van Alicenek?”
+  Alice-nek 5 almája van, eldob 3 almát, ad 2-t Bobnak, Bob pedig visszaad egyet. Hány almája van Alice-nek?”
   Válasz: 1
 
-Figyeld meg, hogy egy másik példával, egy számítással és az eredeti prompttal jóval hosszabb promptot írunk, így jutunk el a helyes, 1-es válaszhoz.
+Figyeld meg, hogy egy másik példával és a számítás bemutatásával lényegesen hosszabb promptokat írunk, majd megadjuk az eredeti promptot, így jutunk el a helyes, 1-es válaszhoz.
 
 Amint láthatod, a gondolatmenet-lánc nagyon hatékony technika.
 
-### Generált tudás
+### Generált ismeretek
 
-Gyakran előfordul, hogy a promptot a saját vállalatod adataival szeretnéd összeállítani. A prompt egyik részét a vállalattól származó adatokból szeretnéd kialakítani, a másik részének pedig annak a tényleges promptnak kell lennie, amelyre kíváncsi vagy.
+Gyakran előfordul, hogy a promptot a saját céged adatai alapján szeretnéd összeállítani. A prompt egyik része a cégtől származik, a másik pedig maga a téged érdeklő prompt.
 
-Például, ha a biztosítási ágazatban dolgozol, a promptod így nézhet ki:
+Például a biztosítási ágazatban így nézhet ki a prompt:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Fent láthatod, hogyan épül fel a prompt egy sablon segítségével. A sablonban számos változó található, amelyeket a `{{variable}}` jelöl, és amelyeket egy vállalati API tényleges értékekkel helyettesít.
+Fent láthatod, hogyan áll össze a prompt egy sablon segítségével. A sablonban számos változó szerepel, amelyeket a `{{variable}}`jelöl, és amelyeket egy vállalati API-ból származó tényleges értékek helyettesítenek.
 
-Íme egy példa arra, hogyan nézhet ki a prompt, miután a változókat a vállalatod tartalmával helyettesítettük:
+Íme egy példa arra, hogyan nézhet ki a prompt, miután a változókat a vállalattól származó tartalommal helyettesítettük:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Ha ezt a promptot lefuttatjuk egy LLM-en, a következőhöz hasonló választ kapunk:
+Ha ezt a promptot egy LLM-nek adjuk, a következőhöz hasonló választ kapunk:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Amint láthatod, az életbiztosítást is javasolja, pedig nem kellene. Ez az eredmény arra utal, hogy optimalizálnunk kell a promptot, egyértelműbbé téve, hogy mit engedélyezhet. Némi _próbálkozás és tévedés_ után a következő promptig jutunk:
+Amint láthatod, az életbiztosítást is javasolja, pedig nem kellene. Ez arra utal, hogy optimalizálnunk kell a promptot, és egyértelműbbé kell tennünk, hogy mire terjedhet ki. Némi _próbálkozás és tévedés_, után a következő prompthoz jutunk:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Figyeld meg, hogy a _típus_ és a _költség_ hozzáadása, valamint a _korlátoz_ kulcsszó használata hogyan segít megértetni az LLM-mel, hogy mit szeretnénk.
+Figyeld meg, hogy a _típus_ és a _költség_ hozzáadásával, valamint a _korlátoz_ kulcsszó használatával az LLM jobban megérti, mit szeretnénk.
 
 Most a következő választ kapjuk:
 
@@ -182,15 +182,15 @@ Most a következő választ kapjuk:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Ezzel a példával azt szerettük volna megmutatni, hogy még ha olyan alapvető technikát használunk is, mint a _generált tudás_, a kívánt eredmény eléréséhez a legtöbb esetben akkor is optimalizálnunk kell a promptot.
+A példa lényege az volt, hogy bemutassa: bár egy olyan alapvető technikát használunk, mint a _generált ismeretek_, a kívánt eredmény eléréséhez a legtöbb esetben még így is optimalizálnunk kell a promptot.
 
-### Az egyszerűbbtől a bonyolultabb felé
+### A legegyszerűbbtől a legösszetettebbig
 
-Az egyszerűbbtől a bonyolultabb felé haladó promptolás lényege, hogy egy nagyobb problémát részproblémákra bontsunk. Így segítünk az LLM-nek „legyőzni” a nagyobb problémát. Jó példa erre az adattudomány: megkérheted az LLM-et, hogy a következő módon bontson fel egy problémát:
+A legegyszerűbbtől a legösszetettebbig haladó promptolás lényege, hogy egy nagyobb problémát részproblémákra bontunk. Így segítesz az LLM-nek „meghódítani” a nagyobb problémát. Jó példa erre az adattudomány: megkérheted az LLM-et, hogy bontsa fel a problémát például így:
 
-> Prompt: Hogyan végezhető el az adattudomány 5 lépésben?
+> Prompt: Hogyan végezzünk adattudományi munkát 5 lépésben?
 
-Az MI-asszisztensed a következő választ adja:
+A MI-asszisztens válasza:
 
 1. Adatok gyűjtése
 1. Adatok tisztítása
@@ -198,24 +198,24 @@ Az MI-asszisztensed a következő választ adja:
 1. Adatok ábrázolása
 1. Eredmények bemutatása
 
-### Önfinomítás: az eredmények bírálata
+### Önfinomítás, az eredmények kritikai értékelése
 
-A generatív MI és az LLM-ek kimenetében nem bízhatsz meg vakon. Ellenőrizned kell. Végül is az LLM csak azt mondja el, mi a következő legvalószínűbb dolog, amit mondhat, nem pedig azt, hogy mi a helyes. Ezért jó ötlet megkérni az LLM-et, hogy bírálja el saját magát; ez vezet el minket az önfinomítás technikájához.
+A generatív MI és az LLM-ek kimenetében nem bízhatsz meg feltétel nélkül. Ellenőrizned kell. Végtére is az LLM csupán azt jeleníti meg, hogy mi a következő legvalószínűbb dolog, amit mondani lehet, nem pedig azt, hogy mi a helyes. Ezért érdemes arra kérni az LLM-et, hogy értékelje saját magát; ez vezet el az önfinomítás technikájához.
 
-A következő lépésekből áll:
+A működése a következő lépésekből áll:
 
-1. Kezdeti prompt, amelyben arra kérjük az LLM-et, hogy oldjon meg egy problémát
+1. Kezdeti prompt, amelyben megkérjük az LLM-et egy probléma megoldására
 1. Az LLM válaszol
-1. Te bírálod a választ, és megkéred az MI-t, hogy javítsa tovább
-1. Az LLM újra válaszol, ezúttal figyelembe veszi a kritikát, és javaslatokat tesz az általa kidolgozott megoldásokra
+1. Értékeled a választ, és megkéred a MI-t, hogy javítsa tovább
+1. Az LLM ismét válaszol, ezúttal figyelembe veszi a kritikát, és javaslatot tesz az általa kidolgozott megoldásokra
 
-Ezt a folyamatot annyiszor ismételheted meg, ahányszor szeretnéd.
+Ezt a folyamatot annyiszor ismételheted meg, ahányszor csak szeretnéd.
 
-Íme egy példa ennek a technikának az alkalmazására:
+Íme egy példa a technika alkalmazására:
 
-> Prompt: „Hozz létre egy Python Web API-t termékekhez és ügyfelekhez tartozó útvonalakkal”
+> Prompt: „Hozz létre egy Python Web API-t products és customers útvonalakkal”
 
-MI-válasz:
+A MI válasza:
 
 ```python
 import flask
@@ -230,9 +230,9 @@ def customers():
     return 'Customers'
 ```
 
-> Prompt: javasolj 3 fejlesztést a fenti kódhoz
+> Prompt: javasolj 3 javítást a fenti kódhoz
 
-MI-válasz:
+A MI válasza:
 
 ```text
 Sure, here are three suggestions to improve the code:
@@ -261,22 +261,22 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Amint láthatod, a fenti MI-válasz az elsőként javasolt kódot fejleszti tovább, az első válasz bírálatának köszönhetően.
+Amint láthatod, a fenti MI-válasz az elsőként javasolt kódot javítja az első válasz kritikája alapján.
 
 ### Maieutikus promptolás
 
-A maieutikus promptolás az önfinomításhoz hasonló technika, de inkább arról szól, hogy megkérjük az LLM-et, magyarázza meg a válaszát. Célja az LLM kimenetében lévő ellentmondások csökkentése, hogy biztosítsuk a helyes válasz elérését. A követendő munkafolyamat:
+A maieutikus promptolás az önfinomításhoz hasonló technika, de inkább arra kéri az LLM-et, hogy magyarázza el a válaszát. A cél az LLM kimenetének következetlenségeit csökkenteni, hogy biztosítsuk a helyes válaszhoz vezető utat. A követendő munkamenet:
 
-1. Kérjük meg az LLM-et, hogy válaszoljon egy kérdésre
-1. A válasz minden egyes részéről kérjük meg az LLM-et, hogy magyarázza el részletesebben.
-1. Ha ellentmondásokat találunk, hagyjuk figyelmen kívül az ellentmondó részeket.
+1. Kérd meg az LLM-et, hogy válaszoljon egy kérdésre.
+1. Kérd meg az LLM-et, hogy a válasz minden részét magyarázza el részletesebben.
+1. Ha következetlenséget találsz, hagyd figyelmen kívül a következetlen részeket.
 
-Ismételjük meg a 2. és 3. lépést, amíg végig nem vettük az összes részt, és elégedettek nem vagyunk a válasszal.
+Ismételd meg a 2. és 3. lépést, amíg végig nem vettél minden részt, és elégedett nem vagy a válasszal.
 
-Íme egy példa a promptra:
+Íme egy példaprompt:
 
-> prompt: Hogyan készíthetek 5 lépésben tervet egy világjárvány kezelésére?
-> LLM-válasz:
+> prompt: Hogyan készíthetek 5 lépésben egy világjárvány hatásainak enyhítésére szolgáló válságtervet?
+> Az LLM válasza:
 
 ```text
 1. Identify the risks
@@ -286,7 +286,7 @@ Ismételjük meg a 2. és 3. lépést, amíg végig nem vettük az összes rész
 1. Identify the communication channels
 ```
 
-Azonosított 5 lépést, de meg tudjuk állapítani, hogy ezek helyesek-e? Kérjük meg az LLM-et, hogy magyarázza el az egyes lépéseket:
+Öt lépést sorolt fel, de meg tudjuk állapítani, hogy helyesek-e? Kérjük meg az LLM-et, hogy magyarázza el az egyes lépéseket:
 
 > prompt: Magyarázd el részletesebben az első lépést. Milyen kockázatokkal jár részletesen egy világjárvány?
 
@@ -300,27 +300,27 @@ The risks are the following:
 - Loss of employees
 ```
 
-Ezen a ponton meg akarunk bizonyosodni arról, hogy az LLM helyesen válaszolt, ezért megkérjük, hogy részletesebben magyarázza el az első kockázatot, és reméljük, hogy a magyarázat összhangban lesz a fenti válasszal:
+Ekkor meg akarunk győződni arról, hogy az LLM helyesen válaszol-e, ezért megkérjük, hogy részletesebben magyarázza el az első kockázatot, és reméljük, hogy a válasz összhangban lesz a fentivel:
 
-> prompt: Világjárvány esetén melyik a legnagyobb kockázat, és miért?
+> prompt: Világjárvány esetén mi a legnagyobb kockázat, és miért?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Mi a két legnagyobb kockázat egy világjárvány esetén?
+> Melyik a két legnagyobb kockázat egy világjárvány esetén?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-Ezen a ponton az LLM következetes, és az „életet” és az „üzleti tevékenységet” említi a két legnagyobb kockázatként. Most továbbléphetünk a következő lépésre, viszonylag biztosak lehetünk a válaszban. Az LLM-ben azonban nem szabad vakon megbíznunk, a kimenetét mindig ellenőriznünk kell.
+Ekkor az LLM következetes, és az „életet”, valamint az „üzletet” említi a két legnagyobb kockázatként. Most továbbléphetünk a következő lépésre, és viszonylag magabiztosak lehetünk. Az LLM-ben azonban nem szabad vakon megbíznunk: mindig ellenőrizzük a kimenetet.
 
 ## Változtasd a kimenetet
 
-Az LLM-ek természetüknél fogva nem determinisztikusak, vagyis ugyanannak a promptnak minden egyes futtatásakor más eredményt kapsz. Próbáld ki például a következő promptot:
+Az LLM-ek természetüknél fogva nem determinisztikusak, vagyis ugyanazt a promptot lefuttatva minden alkalommal eltérő eredményt kaphatsz. Próbáld ki például a következő promptot:
 
-> „Generálj kódot egy Python Web API-hoz”
+> „Készíts kódot egy Python Web API-hoz”
 
 ```python
 # Import necessary modules
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Ugyanennek a promptnak az újbóli futtatása kissé eltérő választ eredményez:
+Ugyanazt a promptot ismét lefuttatva egy kissé eltérő választ kapunk:
 
 ```python
 #import necessary packages
@@ -426,15 +426,15 @@ app.run()
 
 > Problémát jelent tehát a változatos kimenet?
 
-Attól függ, hogy mit szeretnél elérni. Ha konkrét választ szeretnél, akkor igen. Ha megfelel a változatos kimenet, például a „Generálj bármilyen 3 kérdést földrajzból” kérésnél, akkor nem jelent problémát.
+Attól függ, mit szeretnél elérni. Ha konkrét választ szeretnél, akkor igen. Ha megfelel egy változatos kimenet, például „Írj bármilyen 3 kérdést a földrajzról”, akkor nem.
 
-### A kimenet változtatása a hőmérséklet segítségével
+### A kimenet változatossá tétele a hőmérséklettel
 
 Rendben, úgy döntöttünk, hogy korlátozzuk a kimenetet, hogy kiszámíthatóbb, azaz determinisztikusabb legyen. Hogyan tehetjük ezt meg?
 
-A hőmérséklet egy 0 és 1 közötti érték, ahol a 0 a leginkább determinisztikus, az 1 pedig a legváltozatosabb kimenetet adja. Az alapértelmezett érték 0,7. Nézzük meg, mi történik, ha ugyanazt a promptot kétszer futtatjuk 0,1-es hőmérséklet-beállítással:
+A hőmérséklet 0 és 1 közötti érték: 0 esetén a kimenet a leginkább determinisztikus, 1 esetén pedig a legváltozatosabb. Az alapértelmezett érték 0,7. Nézzük meg, mi történik, ha ugyanazt a promptot kétszer futtatjuk 0,1-es hőmérséklettel:
 
-> „Generálj kódot egy Python Web API-hoz”
+> „Készíts kódot egy Python Web API-hoz”
 
 ```python
 #import necessary libraries
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-A prompt újbóli futtatása a következő eredményt adja:
+A prompt ismételt futtatásakor ezt az eredményt kapjuk:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Alig van különbség a két kimenet között. Most tegyük az ellenkezőjét: állítsuk a hőmérsékletet 0,9-re:
+A két kimenet között csak apró eltérés van. Most próbáljuk meg az ellenkezőjét: állítsuk a hőmérsékletet 0,9-re:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-és a második próbálkozásnál is állítsuk a hőmérsékletet 0,9-re:
+és a második próbálkozásnál is 0,9 legyen a hőmérséklet értéke:
 
 ```python
 import flask
@@ -570,31 +570,31 @@ def home():
 
 Amint láthatod, az eredmények aligha lehetnének változatosabbak.
 
-> Megjegyzés: a kimenet változatosságát több más paraméterrel is módosíthatod, például a top-k, top-p, ismétlési büntetés, hosszúsági büntetés és változatossági büntetés beállításával, de ezek kívül esnek ennek a tananyagnak a keretein.
+> Vedd figyelembe, hogy más paramétereket is módosíthatsz a kimenet változatosságának szabályozására, például a top-k, a top-p, az ismétlési büntetés, a hosszúsági büntetés és a változatossági büntetés értékét, ezek azonban kívül esnek ennek a tananyagnak a keretein.
 
 ## Bevált gyakorlatok
 
-Számos gyakorlatot alkalmazhatsz, hogy megpróbáld elérni, amit szeretnél. Ahogy egyre többet promptolsz, kialakul a saját stílusod.
+Számos módszert alkalmazhatsz, hogy megpróbáld elérni, amit szeretnél. Ahogy egyre többet használsz promptokat, kialakul a saját stílusod.
 
-Az általunk bemutatott technikákon kívül néhány bevált gyakorlatot is érdemes figyelembe venni, amikor egy LLM-nek adsz promptot.
+Az eddig áttekintett technikák mellett érdemes néhány bevált gyakorlatot is szem előtt tartani, amikor promptot írsz egy LLM-nek.
 
-Íme néhány bevált gyakorlat:
+Íme néhány bevált gyakorlat, amelyet érdemes szem előtt tartani:
 
-- **Határozd meg a kontextust**. A kontextus fontos: minél több részletet adsz meg, például a szakterületről, a témáról stb., annál jobb.
-- Korlátozd a kimenetet. Ha meghatározott számú elemet vagy konkrét hosszúságot szeretnél, add meg.
-- **Határozd meg, hogy mit és hogyan szeretnél**. Ne felejtsd el megadni, hogy mit szeretnél, és azt is, hogyan, például: „Készíts egy Python Web API-t products és customers útvonalakkal, és oszd fel 3 fájlra”.
-- **Használj sablonokat**. Gyakran szeretnéd majd a vállalatod adataival kiegészíteni a promptjaidat. Ehhez használj sablonokat. A sablonok olyan változókat tartalmazhatnak, amelyeket tényleges adatokkal helyettesítesz.
+- **A kontextus megadása**. A kontextus fontos: minél több részletet adsz meg, például a szakterületről és a témáról, annál jobb.
+- Korlátozd a kimenetet. Ha meghatározott számú elemet vagy bizonyos hosszúságot szeretnél, add meg ezt.
+- **Add meg, hogy mit és hogyan szeretnél**. Ne felejtsd el megadni, hogy mit szeretnél, és azt is, hogyan valósítsa meg, például: „Készíts egy Python Web API-t products és customers útvonalakkal, és oszd fel 3 fájlra.”
+- **Használj sablonokat**. Gyakran előfordul, hogy a vállalatod adataival szeretnéd kiegészíteni a promptokat. Ehhez használj sablonokat. A sablonok változókat tartalmazhatnak, amelyeket tényleges adatokkal helyettesíthetsz.
 - **Írj helyesen**. Az LLM-ek helyes választ adhatnak, de ha helyesen írsz, jobb választ kapsz.
 
 ## Feladat
 
-A repository gyökeréből telepítsd a Flask-feladathoz és a referencia-megoldáshoz szükséges függőségeket.
+A Flask-feladat és a mintamegoldás függőségeinek telepítéséhez lépj a repository gyökerébe.
 
 ```bash
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
 ```
 
-Futtasd az induló alkalmazást a repository gyökeréből.
+Indítsd el a kezdőalkalmazást a repository gyökeréből.
 
 ```bash
 python 05-advanced-prompts/python/aoai-assignment.py
@@ -616,42 +616,42 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Használj egy olyan MI-asszisztenst, mint a GitHub Copilot vagy a ChatGPT, és alkalmazd az „önfinomítás” technikát a kód továbbfejlesztéséhez.
+Használj egy AI-asszisztenst, például a GitHub Copilotot vagy a ChatGPT-t, és alkalmazd a „self-refine” technikát a kód továbbfejlesztéséhez.
 
 ## Megoldás
 
-Próbáld meg megoldani a feladatot úgy, hogy megfelelő promptokat adsz a kódhoz.
+Próbáld megoldani a feladatot úgy, hogy megfelelő promptokat adsz hozzá a kódhoz.
 
 > [!TIP]
-> Fogalmazz meg egy promptot, amely a kód továbbfejlesztésére kéri az asszisztenst; érdemes korlátozni a fejlesztések számát. Azt is kérheted, hogy egy bizonyos szempontból fejlessze tovább, például az architektúra, a teljesítmény vagy a biztonság terén.
+> Fogalmazz meg egy promptot, amelyben a továbbfejlesztésére kéred. Érdemes korlátozni, hogy hány fejlesztést végezzen. Azt is megadhatod, hogy milyen szempontból fejlessze tovább, például architektúra, teljesítmény vagy biztonság terén.
 
 [Megoldás](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-Az induló szerver leállítása után futtasd a megoldást ugyanazzal a Python-környezettel.
+A kezdő szerver leállítása után futtasd a megoldást ugyanabban a Python-környezetben.
 
 ```bash
 python 05-advanced-prompts/python/aoai-solution.py
 ```
 
-## Tudásfelmérő
+## Ellenőrizd a tudásodat
 
-Miért használnék gondolatmenet-lánc alapú promptolást? Mutass 1 helyes és 2 helytelen választ.
+Miért használnék gondolatmenet-láncolásos promptolást? Mutass 1 helyes és 2 helytelen választ.
 
-1. Hogy megtanítsam az LLM-nek, hogyan oldjon meg egy problémát.
-1. B, Hogy megtanítsam az LLM-nek, hogyan találjon hibákat a kódban.
-1. C, Hogy arra utasítsam az LLM-et, hogy többféle megoldást találjon ki.
+1. Azért, hogy megtanítsam az LLM-et egy probléma megoldására.
+1. B, Azért, hogy megtanítsam az LLM-et a kódhibák felismerésére.
+1. C, Azért, hogy arra utasítsam az LLM-et, hogy különböző megoldásokkal álljon elő.
 
-A: 1, mert a gondolatmenet-lánc lényege, hogy lépések sorozatával megmutassuk az LLM-nek, hogyan oldjon meg egy problémát, valamint hasonló problémákat és azok megoldását.
+A: 1, mert a gondolatmenet-láncolás arról szól, hogy lépések sorozatának, valamint hasonló problémáknak és azok megoldási módjának bemutatásával megmutatjuk az LLM-nek, hogyan oldjon meg egy problémát.
 
 ## 🚀 Kihívás
 
-A feladat során éppen az önfinomítás technikáját használtad. Válassz egy általad készített programot, és gondold át, milyen fejlesztéseket szeretnél rajta elvégezni. Ezután alkalmazd az önfinomítás technikáját a javasolt módosítások végrehajtásához. Mit gondolsz az eredményről: jobb vagy rosszabb lett?
+A feladatban most a self-refine technikát használtad. Válassz ki egy általad készített programot, és gondold át, milyen fejlesztéseket szeretnél rajta elvégezni. Ezután alkalmazd a self-refine technikát a javasolt módosítások végrehajtására. Mit gondolsz az eredményről: jobb vagy rosszabb lett?
 
 ## Szép munka! Folytasd a tanulást
 
-A lecke befejezése után nézd meg [a generatív MI-t bemutató tananyaggyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább bővítsd a generatív MI-vel kapcsolatos ismereteidet!
+A lecke elvégzése után nézd meg a [Generatív AI tananyaggyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) hogy tovább bővítsd a generatív AI-val kapcsolatos tudásodat!
 
-Lépj tovább a 6. leckére, ahol a prompttervezéssel kapcsolatos tudásunkat [szöveggeneráló alkalmazások készítésére](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst) használjuk.
+Lépj tovább a 6. leckére, ahol a prompttervezésről szerzett ismereteinket alkalmazzuk [szöveggeneráló alkalmazások készítésére](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

@@ -1,9 +1,9 @@
 # Bozuk URL'leri Denetle
 
-Dosyalarınızda aşağıdaki bozuk URL'leri otomatik olarak tespit ettik. Bu sorunu çözmek için yolları gözden geçirip düzeltin.
+Dosyalarınızda aşağıdaki bozuk URL'leri otomatik olarak tespit ettik. Bu sorunu çözmek için yolları inceleyip düzeltin.
 
-Dosya yollarını ve bunların içindeki ilişkili bozuk URL'leri denetleyin.
- Daha fazla bilgi için Katkıda Bulunma Kılavuzumuza bakın.
+Dosya yollarını ve bunların içindeki ilişkili bozuk URL'leri kontrol edin.
+ Daha fazla ayrıntı için Katkıda Bulunma Kılavuzumuza bakın.
 
 | Dosyanın Tam Yolu | Sorunlar |
 |--------|--------|

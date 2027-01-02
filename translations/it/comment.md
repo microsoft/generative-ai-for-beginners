@@ -1,9 +1,9 @@
 # Controlla gli URL non funzionanti
 
-Abbiamo rilevato automaticamente i seguenti URL non funzionanti nei tuoi file. Esamina e correggi i percorsi per risolvere il problema.
+Abbiamo rilevato automaticamente i seguenti URL non funzionanti nei tuoi file. Controlla e correggi i percorsi per risolvere il problema.
 
-Controlla i percorsi dei file e gli URL non funzionanti al loro interno.
- Per ulteriori dettagli, consulta la nostra Guida alla contribuzione.
+Controlla i percorsi dei file e gli URL non funzionanti associati al loro interno.
+ Per maggiori dettagli, consulta la nostra Guida per i contributori.
 
 | Percorso completo del file | Problemi |
 |--------|--------|

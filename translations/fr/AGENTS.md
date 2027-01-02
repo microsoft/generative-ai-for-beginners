@@ -5,12 +5,12 @@
 Ce dépôt contient un cursus complet de 21 leçons enseignant les fondamentaux de l'IA générative et le développement d'applications. Le cours est conçu pour les débutants et couvre tout, des concepts de base à la création d'applications prêtes pour la production.
 
 **Technologies clés :**
-- Python 3.9+ avec les bibliothèques : `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript avec Node.js et les bibliothèques : `openai` (Azure OpenAI et Microsoft Foundry Models, tous deux via le point de terminaison `/openai/v1/`)
-- Le SDK beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) a été retiré le 26-08-2026 ; ne l’utilisez pas – utilisez plutôt le SDK `openai` avec le point de terminaison Foundry `/openai/v1/`
-- Service Azure OpenAI, API OpenAI, et Microsoft Foundry Models (GitHub Models a été retiré fin juillet 2026)
-- Jupyter Notebooks pour un apprentissage interactif
-- Conteneurs de développement pour un environnement de développement cohérent
+- Python 3.12+ (Python 3.14.11 recommandé) avec les bibliothèques : `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript avec Node.js et les bibliothèques : `openai` (Azure OpenAI et Microsoft Foundry Models, tous deux via le `/openai/v1/` point de terminaison)
+- La version bêta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK a été retiré le 2026-08-26 ; ne l’utilisez pas : utilisez le `openai` SDK avec Foundry `/openai/v1/` point de terminaison à la place
+- Azure OpenAI Service, OpenAI API et Microsoft Foundry Models (GitHub Models a été retiré à la fin du mois de juillet 2026)
+- Notebooks Jupyter pour l’apprentissage interactif
+- Dev Containers pour un environnement de développement cohérent
 
 **Structure du dépôt :**
 - 21 répertoires de leçons numérotés (00-21) contenant des README, des exemples de code et des devoirs
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Configuration de l’environnement Python
+
+Utilisez Python 3.14.11 pour les nouveaux environnements. Python 3.12 est la version minimale prise en charge.
+Créez un environnement distinct pour les leçons, avec leur propre fichier de dépendances.
 
 ```bash
 # Créer un environnement virtuel
@@ -75,24 +78,31 @@ Le dépôt inclut une configuration `.devcontainer` pour GitHub Codespaces ou le
 
 Toutes les leçons nécessitant un accès API utilisent des variables d'environnement définies dans `.env` :
 
-- `OPENAI_API_KEY` - Pour l'API OpenAI
-- `AZURE_OPENAI_API_KEY` - Pour Azure OpenAI dans Microsoft Foundry (le service Azure OpenAI fait désormais partie de Microsoft Foundry : https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL du point de terminaison Azure OpenAI (point de terminaison de la ressource Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Nom du déploiement du modèle de complétion de chat (cours par défaut : `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Nom du déploiement du modèle d'Embeddings (cours par défaut : `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - Version de l'API (par défaut : `2024-10-21`)
+- `OPENAI_API_KEY` - Pour l’API OpenAI
+- `OPENAI_IMAGE_MODEL` - Remplacement facultatif de l’instantané d’image OpenAI direct (par défaut : `gpt-image-2.5-flare-2026-09-08`; la condition de cycle de vie reste ouverte)
+- `AZURE_OPENAI_API_KEY` - Pour Azure OpenAI dans Microsoft Foundry (Azure OpenAI Service fait désormais partie de Microsoft Foundry : https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - URL du point de terminaison Azure OpenAI (Point de terminaison de la ressource Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` - Nom du déploiement du modèle de texte (valeur candidate du cours : `gpt-6-luna`, version Azure `2026-09-22`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Nom du déploiement du modèle d’embeddings (valeur par défaut du cours : `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` - Déploiement d’image distinct pour la leçon 09 ; n’utilisez jamais le déploiement de texte
+- `AZURE_OPENAI_API_VERSION` - Version de l’API (par défaut : `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Pour les modèles Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - URL de base de la ressource Microsoft Foundry (ex. `https://<resource-name>.services.ai.azure.com`, sans suffixe `/models`) pour le catalogue de modèles multi-fournisseurs ; les exemples ajoutent `/openai/v1/` et utilisent le SDK `openai`
-- `AZURE_INFERENCE_CREDENTIAL` - Clé API Microsoft Foundry Models (remplace le `GITHUB_TOKEN` retiré)
-- `AZURE_INFERENCE_CHAT_MODEL` - Un modèle non-raisonneur (ex. `Llama-3.3-70B-Instruct`) utilisé par les exemples `temperature`, car les modèles de raisonnement ne supportent pas les contrôles d'échantillonnage
+- `AZURE_INFERENCE_ENDPOINT` - URL de base de la ressource Microsoft Foundry (par ex. `https://<resource-name>.services.ai.azure.com`, sans `/models` suffixe) pour le catalogue de modèles multi-fournisseurs ; les exemples ajoutent `/openai/v1/` et utilisent le `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Clé API Microsoft Foundry Models (remplace l’ancienne `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_AUTH` - Échantillon de recette Python autonome de la leçon 06 uniquement : `key` (par défaut) ou `entra` avec les identifiants Azure CLI. Les autres exemples utilisant une clé ne lisent pas ce commutateur.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` déploiement utilisé par la recette autonome de la leçon 06 et les `temperature` exemples avec le raisonnement désactivé
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` déploiement utilisé pour les embeddings de documents et de requêtes dans la leçon 20
 
 ### Conventions des modèles (important)
 
-- **Modèle de chat par défaut est `gpt-5-mini`** - un modèle de **raisonnement** actuel et non déprécié. En 2026, les anciens modèles “mini” capables de gérer la variable temperature (`gpt-4o-mini`, `gpt-4.1-mini`) sont *dépréciés*, donc le cursus se standardise sur la famille GPT-5.
-- **Les modèles de raisonnement refusent `temperature` et `top_p`**, et utilisent `max_output_tokens` (API Responses) / `max_completion_tokens` (complétions chat) à la place de `max_tokens`. Ne **pas** ajouter `temperature`/`top_p`/`max_tokens` aux exemples qui appellent `gpt-5-mini`.
-- **Pour démontrer `temperature`**, les exemples utilisent un modèle **Llama** (`Llama-3.3-70B-Instruct`) via le point de terminaison Microsoft Foundry Models (`AZURE_INFERENCE_CHAT_MODEL`). Orientez les modèles de raisonnement via l’ingénierie des prompts et les contrôles de raisonnement plutôt que par les paramètres d’échantillonnage.
-- **L’affinage (lesson 18)** conserve `gpt-4.1-mini` : GPT-5 supporte seulement le fine-tuning par renforcement (RFT) et pas le fine-tuning supervisé (SFT) montré dans cette leçon.
-- Les leçons 20 (Mistral) et 21 (Meta) conservent `temperature`/`max_tokens` car elles ciblent les modèles Mistral/Llama qui les supportent.
+- **Revoir séparément la dépréciation et le retrait.** La revue datée du **2026-12-11** vise le **2027-06-11**. Consignez le fournisseur, le mode d’hébergement, la version exacte, le type de déploiement, l’étape du cycle de vie et les dates. Une étiquette GA ou l’absence de date ne garantit pas la prise en charge. Voir [la liste de contrôle du cycle de vie du fournisseur](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **Le candidat à la migration du texte est `gpt-6-luna`**, avec l’API Responses. Son lancement GA vérifié sur Azure le `2026-09-22` plus la politique habituelle de douze mois donnent une limite de dépréciation déduite de la politique au `2027-09-22`; le retrait planifié est distinctement fixé au `2028-03-11`. Cela étaye la période d’examen, mais ne confirme pas l’achèvement des tests en laboratoire en direct. Ne déduisez pas les dates des seules chaînes de version. La date de retrait d’Embedding version 1 ne prouve pas sa disponibilité pour les nouveaux abonnements pendant toute la période. OpenAI direct a un cycle de vie distinct.
+- **La prise en charge de l’échantillonnage dépend du modèle.** Les exercices de la leçon 04/06 utilisent `gpt-6-luna` via Chat Completions avec `reasoning_effort="none"`, `temperature`/`top_p` et `max_completion_tokens`. Ne transmettez pas `max_tokens` ni ne supposez que les autres modèles de raisonnement acceptent ces paramètres.
+- **Conserver de petits budgets de sortie utilisables.** Les exercices simples de texte avec des limites de jetons strictes désactivent le raisonnement (`reasoning={"effort": "none"}` pour Responses). Pour les exercices qui nécessitent un raisonnement, prévoyez un budget pour les jetons de raisonnement ainsi que pour la sortie visible. Préservez tous les éléments de réponse lorsque vous renvoyez les résultats de fonction.
+- **Préserver les objectifs bloqués.** L’exercice SFT de la leçon 18 et les objectifs des leçons 20/21 de génération Mistral/Meta restent bloqués pendant la période d’examen. La prise en charge de l’inférence ou le RFT ne remplace pas le SFT ; un autre éditeur n’équivaut pas à un laboratoire Mistral/Meta. La leçon 20 régénère tous les vecteurs de requêtes de documents/et son index FAISS avec le même déploiement d’embedding.
+- **Les images nécessitent un déploiement et une API distincts.** La migration candidate Python/TypeScript utilise `gpt-image-2.5-flare` avec l’API Images v1, une qualité moyenne et une sortie PNG/sortie base64, sans version d’API datée ni endpoint hérité `response_format`. Le cycle de vie exact et la validation d’images en direct restent bloqués ; la voie .NET n’est pas validée.
+- **Foundry Local n’est pas un endpoint cloud prêt à l’emploi.** Le diagnostic textuel vérifié de la CLI 0.14.0 utilise `/v1/chat/completions`, et non le cloud `/openai/v1/responses`. Son horizon de prise en charge en préversion n’est pas résolu. Une réponse textuelle Phi mise en cache ne valide ni les embeddings, ni les images, ni les agents hébergés, ni le SFT, ni Mistral, ni Meta. N’appliquez jamais les dates de retrait de l’hébergement Azure aux poids téléchargés.
+- **Limiter les diagnostics locaux.** `19-slm/python/foundrylocal-chat.py` découvre le port dynamique du serveur existant et un identifiant de modèle mis en cache sans démarrer de serveur ni télécharger de modèles. Utilisez l’hôte natif, et non l’interface de bouclage d’un Codespace ou d’un conteneur.
 
 ### Exécution des exemples Python
 
@@ -144,11 +154,11 @@ jupyter notebook
 
 ### TypeScript
 
-- Utilisez le package `dotenv` pour les variables d'environnement
+- Utilisez `dotenv` package pour les variables d’environnement
 - Configuration TypeScript dans `tsconfig.json` pour chaque application
-- Utilisez le package `openai` pour Azure OpenAI et Microsoft Foundry Models (pointez le client vers le point de terminaison `/openai/v1/`). Appelez `client.responses.create` pour les modèles OpenAI tels que `gpt-5-mini` ; utilisez `client.chat.completions.create` pour les modèles non-OpenAI (ex. Llama, Mistral) et pour les démos `temperature`
+- Utilisez le `openai` package pour Azure OpenAI et les modèles Microsoft Foundry (diriger le client vers le `/openai/v1/` point de terminaison). Appelez `client.responses.create` pour les exemples de texte et d’appel de fonctions utilisant `gpt-6-luna`; utilisez `client.chat.completions.create` pour les modèles propres au fournisseur et les démonstrations avec température explicitement configurée
 - Utilisez `nodemon` pour le développement avec rechargement automatique
-- Construisez avant d'exécuter : `npm run build` puis `npm start`
+- Compilez avant l’exécution : `npm run build` puis `npm start`
 
 ### Conventions générales
 
@@ -161,12 +171,13 @@ jupyter notebook
 
 ### Style Markdown
 
-- Toutes les URLs doivent être encadrées dans le format `[texte](../../url)` sans espaces supplémentaires
+- Utilisez des liens Markdown descriptifs, avec le texte du lien entre crochets et l’URL entre parenthèses
 - Les liens relatifs doivent commencer par `./` ou `../`
-- Tous les liens vers des domaines Microsoft doivent inclure un ID de suivi : `?WT.mc_id=academic-105485-koreyst`
-- Pas de locales spécifiques au pays dans les URLs (éviter `/en-us/`)
-- Les images sont stockées dans le dossier `./images` avec des noms descriptifs
-- Utiliser des caractères anglais, chiffres et tirets dans les noms de fichiers
+- Tous les liens vers des domaines Microsoft doivent inclure l’identifiant de suivi : `?WT.mc_id=academic-105485-koreyst`
+- Les liens vers le répertoire généré `translations/` n’ont pas besoin d’identifiants de suivi ; leurs fichiers cibles doivent tout de même exister
+- Pas de paramètres régionaux propres à un pays dans les URL (évitez `/en-us/`)
+- Images stockées dans le dossier `./images` avec des noms descriptifs
+- Utilisez des caractères anglais, des chiffres et des tirets dans les noms de fichiers
 
 ### Support des traductions
 
@@ -203,12 +214,21 @@ Ce dépôt utilise GitHub Actions pour la validation. Avant de soumettre des PR 
    - Tester avec Azure OpenAI et OpenAI API lorsque c’est applicable
    - Vérifier que les exemples fonctionnent avec Microsoft Foundry Models quand c’est supporté
 
-### Pas de tests automatisés
+### Tests automatisés
 
-Il s’agit d’un dépôt éducatif axé sur les tutoriels et exemples. Il n’y a pas de tests unitaires ni d’intégration à exécuter. La validation repose principalement sur :
-- Tests manuels des exemples de code
-- GitHub Actions pour la validation Markdown
-- Revue communautaire du contenu éducatif
+Exécutez les tests des utilitaires partagés et les vérifications de régression des échantillons scientifiques depuis la racine du dépôt :
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+Les vérifications scientifiques exécutent le code des notebooks avec de vraies bibliothèques numériques et des réponses synthétiques de
+fournisseurs. Elles ne valident ni la disponibilité des modèles en direct, ni les identifiants, ni le
+comportement du service. Effectuez les vérifications auprès des fournisseurs en direct séparément et ne divulguez jamais leurs secrets.
+Les tests de requêtes de modèle utilisent le véritable SDK OpenAI pour Python avec un transport HTTP simulé ;
+ils valident la sérialisation des requêtes et le traitement des réponses, pas l’inférence hébergée.
 
 ## Directives pour les demandes de tirage (Pull Requests)
 
@@ -259,9 +279,9 @@ Il s’agit d’un dépôt éducatif axé sur les tutoriels et exemples. Il n’
 ### Travail avec les Dev Containers
 
 1. Le dépôt inclut `.devcontainer/devcontainer.json`
-2. Le script post-création installe automatiquement les dépendances Python
-3. Les extensions pour Python et Jupyter sont préconfigurées
-4. L’environnement est basé sur `mcr.microsoft.com/devcontainers/universal:2.11.2`
+2. Le script de post-création installe automatiquement les dépendances Python
+3. Les extensions Python et Jupyter sont préconfigurées
+4. L’environnement est basé sur `mcr.microsoft.com/devcontainers/universal:2.13`, avec Python 3.14.11 sélectionné par la fonctionnalité Python
 
 ## Déploiement et publication
 
@@ -284,9 +304,9 @@ npm run convert
 ### Problèmes courants
 
 **Erreurs d’import Python** :
-- Vérifier que l’environnement virtuel est activé
-- Exécuter `pip install -r requirements.txt`
-- S’assurer que la version Python est 3.9+
+- Assurez-vous que l’environnement virtuel est activé
+- Exécutez `pip install -r requirements.txt`
+- Vérifiez que la version de Python est 3.12 ou ultérieure (3.14.11 recommandé)
 
 **Erreurs de compilation TypeScript** :
 - Exécuter `npm install` dans le répertoire de l’application spécifique
@@ -305,12 +325,12 @@ npm run convert
 
 ## Ressources supplémentaires
 
-- [Guide d’installation du cours](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Directives de contribution](./CONTRIBUTING.md)
-- [Code de conduite](./CODE_OF_CONDUCT.md)
-- [Politique de sécurité](./SECURITY.md)
-- [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Collection d’exemples avancés de code](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Guide de configuration du cours](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Directives de contribution](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Code de conduite](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Politique de sécurité](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
+- [Discord Azure AI](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [Collection d’exemples de code avancés](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## Notes spécifiques au projet
 

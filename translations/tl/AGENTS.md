@@ -2,20 +2,20 @@
 
 ## Pangkalahatang-ideya ng Proyekto
 
-Naglalaman ang repositoryong ito ng komprehensibong kurikulum na may 21 aralin tungkol sa mga batayan ng Generative AI at pagbuo ng mga application. Dinisenyo ang kurso para sa mga baguhan at saklaw nito ang lahat mula sa mga pangunahing konsepto hanggang sa pagbuo ng mga application na handa na para sa produksyon.
+Naglalaman ang repositoryong ito ng komprehensibong kurikulum na may 21 aralin tungkol sa mga batayan ng Generative AI at pagbuo ng application. Idinisenyo ang kurso para sa mga nagsisimula at sinasaklaw nito ang lahat mula sa mga pangunahing konsepto hanggang sa pagbuo ng mga application na handa na para sa produksyon.
 
 **Mga Pangunahing Teknolohiya:**
-- Python 3.12+ (Inirerekomenda ang Python 3.14.11) na may mga library: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript na may Node.js at mga library: `openai` (Azure OpenAI at Microsoft Foundry Models, kapwa sa pamamagitan ng `/openai/v1/` endpoint)
-- Ang beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK ay itinigil noong 2026-08-26; huwag itong gamitin—gamitin ang `openai` SDK laban sa Foundry `/openai/v1/` endpoint sa halip
+- Python 3.12+ (Inirerekomenda ang Python 3.14.11) kasama ang mga library: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript kasama ang Node.js at mga library: `openai` (Azure OpenAI at Microsoft Foundry Models, na kapwa ginagamit sa pamamagitan ng `/openai/v1/` endpoint)
+- Ang beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK ay itinigil noong 2026-08-26; huwag itong gamitin — gamitin ang `openai` SDK sa Foundry `/openai/v1/` endpoint sa halip
 - Azure OpenAI Service, OpenAI API, at Microsoft Foundry Models (Itinigil ang GitHub Models sa katapusan ng Hulyo 2026)
 - Mga Jupyter Notebook para sa interaktibong pag-aaral
-- Mga Dev Container para sa pare-parehong kapaligiran sa pag-develop
+- Mga Dev Container para sa pare-parehong kapaligiran sa pagbuo
 
-**Istruktura ng Repository:**
-- 21 direktoryo ng aralin na may bilang (00-21) na naglalaman ng mga README, halimbawa ng code, at takdang-aralin
+**Estruktura ng Repository:**
+- 21 direktoryo ng mga araling may numero (00-21) na naglalaman ng mga README, halimbawa ng code, at mga takdang-aralin
 - Maramihang implementasyon: mga halimbawa sa Python, TypeScript, at kung minsan ay .NET
-- Direktoryo ng mga salin na may mahigit 40 wika
+- Direktoryo ng mga salin na may mahigit 40 bersiyon sa iba't ibang wika
 - Sentralisadong configuration sa pamamagitan ng `.env` file (gamitin ang `.env.copy` bilang template)
 
 ## Mga Utos sa Pag-setup
@@ -32,9 +32,9 @@ cp .env.copy .env
 # Edit .env with your API keys and endpoints
 ```
 
-### Pag-setup ng Kapaligirang Python
+### Pag-setup ng Kapaligiran sa Python
 
-Gamitin ang Python 3.14.11 para sa mga bagong kapaligiran. Ang Python 3.12 ang pinakamatandang sinusuportahang bersyon.
+Gamitin ang Python 3.14.11 para sa mga bagong kapaligiran. Ang Python 3.12 ang minimum na sinusuportahang bersiyon.
 Gumawa ng hiwalay na kapaligiran para sa mga araling may sarili nilang requirements file.
 
 ```bash
@@ -51,7 +51,7 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Node.js/Pag-setup ng TypeScript
+### Pag-setup ng Node.js/at TypeScript
 
 ```bash
 # Install root-level dependencies (for documentation tooling)
@@ -66,38 +66,45 @@ npm install
 
 May kasamang `.devcontainer` configuration ang repository para sa GitHub Codespaces o VS Code Dev Containers:
 
-1. Buksan ang repository sa GitHub Codespaces o VS Code na may extension na Dev Containers
+1. Buksan ang repository sa GitHub Codespaces o sa VS Code na may extension na Dev Containers
 2. Awtomatikong gagawin ng Dev Container ang mga sumusunod:
    - I-install ang mga dependency ng Python mula sa `requirements.txt`
    - Patakbuhin ang post-create script (`.devcontainer/post-create.sh`)
    - I-set up ang Jupyter kernel
 
-## Daloy ng Pag-develop
+## Daloy ng Pagbuo
 
-### Mga Variable sa Kapaligiran
+### Mga Variable ng Kapaligiran
 
-Gumagamit ang lahat ng araling nangangailangan ng API access ng mga variable sa kapaligiran na tinukoy sa `.env`:
+Gumagamit ang lahat ng araling nangangailangan ng access sa API ng mga variable ng kapaligiran na tinukoy sa `.env`:
 
-- `OPENAI_API_KEY` - Para sa OpenAI API
-- `AZURE_OPENAI_API_KEY` - Para sa Azure OpenAI sa Microsoft Foundry (Bahagi na ngayon ng Microsoft Foundry ang Azure OpenAI Service: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL ng Azure OpenAI endpoint (endpoint ng resource sa Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Pangalan ng deployment ng modelo para sa pagkumpleto ng chat (default ng kurso: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Pangalan ng deployment ng modelo para sa embeddings (default ng kurso: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - Bersyon ng API (default: `2024-10-21`)
-- `HUGGING_FACE_API_KEY` - Para sa mga modelo ng Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - Batayang URL ng resource ng Microsoft Foundry (hal. `https://<resource-name>.services.ai.azure.com`, walang `/models` suffix) para sa katalogo ng modelong sumusuporta sa maraming provider; idinadagdag ng mga sample ang `/openai/v1/` at ginagamit ang `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - API key ng Microsoft Foundry Models (ipinapalit sa itinigil na `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Modelong hindi gumagamit ng reasoning (hal. `Llama-3.3-70B-Instruct`) na ginagamit ng mga `temperature` halimbawa, dahil hindi sinusuportahan ng mga reasoning model ang mga kontrol sa sampling
+- `OPENAI_API_KEY` Para sa OpenAI API
+- `OPENAI_IMAGE_MODEL` Opsyonal na direktang override ng snapshot ng larawan sa OpenAI (default: `gpt-image-2.5-flare-2026-09-08`; nananatiling bukas ang lifecycle gate)
+- `AZURE_OPENAI_API_KEY` Para sa Azure OpenAI sa Microsoft Foundry (Bahagi na ngayon ng Microsoft Foundry ang Azure OpenAI Service: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` URL ng Azure OpenAI endpoint (Resource endpoint ng Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` Pangalan ng deployment ng text model (kandidato para sa kurso: `gpt-6-luna`, bersiyon ng Azure `2026-09-22`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` Pangalan ng deployment ng embeddings model (default para sa kurso: `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` Hiwalay na deployment ng larawan para sa aralin 09; huwag kailanman gamitin ang text deployment
+- `AZURE_OPENAI_API_VERSION` Bersiyon ng API (default: `2024-10-21`)
+- `HUGGING_FACE_API_KEY` Para sa mga modelo ng Hugging Face
+- `AZURE_INFERENCE_ENDPOINT` Base URL ng resource ng Microsoft Foundry (hal., `https://<resource-name>.services.ai.azure.com`, walang `/models` suffix) para sa multi-provider model catalog; idinaragdag ng mga sample ang `/openai/v1/` at ginagamit ang `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` API key ng Microsoft Foundry Models (na pumapalit sa itinigil nang `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_AUTH` Para lamang sa standalone na Python recipe sample ng Aralin 06: `key` (default) o `entra` gamit ang mga kredensyal ng Azure CLI. Hindi binabasa ng ibang sample na gumagamit ng key ang switch na ito.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` deployment na ginagamit ng standalone na recipe ng Aralin 06 at `temperature` mga halimbawang hindi pinagana ang reasoning
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` deployment na ginagamit para sa parehong document at query embeddings sa aralin 20
 
-### Mga Kumbensiyon sa Modelo (mahalaga)
+### Mga Pamantayan sa Modelo (mahalaga)
 
-- **Ang default na modelo ng chat ay `gpt-5-mini`** - isang kasalukuyan at hindi pa ipinahihintong **reasoning** na modelo. Noong 2026, ang mga mas lumang modelong “mini” na kayang gumamit ng temperature (`gpt-4o-mini`, `gpt-4.1-mini`) ay *itinitigil*, kaya GPT-5 family ang ginagamit na pamantayan sa kurikulum.
-- **Tinatanggihan ng mga reasoning model ang `temperature` at `top_p`**, at ginagamit ang `max_output_tokens` (Responses API) / `max_completion_tokens` (mga pagkumpleto ng chat) sa halip na `max_tokens`. Huwag **talagang** magdagdag ng `temperature`/`top_p`/`max_tokens` sa mga sample na tumatawag sa `gpt-5-mini`.
-- **Para ipakita ang `temperature`**, gumagamit ang mga sample ng modelong **Llama** sa pamamagitan ng endpoint ng Microsoft Foundry Models (`Llama-3.3-70B-Instruct`) . Gabayan ang mga reasoning model gamit ang prompt engineering at mga kontrol sa reasoning sa halip na mga sampling knob. (`AZURE_INFERENCE_CHAT_MODEL`)Fine-tuning
-- **aralin 18 (pinananatili ang)** : sinusuportahan lamang ng GPT-5 ang reinforcement fine-tuning `gpt-4.1-mini`RFT (, hindi ang supervised fine-tuning)SFT (na ipinapakita roon.) Ang mga aralin 20
-- Mistral (at 21) Meta (ay nagpapanatili ng) dahil para ang mga ito sa mga modelong Mistral `temperature`/`max_tokens` at Llama, na sumusuporta sa mga ito./Pagpapatakbo ng mga Halimbawa sa Python
+- **Hiwalay na suriin ang pag-deprecate at paghinto.** Ang pagsusuring may petsang **2026-12-11** ay tumutukoy sa **2027-06-11**. Itala ang provider, hosting path, eksaktong bersiyon, uri ng deployment, yugto ng lifecycle, at mga petsa. Hindi garantiya ng suporta ang GA label o ang kawalan ng petsa. Tingnan ang [checklist ng lifecycle ng provider](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **Ang kandidato para sa paglipat ng text ay `gpt-6-luna`**, na gumagamit ng Responses API. Ang beripikadong petsa ng paglulunsad nito bilang Azure GA noong `2026-09-22` kasama ang karaniwang patakarang labindalawang buwan ay nagbibigay ng hangganan ng pag-deprecate na hango sa patakaran na `2027-09-22`; hiwalay namang nakatakda ang paghinto nito sa `2028-03-11`. Sinusuportahan nito ang panahon ng pagsusuri, hindi ang pagkumpleto ng live lab. Huwag maghinuha ng mga petsa batay lamang sa mga string ng bersiyon. Hindi pinatutunayan ng petsa ng paghinto ng Embedding version 1 na magiging available ito sa mga bagong subscription sa buong panahong iyon. May hiwalay na lifecycle ang Direct OpenAI.
+- **Nakadepende sa modelo ang suporta sa sampling.** Gumagamit ang mga pagsasanay sa Aralin 04/at 06 ng `gpt-6-luna` sa pamamagitan ng Chat Completions, kasama ang `reasoning_effort="none"`, `temperature`/`top_p` at `max_completion_tokens`. Huwag magpadala ng `max_tokens` o magpalagay na tinatanggap ng ibang reasoning model ang mga setting na ito.
+- **Panatilihing magagamit ang maliliit na output budget.** Hindi pinapagana ng mga simpleng pagsasanay sa text na may mahigpit na limitasyon sa token ang reasoning (`reasoning={"effort": "none"}` para sa Responses). Para sa mga pagsasanay na nangangailangan ng reasoning, maglaan ng budget para sa mga reasoning token bukod pa sa nakikitang output. Panatilihin ang lahat ng item ng response output kapag ibinabalik ang mga resulta ng function.
+- **Panatilihin ang mga layuning hindi pa natutugunan.** Nananatiling naka-block sa panahon ng pagsusuri ang SFT exercise ng Aralin 18 at ang mga aralin 20/21 na gumagamit ng Mistral/at Meta generation. Hindi kapalit ng SFT ang inference support o RFT; hindi katumbas ng Mistral/at Meta lab ng ibang publisher. Muling bubuuin ng Aralin 20 ang lahat ng document/at query vector at ang FAISS index nito gamit ang iisang embeddings deployment.
+- **Gumagamit ang mga larawan ng hiwalay na deployment at API.** Ang kandidatong Python ng Aralin 09/TypeScript migration ay gumagamit ng `gpt-image-2.5-flare` kasama ang v1 Images API, katamtamang kalidad, at PNG/base64 output, nang walang may-petsang bersiyon ng API o legacy `response_format`. Nananatiling naka-block ang eksaktong lifecycle at beripikasyon ng live na larawan; hindi beripikado ang .NET path.
+- **Hindi direktang kapalit ng cloud endpoint ang Foundry Local.** Gumagamit ang beripikadong text diagnostic ng CLI 0.14.0 ng `/v1/chat/completions`, hindi ng cloud `/openai/v1/responses`. Hindi pa nalulutas ang tagal ng suporta nito bilang preview. Hindi pinatutunayan ng naka-cache na Phi text response ang embeddings, mga larawan, naka-host na agent, SFT, Mistral, o Meta. Huwag kailanman ilapat sa mga na-download na weight ang mga petsa ng paghinto para sa Azure-hosted na serbisyo.
+- **Panatilihing limitado ang mga lokal na diagnostic.** `19-slm/python/foundrylocal-chat.py` hinahanap nito ang dynamic na port ng umiiral na server at ang ID ng naka-cache na modelo nang hindi nagsisimula ng server o nagda-download ng mga modelo. Gamitin ang native host, hindi ang loopback interface ng Codespace o container.
 
-### Pagpapatakbo ng mga Halimbawa sa TypeScript
+### Pagpapatakbo ng mga Halimbawa sa Python
 
 ```bash
 # Navigate to lesson directory
@@ -107,7 +114,7 @@ cd 06-text-generation-apps/python
 python aoai-app.py
 ```
 
-### Pagpapatakbo ng mga Jupyter Notebook
+### Pagpapatakbo ng mga Halimbawa sa TypeScript
 
 ```bash
 # Navigate to TypeScript app directory
@@ -120,7 +127,7 @@ npm run build
 npm start
 ```
 
-### Paggamit sa Iba't Ibang Uri ng Aralin
+### Pagpapatakbo ng mga Jupyter Notebook
 
 ```bash
 # Start Jupyter in the repository root
@@ -129,64 +136,64 @@ jupyter notebook
 # Or use VS Code with Jupyter extension
 ```
 
-### Mga araling “Learn”
+### Paggawa sa Iba't Ibang Uri ng Aralin
 
-- **"Ituon ang pansin sa dokumentasyon at mga konsepto sa README.md**: Mga araling “Build”
-- **"May kasamang gumaganang mga halimbawa ng code sa Python at TypeScript**: May README.md ang bawat aralin na naglalaman ng teorya, paliwanag sa code, at mga link sa video
-- Mga Alituntunin sa Estilo ng Code
+- **"Mga araling “Learn”**: Ituon ang pansin sa dokumentasyon at mga konsepto sa README.md
+- **"Mga araling “Build”**: Magsama ng gumaganang mga halimbawa ng code sa Python at TypeScript
+- May README.md ang bawat aralin na naglalaman ng teorya, paliwanag sa code, at mga link sa nilalamang video
 
-## Python
+## Mga Alituntunin sa Estilo ng Code
 
-### Gamitin ang
+### Python
 
-- para sa pamamahala ng mga variable sa kapaligiran `python-dotenv` I-import ang
-- library para sa mga interaksiyon sa API `openai` Gamitin ang
-- para sa linting `pylint` may ilang halimbawang gumagamit ng (para sa pagiging simple `# pylint: disable=all` Sundin ang mga kumbensiyon sa pagbibigay-pangalan ng PEP 8)
-- Itago ang mga kredensiyal ng API sa
-- file, huwag ilagay sa code `.env` TypeScript
+- Gamitin ang `python-dotenv` para sa pamamahala ng mga variable ng kapaligiran
+- I-import ang `openai` library para sa mga pakikipag-ugnayan sa API
+- Gamitin ang `pylint` para sa linting (may ilang halimbawang gumagamit ng `# pylint: disable=all` para mas simple)
+- Sundin ang mga kombensiyon sa pagbibigay-pangalan ng PEP 8
+- Itago ang mga kredensyal ng API sa `.env` file, huwag kailanman sa code
 
-### Gamitin ang
+### TypeScript
 
-- package para sa mga variable sa kapaligiran `dotenv` I-configure ang TypeScript sa
-- para sa bawat app `tsconfig.json` Gamitin ang
-- package para sa Azure OpenAI at Microsoft Foundry Models `openai` ituro ang client sa (endpoint `/openai/v1/` . Tawagin ang)para sa mga OpenAI model gaya ng `client.responses.create` ; gamitin ang `gpt-5-mini`para sa mga modelong hindi mula sa OpenAI `client.chat.completions.create` hal. Llama, Mistral (at para sa mga demo ng) Gamitin ang `temperature` para sa pag-develop na may auto-reload
-- I-build bago patakbuhin: `nodemon` at saka
-- Mga Pangkalahatang Kumbensiyon `npm run build` Panatilihing simple at pang-edukasyon ang mga halimbawa ng code `npm start`
+- Gamitin ang `dotenv` package para sa mga variable ng kapaligiran
+- I-configure ang TypeScript sa `tsconfig.json` para sa bawat app
+- Gamitin ang `openai` package para sa Azure OpenAI at Microsoft Foundry Models (ituro ang client sa `/openai/v1/` endpoint). Tawagin ang `client.responses.create` para sa mga sample ng text at function calling na gumagamit ng `gpt-6-luna`; gamitin ang `client.chat.completions.create` para sa mga modelong partikular sa provider at sa mga demo ng temperature na tahasang naka-configure
+- Gamitin ang `nodemon` para sa pagbuo na may awtomatikong pag-reload
+- Buuin bago patakbuhin: `npm run build` pagkatapos `npm start`
 
-### Magsama ng mga komentong nagpapaliwanag sa mahahalagang konsepto
+### Mga Pangkalahatang Pamantayan
 
-- Dapat nakapag-iisa at napapatakbo ang code ng bawat aralin
-- Gumamit ng magkakatugmang pangalan:
-- prefix para sa Azure OpenAI,
-- para sa OpenAI API, `aoai-` para sa Microsoft Foundry Models `oai-` pinanatili ang legacy prefix mula noong panahon ng GitHub Models `githubmodels-` Mga Alituntunin sa Dokumentasyon (Estilo ng Markdown)
+- Panatilihing simple at pang-edukasyon ang mga halimbawa ng code
+- Magsama ng mga komentong nagpapaliwanag sa mahahalagang konsepto
+- Dapat kumpleto at mapapatakbo nang mag-isa ang code ng bawat aralin
+- Gumamit ng pare-parehong pagbibigay-pangalan: `aoai-` prefix para sa Azure OpenAI, `oai-` para sa OpenAI API, `githubmodels-` para sa Microsoft Foundry Models (legacy prefix na pinanatili mula sa panahon ng GitHub Models)
 
-## Gumamit ng mga mapaglarawang Markdown link, kung saan nasa mga square bracket ang teksto ng link at nasa panaklong ang URL
+## Mga Alituntunin sa Dokumentasyon
 
-### Dapat magsimula sa
+### Estilo ng Markdown
 
-- o
-- ang mga relative link `./` Dapat may tracking ID na `../`
-- ang lahat ng link sa mga domain ng Microsoft: `?WT.mc_id=academic-105485-koreyst`
-- Hindi kailangang lagyan ng tracking ID ang mga link papunta sa nabuong direktoryong `translations/` ; gayunman, dapat umiiral ang mga target na file ng mga ito
-- Huwag gumamit ng mga URL na may locale na partikular sa bansa (iwasan ang `/en-us/`)
-- Nakaimbak ang mga larawan sa folder na `./images` at dapat may mapaglarawang pangalan ang mga ito
-- Gumamit ng mga karakter na Ingles, numero, at gitling sa mga pangalan ng file
+- Gumamit ng mga mapaglarawang link sa Markdown; ilagay ang teksto ng link sa mga square bracket at ang URL sa mga panaklong
+- Dapat magsimula sa `./` o `../`
+- ang lahat ng link sa mga Microsoft domain ay dapat may tracking ID: `?WT.mc_id=academic-105485-koreyst`
+- Ang mga link papunta sa nabuong `translations/` direktoryo ay hindi nangangailangan ng tracking ID; gayunman, dapat umiiral ang mga target na file ng mga ito
+- Huwag gumamit ng mga URL na may lokal na setting para sa partikular na bansa (iwasan ang `/en-us/`)
+- Itago ang mga larawan sa `./images` folder at gumamit ng mga mapaglarawang pangalan
+- Gumamit ng mga letrang Ingles, numero, at gitling sa mga pangalan ng file
 
 ### Suporta sa Pagsasalin
 
-- Sinusuportahan ng repository ang mahigit 40 wika sa pamamagitan ng mga automated na GitHub Actions
-- Nakaimbak ang mga salin sa direktoryong `translations/` Huwag magsumite ng mga bahagyang salin
-- Hindi tinatanggap ang mga salin na ginawa ng machine translation
-- Nakaimbak ang mga isinaling larawan sa direktoryong
-- Pagsubok at Pagpapatunay `translated_images/` Mga Pagsusuring Dapat Gawin Bago Magsumite
+- Sinusuportahan ng repository ang mahigit 40 wika sa pamamagitan ng mga awtomatikong GitHub Actions
+- Nakaimbak ang mga salin sa `translations/` direktoryo
+- Huwag magsumite ng mga bahagyang salin
+- Hindi tinatanggap ang mga salin ng makina
+- Nakaimbak sa `translated_images/` direktoryo ang mga isinaling larawan
 
-## Gumagamit ang repository na ito ng GitHub Actions para sa pagpapatunay. Bago magsumite ng PR:
+## Pagsubok at Pagpapatunay
 
-### Suriin ang mga Link sa Markdown
+### Mga Pagsusuri Bago Magsumite
 
-Manu-manong Pagsubok
+Gumagamit ang repositoryong ito ng GitHub Actions para sa pagpapatunay. Bago magsumite ng mga PR:
 
-1. **Subukan ang mga halimbawa sa Python: I-activate ang venv at patakbuhin ang mga script**:
+1. **Suriin ang mga Link sa Markdown**:
    ```bash
    # The validate-markdown.yml workflow checks:
    # - Broken relative paths
@@ -196,20 +203,20 @@ Manu-manong Pagsubok
    # - Broken external URLs
    ```
 
-2. **Subukan ang mga halimbawa sa TypeScript:**:
-   - Tiyaking tama ang pagkaka-configure ng mga variable sa kapaligiran
-   - Tiyaking gumagana ang mga API key sa mga halimbawa ng code `npm install`, `npm run build`, `npm start`
-   - Mga Halimbawa ng Code
+2. **Manu-manong Pagsubok**:
+   - Subukan ang mga halimbawa sa Python: I-activate ang venv at patakbuhin ang mga script
+   - Subukan ang mga halimbawa sa TypeScript: `npm install`, `npm run build`, `npm start`
+   - Tiyaking na-configure nang tama ang mga variable ng kapaligiran
+   - Tiyaking gumagana ang mga API key sa mga halimbawa ng code
+
+3. **Mga Halimbawa ng Code**:
    - Tiyaking tumatakbo ang lahat ng code nang walang error
-
-3. **Subukan ang Azure OpenAI at OpenAI API kung naaangkop**:
+   - Kapag naaangkop, subukan kapwa ang Azure OpenAI at OpenAI API
    - Tiyaking gumagana ang mga halimbawa sa Microsoft Foundry Models kung sinusuportahan ito
-   - Mga Automated na Pagsubok
-   - Patakbuhin ang mga shared utility test at scientific sample regression check mula sa root ng repository:
 
-### Pinapatakbo ng mga scientific check ang code ng notebook gamit ang mga totoong numerical library at sintetikong
+### Mga Awtomatikong Pagsubok
 
-tugon mula sa provider. Hindi nito pinatutunayan kung aktuwal na available ang mga modelo, kung tama ang mga kredensiyal, o kung paano gumagana ang
+Patakbuhin mula sa root ng repository ang mga pagsubok sa shared utility at regression check ng mga siyentipikong sample:
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -217,120 +224,122 @@ python -m pip check
 python -m pytest tests/
 ```
 
-serbisyo. Panatilihing hiwalay ang mga live-provider check at huwag kailanman i-commit ang mga lihim nito.
-Mga Alituntunin sa Pull Request
-Bago Magsumite
+Pinapatakbo ng mga siyentipikong pagsusuri ang code ng notebook gamit ang mga totoong numerical library at mga synthetic na
+response mula sa provider. Hindi nito pinatutunayan ang kasalukuyang availability ng modelo, mga kredensyal, o
+gawi ng serbisyo. Ihiwalay ang mga pagsusuring gumagamit ng live provider at huwag kailanman i-commit ang mga lihim nito.
+Gumagamit ang mga pagsubok sa kahilingan ng modelo ng totoong Python OpenAI SDK na may mock HTTP transport;
+pinatutunayan ng mga ito ang serialization ng kahilingan at paghawak sa response, hindi ang inference sa naka-host na serbisyo.
 
-## Subukan ang mga pagbabago sa code sa Python at TypeScript kung naaangkop
+## Mga Alituntunin sa Pull Request
 
-### Patakbuhin ang pagpapatunay ng Markdown
+### Bago Magsumite
 
-1. awtomatikong na-trigger sa PR
-2. Tiyaking may tracking ID ang lahat ng URL ng Microsoft (Tiyaking wasto ang mga relative link)
-3. Tiyaking tama ang mga reference sa mga larawan
-4. Format ng Pamagat ng PR
-5. Gumamit ng mga mapaglarawang pamagat:
+1. Kapag naaangkop, subukan ang mga pagbabago sa code sa Python at TypeScript
+2. Patakbuhin ang pagpapatunay ng Markdown (awtomatikong pinapatakbo sa PR)
+3. Tiyaking may tracking ID ang lahat ng URL ng Microsoft
+4. Tiyaking wasto ang mga relatibong link
+5. Tiyaking tama ang pagtukoy sa mga larawan
 
-### o
+### Pormat ng Pamagat ng PR
 
-- Banggitin ang mga numero ng isyu kung naaangkop: `[Lesson 06] Fix Python example typo` Paglalarawan ng PR `Update README for lesson 08`
-- Ipaliwanag kung ano ang binago at kung bakit `Fixes #123`
+- Gumamit ng mga mapaglarawang pamagat: `[Lesson 06] Fix Python example typo` o `Update README for lesson 08`
+- Kung naaangkop, banggitin ang mga numero ng isyu: `Fixes #123`
 
-### Mag-link sa mga kaugnay na isyu
+### Paglalarawan ng PR
 
+- Ipaliwanag kung ano ang binago at kung bakit
+- Maglagay ng link sa mga kaugnay na isyu
 - Para sa mga pagbabago sa code, tukuyin kung aling mga halimbawa ang sinubukan
-- Para sa mga PR ng pagsasalin, isama ang lahat ng file para sa kumpletong salin
-- Mga Kinakailangan sa Kontribusyon
-- Pirmahan ang Microsoft CLA
+- Para sa mga PR ng pagsasalin, isama ang lahat ng file para maging kumpleto ang salin
 
-### awtomatiko sa unang PR
+### Mga Kinakailangan sa Kontribusyon
 
-- I-fork ang repository papunta sa iyong account bago gumawa ng mga pagbabago (Isang PR para sa bawat lohikal na pagbabago)
-- huwag pagsamahin ang mga walang kaugnayang pag-aayos
-- Panatilihing nakatuon at maliit ang mga PR kung maaari (Mga Karaniwang Workflow)
-- Pagdaragdag ng Bagong Halimbawa ng Code
+- Lagdaan ang Microsoft CLA (awtomatiko sa unang PR)
+- I-fork ang repository papunta sa iyong account bago gumawa ng mga pagbabago
+- Isang PR para sa bawat lohikal na pagbabago (huwag pagsamahin ang mga hindi magkakaugnay na pag-aayos)
+- Panatilihing nakatuon at maliit ang mga PR hangga't maaari
 
-## Pumunta sa naaangkop na direktoryo ng aralin
+## Mga Karaniwang Daloy ng Gawain
 
-### Gumawa ng halimbawa sa
+### Pagdaragdag ng Bagong Halimbawa ng Code
 
-1. o
-2. subdirectory `python/` Sundin ang kumbensiyon sa pagbibigay-pangalan: `typescript/` Subukan gamit ang aktuwal na mga kredensiyal ng API
-3. Idokumento ang anumang bagong variable sa kapaligiran sa README ng aralin `{provider}-{example-name}.{py|ts|js}`
-4. Pag-update ng Dokumentasyon
-5. I-edit ang README.md sa direktoryo ng aralin
+1. Pumunta sa naaangkop na direktoryo ng aralin
+2. Gumawa ng halimbawa sa `python/` o `typescript/` subdirectory
+3. Sundin ang kombensiyon sa pagbibigay-pangalan: `{provider}-{example-name}.{py|ts|js}`
+4. Subukan gamit ang aktuwal na mga kredensyal ng API
+5. Idokumento sa README ng aralin ang anumang bagong variable ng kapaligiran
 
-### Sundin ang mga alituntunin sa Markdown
+### Pag-update ng Dokumentasyon
 
-1. mga tracking ID at relative link
-2. Pinangangasiwaan ng GitHub Actions ang pag-update ng mga salin (huwag itong i-edit nang mano-mano)
-3. Tiyaking wasto ang lahat ng link (Paggamit ng mga Dev Container)
-4. Kasama sa repository ang
+1. I-edit ang README.md sa direktoryo ng aralin
+2. Sundin ang mga alituntunin sa Markdown (mga tracking ID, relatibong link)
+3. Awtomatikong pinangangasiwaan ng GitHub Actions ang pag-update ng mga salin (huwag mano-manong i-edit)
+4. Tiyaking wasto ang lahat ng link
 
-### Awtomatikong nag-i-install ng mga dependency ng Python ang post-create script
+### Paggawa sa mga Dev Container
 
-1. Paunang naka-configure ang mga extension para sa Python at Jupyter `.devcontainer/devcontainer.json`
-2. Nakabatay ang kapaligiran sa
-3. , at pinili ang Python 3.14.11 sa pamamagitan ng feature na Python
-4. Pag-deploy at Paglalathala `mcr.microsoft.com/devcontainers/universal:2.13`Repository ito para sa pag-aaral—walang proseso ng pag-deploy. Ginagamit ang kurikulum sa pamamagitan ng:
+1. Kasama sa repository ang `.devcontainer/devcontainer.json`
+2. Awtomatikong nag-i-install ng mga dependency ng Python ang post-create script
+3. Paunang naka-configure ang mga extension para sa Python at Jupyter
+4. Nakabatay ang kapaligiran sa `mcr.microsoft.com/devcontainers/universal:2.13`, at pinili ang Python 3.14.11 sa pamamagitan ng feature ng Python
 
-## GitHub Repository
+## Deployment at Paglalathala
 
-Direktang access sa code at dokumentasyon
+Repository ito para sa pag-aaral — walang proseso ng deployment. Ginagamit ang kurikulum sa pamamagitan ng:
 
-1. **GitHub Codespaces**: Agarang kapaligiran sa pag-develop na may paunang naka-configure na setup
-2. **Microsoft Learn**: Maaaring ilathala ang nilalaman sa opisyal na platform ng pag-aaral
-3. **docsify**: Site ng dokumentasyong binuo mula sa Markdown
-4. **tingnan ang**: at (Pagbuo ng Site ng Dokumentasyon `docsifytopdf.js` Pag-troubleshoot `package.json`)
+1. **GitHub Repository**: Direktang pag-access sa code at dokumentasyon
+2. **GitHub Codespaces**: Agarang kapaligiran sa pag-develop na may paunang na-configure na setup
+3. **Microsoft Learn**: Maaaring i-syndicate ang nilalaman sa opisyal na platform ng pagkatuto
+4. **docsify**: Site ng dokumentasyon na binuo mula sa Markdown (tingnan `docsifytopdf.js` at `package.json`)
 
-### Mga Karaniwang Isyu
+### Pagbuo ng Site ng Dokumentasyon
 
 ```bash
 # Generate PDF from documentation (if needed)
 npm run convert
 ```
 
-## Mga Error sa Pag-import ng Python
+## Pag-troubleshoot
 
-### Tiyaking naka-activate ang virtual environment
+### Mga Karaniwang Isyu
 
-**Patakbuhin ang**:
-- Tiyaking Python 3.12 o mas bago ang bersyong ginagamit
-- Inirerekomenda ang 3.14.11 `pip install -r requirements.txt`
-- Mga Error sa Pagbuo ng TypeScript (Patakbuhin ang)
+**Mga Error sa Pag-import ng Python**:
+- Tiyaking naka-activate ang virtual environment
+- Patakbuhin `pip install -r requirements.txt`
+- Tiyaking bersyon 3.12 o mas bago ang Python (Inirerekomenda ang 3.14.11)
 
-**sa partikular na direktoryo ng app**:
-- Tiyaking tugma ang bersyon ng Node.js `npm install` I-clear ang
-- at muling i-install kung kinakailangan
-- Mga Error sa Pagpapatotoo ng API `node_modules` Tiyaking umiiral ang
+**Mga Error sa Pagbuo ng TypeScript**:
+- Patakbuhin `npm install` sa partikular na direktoryo ng app
+- Tiyaking tugma ang bersyon ng Node.js
+- I-clear `node_modules` at muling i-install kung kinakailangan
 
-**file at tama ang mga value nito**:
-- Tiyaking wasto at hindi paso ang mga API key `.env` Tiyaking tama ang mga URL ng endpoint para sa iyong rehiyon
-- Mga Nawawalang Variable sa Kapaligiran
-- Kopyahin ang
+**Mga Error sa Pagpapatotoo ng API**:
+- Tiyaking umiiral ang `.env` file at tama ang mga value nito
+- Tiyaking wasto at hindi pa nag-e-expire ang mga API key
+- Tiyaking tama ang mga URL ng endpoint para sa iyong rehiyon
 
-**papunta sa**:
-- Punan ang lahat ng kinakailangang value para sa araling ginagawa mo `.env.copy` I-restart ang application pagkatapos mag-update `.env`
-- Mga Karagdagang Mapagkukunan
-- Gabay sa Pag-setup ng Kurso `.env`
+**Mga Nawawalang Variable ng Kapaligiran**:
+- Kopyahin `.env.copy` papunta sa `.env`
+- Punan ang lahat ng kinakailangang value para sa araling ginagawa mo
+- I-restart ang iyong application pagkatapos mag-update `.env`
 
-## Mga Alituntunin sa Pag-aambag
+## Mga Karagdagang Mapagkukunan
 
-- [Kodigo ng Asal](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Patakaran sa Seguridad](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
-- [Koleksiyon ng mga Advanced na Halimbawa ng Code](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
-- [Mga Tala para sa Partikular na Proyekto](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Isa itong](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Gabay sa Pag-set Up ng Kurso](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Mga Alituntunin sa Pag-aambag](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Kodigo ng Pag-uugali](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Patakaran sa Seguridad](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
+- [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [Koleksiyon ng mga Advanced na Halimbawa ng Code](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## repositoryong pang-edukasyon
+## Mga Tala para sa Partikular na Proyekto
 
-- na nakatuon sa pag-aaral, hindi sa production code **Sadyang simple at nakatuon sa pagtuturo ng mga konsepto ang mga halimbawa** Binabalanse ang kalidad ng code at kalinawan sa pagtuturo
-- Nakabukod-bukod ang bawat aralin at maaaring tapusin nang mag-isa
-- Sinusuportahan ng repository ang maraming API provider: Azure OpenAI, OpenAI, Microsoft Foundry Models, at mga offline provider gaya ng Foundry Local at Ollama
-- Naglalaman ang repository na ito ng komprehensibong kurikulum na may 21 aralin tungkol sa mga batayan ng Generative AI at pagbuo ng mga application. Dinisenyo ang kurso para sa mga baguhan at saklaw nito ang lahat mula sa mga pangunahing konsepto hanggang sa pagbuo ng mga application na handa na para sa produksyon.
-- Repository ito para sa pag-aaral—walang proseso ng pag-deploy. Ginagamit ang kurikulum sa pamamagitan ng:
-- Multilingguwal ang nilalaman, na may mga awtomatikong daloy ng trabaho para sa pagsasalin
+- Isa itong **pang-edukasyong repositoryo** na nakatuon sa pagkatuto, hindi sa production code
+- Sadyang simple ang mga halimbawa at nakatuon sa pagtuturo ng mga konsepto
+- Binabalanse ang kalidad ng code at ang kalinawan sa pagtuturo
+- Sariling kumpleto ang bawat aralin at maaari itong tapusin nang hiwalay
+- Sinusuportahan ng repositoryo ang maraming provider ng API: Azure OpenAI, OpenAI, Microsoft Foundry Models, at mga offline na provider gaya ng Foundry Local at Ollama
+- Maraming wika ang nilalaman at gumagamit ito ng mga awtomatikong workflow sa pagsasalin
 - Aktibong komunidad sa Discord para sa mga tanong at suporta
 
 ---

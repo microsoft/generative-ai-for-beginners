@@ -89,7 +89,7 @@ Today we are going to learn about Azure Machine Learning.
 
 接下來，我們將學習如何利用嵌入建立搜尋應用程式。此搜尋應用程式可讓學生透過輸入問題搜尋影片，回傳與問題相關的影片清單，並連結到影片中回答問題的時間點。
 
-本解決方案請使用 Python 3.12 或更新版本；新環境建議使用 Python 3.14.11。請依照 [本機設定指南](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) 在 Windows、macOS 或 Linux 上設定環境，並在獨立環境中安裝本課程所需套件。
+此解決方案請使用 Python 3.12 或更新版本；若要建立新環境，建議使用 Python 3.14.11。請依照 [本機設定指南](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) ，在 Windows、macOS 或 Linux 上完成設定，並在獨立環境中安裝本課程所需的套件。
 
 ## 作業 - 建立搜尋應用程式，協助學生
 

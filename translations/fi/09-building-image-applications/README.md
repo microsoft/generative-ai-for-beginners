@@ -32,16 +32,27 @@ Kaksi tunnettuja kuvamalliperhettä ovat:
 
 ### Minkä `gpt-image` -mallin pitäisi valita?
 
-Microsoft Foundryssa seuraavat ovat **Laajasti saatavilla**:
+**Elinkaarikatsaus, 11. joulukuuta 2026:** Python- ja TypeScript-esimerkeissä käytetään nyt **`gpt-image-2.5-flare`**, käyttäen alla kuvattuja luonti- ja muokkauspyyntöjen muotoja. Flare on nopea, jokapäiväinen kuvavaihtoehto; käytämme keskitasoista laatua kalliimman enimmäisasetuksen sijaan. Tämä siirtymä poistaa suoran OpenAI `gpt-image-2` sulkemisen, mutta se ei takaa **sitä, ettei käytöstä poistamista tapahdu 11. kesäkuuta 2027 mennessä**. Azurella ja suoralla OpenAI-palvelulla on eri aikataulut.
 
-| Malli | Huomautuksia |
+| Malli | Huomautukset |
 | --- | --- |
-| **`gpt-image-2`** | Uusin ja kyvykäin kuvamalli – suositeltu oletus. |
-| `gpt-image-1.5` | Laajasti saatavilla; hyvä laatu edullisemmalla hinnalla. |
-| `gpt-image-1-mini` | Laajasti saatavilla; nopein / edullisin. |
-| `gpt-image-1` | Vain esikatselu. |
+| **`gpt-image-2.5-flare`** | Uusi esimerkkivalinta. Azuren yleisessä aikataulussa mainitaan versio `2026-09-09`, GA ja käytöstäpoisto 9. syyskuuta 2027; sen Images API -viitteessä mainitaan snapshot `2026-09-08`. Tarkista tarkka käyttöönoton versio ja SKU sen sijaan, että pitäisit näitä päivämääriä keskenään vaihtokelpoisina. Direct OpenAI käyttää snapshotia `gpt-image-2.5-flare-2026-09-08`, eikä tarkistetussa aikataulussa ole ilmoitettu sen sulkemisesta; tämä ei ole kuuden kuukauden takuu. |
+| `gpt-image-2` | Aiempi esimerkkivalinta. Azure-versio `2026-04-21` poistuu käytöstä 21. lokakuuta 2027. Direct OpenAI on merkinnyt sen vanhentuneeksi ja sulkee sen 10. helmikuuta 2027. |
+| `gpt-image-2.5-sunburst` | Toinen aikataulussa mainittu Azuren GA-vaihtoehto. Tätä ei tarvita tässä harjoituksessa; arvioi sen kustannukset ja laatu ennen vaihtamista. |
+| `gpt-image-1.5` | Azuren käytöstäpoisto 16. kesäkuuta 2027 jättää määräajan jälkeen vain viisi päivää, eikä takaa, ettei mallia merkitä vanhentuneeksi. Direct OpenAI sulki sen 1. joulukuuta 2026. |
+| `gpt-image-1-mini` | Azure poistaa sen käytöstä 7. huhtikuuta 2027; Direct OpenAI sulki sen 1. joulukuuta 2026. Se ei korvaa tämän aikavälin vaihtoehtoa. |
+| `gpt-image-1` | Azuren esikatselutarjous poistui käytöstä 28. lokakuuta 2026. Älä ota sitä käyttöön. |
 
-Tarkista aina nykyinen [Foundryn kuvamallien lista](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) saatavuuden ja alueiden osalta.
+Azure dokumentoi Flarea v1:n [generointipäätepisteessä](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) ja [muokkauspäätepisteessä](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). Molemmat hyväksyvät `1024x1024`, `quality="medium"` ja `output_format="png"` ja palauttavat base64-muotoista kuvadataa. Älä lähetä vanhaa `response_format` parametria. [OpenAI-mallikortti](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) vahvistaa suoran OpenAI-tilannevedoksen generoinnin, muokkauksen ja inpainting-toiminnon.
+
+Suorita ennen käyttöönottoa [palveluntarjoajan elinkaaren arviointi](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), mukaan lukien uusille asiakkaille asetetut käytöstäpoistopäivät, alueellinen saatavuus ja kustannukset. API-muodot tarkistettiin dokumentaation ja offline-testien avulla, ei live-ympäristöön tehtävän levykuvan käyttöönoton yhteydessä.
+
+**Live-labra pysyy estettynä tämän tarkasteluikkunan ajan.** Yhtään Flare-merkintää ei
+palautettu tarkistetun testiresurssin alueellisesta luettelosta, eikä kuvamallia ollut
+otettu käyttöön. OpenAI:n kuvakäytännössä edellytetään vähintään kolmen kuukauden käytöstäpoistoilmoitusta
+ei kuutta kuukautta. Alla olevat ohjeet säilyttävät generointi- ja
+muokkausharjoituksen erikseen hyväksyttyä käyttöönottoa varten; eivät keinotekoiset PNG-tavut
+eivätkä Foundry Localin tekstintuotanto varmista tämän kuvantamislaboratorion toimivuutta.
 
 > **Tärkeää:** `gpt-image` -mallit palauttavat luodun kuvan **base64-muodossa** (`b64_json`), eivät URL-osoitteena. Koodisi dekoodaa base64-merkkijonon tavuiksi ja tallentaa sen – latauslinkkiä kuvalle ei ole.
 
@@ -51,17 +62,19 @@ Voit suorittaa esimerkit sekä **Azure OpenAI:n Microsoft Foundryssä** ( `aoai-
 
 ### 1. Luo ja ota käyttöön malli
 
-Noudata [resurssin luomisen](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) ohjetta luodaksesi Microsoft Foundryn resurssin ja ota käyttöön kuvamalli – **`gpt-image-2`** on suositeltu.
+Valitse Azuressa `gpt-image-2.5-flare` käyttöönotto tarkistettuasi ensin yllä mainitun tarkan version, alueen ja elinkaaren. Käytä [resurssin luomisopasta](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) jos sinulla ei vielä ole yhteensopivaa resurssia. Suoraa OpenAIta käytettäessä varmista, että sinulla on käyttöoikeus kohteeseen `gpt-image-2.5-flare-2026-09-08`. Kuvapyynnöistä veloitetaan; suoran OpenAI:n komentosarja tekee yhden generointipyynnön ja yhden muokkauspyynnön.
 
 ### 2. Määritä `.env`-tiedostosi
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-Löydät nämä arvot resurssisi **Deployments**-sivulta [Foundryn portaalissa](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+Löydät nämä arvot resurssisi **Käyttöönotot** -sivulta [Foundry-portaalissa](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Pidä kuvamallin käyttöönotto erillään muuttujasta `AZURE_OPENAI_DEPLOYMENT`, jota muut oppitunnit käyttävät tekstin käsittelyyn. Itsenäiset Azure-komentosarjat ja TypeScript-sovellus hyväksyvät edelleen vanhan muuttujan varalla olemassa olevissa vain kuvien käyttöönottoihin tarkoitetuissa kokoonpanoissa.
+
+Jos käytät suoraan OpenAI:ta, aseta `OPENAI_API_KEY`. Skripti käyttää oletuksena päivättyä Flare-tilannevedosta; aseta `OPENAI_IMAGE_MODEL` vain, kun valitset tarkoituksella toisen yhteensopivan, elinkaaren osalta tarkistetun kuvamallin.
 
 ### 3. Asenna kirjastot
 
@@ -88,30 +101,31 @@ Luo `app.py` seuraavalla koodilla. Se luo kuvan ja tallentaa sen PNG-muodossa.
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# Suuntaa asiakas Azure OpenAI (Microsoft Foundry) -resurssiisi.
-# Kuvamallit tarvitsevat äskettäisen API-version - tarkista Foundryn dokumentaatiosta, mitä versiota mallisi vaatii.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # esim. "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # myös 1536x1024 (maisema), 1024x1536 (muotokuva) tai "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# gpt-kuvamallit palauttavat base64-koodin (b64_json), eivät URL-osoitetta - dekoodaa se tavuiksi.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -128,15 +142,22 @@ Suorita komennolla `python app.py`. Saat PNG-kuvan tallennettuna kansioon `image
 
 ## Kuvien muokkaus
 
-`gpt-image` -mallit voivat **muokata** olemassa olevaa kuvaa: anna kuva, valinnainen **maski** (joka merkitsee muutettavan alueen) ja kehotteena muutoksen kuvaus. Kuten generoinnissa, muokatut kuvat palautetaan base64-muodossa.
+`gpt-image` mallit voivat **muokata** olemassa olevaa kuvaa: anna kuva ja valinnainen **maski** (joka merkitsee muutettavan alueen), ja kehote, jossa kuvataan muutos. Kuten generoinnissa, muokkaukset palautetaan base64-muodossa. Maskin on oltava alle 4 Mt:n PNG-tiedosto, sen mittojen on vastattava syötekuvan mittoja, ja muutettavalla alueella on käytettävä läpinäkyviä pikseleitä.
+
+Suorita tämä esimerkki oppitunnin hakemistosta, jotta voit käyttää lounge-kuvaa ja siihen sopivaa maskia kohdassa `images/`. Se käyttää samaa asiakasta ja käyttöönottoa kuin generointiesimerkki. Käytä `images.edit`, älä käytöstä poistettua DALL-E `images.create_variation` operaatiota.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -176,13 +197,13 @@ Edu4Allin opiskelijat tarvitsevat kuvia arviointeihinsa. Rakenna sovellus, joka 
 
 Kokeile itse ja vertaa referenssiratkaisuihin:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) täydellinen generointisovellus: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) ratkaisu:** Vertaa työtäsi tiedostoon [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) sovellus:** Tutustu koko generointiesimerkkiin tiedostossa [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) sovellus:** Katso suora OpenAI-esimerkki tiedostossa [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) sovellus:** Tutustu [kuvien luontiprojektiin](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) muistikirja:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) säilyttää vanhemman SDK-polun. Sen Flare-pyyntösopimus ja ajonaikainen ympäristö on vielä validoitava; käytä tässä migraatiossa Pythonin tai TypeScriptin v1-esimerkkiä.
 
-Työstä myös läpi notebookit kansiossa [python/](../../../09-building-image-applications/python) (`aoai-assignment.ipynb` Azurelle, `oai-assignment.ipynb` OpenAI:lle).
+Ohjattua harjoittelua varten käy läpi muistikirjat [Python-kansiosta](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` Azurea varten tai `oai-assignment.ipynb` OpenAI:ta varten.
 
 ## Hienoa työtä! Jatka oppimista
 

@@ -1,172 +1,296 @@
 # LLM प्रदाता चुनना और कॉन्फ़िगर करना 🔑
 
-असाइनमेंट **भी** एक या अधिक बड़े भाषा मॉडल के साथ काम करने के लिए सेटअप किए जा सकते हैं (LLM) OpenAI, Azure या Hugging Face जैसे समर्थित सेवा प्रदाता के ज़रिए। ये एक _होस्ट किए गए एंडपॉइंट_ (API) मुहैया कराते हैं, जिसे हम सही क्रेडेंशियल के साथ प्रोग्राम के ज़रिए एक्सेस कर सकते हैं (API key या टोकन)। इस पाठ्यक्रम में, हम इन प्रदाताओं पर चर्चा करते हैं:
+असाइनमेंट **हो सकते हैं** एक या अधिक बड़े भाषा मॉडल के साथ काम करने के लिए भी सेट अप किए जा सकते हैं (LLM) OpenAI, Azure या Hugging Face जैसे समर्थित सेवा प्रदाता के माध्यम से। ये एक _होस्ट किया गया एंडपॉइंट_ (API) प्रदान करते हैं, जिसे सही क्रेडेंशियल के साथ प्रोग्राम के ज़रिए एक्सेस किया जा सकता है (API कुंजी या टोकन)। इस पाठ्यक्रम में, हम इन प्रदाताओं पर चर्चा करते हैं:
 
- - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) जिसमें मुख्य GPT सीरीज़ समेत विविध मॉडल शामिल हैं।
- - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) एंटरप्राइज़ उपयोग की तैयारी पर केंद्रित OpenAI मॉडल के लिए
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) OpenAI, Meta, Mistral, Cohere, Microsoft और अन्य के मॉडल के लिए; एंडपॉइंट के अनुसार Microsoft Entra ID या संसाधन API key प्रमाणीकरण के साथ
+ - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) जिसमें मुख्य GPT श्रृंखला सहित विविध मॉडल शामिल हैं।
+ - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) जहाँ OpenAI मॉडल के लिए एंटरप्राइज़ की ज़रूरतों पर ध्यान दिया गया है
+ - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) OpenAI, Meta, Mistral, Cohere, Microsoft और अन्य के मॉडल के लिए; एंडपॉइंट द्वारा समर्थित होने पर Microsoft Entra ID या संसाधन API कुंजी प्रमाणीकरण के साथ
  - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) ओपन-सोर्स मॉडल और इन्फ़रेंस सर्वर के लिए
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) या [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) अगर आप क्लाउड सब्सक्रिप्शन के बिना, मॉडल को पूरी तरह ऑफ़लाइन अपने डिवाइस पर चलाना पसंद करते हैं
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) या [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) पहली बार डाउनलोड करने के बाद डिवाइस पर ही इन्फ़रेंस के लिए, अलग-अलग मॉडल/रनटाइम समर्थन जाँचों के साथ
 
-**इन अभ्यासों के लिए आपको अपने खातों का उपयोग करना होगा**. असाइनमेंट वैकल्पिक हैं, इसलिए अपनी रुचि के अनुसार आप इनमें से एक, सभी या किसी भी प्रदाता को सेटअप कर सकते हैं। साइन अप करने के लिए कुछ मार्गदर्शन:
+**इन अभ्यासों के लिए आपको अपने खातों का उपयोग करना होगा**. असाइनमेंट वैकल्पिक हैं, इसलिए अपनी रुचि के आधार पर आप एक, सभी या किसी भी प्रदाता को सेट अप कर सकते हैं। साइन अप के लिए कुछ मार्गदर्शन:
 
-| साइन अप | लागत | API key | प्लेग्राउंड | टिप्पणियाँ |
+| साइन अप | लागत | API कुंजी | प्लेग्राउंड | टिप्पणियाँ |
 |:---|:---|:---|:---|:---|
 | [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [मूल्य निर्धारण](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [प्रोजेक्ट-आधारित](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [बिना कोड, वेब](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | कई मॉडल उपलब्ध |
-| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [मूल्य निर्धारण](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK क्विकस्टार्ट](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Studio क्विकस्टार्ट](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [पहले से एक्सेस के लिए आवेदन करना होगा](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [मूल्य निर्धारण](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [प्रोजेक्ट सेटअप](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundry प्लेग्राउंड](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Azure सब्सक्रिप्शन ज़रूरी; मॉडल की जाँच करें/टूल शुल्क, परीक्षण पात्रता और कोटा |
-| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [मूल्य निर्धारण](https://huggingface.co/pricing) | [एक्सेस टोकन](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat में सीमित मॉडल उपलब्ध हैं](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
-| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | मुफ़्त (आपके डिवाइस पर चलता है) | आवश्यक नहीं | [स्थानीय CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | पूरी तरह ऑफ़लाइन, OpenAI-संगत एंडपॉइंट |
+| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [मूल्य निर्धारण](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK क्विकस्टार्ट](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [स्टूडियो क्विकस्टार्ट](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [पहुँच के लिए पहले से आवेदन करना होगा](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [मूल्य निर्धारण](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [प्रोजेक्ट सेटअप](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundry Playground](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Azure सदस्यता आवश्यक; मॉडल की जाँच करें/टूल शुल्क, परीक्षण-पात्रता और कोटा |
+| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [मूल्य निर्धारण](https://huggingface.co/pricing) | [एक्सेस टोकन](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat में सीमित मॉडल हैं](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
+| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | आपके डिवाइस पर चलता है; हार्डवेयर/और स्टोरेज आवश्यक | आवश्यक नहीं | [लोकल CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli?WT.mc_id=academic-105485-koreyst) | पूर्वावलोकन; डाउनलोड के बाद ऑफ़लाइन इन्फ़रेंस, क्लाउड API के समान नहीं |
 | | | | | |
 
-अलग-अलग प्रदाताओं के साथ उपयोग के लिए इस रिपॉज़िटरी को _कॉन्फ़िगर_ करने के लिए नीचे दिए गए निर्देशों का पालन करें। जिन असाइनमेंट के लिए किसी विशिष्ट प्रदाता की आवश्यकता होगी, उनके फ़ाइलनाम में इनमें से एक टैग होगा:
+नीचे दिए गए निर्देशों का पालन करके _कॉन्फ़िगर करें_ इस रिपॉज़िटरी को विभिन्न प्रदाताओं के साथ उपयोग के लिए। किसी विशिष्ट प्रदाता की आवश्यकता वाले असाइनमेंट के फ़ाइलनाम में इनमें से एक टैग होगा:
 
-- `aoai` - Azure OpenAI एंडपॉइंट और key आवश्यक
-- `oai` - OpenAI एंडपॉइंट और key आवश्यक
+- `aoai` - Azure OpenAI एंडपॉइंट और कुंजी आवश्यक
+- `oai` - OpenAI एंडपॉइंट और कुंजी आवश्यक
 - `hf` - Hugging Face टोकन आवश्यक
-- `githubmodels` - पुराना फ़ाइलनाम प्रीफ़िक्स; इन माइग्रेट किए गए नमूनों के लिए Microsoft Foundry Models एंडपॉइंट और key आवश्यक हैं
+- `githubmodels` - पुराना फ़ाइलनाम उपसर्ग; ये नमूने Microsoft Foundry Models का उपयोग करते हैं। अधिकांश के लिए कुंजी आवश्यक है; Lesson 06 की स्टैंडअलोन Python रेसिपी स्क्रिप्ट Entra ID का भी समर्थन करती है।
 
-आप एक, कोई भी नहीं, या सभी प्रदाताओं को कॉन्फ़िगर कर सकते हैं। संबंधित असाइनमेंट में आवश्यक क्रेडेंशियल न होने पर त्रुटि आएगी।
+आप एक, कोई नहीं या सभी प्रदाताओं को कॉन्फ़िगर कर सकते हैं। संबंधित असाइनमेंट में आवश्यक क्रेडेंशियल न होने पर त्रुटि आएगी।
 
-## फ़ाइल बनाएँ `.env` फ़ाइल
+## मॉडल जीवनचक्र की समीक्षा
 
-हम मानते हैं कि आपने ऊपर दिया गया मार्गदर्शन पढ़ लिया है, संबंधित प्रदाता के साथ साइन अप कर लिया है और आवश्यक प्रमाणीकरण क्रेडेंशियल प्राप्त कर लिए हैं (API_KEY या टोकन)। Azure OpenAI के मामले में, हम मानते हैं कि आपके पास Azure OpenAI Service का एक मान्य डिप्लॉयमेंट भी है (एंडपॉइंट) जिसमें चैट पूरा करने के लिए कम-से-कम एक GPT मॉडल डिप्लॉय किया गया है।
+डिप्लॉय करने से पहले जाँचें कि आपका चुना हुआ मॉडल कितने समय तक उपलब्ध रहेगा। **बहिष्करण** नए शिक्षार्थियों को मॉडल डिप्लॉय करने से रोक सकता है, भले ही मौजूदा डिप्लॉयमेंट काम करते रहें; **सेवा-समाप्ति** इन्फ़रेंस रोक देती है। इस समीक्षा की जाँच **11 दिसंबर 2026** को, उस सीखने की अवधि के लिए की गई जो समाप्त होती है **11 जून 2027**.
 
-अगला चरण आपके **स्थानीय एनवायरनमेंट वेरिएबल** को इस तरह कॉन्फ़िगर करना है:
+नीचे दिए गए विकल्प वर्तमान प्रकाशित जानकारी पर आधारित हैं, न कि इस वादे पर कि प्रदाता कोई नई घोषणा नहीं करेंगे। Azure और सीधे OpenAI के शेड्यूल अलग-अलग हैं। केवल मॉडल नाम पर निर्भर रहने के बजाय, सटीक मॉडल **संस्करण**, होस्टिंग सेवा, क्षेत्र और डिप्लॉयमेंट प्रकार (वह तरीका जिससे Azure आपके मॉडल को होस्ट और बिल करता है)जाँचें।
 
-1. रूट फ़ोल्डर में `.env.copy` नाम की फ़ाइल देखें, जिसकी सामग्री कुछ इस तरह होनी चाहिए:
+| नमूना पथ | विकल्प या मौजूदा सीमा | समीक्षा का परिणाम |
+| --- | --- | --- |
+| Azure/Foundry टेक्स्ट, Responses API | `gpt-6-luna`, संस्करण `2026-09-22` | **सामान्य नीति की जीवनचक्र अवधि समर्थित; सीमित लाइव टेक्स्ट जाँच सफल.** इसका सत्यापित GA लॉन्च **22 सितंबर 2026** और Azure की बारह-महीने की नीति के आधार पर **नीति से निर्धारित बहिष्करण सीमा 22 सितंबर 2027 है**. अलग से, निर्धारित सेवा-समाप्ति की तारीख **11 मार्च 2028**, है, जिसकी पुष्टि शेड्यूल और Models API से होती है। दोनों समीक्षा की अंतिम तारीख के बाद हैं; जीवनचक्र की तारीखें किसी पूरी लैब को प्रमाणित नहीं करतीं। नीचे की स्मोक-जाँच का दायरा देखें। |
+| तापमान अभ्यास, पाठ 04/06 | `gpt-6-luna` Chat Completions के ज़रिए | सेट करें `reasoning_effort="none"` और उपयोग करें `max_completion_tokens`। सैंपलिंग नियंत्रण अभ्यास का हिस्सा बने रहते हैं; यह सभी रीजनिंग मॉडल के लिए कोई सामान्य नियम नहीं है। |
+| सीधा OpenAI टेक्स्ट, Responses API | `gpt-6-luna` | जाँचे गए शेड्यूल में कोई घोषित शटडाउन नहीं है; केवल इससे यह प्रमाणित **नहीं होता कि छह महीने तक बहिष्करण नहीं होगा**. सीधा OpenAI `gpt-5-mini` बंद हो जाता है **11 दिसंबर 2026**, जो Azure के शेड्यूल से अलग है। |
+| Azure एम्बेडिंग, पाठ 20 सहित | `text-embedding-3-small`, संस्करण `1` | वर्तमान में GA; निर्धारित सेवा-समाप्ति **9 फ़रवरी 2028** उन सदस्यताओं के लिए इन्फ़रेंस अवधि का समर्थन करती है जो पात्रता रहते डिप्लॉय करती हैं। **सीखने की पूरी अवधि के दौरान नई सदस्यताओं के लिए उपलब्धता की पुष्टि नहीं हुई है.** सेवा-समाप्ति की बढ़ी हुई तारीख से नए ग्राहकों की पहुँच की अवधि नहीं बढ़ती। दस्तावेज़ों और क्वेरी के लिए एक ही डिप्लॉयमेंट और उससे मेल खाने वाले आयामों का उपयोग करें; मॉडल बदलते समय हर संग्रहीत वेक्टर और इंडेक्स फिर से बनाएँ। |
+| छवि निर्माण, पाठ 09 | Python/TypeScript: `gpt-image-2.5-flare` v1 Images API के ज़रिए | **सख्त जीवनचक्र अवधि के लिए अवरुद्ध; केवल ऑफ़लाइन माइग्रेशन.** Azure के शेड्यूल में संस्करण `2026-09-09` और सेवा-समाप्ति **9 सितंबर 2027**, दी गई है, जबकि API संदर्भ में स्नैपशॉट `2026-09-08`दिया गया है; ये परस्पर विनिमेय नहीं हैं। जाँचे गए संसाधन की क्षेत्रीय कैटलॉग में कोई Flare प्रविष्टि नहीं मिली। सीधे OpenAI में स्नैपशॉट `gpt-image-2.5-flare-2026-09-08` दिया गया है, जिसका कोई घोषित शटडाउन नहीं है, लेकिन छवि मॉडल के लिए न्यूनतम सेवा-समाप्ति सूचना केवल तीन महीने की है। .NET SDK पथ का अब तक सत्यापन नहीं हुआ है। |
+| SFT प्रशिक्षण, पाठ 18 | मौजूदा `gpt-4.1-mini` अभ्यास | **अवरुद्ध.** सीधे OpenAI की सेल्फ़-सर्विस फ़ाइन-ट्यूनिंग बंद हो जाती है **15 दिसंबर 2026**. Azure में प्रशिक्षण की सेवा-समाप्ति इससे पहले नहीं **14 अप्रैल 2027** (मौजूदा ग्राहकों के लिए) और फ़ाइन-ट्यून किए गए डिप्लॉयमेंट की सेवा-समाप्ति **14 अक्टूबर 2027**; निर्धारित है; ये अलग-अलग आश्वासन हैं। केवल इन्फ़रेंस वाला मॉडल SFT का विकल्प नहीं है। |
+| Mistral जनरेशन, पाठ 20 | मौजूदा Mistral Small/Large अभ्यास | **अवरुद्ध.** `mistral-small-2503` बहिष्कृत है और इसकी सेवा-समाप्ति होती है **15 फ़रवरी 2027**. `Mistral-Large-3` पूर्वावलोकन में है और इसकी सेवा-समाप्ति की कोई प्रकाशित तारीख नहीं है। सुझाए गए Small विकल्प में प्रबंधित कंप्यूट का उपयोग होता है और यह सत्यापित ड्रॉप-इन विकल्प नहीं है। |
+| Meta होस्टेड इन्फ़रेंस, पाठ 21 | मौजूदा Llama 3.3/4 ऑफ़र | **अवरुद्ध.** इन होस्टेड ऑफ़र की सेवा-समाप्ति होती है **3 फ़रवरी 2027**. Meta की जगह किसी दूसरे प्रकाशक का मॉडल लेने से पाठ का उद्देश्य बदल जाएगा। |
+| अन्य होस्टेड कैटलॉग उदाहरण | Phi-4 परिवार; Cohere v3 एम्बेडिंग | **इस अवधि के लिए विकल्प नहीं.** होस्टेड Phi-4 ऑफ़र की सेवा-समाप्ति होती है **17 जनवरी 2027**; Cohere v3 एम्बेडिंग ऑफ़र की सेवा-समाप्ति होती है **15 फ़रवरी 2027**. ये तारीखें स्थानीय रूप से डाउनलोड किए गए वेट पर लागू नहीं होतीं। |
+| डाउनलोड किए गए मॉडल/टोकनाइज़र, पाठ 19 और 20 के स्थानीय हिस्से/21 | स्थानीय वेट और टोकनाइज़र फ़ाइलें | किसी होस्टेड ऑफ़र की सेवा-समाप्ति से **नहीं** इन डाउनलोड की सेवा-समाप्ति होती। लाइसेंस, हार्डवेयर और स्थानीय रनटाइम को अलग से सत्यापित करें; यहाँ डाउनलोड की निरंतर उपलब्धता प्रमाणित नहीं की गई है। |
+| Foundry Local, पाठ 19 डायग्नोस्टिक | CLI `0.14.0`, कैश किए गए `Phi-4-mini-instruct-generic-cpu:5` | CLI और OpenAI SDK टेक्स्ट अनुरोधों से गैर-रिक्त प्रतिक्रियाएँ मिलीं। **छह महीने के समर्थन की मंज़ूरी अब भी अवरुद्ध है:** CLI/REST API पूर्वावलोकन में है और इसके दस्तावेज़ बिना सूचना के ऐसे बदलावों की अनुमति देते हैं जो मौजूदा कामकाज तोड़ सकते हैं। यह आज के टेक्स्ट पथ का प्रमाण है, जीवनचक्र का आश्वासन या पूरे पाठ का सत्यापन नहीं। |
+
+तुलना के लिए, Azure `gpt-5-mini` संस्करण `2025-08-07` वर्तमान में GA है और इसकी
+निर्धारित इन्फ़रेंस सेवा-समाप्ति **13 जुलाई 2027**. तारीख समीक्षा की अंतिम सीमा के बाद है,
+लेकिन इससे यह तय नहीं होता कि नए ग्राहकों के लिए बहिष्करण कब शुरू होगा। सीधे OpenAI ने
+के बहिष्करण की घोषणा की `gpt-5-mini` / `gpt-5-mini-2025-08-07` को **11 जून 2026**
+और शटडाउन की तारीख **11 दिसंबर 2026**. निर्धारित की है। दोनों शेड्यूल में से किसी एक को
+दूसरे के स्थान पर नहीं रखा जा सकता। OpenAI के सक्रिय सामान्य-उद्देश्य मॉडल के लिए न्यूनतम छह महीने की
+सेवा-समाप्ति सूचना है, सुरक्षा और/अनुपालन संबंधी अपवादों के अधीन; यह इस बात का आश्वासन नहीं है
+कि कोई बहिष्करण घोषित नहीं किया जाएगा।
+
+शुरुआती केवल-पठन जाँच में कोई मॉडल डिप्लॉयमेंट नहीं मिला। अलग से मंज़ूरी मिलने के बाद,
+**अस्थायी** का उपयोग करके सीमित लाइव जाँचों में 7 टेक्स्ट और 4 एम्बेडिंग अनुरोध सफल रहे
+Azure `gpt-6-luna` और `text-embedding-3-small` डिप्लॉयमेंट। एक **स्मोक जाँच** है
+चुने हुए व्यवहार की छोटी, समय-सीमित जाँच—पूरे पाठ को चलाना नहीं। परीक्षण के बाद दोनों
+अस्थायी डिप्लॉयमेंट हटा दिए गए।
+
+इन जाँचों में बिना कुंजी वाली Lesson 06 रेसिपी, Lesson 04 के चुने हुए
+हेल्पर, Lesson 08 की एम्बेडिंग तुलना और चैट के छोटे/फ़ंक्शन API प्रोब शामिल थे।
+वे **नहीं** किसी नमूने के सभी पथों, पूरी नोटबुक, TypeScript
+नमूनों या पूरे पाठ्यक्रम को प्रमाणित करते। नोटबुक हेल्पर जाँचों में टेस्ट रनर द्वारा दिया गया Entra ID क्लाइंट
+इस्तेमाल हुआ, न कि उनकी कुंजी-आधारित सेटअप सेल। कुंजी-आधारित सेटअप
+API कुंजियाँ बंद किए गए संसाधनों के साथ तब तक संगत नहीं हैं, जब तक उन्हें अलग से
+अनुकूलित न किया जाए। नतीजे साझा करते समय खाते, संसाधन और एंडपॉइंट की असली
+जानकारी गोपनीय रखें।
+
+इन्हें [Foundry की सेवा-समाप्ति अनुसूची](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst), [जीवनचक्र नीति](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirements?WT.mc_id=academic-105485-koreyst)और [सीधे OpenAI के बहिष्करण](https://developers.openai.com/api/docs/deprecations) के साथ देखें। Azure की मानक नीति में बहिष्करण 12 महीने बाद और सेवा-समाप्ति 18 महीने बाद शुरू होती है, हालाँकि प्रकाशक-विशिष्ट अपवाद हैं। मॉडल संस्करण स्ट्रिंग से बहिष्करण की सटीक तारीख न निकालें और न ही मानें कि बढ़ी हुई सेवा-समाप्ति तारीख से नए ग्राहकों की पहुँच बढ़ जाती है।
+
+Azure Luna के लिए, [आधिकारिक GA लॉन्च घोषणा](https://azure.microsoft.com/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/?WT.mc_id=academic-105485-koreyst) से **22 सितंबर 2026** तारीख की पुष्टि मॉडल संस्करण स्ट्रिंग से स्वतंत्र रूप से होती है। नीति के बारह महीने जोड़ने पर तारीख होती है **22 सितंबर 2027**. यह नीति से निकाली गई सीमा है, मॉडल-विशिष्ट बहिष्करण की अलग से प्रकाशित तारीख नहीं। निर्धारित सेवा-समाप्ति तारीख **11 मार्च 2028** को अलग ही रखें, इसे दोबारा न निकालें। इस समीक्षा की योजना के लिए सामान्य नीति की प्रतिबद्धताएँ पर्याप्त प्रमाण हैं; वे क्षेत्रीय क्षमता सीमाओं या असाधारण सुरक्षा-आधारित सेवा-समाप्तियों को नहीं हटातीं।
+
+Azure मौजूदा ग्राहक को **सदस्यता और सटीक मॉडल संस्करण** के स्तर पर परिभाषित करता है: उस सदस्यता ने पहले से ही उस संस्करण को डिप्लॉय किया होना चाहिए। उसी टेनेंट की नई सदस्यता को पहुँच विरासत में नहीं मिलती। एम्बेडिंग के लिए यह महत्वपूर्ण है: वर्तमान में पात्र संस्करण को डिप्लॉय करने से उसकी निर्धारित सेवा-समाप्ति तक निरंतर उपयोग संभव होता है, लेकिन इससे यह तय नहीं होता कि भविष्य में किसी नए शिक्षार्थी की नई सदस्यता उसे पहली बार कब डिप्लॉय कर पाएगी।
+
+• **अपना डिप्लॉयमेंट जाँचें**: जाँचें `lifecycleStatus`, `deprecation.inference`, `deprecation.fineTune` और प्रत्येक SKU का `deprecationDate` देखें [Models API](https://learn.microsoft.com/rest/api/aiservices/accountmanagement/models/list?WT.mc_id=academic-105485-koreyst)। [पूरी जीवनचक्र नीति की API मैपिंग](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirements?WT.mc_id=academic-105485-koreyst#programmatic-methods-to-check-model-lifecycle-and-deprecation) में स्पष्ट रूप से परिभाषित है कि `GenerallyAvailable` का अर्थ GA है, `Deprecating` का अर्थ है बहिष्कृत, लेकिन मौजूदा ग्राहकों के लिए अब भी सेवा उपलब्ध है, और `Deprecated` का अर्थ है सेवा-समाप्त। स्थिति और तारीखें साथ में पढ़ें: `deprecation.inference` इन्फ़रेंस सेवा-समाप्ति की सीमा है, नए ग्राहकों के लिए बहिष्करण की शुरुआत नहीं। मौजूदा शेड्यूल से तुलना करें और प्रकाशित तारीखों, नीति से निर्धारित सीमाओं तथा अनसुलझी तारीखों में अंतर समझें।
+• **अनुरोध जाँचें**: पुष्टि करें [कि Responses समर्थन करता है](https://learn.microsoft.com/azure/foundry/openai/how-to/responses?WT.mc_id=academic-105485-koreyst), [रीज़निंग और सैंपलिंग पैरामीटर का](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst)और देखें [GPT-6 माइग्रेशन मार्गदर्शन](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra)। हमारे छोटे, टोकन-सीमित उदाहरण रीजनिंग बंद रखते हैं, ताकि छोटे बजट में दिखाई देने वाला टेक्स्ट मिल सके। इसकी जगह `max_tokens` का उपयोग `max_output_tokens`.
+• **छोटा उदाहरण आज़माएँ**: पूरा पाठ चलाने से पहले अपने डिप्लॉयमेंट पर प्रतिनिधि प्रॉम्प्ट, फ़ंक्शन कॉल, एम्बेडिंग और छवि आउटपुट जाँचें। स्थानीय सिंटैक्स या मॉक किए गए अनुरोधों की जाँच से सेवा की उपलब्धता, जवाब की गुणवत्ता या लागत साबित नहीं होती। [GPT-6 Luna मॉडल कार्ड](https://developers.openai.com/api/docs/models/gpt-6-luna) इसे कम लागत वाला विकल्प बताता है; अपने प्रदाता की वास्तविक कीमतें और कोटा जाँचें।
+• **कॉन्फ़िगरेशन गोपनीय रखें**: वास्तविक कुंजियाँ और एंडपॉइंट केवल अपनी अनदेखी की गई `.env`फ़ाइल में रखें। सोर्स, स्क्रीनशॉट और नोटबुक आउटपुट में प्लेसहोल्डर साझा करें। हर बार पाठ्यक्रम चलाने से पहले जीवनचक्र की तारीखें फिर से जाँचें और प्रदाता की सूचनाओं पर नज़र रखें।
+
+## बनाएँ `.env` फ़ाइल
+
+हम मानते हैं कि आपने ऊपर दिए गए निर्देश पढ़ लिए हैं, संबंधित प्रदाता के साथ साइन अप कर लिया है और आवश्यक प्रमाणीकरण क्रेडेंशियल प्राप्त कर लिए हैं (API_KEY या टोकन)। Azure OpenAI के मामले में, हम यह भी मानते हैं कि आपके पास Azure OpenAI Service का एक मान्य परिनियोजन है (एंडपॉइंट) जिसमें चैट पूर्णता के लिए कम-से-कम एक GPT मॉडल परिनियोजित है।
+
+अगला चरण है अपने **स्थानीय परिवेश चरों** को इस प्रकार कॉन्फ़िगर करना:
+
+1. रूट फ़ोल्डर में `.env.copy` फ़ाइल ढूँढें, जिसमें इस तरह की सामग्री होनी चाहिए:
 
    ```bash
    # OpenAI Provider
    OPENAI_API_KEY='<add your OpenAI API key here>'
+   OPENAI_IMAGE_MODEL='gpt-image-2.5-flare-2026-09-08'
 
    ## Azure OpenAI in Microsoft Foundry
    ## (Azure OpenAI Service is now part of Microsoft Foundry: https://ai.azure.com)
    AZURE_OPENAI_API_VERSION='2024-10-21' # Default is set! (current stable GA API version)
    AZURE_OPENAI_API_KEY='<add your Foundry resource key here>'
    AZURE_OPENAI_ENDPOINT='<add your Foundry resource endpoint here, e.g. https://<resource-name>.openai.azure.com>'
-   AZURE_OPENAI_DEPLOYMENT='<add your chat completion model deployment name here, e.g. gpt-5-mini>'
+   AZURE_OPENAI_DEPLOYMENT='<add your text model deployment name here, e.g. gpt-6-luna>'
    AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='<add your embeddings model deployment name here, e.g. text-embedding-3-small>'
+   AZURE_OPENAI_IMAGE_DEPLOYMENT='<add your gpt-image-2.5-flare deployment name here>'
 
    ## Microsoft Foundry Models (multi-provider model catalogue)
    AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry resource endpoint here, e.g. https://<resource-name>.services.ai.azure.com>'
    AZURE_INFERENCE_CREDENTIAL='<add your Microsoft Foundry Models API key here>'
+   AZURE_INFERENCE_CHAT_MODEL='<add your gpt-6-luna deployment name here>'
+   AZURE_INFERENCE_EMBEDDINGS_MODEL='<add your text-embedding-3-small deployment name here>'
 
    ## Hugging Face
    HUGGING_FACE_API_KEY='<add your HuggingFace API or token here>'
    ```
 
-2. उस फ़ाइल को `.env` में कॉपी करने के लिए नीचे दिया गया कमांड इस्तेमाल करें। यह फ़ाइल _gitignore में शामिल है_, जिससे सीक्रेट सुरक्षित रहते हैं।
+2. उस फ़ाइल को `.env` नीचे दिए गए कमांड का उपयोग करके कॉपी करें। यह फ़ाइल _gitignore द्वारा अनदेखी_, की जाती है, जिससे रहस्य सुरक्षित रहते हैं।
 
    ```bash
    cp .env.copy .env
    ```
 
-3. मान भरें (दाईं ओर के प्लेसहोल्डर बदलकर `=`) जैसा कि अगले सेक्शन में बताया गया है।
+3. मान भरें (दाईं ओर के प्लेसहोल्डर बदलकर `=`) जैसा कि अगले अनुभाग में बताया गया है।
 
-4. (विकल्प) अगर आप GitHub Codespaces का उपयोग करते हैं, तो आपके पास एनवायरनमेंट वेरिएबल को _Codespaces secrets_ के रूप में इस रिपॉज़िटरी से जोड़कर सहेजने का विकल्प है। ऐसी स्थिति में, आपको स्थानीय .env फ़ाइल सेटअप करने की आवश्यकता नहीं होगी। **हालाँकि, ध्यान दें कि यह विकल्प केवल GitHub Codespaces का उपयोग करने पर ही काम करता है.** अगर आप इसके बजाय Docker Desktop का उपयोग करते हैं, तो आपको .env फ़ाइल फिर भी सेटअप करनी होगी।
+4. (विकल्प) यदि आप GitHub Codespaces का उपयोग करते हैं, तो आपके पास परिवेश चरों को _Codespaces secrets_ के रूप में इस रिपॉज़िटरी से संबद्ध करके सहेजने का विकल्प है। ऐसी स्थिति में, आपको स्थानीय .env फ़ाइल सेट अप करने की आवश्यकता नहीं होगी। **हालाँकि, ध्यान दें कि यह विकल्प केवल GitHub Codespaces का उपयोग करने पर ही काम करता है.** यदि आप इसके बजाय Docker Desktop का उपयोग करते हैं, तो आपको .env फ़ाइल सेट अप करनी होगी।
 
 ## भरें `.env` फ़ाइल
 
-आइए, वेरिएबल के नामों पर एक नज़र डालें ताकि समझ सकें कि वे किसका प्रतिनिधित्व करते हैं:
+आइए, चर नामों पर एक नज़र डालें और समझें कि वे क्या दर्शाते हैं:
 
-| वेरिएबल  | विवरण  |
+| चर  | विवरण  |
 | :--- | :--- |
-| HUGGING_FACE_API_KEY | यह वह उपयोगकर्ता एक्सेस टोकन है जिसे आपने अपनी प्रोफ़ाइल में सेटअप किया है |
-| OPENAI_API_KEY | यह गैर-Azure OpenAI एंडपॉइंट के लिए सेवा का उपयोग करने वाली प्रमाणीकरण key है |
-| AZURE_OPENAI_API_KEY | यह उस सेवा का उपयोग करने वाली प्रमाणीकरण key है |
-| AZURE_OPENAI_ENDPOINT | यह Azure OpenAI संसाधन का डिप्लॉय किया गया एंडपॉइंट है |
-| AZURE_OPENAI_DEPLOYMENT | यह _टेक्स्ट जनरेशन_ मॉडल डिप्लॉयमेंट एंडपॉइंट है |
-| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | यह _टेक्स्ट एम्बेडिंग_ मॉडल डिप्लॉयमेंट एंडपॉइंट है |
-| AZURE_INFERENCE_ENDPOINT | यह आपके Microsoft Foundry संसाधन का बेस एंडपॉइंट है (उदाहरण के लिए `https://<resource-name>.services.ai.azure.com`), Microsoft Foundry Models के लिए उपयोग किया जाता है। नमूनों में इसके अंत में `/openai/v1/` जोड़ा जाता है |
-| AZURE_INFERENCE_CREDENTIAL | यह आपके Microsoft Foundry प्रोजेक्ट की API key है |
+| HUGGING_FACE_API_KEY | यह आपके प्रोफ़ाइल में सेट किया गया उपयोगकर्ता एक्सेस टोकन है |
+| OPENAI_API_KEY | यह गैर-Azure OpenAI एंडपॉइंट के लिए सेवा का उपयोग करने हेतु प्राधिकरण कुंजी है |
+| OPENAI_IMAGE_MODEL | प्रत्यक्ष OpenAI स्क्रिप्ट के लिए वैकल्पिक छवि स्नैपशॉट ओवरराइड; इसके जीवनचक्र की Azure से अलग समीक्षा करें |
+| AZURE_OPENAI_API_KEY | यह उस सेवा का उपयोग करने हेतु प्राधिकरण कुंजी है |
+| AZURE_OPENAI_ENDPOINT | यह Azure OpenAI संसाधन का परिनियोजित एंडपॉइंट है |
+| AZURE_OPENAI_DEPLOYMENT | यह _पाठ जनरेशन_ मॉडल परिनियोजन एंडपॉइंट |
+| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | यह _पाठ एम्बेडिंग_ मॉडल परिनियोजन एंडपॉइंट |
+| AZURE_OPENAI_IMAGE_DEPLOYMENT | यह अलग _छवि जनरेशन_ परिनियोजन नाम है, जिसका उपयोग lesson 09 करता है |
+| AZURE_INFERENCE_ENDPOINT | यह आपके Microsoft Foundry संसाधन का आधार एंडपॉइंट है (उदाहरण के लिए, `https://<resource-name>.services.ai.azure.com`)Microsoft Foundry Models के लिए उपयोग किया जाता है। नमूनों में इसके अंत में `/openai/v1/` जोड़ा जाता है |
+| AZURE_INFERENCE_CREDENTIAL | कुंजी-आधारित Microsoft Foundry नमूनों के लिए संसाधन API कुंजी, केवल जहाँ इसकी अनुमति हो |
+| AZURE_INFERENCE_AUTH | केवल स्टैंडअलोन Lesson 06 Python नमूना इस वैकल्पिक स्विच को पढ़ता है: `key` (डिफ़ॉल्ट) या `entra`। इससे अन्य नोटबुक या ऐप्स पर कोई प्रभाव नहीं पड़ता। |
+| AZURE_INFERENCE_CHAT_MODEL | temperature अभ्यासों और स्टैंडअलोन Lesson 06 रेसिपी स्क्रिप्ट के लिए परिनियोजन नाम, जो `gpt-6-luna` रीज़निंग अक्षम करके उपयोग करता है |
+| AZURE_INFERENCE_EMBEDDINGS_MODEL | lesson 20 एम्बेडिंग के लिए परिनियोजन नाम; दस्तावेज़ों और क्वेरी के लिए एक ही मॉडल का उपयोग करें |
 | | |
 
-ध्यान दें: Azure OpenAI के अंतिम दो वेरिएबल चैट पूरा करने के लिए डिफ़ॉल्ट मॉडल को दर्शाते हैं (टेक्स्ट जनरेशन) और वेक्टर खोज (एम्बेडिंग) क्रमशः। इन्हें सेट करने के निर्देश संबंधित असाइनमेंट में दिए जाएँगे।
+ध्यान दें: Azure OpenAI परिनियोजन चर पाठ, एम्बेडिंग और छवि मॉडल को अलग-अलग रखते हैं। इन्हें सेट करते समय हर असाइनमेंट के मॉडल और जीवनचक्र संबंधी निर्देशों का पालन करें; पाठ परिनियोजन छवियाँ जनरेट नहीं कर सकता।
 
 ## Azure OpenAI कॉन्फ़िगर करें: पोर्टल से
 
-> **ध्यान दें:** Azure OpenAI Service अब इसका हिस्सा है [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)। संसाधन और डिप्लॉयमेंट अब भी Azure Portal में दिखाई देते हैं, लेकिन रोज़मर्रा का मॉडल प्रबंधन (डिप्लॉयमेंट, प्लेग्राउंड, मॉनिटरिंग) अब पुराने स्वतंत्र "Azure OpenAI Studio" के बजाय Foundry पोर्टल में होता है।
+> **ध्यान दें:** Azure OpenAI Service अब इसका हिस्सा है [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)। संसाधन और परिनियोजन अब भी Azure Portal में दिखाई देते हैं, लेकिन रोज़मर्रा का मॉडल प्रबंधन (परिनियोजन, प्लेग्राउंड, निगरानी) अब पुराने स्टैंडअलोन "Azure OpenAI Studio" के बजाय Foundry पोर्टल में होता है।
 
-Azure OpenAI एंडपॉइंट और key के मान [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) में मिलेंगे, तो चलिए वहीं से शुरू करते हैं।
+Azure OpenAI एंडपॉइंट और कुंजी के मान यहाँ मिलेंगे: [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) तो आइए, वहीं से शुरू करें।
 
-1. यहाँ जाएँ [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst)
-1. क्लिक करें **Keys and Endpoint** साइडबार में मौजूद विकल्प पर (बाईं ओर के मेनू में).
-1. क्लिक करें **Show Keys** — आपको ये दिखाई देने चाहिए: KEY 1, KEY 2 और Endpoint।
-1. KEY 1 का मान यहाँ इस्तेमाल करें AZURE_OPENAI_API_KEY
-1. Endpoint का मान यहाँ इस्तेमाल करें AZURE_OPENAI_ENDPOINT
+1. यहाँ जाएँ: [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst)
+1. क्लिक करें **Keys and Endpoint** विकल्प, जो साइडबार में है (बाईं ओर के मेनू में).
+1. क्लिक करें **Show Keys** - आपको ये दिखाई देने चाहिए: KEY 1, KEY 2 और Endpoint।
+1. के लिए KEY 1 का मान उपयोग करें AZURE_OPENAI_API_KEY
+1. के लिए Endpoint का मान उपयोग करें AZURE_OPENAI_ENDPOINT
 
-अब, हमें डिप्लॉय किए गए विशिष्ट मॉडल के एंडपॉइंट चाहिए।
+अब हमें उन विशिष्ट मॉडलों के एंडपॉइंट चाहिए जिन्हें हमने परिनियोजित किया है।
 
-1. क्लिक करें **Model deployments** साइडबार में मौजूद विकल्प पर (बाईं ओर के मेनू में) Azure OpenAI संसाधन के लिए।
-1. खुलने वाले पेज पर, क्लिक करें **Go to Microsoft Foundry portal** (या **Manage Deployments**, आपके संसाधन के प्रकार के अनुसार)
+1. क्लिक करें **Model deployments** विकल्प पर, जो साइडबार में है (बाईं ओर के मेनू में) Azure OpenAI संसाधन के लिए।
+1. गंतव्य पृष्ठ पर, क्लिक करें **Go to Microsoft Foundry portal** (या **Manage Deployments**, आपके संसाधन के प्रकार के अनुसार)
 
-इससे आप Microsoft Foundry पोर्टल पर पहुँचेंगे, जहाँ नीचे बताए गए अन्य मान मिलेंगे।
+इससे आप Microsoft Foundry पोर्टल पर पहुँचेंगे, जहाँ नीचे बताए अनुसार अन्य मान मिलेंगे।
 
 ## Azure OpenAI कॉन्फ़िगर करें: Microsoft Foundry पोर्टल से
 
 1. यहाँ जाएँ [Microsoft Foundry पोर्टल](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) **अपने संसाधन से** जैसा कि ऊपर बताया गया है।
-1. क्लिक करें **Deployments** टैब पर (बाईं ओर के साइडबार में) मौजूदा डिप्लॉय किए गए मॉडल देखने के लिए।
-1. अगर आपका मनचाहा मॉडल डिप्लॉय नहीं है, तो इस्तेमाल करें **Deploy model** इसे डिप्लॉय करने के लिए [मॉडल कैटलॉग](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
-1. आपको एक _टेक्स्ट जनरेशन_ मॉडल की आवश्यकता होगी — हम इसकी सलाह देते हैं: **gpt-5-mini**
-1. आपको एक _टेक्स्ट एम्बेडिंग_ मॉडल की आवश्यकता होगी — हम इसकी सलाह देते हैं **text-embedding-3-small**
+1. क्लिक करें **Deployments** टैब पर (बाईं ओर के साइडबार में) वर्तमान में परिनियोजित मॉडल देखने के लिए।
+1. यदि आपका इच्छित मॉडल परिनियोजित नहीं है, तो उपयोग करें **Deploy model** इसे परिनियोजित करने के लिए [model catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+1. आपको एक _पाठ-जनरेशन_ मॉडल चाहिए होगा - इसका उपयोग करें **gpt-6-luna**, संस्करण **2026-09-22**, ऊपर दिए गए जीवनचक्र जाँच पूरी करने के बाद।
+1. आपको एक _पाठ-एम्बेडिंग_ मॉडल चाहिए होगा - हमारा सुझाव है **text-embedding-3-small**
 
-अब एनवायरनमेंट वेरिएबल को इस्तेमाल किए गए _डिप्लॉयमेंट नाम_ के अनुसार अपडेट करें। आमतौर पर यह मॉडल के नाम जैसा ही होगा, जब तक कि आपने इसे स्पष्ट रूप से न बदला हो। उदाहरण के लिए, आपके पास यह हो सकता है:
+अब परिवेश चरों को उपयोग किए गए _परिनियोजन नाम_ के अनुसार अपडेट करें। आम तौर पर यह मॉडल के नाम के समान होगा, जब तक कि आपने इसे स्पष्ट रूप से न बदला हो। उदाहरण के लिए, आपके पास यह हो सकता है:
 
 ```bash
-AZURE_OPENAI_DEPLOYMENT='gpt-5-mini'
+AZURE_OPENAI_DEPLOYMENT='gpt-6-luna'
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='text-embedding-3-small'
 ```
 
-**.env फ़ाइल पूरी होने पर उसे सहेजना न भूलें**. अब आप फ़ाइल बंद करके नोटबुक चलाने के निर्देशों पर वापस जा सकते हैं।
+**काम पूरा होने पर .env फ़ाइल सहेजना न भूलें**. अब आप फ़ाइल बंद करके नोटबुक चलाने के निर्देशों पर लौट सकते हैं।
 
 ## OpenAI कॉन्फ़िगर करें: प्रोफ़ाइल से
 
-आपकी OpenAI API key यहाँ मिलेगी [OpenAI खाते](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst)में। अगर आपके पास खाता नहीं है, तो साइन अप करके API key बना सकते हैं। key मिलने के बाद, आप इसे भरने के लिए इस्तेमाल कर सकते हैं `OPENAI_API_KEY` वेरिएबल में `.env` फ़ाइल।
+आपकी OpenAI API कुंजी यहाँ मिल सकती है: [OpenAI खाता](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst)। यदि आपके पास खाता नहीं है, तो आप साइन अप करके API कुंजी बना सकते हैं। कुंजी मिलने के बाद, उसका उपयोग `OPENAI_API_KEY` चर को `.env` फ़ाइल में भरने के लिए कर सकते हैं।
 
 ## Hugging Face कॉन्फ़िगर करें: प्रोफ़ाइल से
 
-आपका Hugging Face टोकन आपकी प्रोफ़ाइल में यहाँ मिलेगा [Access Tokens](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst)। इसे सार्वजनिक रूप से पोस्ट या साझा न करें। इसके बजाय, इस प्रोजेक्ट के उपयोग के लिए एक नया टोकन बनाएँ और उसे कॉपी करके यहाँ डालें `.env` फ़ाइल में `HUGGING_FACE_API_KEY` वेरिएबल के अंतर्गत। _ध्यान दें:_ तकनीकी रूप से यह API key नहीं है, लेकिन प्रमाणीकरण के लिए उपयोग किया जाता है; इसलिए एकरूपता के लिए हम वही नामकरण परंपरा बनाए रख रहे हैं।
+आपका Hugging Face टोकन आपकी प्रोफ़ाइल में यहाँ मिलेगा: [Access Tokens](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst)। इन्हें सार्वजनिक रूप से पोस्ट या साझा न करें। इसके बजाय, इस परियोजना के उपयोग के लिए नया टोकन बनाएँ और उसे `.env` चर के अंतर्गत `HUGGING_FACE_API_KEY` फ़ाइल में कॉपी करें। _ध्यान दें:_ तकनीकी रूप से यह API कुंजी नहीं है, लेकिन प्रमाणीकरण के लिए उपयोग होता है, इसलिए एकरूपता के लिए हम वही नामकरण परंपरा बनाए रख रहे हैं।
 
 ## Microsoft Foundry Models कॉन्फ़िगर करें: पोर्टल से
 
-> **ध्यान दें:** Microsoft Foundry Models में कई प्रदाताओं के मॉडल का कैटलॉग उपलब्ध है। इसका उपयोग ज़रूरी नहीं कि मुफ़्त हो: सब्सक्रिप्शन बिलिंग, मॉडल मूल्य और कोटा जाँचें। पाठ्यक्रम के मौजूदा नमूने संसाधन के `/openai/v1/` एंडपॉइंट के ज़रिए मानक OpenAI SDK का उपयोग करते हैं।
+> **ध्यान दें:** Microsoft Foundry Models में कई प्रदाताओं का मॉडल कैटलॉग उपलब्ध है। इसका उपयोग आवश्यक नहीं कि मुफ़्त हो: सदस्यता बिलिंग, मॉडल की कीमतों और कोटा की जाँच करें। मौजूदा पाठ्यक्रम नमूने किसी संसाधन के `/openai/v1/` एंडपॉइंट के माध्यम से मानक OpenAI SDK का उपयोग करते हैं।
 
-1. यहाँ जाएँ [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) और बनाएँ (या खोलें) Foundry प्रोजेक्ट।
-1. ब्राउज़ करें [मॉडल कैटलॉग](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) और कोई मॉडल डिप्लॉय करें, उदाहरण के लिए `gpt-5-mini`.
-1. प्रोजेक्ट के **Overview** पेज पर, कॉपी करें **एंडपॉइंट** और **API key**.
-1. key का मान यहाँ इस्तेमाल करें `AZURE_INFERENCE_CREDENTIAL` और संसाधन का बेस URL यहाँ इस्तेमाल करें `AZURE_INFERENCE_ENDPOINT` अपनी `.env` फ़ाइल में — बस `https://<resource-name>.services.ai.azure.com`को शामिल न करें `/models` या `/api/projects/...` प्रत्यय। नमूने इसके अंत में `/openai/v1/` जोड़ते हैं और `openai` SDK का उपयोग करते हैं, इसलिए यही एंडपॉइंट OpenAI मॉडल के लिए काम करता है (उदाहरण के लिए `gpt-5-mini`) और कैटलॉग के अन्य मॉडल के लिए भी (उदाहरण के लिए `Llama-3.3-70B-Instruct`).
+1. यहाँ जाएँ [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) और बनाएँ (या खोलें) एक Foundry परियोजना।
+1. ब्राउज़ करें [model catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) और परिनियोजित करें `gpt-6-luna` संस्करण को `2026-09-22` किसी समर्थित क्षेत्र और परिनियोजन प्रकार में।
+1. कॉपी करें **संसाधन का आधार URL** के लिए `AZURE_INFERENCE_ENDPOINT`: `https://<resource-name>.services.ai.azure.com`, इसके बिना `/models` या `/api/projects/...`.
+1. कुंजी-आधारित नमूने के लिए, संसाधन कुंजी तभी प्राप्त करें जब आपका संगठन स्थानीय/कुंजी प्रमाणीकरण की अनुमति देता हो, और सेट करें `AZURE_INFERENCE_CREDENTIAL`। यदि कुंजियाँ अक्षम हैं, तो संसाधन की सुरक्षा सेटिंग बदलने के बजाय नीचे दिया गया कुंजीरहित नमूना उपयोग करें। नमूनों में इसके अंत में `/openai/v1/`जोड़ा जाता है; हर मॉडल के लिए अपने परिनियोजन और संगतता की जाँच आवश्यक है।
 
-### पाठ 17: बिना key वाला एजेंट सेटअप
+### Lesson 06: कुंजीरहित पाठ जनरेशन
 
-[पाठ 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) इसका उपयोग करता है **प्रोजेक्ट
-एंडपॉइंट**, ऊपर दिए गए संसाधन बेस URL के बजाय। इसके लिए Python 3.12+ (या .NET 8
-SDK)मॉडल डिप्लॉयमेंट और ऐसी Entra पहचान आवश्यक है, जिसके पास **Foundry User** भूमिका हो
-(जिसे पहले **Azure AI User**) कहा जाता था, और उचित
-स्कोप पर। संसाधन/डिप्लॉयमेंट बनाने के लिए अतिरिक्त अनुमतियाँ आवश्यक हैं।
-यहाँ दिए निर्देशों का पालन करें [Foundry संसाधन क्विकस्टार्ट](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
+यह [स्टैंडअलोन रेसिपी नमूना](../../../06-text-generation-apps/python/githubmodels-app.py?WT.mc_id=academic-105485-koreyst)
+समर्थन करता है **Microsoft Entra ID का**, जो संग्रहीत मॉडल कुंजी के बजाय आपकी साइन-इन पहचान का उपयोग करता है। इससे उस संसाधन पर भी रेसिपी अभ्यास किया जा सकता है जहाँ कुंजियाँ
+अक्षम हैं। अन्य
+नमूनों के लिए अब भी उनके दस्तावेज़ित कुंजियों की आवश्यकता है; `githubmodels-*` यह स्विच उन्हें चुपचाप स्थानांतरित नहीं करता।
+मॉडल चलाने की अनुमति वाली पहचान का उपयोग करें, जैसे
 
-चलाएँ `az login`, अपना सब्सक्रिप्शन चुनें, फिर पाठ 17 की यह चीज़ कॉपी करें
-[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) यहाँ `.env` उस पाठ की डायरेक्टरी में:
+Cognitive Services **OpenAI User
+उचित संसाधन दायरे में, और इसका पालन करें** कुंजीरहित अनुरोध उदाहरण
+[साइन इन करें](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst#usage).
+यदि आवश्यक हो, और अपनी सदस्यता चुनें। व्यवस्थापक `az login` को किसी भी अनुपलब्ध पहुँच का प्रबंधन करना होगा; यह नमूना भूमिकाएँ, संसाधन या
+परिनियोजन नहीं बनाता।
+रिपॉज़िटरी की अनदेखी की गई
+
+में यह सेट करें: `.env`पहला मान प्रमाणीकरण चुनता है। दूसरा संसाधन का पता है,
+
+```env
+AZURE_INFERENCE_AUTH=entra
+AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
+AZURE_INFERENCE_CHAT_MODEL=<your-gpt-6-luna-deployment-name>
+```
+
+परियोजना का पता नहीं। तीसरा एक
+मौजूदा परिनियोजन नाम **है, जो अलग हो सकता है**, कैटलॉग में दिए मॉडल के नाम से।
+Entra मोड में अनदेखा किया जाता है। `AZURE_INFERENCE_CREDENTIAL` स्थानीय सेटअप
+
+गाइड में बताए गए अलग Lesson 06 Python परिवेश को बनाएँ, फिर रिपॉज़िटरी के रूट से ये कमांड चलाएँ:
+नमूना उपयोग करता है
+
+```shell
+python -m pip install -r 06-text-generation-apps/python/requirements.txt
+python 06-text-generation-apps/python/githubmodels-app.py
+```
+
+और इसके लिए रीफ़्रेश किया जा सकने वाला टोकन प्रदाता `AzureCliCredential` स्कोप। यह सीमित आउटपुट बजट के साथ एक बिल योग्य
+`https://cognitiveservices.azure.com/.default` Responses अनुरोध करता है। मौजूदा अनुमत कुंजी सेटअप का उपयोग करते समय कुंजी-आधारित डिफ़ॉल्ट बनाए रखें। अमान्य प्रमाणीकरण विकल्पों पर
+स्पष्ट रूप से विफलता मिलती है, किसी अन्य पहचान पर फ़ॉलबैक नहीं होता।
+Lesson 17: कुंजीरहित एजेंट सेटअप
+Lesson 17
+
+### उपयोग करता है
+
+[परियोजना](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) एंडपॉइंट का **ऊपर दिए गए संसाधन आधार URL का नहीं। इसके लिए Python 3.12+
+या .NET 8**, SDK (, एक मॉडल परिनियोजन और ऐसी Entra पहचान आवश्यक है जिसके पास
+Foundry User)भूमिका हो **पहले से** Azure AI User
+(उचित **दायरे में। संसाधन**) परिनियोजन बनाने के लिए अतिरिक्त अनुमतियाँ आवश्यक हैं।
+इसका पालन करें/Foundry संसाधन क्विकस्टार्ट
+चलाएँ [, अपनी सदस्यता चुनें, फिर Lesson 17 का](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
+
+कॉपी करें `az login`उस पाठ के डायरेक्टरी में
+[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) में: `.env` पाठ्यक्रम-व्यापी परिवेश में Agent Framework जोड़ने के बजाय पाठ की पिन की गई आवश्यकताएँ इंस्टॉल करें। उदाहरण Python में
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
-FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
+FOUNDRY_MODEL=<your-gpt-6-luna-deployment-name>
 ```
 
-पाठ्यक्रम के पूरे एनवायरनमेंट में Agent Framework जोड़ने के बजाय, पाठ के लिए पिन की गई आवश्यकताएँ इंस्टॉल करें। उदाहरण
-Python में `AzureCliCredential` और .NET में
-`DefaultAzureCredential` का उपयोग करते हैं। डिप्लॉय किए गए एप्लिकेशन के लिए, managed
-identity को स्पष्ट रूप से कॉन्फ़िगर करें। मॉडल API key या GitHub क्रेडेंशियल की आवश्यकता नहीं है।
+का और .NET में
+का उपयोग करते हैं। परिनियोजित ऐप्लिकेशन के लिए, प्रबंधित `AzureCliCredential` पहचान स्पष्ट रूप से कॉन्फ़िगर करें। किसी मॉडल API कुंजी या GitHub क्रेडेंशियल की आवश्यकता नहीं है।
+`DefaultAzureCredential` ऑफ़लाइन
+स्थानीय प्रदाता
 
-## ऑफ़लाइन / स्थानीय प्रदाता
+## ऑन-डिवाइस इन्फ़रेंस का अर्थ है कि मॉडल प्रॉम्प्ट को क्लाउड संसाधन पर भेजने के बजाय / आपके कंप्यूटर पर संसाधित करता है। यह छोटे भाषा मॉडल का पता लगाने में उपयोगी हो सकता है,
 
-अगर आप क्लाउड सब्सक्रिप्शन का बिल्कुल भी उपयोग नहीं करना चाहते, तो आप अपने डिवाइस पर सीधे संगत ओपन मॉडल चला सकते हैं:
+लेकिन स्थानीय रनटाइम इंस्टॉल करने से पाठ्यक्रम का हर
+असाइनमेंट उसके अनुकूल नहीं हो जाता।
+शुरुआत करें
+नेटिव मशीन पर Lesson 19 के पाठ निदान से। Foundry Local को शुरुआती मॉडल और
 
-- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** - Microsoft का ऑन-डिवाइस रनटाइम। यह अपने आप सबसे उपयुक्त एक्ज़ीक्यूशन प्रदाता चुनता है (NPU, GPU या CPU) और OpenAI-संगत एंडपॉइंट उपलब्ध कराता है, इसलिए आप इस पाठ्यक्रम के अधिकांश नमूना कोड को मामूली बदलावों के साथ दोबारा इस्तेमाल कर सकते हैं। शुरू करने के लिए देखें [Foundry Local दस्तावेज़](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) या इसे इंस्टॉल करें `winget install Microsoft.FoundryLocal` (Windows) / `brew install microsoft/foundrylocal/foundrylocal` (macOS).
-- **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** - Llama, Phi, Mistral और Gemma जैसे ओपन मॉडल स्थानीय रूप से चलाने का एक लोकप्रिय विकल्प।
+एक्ज़ीक्यूशन-प्रदाता डाउनलोड के लिए इंटरनेट पहुँच चाहिए। इसका [CLI](../19-slm/README.md?WT.mc_id=academic-105485-koreyst#foundry-local-text-diagnostic)
+और
+REST API [अब भी प्रीव्यू में हैं; छह महीने की सहायता अवधि स्थापित नहीं हुई है।](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli?WT.mc_id=academic-105485-koreyst)
+पाठ्यक्रम का उद्देश्य [इस समीक्षा में Foundry Local की स्थिति](https://learn.microsoft.com/azure/foundry-local/reference/reference-rest?WT.mc_id=academic-105485-koreyst)
+मूलभूत पाठ जनरेशन और सरल प्रॉम्प्ट
 
-देखें [पाठ 19: SLM के साथ निर्माण](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) दोनों विकल्पों के व्यावहारिक उदाहरणों के लिए।
+| CLI और OpenAI Chat Completions के माध्यम से कैश किए गए Phi पाठ निदान में सफलता मिली; वैकल्पिक प्रीव्यू पथ मात्र। | lesson 04 में temperature की तुलना |
+| --- | --- |
+| एक स्थानीय प्रतिक्रिया न तो तुलना का अभ्यास है, न मॉडल-गुणवत्ता का सत्यापन। क्लाउड GPT-6 सैंपलिंग पथ अलग बना रहता है। | lesson 07 में एम्बेडिंग और RAG |
+| स्थानीय रूप से सत्यापित नहीं। किसी वास्तविक एम्बेडिंग मॉडल की जाँच करें और सभी संग्रहीत वेक्टर फिर से बनाएँ; पाठ-जनरेशन समर्थन पर्याप्त नहीं है।/06 | छवि जनरेशन |
+| lesson 09 में संपादन/08/15/20 | इसके समकक्ष कोई स्थानीय छवि-जनरेशन लैब सत्यापित नहीं की गई। विज़न मॉडल में छवि इनपुट, छवि आउटपुट नहीं है। |
+| lesson 11 में फ़ंक्शन टूल और होस्ट किए गए एजेंट/स्थानीय रूप से सत्यापित नहीं। कैटलॉग में | फ़्लैग होने से यह साबित नहीं होता कि टूल कॉल काम करते हैं। इस समीक्षा में, |
+| में वह फ़्लैग था, लेकिन अनुरोध में फ़ंक्शन टूल दिए जाने पर Foundry Local ने सर्वर त्रुटि लौटाई। कोई स्थानीय टूल लूप, होस्ट की गई सेवा या स्थिति-प्रबंधन परीक्षण सफल नहीं हुआ।/17 | lesson 18 में SFT `supportsToolCalling` स्थानीय पाठ निदान में उपलब्ध नहीं; प्रशिक्षण की जगह इन्फ़रेंस का उपयोग न करें। `mistral-nemo-12b-instruct-generic-cpu:1` lesson 20 में Mistral जनरेशन |
+| डाउनलोड किए गए | वैरिएंट ने |
+| लगभग 7 GB | एक छोटे प्रॉम्प्ट और एक स्पैनिश अनुवाद का जवाब दिया। इसका फ़ंक्शन-टूल अनुरोध विफल रहा। इन जाँचों से Large `mistral-nemo-12b-instruct-generic-cpu:1` Small तुलना या RAG अभ्यास प्रमाणित नहीं होते। (Meta टूल) lesson 21 में vision/जाँचे गए स्थानीय कैटलॉग में कोई Meta |
+| Llama प्रविष्टि नहीं मिली। Foundry Local के किसी विकल्प का दावा नहीं किया गया है।/Ollama | एक अलग स्थानीय/रनटाइम है, जिसकी चर्चा Lesson 19 में है। इसके मॉडल समर्थन और जीवनचक्र की अपनी |
+
+[जाँचें आवश्यक हैं; अवरुद्ध Foundry लैब के लिए यह अपने-आप स्वीकृत फ़ॉलबैक नहीं है।](https://ollama.com/?WT.mc_id=academic-105485-koreyst) यह मानकर न चलें कि यह अपने-आप स्वीकृत फ़ॉलबैक है
+अवरुद्ध Foundry लैब के लिए।
+स्थानीय प्रदाता
 
 ---
 

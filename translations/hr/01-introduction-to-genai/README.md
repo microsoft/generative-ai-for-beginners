@@ -1,140 +1,139 @@
-# Uvod u Generativnu umjetnu inteligenciju i velike jezične modele
+# Uvod u generativnu umjetnu inteligenciju i velike jezične modele
 
-[![Uvod u Generativnu umjetnu inteligenciju i velike jezične modele](../../../translated_images/hr/01-lesson-banner.2424cfd092f43366.webp)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
+[![Uvod u generativnu umjetnu inteligenciju i velike jezične modele](../../../translated_images/hr/01-lesson-banner.2424cfd092f43366.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
 
-_(Kliknite sliku iznad za pregled videa ove lekcije)_
+_(Kliknite gornju sliku da biste pogledali videozapis ove lekcije)_
 
-Generativna AI je umjetna inteligencija sposobna za generiranje teksta, slika i drugih vrsta sadržaja. Ono što je čini fantastičnom tehnologijom je da demokratizira AI, svatko je može koristiti s samo tekstualnim upitom, rečenicom napisanu na prirodnom jeziku. Nije potrebno učiti jezik poput Jave ili SQL-a da bi se postiglo nešto vrijedno, sve što vam treba je koristiti svoj jezik, navesti što želite i dobit ćete prijedlog od AI modela. Primjene i utjecaj toga su ogromni, pišete ili razumijete izvještaje, pišete aplikacije i još mnogo toga, sve u nekoliko sekundi.
+Generativna umjetna inteligencija umjetna je inteligencija koja može stvarati tekst, slike i druge vrste sadržaja. Ono što je čini fantastičnom tehnologijom jest to što demokratizira umjetnu inteligenciju: svatko je može koristiti uz tek tekstualnu uputu, rečenicu napisanu prirodnim jezikom. Ne morate učiti jezik poput Jave ili SQL-a da biste ostvarili nešto korisno. Sve što trebate jest koristiti se svojim jezikom, navesti što želite i dobit ćete prijedlog modela umjetne inteligencije. Primjena i učinak ove tehnologije golemi su: u nekoliko sekundi možete pisati ili razumjeti izvješća, izrađivati aplikacije i još mnogo toga.
 
-U ovom kurikulumu istražit ćemo kako naš startup koristi generativni AI za otključavanje novih scenarija u svijetu obrazovanja i kako rješavamo neizbježne izazove povezane sa društvenim implikacijama njegove primjene i tehnološkim ograničenjima.
+U ovom ćemo kurikulu istražiti kako naše novo poduzeće koristi generativnu umjetnu inteligenciju za otvaranje novih mogućnosti u obrazovanju te kako se nosimo s neizbježnim izazovima povezanima s društvenim posljedicama njezine primjene i ograničenjima tehnologije.
 
 ## Uvod
 
-Ova lekcija će obuhvatiti:
+U ovoj ćemo lekciji obraditi:
 
-- Uvod u poslovni scenarij: ideja našeg startupa i misija.
-- Generativna AI i kako smo došli do trenutnog tehnološkog krajolika.
-- Unutarnje funkcioniranje velikog jezičnog modela.
-- Glavne sposobnosti i praktične upotrebe velikih jezičnih modela.
+- Uvod u poslovni scenarij: ideju i misiju našeg novog poduzeća.
+- Generativnu umjetnu inteligenciju i način na koji smo stigli do današnjeg stanja tehnologije.
+- Kako funkcionira veliki jezični model.
+- Glavne mogućnosti i praktične primjene velikih jezičnih modela.
 
 ## Ciljevi učenja
 
-Nakon završetka ove lekcije, razumjet ćete:
+Nakon završetka ove lekcije razumjet ćete:
 
-- Što je generativna AI i kako funkcioniraju veliki jezični modeli.
+- Što je generativna umjetna inteligencija i kako funkcioniraju veliki jezični modeli.
 - Kako možete iskoristiti velike jezične modele za različite primjene, s naglaskom na obrazovne scenarije.
 
-## Scenarij: naš edukativni startup
+## Scenarij: naše novo poduzeće u obrazovanju
 
-Generativna umjetna inteligencija (AI) predstavlja vrhunac AI tehnologije, pomičući granice onoga što se nekada smatralo nemogućim. Generativni AI modeli imaju nekoliko sposobnosti i primjena, ali u ovom kurikulumu istražit ćemo kako revolucioniraju obrazovanje kroz fiktivni startup. Ovaj startup nazivat ćemo _naš startup_. Naš startup radi u području obrazovanja s ambicioznom misijom
+Generativna umjetna inteligencija (AI) predstavlja vrhunac tehnologije umjetne inteligencije i pomiče granice onoga što se nekoć smatralo nemogućim. Modeli generativne umjetne inteligencije imaju brojne mogućnosti i primjene, no u ovom ćemo kurikulu istražiti kako preobražavaju obrazovanje kroz primjer izmišljenog poduzeća. To ćemo poduzeće nazivati _naše novo poduzeće_. Naše novo poduzeće djeluje u području obrazovanja, a njegova ambiciozna misija glasi:
 
-> _poboljšanja pristupačnosti učenju, na globalnoj razini, osiguravajući pravičan pristup obrazovanju i pružajući personalizirana iskustva učenja svakom učeniku, prema njihovim potrebama_.
+> _unaprijediti dostupnost učenja na globalnoj razini, osigurati ravnopravan pristup obrazovanju i pružiti personalizirana iskustva učenja svakom učeniku, u skladu s njegovim potrebama_.
 
-Naš tim startupa svjestan je da nećemo moći postići ovaj cilj bez korištenja jednog od najmoćnijih alata modernih vremena – velikih jezičnih modela (LLM).
+Naš tim svjestan je da taj cilj nećemo moći ostvariti bez korištenja jednog od najmoćnijih alata suvremenog doba – velikih jezičnih modela (LLMs).
 
-Očekuje se da će generativna AI revolucionirati način na koji danas učimo i predajemo, sa studentima koji imaju na raspolaganju virtualne učitelje 24 sata dnevno koji pružaju ogromne količine informacija i primjera, a nastavnici mogu koristiti inovativne alate za procjenu svojih učenika i davanje povratnih informacija.
+Očekuje se da će generativna umjetna inteligencija preobraziti današnji način učenja i poučavanja: učenicima će na raspolaganju biti virtualni učitelji 24 sata dnevno, koji će pružati obilje informacija i primjera, a nastavnici će se moći koristiti inovativnim alatima za procjenu učenika i davanje povratnih informacija.
 
-![Pet mladih učenika gleda u monitor - slika by DALLE2](../../../translated_images/hr/students-by-DALLE2.b70fddaced1042ee.webp)
+![Pet mladih učenika gleda u zaslon monitora – slika koju je izradio DALLE2](../../../translated_images/hr/students-by-DALLE2.b70fddaced1042ee.webp?WT.mc_id=academic-105485-koreyst)
 
-Za početak, definirajmo neke osnovne pojmove i terminologiju koju ćemo koristiti kroz cijeli kurikulum.
+Za početak definirajmo neke osnovne pojmove i terminologiju koje ćemo upotrebljavati u cijelom kurikulu.
 
-## Kako smo došli do Generativne AI?
+## Kako smo došli do generativne umjetne inteligencije?
 
-Unatoč izuzetnom _hypeu_ stvorenom nedavno najavom generativnih AI modela, ova tehnologija se razvija desetljećima, a prvi istraživački napori datiraju još iz 60-ih. Trenutno smo u fazi kada AI ima ljudske kognitivne sposobnosti, poput razgovora, što pokazuju na primjer [OpenAI ChatGPT](https://openai.com/chatgpt) ili [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), koji također koristi GPT model za svoj konverzacijski web pretraživač.
+Unatoč iznimnoj _pompi_ koja se u posljednje vrijeme stvorila nakon najave modela generativne umjetne inteligencije, ova se tehnologija razvija već desetljećima, a prva istraživanja sežu u 60-e godine prošlog stoljeća. Danas je umjetna inteligencija dosegla ljudske kognitivne sposobnosti, poput vođenja razgovora, što se može vidjeti, primjerice, u alatima [OpenAI ChatGPT](https://openai.com/chatgpt) i [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), koji također upotrebljava GPT model za iskustvo razgovornog pretraživanja weba.
 
-Da se vratimo malo unatrag, prvi prototipovi AI sastojali su se od tipkanih chatbota koji su se oslanjali na bazu znanja izvučenu od grupe stručnjaka i predstavljenu u računalu. Odgovori u bazi znanja aktivirali su se ključnim riječima koje su se pojavljivale u ulaznom tekstu.
-Međutim, ubrzo je postalo jasno da se takav pristup, korištenjem tipkanih chatbota, nije dobro skalirao.
+Vratimo li se malo unatrag, prvi prototipovi umjetne inteligencije bili su tipkani chatbotovi koji su se oslanjali na bazu znanja sastavljenu od znanja skupine stručnjaka i pohranjenu na računalu. Odgovori iz baze znanja aktivirali su se ključnim riječima koje su se pojavljivale u ulaznom tekstu.
+Međutim, ubrzo je postalo jasno da se takav pristup s tipkanim chatbotovima ne može dobro skalirati.
 
-### Statistički pristup AI: Strojno učenje
+### Statistički pristup umjetnoj inteligenciji: strojno učenje
 
-Prekretnica je došla tijekom 90-ih, s primjenom statističkog pristupa analizi teksta. To je dovelo do razvoja novih algoritama – poznatih kao strojno učenje – sposobnih učiti obrasce iz podataka bez eksplicitnog programiranja. Ovaj pristup omogućava strojevima simulaciju razumijevanja ljudskog jezika: statistički model se trenira na parovima teksta i oznaka, što mu omogućava klasifikaciju nepoznatog ulaznog teksta s unaprijed definiranom oznakom koja predstavlja namjeru poruke.
+Prekretnica je nastupila tijekom 90-ih, primjenom statističkog pristupa analizi teksta. To je dovelo do razvoja novih algoritama – poznatih kao strojno učenje – koji mogu učiti obrasce iz podataka bez izričitog programiranja. Ovaj pristup omogućuje strojevima da simuliraju ljudsko razumijevanje jezika: statistički se model trenira na parovima tekstova i oznaka, što mu omogućuje da nepoznati ulazni tekst razvrsta u unaprijed definiranu oznaku koja predstavlja namjeru poruke.
 
-### Neuronske mreže i moderni virtualni asistenti
+### Neuronske mreže i suvremeni virtualni asistenti
 
-U posljednjim godinama, tehnološki razvoj hardvera, sposoban za obradu većih količina podataka i složenijih izračuna, potaknuo je istraživanja u AI, što je dovelo do razvoja naprednih algoritama strojnog učenja poznatih kao neuronske mreže ili algoritmi dubokog učenja.
+Posljednjih je godina tehnološki napredak hardvera, koji može obrađivati veće količine podataka i složenije izračune, potaknuo istraživanja umjetne inteligencije i doveo do razvoja naprednih algoritama strojnog učenja poznatih kao neuronske mreže ili algoritmi dubokog učenja.
 
-Neuronske mreže (posebno rekurentne neuronske mreže – RNNs) značajno su unaprijedile obradu prirodnog jezika omogućavajući reprezentaciju značenja teksta na smisleniji način, vrednujući kontekst riječi u rečenici.
+Neuronske mreže (a posebno rekurentne neuronske mreže – RNN-ovi) znatno su unaprijedile obradu prirodnog jezika, omogućivši smisleniji prikaz značenja teksta i vrednovanje konteksta riječi u rečenici.
 
-To je tehnologija koja je pokretala virtualne asistente rođene u prvom desetljeću novog stoljeća, vrlo vješte u interpretaciji ljudskog jezika, prepoznavanju potrebe i izvršavanju radnje da je zadovolje – poput odgovaranja unaprijed definiranim skriptama ili korištenja usluge treće strane.
+Ta je tehnologija pokretala virtualne asistente koji su se pojavili u prvom desetljeću novog stoljeća. Bili su vrlo uspješni u tumačenju ljudskog jezika, prepoznavanju potreba i izvršavanju radnji radi njihova ispunjavanja – primjerice, odgovaranju unaprijed definiranim tekstom ili korištenju usluge treće strane.
 
-### Sadašnjost, Generativna AI
+### Današnje stanje: generativna umjetna inteligencija
 
-Tako smo došli do današnje generativne AI, koja se može smatrati podskupom dubokog učenja.
+Tako smo došli do današnje generativne umjetne inteligencije, koja se može smatrati podskupom dubokog učenja.
 
-![AI, ML, DL i Generativa AI](../../../translated_images/hr/AI-diagram.c391fa518451a40d.webp)
+![Umjetna inteligencija, strojno učenje, duboko učenje i generativna umjetna inteligencija](../../../translated_images/hr/AI-diagram.c391fa518451a40d.webp?WT.mc_id=academic-105485-koreyst)
 
-Nakon desetljeća istraživanja u području AI, nova arhitektura modela – nazvana _Transformer_ – nadvladala je ograničenja RNN-ova, sposoban primiti mnogo duže nizove teksta kao ulaz. Transformeri se temelje na mehanizmu pažnje, koji omogućava modelu da daje različite težine ulazima koje prima, 'obraćajući više pažnje' tamo gdje je koncentrirana najvažnija informacija, bez obzira na njihov redoslijed u tekstualnom nizu.
+Nakon desetljeća istraživanja u području umjetne inteligencije, nova arhitektura modela – nazvana _Transformer_ – prevladala je ograničenja RNN-ova jer može kao ulaz primiti mnogo dulje nizove teksta. Transformeri se temelje na mehanizmu pažnje, koji modelu omogućuje dodjeljivanje različitih težina ulaznim podacima i „posvećivanje veće pažnje” dijelovima s najvažnijim informacijama, bez obzira na njihov redoslijed u nizu teksta.
 
-Većina nedavnih generativnih AI modela – također poznatih kao veliki jezični modeli (LLM), budući da rade s tekstualnim ulazima i izlazima – uistinu se temelji na ovoj arhitekturi. Ono što je zanimljivo kod ovih modela – treniranih na ogromnoj količini nezaoznačenih podataka iz raznih izvora poput knjiga, članaka i web stranica – jest da se mogu prilagoditi širokom rasponu zadataka i generirati gramatički ispravan tekst s naznakom kreativnosti. Dakle, ne samo da su nevjerojatno poboljšali sposobnost stroja da ‘razumije’ ulazni tekst, već su omogućili i njegovu sposobnost da generira originalan odgovor na ljudskom jeziku.
+Većina novijih modela generativne umjetne inteligencije – poznatih i kao veliki jezični modeli (LLMs), budući da rade s tekstualnim ulazima i izlazima – doista se temelji na toj arhitekturi. Zanimljivo je da se ti modeli, trenirani na golemim količinama neoznačenih podataka iz različitih izvora, poput knjiga, članaka i web-mjesta, mogu prilagoditi širokom rasponu zadataka i generirati gramatički ispravan tekst s prividom kreativnosti. Dakle, ne samo da su iznimno unaprijedili sposobnost stroja da „razumije” ulazni tekst nego su mu omogućili i stvaranje izvornog odgovora na ljudskom jeziku.
 
-## Kako rade veliki jezični modeli?
+## Kako funkcioniraju veliki jezični modeli?
 
-U sljedećem poglavlju istražit ćemo različite vrste generativnih AI modela, ali za sada pogledajmo kako rade veliki jezični modeli s naglaskom na OpenAI GPT (Generative Pre-trained Transformer) modele.
+U sljedećem ćemo poglavlju istražiti različite vrste modela generativne umjetne inteligencije, no zasad pogledajmo kako funkcioniraju veliki jezični modeli, s naglaskom na OpenAI GPT (Generative Pre-trained Transformer) modele.
 
-- **Tokenizer, tekst u brojeve**: Veliki jezični modeli primaju tekst kao ulaz i generiraju tekst kao izlaz. Međutim, budući da su statistički modeli, bolje funkcioniraju s brojevima nego s tekstualnim nizovima. Zato se svaki ulaz u model obrađuje tokenizerom prije nego što ga koristi temeljni model. Token je komad teksta – koji se sastoji od promjenjivog broja znakova, pa je glavni zadatak tokenizer-a razbiti ulaz u niz tokena. Zatim se svaki token preslikava s indeksom tokena, što je cjelobrojni kod originalnog tekstualnog komada.
+- **Tokenizer: pretvaranje teksta u brojeve**: Veliki jezični modeli primaju tekst kao ulaz i generiraju tekst kao izlaz. No budući da su statistički modeli, puno bolje rade s brojevima nego s nizovima teksta. Zato se svaki ulaz prije korištenja u temeljnom modelu obrađuje tokenizerom. Token je dio teksta koji se sastoji od promjenjivog broja znakova, pa je glavni zadatak tokenizatora podijeliti ulaz u niz tokena. Zatim se svakom tokenu pridružuje indeks tokena, odnosno cjelobrojni prikaz izvornog dijela teksta.
 
-![Primjer tokenizacije](../../../translated_images/hr/tokenizer-example.80a5c151ee7d1bd4.webp)
+![Primjer tokenizacije](../../../translated_images/hr/tokenizer-example.80a5c151ee7d1bd4.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Predviđanje izlaznih tokena**: Na osnovi n tokena kao ulaza (s maksimalnim n koji varira od modela do modela), model može predvidjeti jedan token kao izlaz. Taj token se zatim uključuje u ulaz sljedeće iteracije, u obrascu širenja prozora, omogućavajući bolje korisničko iskustvo dobivanja jedne (ili više) rečenica kao odgovora. Ovo objašnjava zašto, ako ste ikada koristili ChatGPT, možda ste primijetili da ponekad izgleda kao da stane usred rečenice.
+- **Predviđanje izlaznih tokena**: Uz n tokena kao ulaz (pri čemu se najveća vrijednost n razlikuje od modela do modela), model može predvidjeti jedan token kao izlaz. Taj se token zatim dodaje ulazu sljedeće iteracije, prema obrascu prozora koji se postupno širi. Time se korisničko iskustvo poboljšava jer se dobiva jedna (ili više) rečenica kao odgovor. Zato ste možda primijetili da se ChatGPT ponekad čini kao da stane usred rečenice.
 
-- **Proces odabira, raspodjela vjerojatnosti**: Izlazni token bira model prema njegovoj vjerojatnosti nastupanja nakon trenutnog tekstualnog niza. To je zato što model predviđa raspodjelu vjerojatnosti za sve moguće ‘sljedeće tokene’, izračunatu na temelju njegova treninga. Međutim, token s najvećom vjerojatnosti nije uvijek izabran iz rezultirajuće raspodjele. Dodaje se određeni stupanj slučajnosti u ovom izboru, na način da model radi nedeterministički – ne dobivamo isti exaktan izlaz za isti ulaz. Taj stupanj slučajnosti dodaje se kako bi se simulirao proces kreativnog razmišljanja, i može se podešavati parametrom modela nazvanim temperatura.
+- **Postupak odabira i distribucija vjerojatnosti**: Model odabire izlazni token prema vjerojatnosti da se pojavi nakon trenutačnog niza teksta. To je zato što model na temelju podataka za treniranje predviđa distribuciju vjerojatnosti za sve moguće „sljedeće tokene”. Međutim, iz dobivene distribucije ne odabire se uvijek token s najvećom vjerojatnošću. Odabiru se dodaje određena doza nasumičnosti, pa se model ponaša nedeterministički – za isti ulaz ne dobivamo uvijek potpuno isti izlaz. Ta se nasumičnost dodaje kako bi se simulirao proces kreativnog razmišljanja, a može se podešavati pomoću parametra modela koji se naziva temperatura.
 
-## Kako naš startup može iskoristiti velike jezične modele?
+## Kako naše novo poduzeće može iskoristiti velike jezične modele?
 
-Sada kada bolje razumijemo unutarnji rad velikog jezičnog modela, pogledajmo neke praktične primjere najčešćih zadataka koje oni mogu prilično dobro obavljati, s pogledom na naš poslovni scenarij.
-Rekli smo da je glavna sposobnost velikog jezičnog modela _generiranje teksta iz ničega, počevši od tekstualnog ulaza, napisanog prirodnim jezikom_.
+Sad kad bolje razumijemo kako funkcionira veliki jezični model, pogledajmo nekoliko praktičnih primjera čestih zadataka koje može prilično dobro obavljati, imajući na umu naš poslovni scenarij.
+Rekli smo da je glavna mogućnost velikog jezičnog modela _generiranje teksta od početka na temelju tekstualnog ulaza napisanog prirodnim jezikom_.
 
-Ali kakav tekstualni ulaz i izlaz?
-Ulaz velikog jezičnog modela poznat je kao prompt, dok se izlaz naziva completions, pojam koji se odnosi na mehanizam modela za generiranje sljedećeg tokena kako bi dovršio trenutni ulaz. Uronit ćemo duboko u to što je prompt i kako ga dizajnirati da bismo dobili maksimum od modela. Za sada, samo ćemo reći da prompt može uključivati:
+No kakav tekstualni ulaz i izlaz?
+Ulaz velikog jezičnog modela naziva se upit, a izlaz dovršetak – naziv koji se odnosi na mehanizam modela za generiranje sljedećeg tokena kojim se dovršava trenutačni ulaz. Detaljno ćemo proučiti što je upit i kako ga oblikovati da bismo što bolje iskoristili model. No zasad recimo samo da upit može sadržavati:
 
-- **Instrukciju** koja specificira vrstu izlaza koju očekujemo od modela. Ta instrukcija ponekad može sadržavati neke primjere ili dodatne podatke.
+- U **uputu** u kojoj se navodi kakav izlaz očekujemo od modela. Ta uputa ponekad može sadržavati primjere ili dodatne podatke.
 
-  1. Sažetak članka, knjige, recenzija proizvoda i slično, zajedno s izvlačenjem uvida iz nestrukturiranih podataka.
+  1. Sažimanje članka, knjige, recenzija proizvoda i još mnogo toga te izdvajanje uvida iz nestrukturiranih podataka.
     
-    ![Primjer sažimanja](../../../translated_images/hr/summarization-example.7b7ff97147b3d790.webp)
+    ![Primjer sažimanja](../../../translated_images/hr/summarization-example.7b7ff97147b3d790.webp?WT.mc_id=academic-105485-koreyst)
   
-  2. Kreativne ideje i dizajn članka, eseja, zadatka i više.
+  2. Kreativno osmišljavanje i izrada članka, eseja, zadatka i još mnogo toga.
       
-     ![Primjer kreativnog pisanja](../../../translated_images/hr/creative-writing-example.e24a685b5a543ad1.webp)
+     ![Primjer kreativnog pisanja](../../../translated_images/hr/creative-writing-example.e24a685b5a543ad1.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Pitanje**, postavljeno u obliku razgovora s agentom.
+- P **itanje**, postavljeno u obliku razgovora s agentom.
   
-  ![Primjer razgovora](../../../translated_images/hr/conversation-example.60c2afc0f595fa59.webp)
+  ![Primjer razgovora](../../../translated_images/hr/conversation-example.60c2afc0f595fa59.webp?WT.mc_id=academic-105485-koreyst)
 
-- Komad **teksta za dovršavanje**, što implicitno predstavlja zahtjev za pomoć pri pisanju.
+- Dio **teksta koji treba dovršiti**, što podrazumijeva zahtjev za pomoć pri pisanju.
   
-  ![Primjer dovršavanja teksta](../../../translated_images/hr/text-completion-example.cbb0f28403d42752.webp)
+  ![Primjer dovršavanja teksta](../../../translated_images/hr/text-completion-example.cbb0f28403d42752.webp?WT.mc_id=academic-105485-koreyst)
 
-- Komad **koda** zajedno sa zahtjevom za objašnjenje i dokumentiranje, ili komentarom koji traži generiranje dijela koda za izvršavanje određenog zadatka.
+- Dio **koda** uz zahtjev da se objasni i dokumentira ili komentar sa zahtjevom da se generira dio koda za određeni zadatak.
   
-  ![Primjer kodiranja](../../../translated_images/hr/coding-example.50ebabe8a6afff20.webp)
+  ![Primjer kodiranja](../../../translated_images/hr/coding-example.50ebabe8a6afff20.webp?WT.mc_id=academic-105485-koreyst)
 
-Primjeri gore su prilično jednostavni i nisu namijenjeni kao iscrpna demonstracija sposobnosti velikih jezičnih modela. Oni su namijenjeni da pokažu potencijal korištenja generativne AI, posebice, ali ne ograničavajući se na obrazovne kontekste.
+Gornji su primjeri prilično jednostavni i ne predstavljaju iscrpan prikaz mogućnosti velikih jezičnih modela. Njihova je svrha pokazati potencijal generativne umjetne inteligencije, osobito, ali ne isključivo, u obrazovnom kontekstu.
 
-Također, izlaz generativnog AI modela nije savršen i ponekad kreativnost modela može igrati protiv njega, rezultirajući izlazom koji je kombinacija riječi koje ljudski korisnik može interpretirati kao mistifikaciju stvarnosti ili čak kao uvredljiv sadržaj. Generativna AI nije inteligentna - barem ne u širem smislu inteligencije, uključujući kritičko i kreativno rezoniranje ili emocionalnu inteligenciju; nije deterministička i nije pouzdana, budući da se izmišljotine, poput netočnih referenci, sadržaja i tvrdnji, mogu kombinirati s točnim informacijama i predstavljati na uvjerljiv i samouvjeren način. U sljedećim lekcijama baviti ćemo se svim tim ograničenjima i vidjet ćemo što možemo učiniti da ih ublažimo.
+Osim toga, izlaz modela generativne umjetne inteligencije nije savršen, a ponekad se njegova kreativnost može pokazati problematičnom: rezultat može biti kombinacija riječi koju korisnik može protumačiti kao iskrivljavanje stvarnosti, ili može biti uvredljiv. Generativna umjetna inteligencija nije inteligentna – barem ne prema sveobuhvatnijoj definiciji inteligencije koja uključuje kritičko i kreativno rasuđivanje ili emocionalnu inteligenciju. Nije deterministička ni pouzdana jer se izmišljeni podaci, poput netočnih referenci, sadržaja i tvrdnji, mogu pomiješati s točnim informacijama i iznijeti uvjerljivo i samouvjereno. U sljedećim ćemo se lekcijama baviti svim tim ograničenjima i vidjeti što možemo učiniti kako bismo ih ublažili.
 
 ## Zadatak
 
-Vaš zadatak je dodatno proučiti [generativnu AI](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) i pokušati identificirati područje gdje biste danas dodali generativnu AI koja je trenutno nema. Kako bi se utjecaj razlikovao u odnosu na "stari način" rada, možete li sada napraviti nešto što prije niste mogli ili ste brži? Napišite sažetak od 300 riječi o tome kakav bi vaš idealni AI startup izgledao i uključite naslove poput "Problem", "Kako bih koristio AI", "Utjecaj" i po želji poslovni plan.
+Vaš je zadatak dodatno se informirati o [generativnoj umjetnoj inteligenciji](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) i pokušati prepoznati područje u koje biste danas uveli generativnu umjetnu inteligenciju, a koje je još ne koristi. Po čemu bi se učinak razlikovao od starog načina rada? Možete li učiniti nešto što prije niste mogli ili raditi brže? Napišite sažetak od 300 riječi o tome kako bi izgledalo vaše zamišljeno novo poduzeće u području umjetne inteligencije i uključite naslove poput „Problem”, „Kako bih se koristio umjetnom inteligencijom”, „Učinak” i, po želji, poslovni plan.
 
-Ako ste obavili ovaj zadatak, možda ste već spremni prijaviti se u Microsoftov inkubator, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) gdje nudimo kredite za Azure, OpenAI, mentorstvo i još mnogo toga, svakako provjerite!
+Ako ste obavili ovaj zadatak, možda ste spremni prijaviti se i u Microsoftov inkubator, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) nudimo kredite za Azure i OpenAI, mentorstvo i još mnogo toga – provjerite ponudu!
 
 ## Provjera znanja
 
-Što je istina o velikim jezičnim modelima?
+Što vrijedi za velike jezične modele?
 
-1. Dobivate točno isti odgovor svaki put.
-1. Oni rade stvari savršeno, izvrsni su u zbrajanju, generiraju ispravan kod itd.
-1. Odgovor može varirati unatoč korištenju istog prompta. Također su izvrsni u tome da vam daju prvi nacrt nečega, bilo teksta ili koda. Ali rezultate treba dalje poboljšavati.
+1. Svaki put dobit ćete potpuno isti odgovor.
+1. Sve obavljaju savršeno: izvrsni su u zbrajanju, izradi funkcionalnog koda itd.
+1. Odgovor se može razlikovati iako se upotrebljava isti upit. Model je također izvrstan za izradu prvog nacrta teksta, koda ili nečeg drugog. No rezultate morate doraditi.
 
-A: 3, LLM je nedeterministički, odgovor varira, no možete kontrolirati njegovu varijabilnost podešavanjem temperature. Također ne treba očekivati savršenstvo; njihov je zadatak obaviti težak posao što često znači da dobijete dobar prvi pokušaj nečega što trebate postupno doraditi.
+A: 3. Veliki jezični model nije deterministički, pa se odgovori razlikuju. Međutim, varijabilnost možete kontrolirati postavkom temperature. Ne biste trebali očekivati ni da sve obavlja savršeno. Njegova je svrha preuzeti najveći dio posla, što često znači da ćete dobiti dobar prvi pokušaj koji zatim trebate postupno poboljšavati.
 
-## Odličan posao! Nastavite putovanje
+## Odlično!! Nastavite putovanje
 
-Nakon što završite ovu lekciju, pogledajte našu [kolekciju za učenje Generativne AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) za nastavak usavršavanja znanja o Generativnoj AI!
+Nakon što završite ovu lekciju, pogledajte našu [kolekciju sadržaja za učenje o generativnoj umjetnoj inteligenciji](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste nastavili produbljivati svoje znanje o generativnoj umjetnoj inteligenciji!
 
-
-Krenite na Lekciju 2 gdje ćemo pogledati kako [istražiti i usporediti različite vrste LLM-ova](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
+Prijeđite na 2. lekciju, u kojoj ćemo [istražiti i usporediti različite vrste velikih jezičnih modela](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

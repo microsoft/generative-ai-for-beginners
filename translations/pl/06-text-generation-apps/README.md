@@ -2,81 +2,87 @@
 
 [![Tworzenie aplikacji do generowania tekstu](../../../translated_images/pl/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
-> _(Kliknij obraz powyżej, aby obejrzeć wideo z tej lekcji)_
+> _(Kliknij powyższy obraz, aby obejrzeć nagranie wideo z tej lekcji)_
 
-W ramach tego kursu poznano już podstawowe zagadnienia, takie jak prompty, a nawet całą dziedzinę zwaną „inżynierią promptów”. Wiele narzędzi, z którymi można wchodzić w interakcje, takich jak ChatGPT, Office 365, Microsoft Power Platform i inne, umożliwia wykonywanie zadań za pomocą promptów.
+W ramach tego programu nauczania poznano już podstawowe pojęcia, takie jak prompty, a nawet całą dziedzinę zwaną „inżynierią promptów”. Wiele narzędzi, z którymi można wchodzić w interakcje, takich jak ChatGPT, Office 365, Microsoft Power Platform i inne, umożliwia wykonywanie różnych zadań za pomocą promptów.
 
-Aby dodać takie rozwiązanie do aplikacji, trzeba zrozumieć pojęcia takie jak prompty i uzupełnienia oraz wybrać bibliotekę, z której będzie się korzystać. Tego właśnie nauczysz się w tym rozdziale.
+Aby dodać takie rozwiązanie do aplikacji, musisz poznać pojęcia takie jak prompty i odpowiedzi oraz wybrać bibliotekę, z której będziesz korzystać. Tego właśnie nauczysz się w tym rozdziale.
 
 ## Wprowadzenie
 
 W tym rozdziale:
 
 - Poznasz bibliotekę openai i jej podstawowe pojęcia.
-- Stworzysz aplikację do generowania tekstu przy użyciu openai.
+- Zbudujesz aplikację do generowania tekstu z użyciem openai.
 - Dowiesz się, jak korzystać z pojęć takich jak prompt, temperatura i tokeny, aby tworzyć aplikację do generowania tekstu.
 
 ## Cele nauki
 
-Po zakończeniu tej lekcji będziesz umieć:
+Po ukończeniu tej lekcji będziesz umieć:
 
 - Wyjaśnić, czym jest aplikacja do generowania tekstu.
-- Stworzyć aplikację do generowania tekstu przy użyciu openai.
-- Skonfigurować aplikację tak, aby używała większej lub mniejszej liczby tokenów, a także zmienić temperaturę, by uzyskać zróżnicowane wyniki.
+- Zbudować aplikację do generowania tekstu z użyciem openai.
+- Skonfigurować aplikację tak, aby używała większej lub mniejszej liczby tokenów, a także zmieniać temperaturę, by uzyskiwać zróżnicowane wyniki.
 
 ## Czym jest aplikacja do generowania tekstu?
 
-Zazwyczaj aplikacja ma jakiś rodzaj interfejsu, na przykład:
+Zazwyczaj tworzona aplikacja ma jakiś interfejs, na przykład:
 
-- Oparta na poleceniach. Aplikacje konsolowe to typowe aplikacje, w których wpisuje się polecenie, a program wykonuje zadanie. Na przykład `git` to aplikacja oparta na poleceniach.
-- Interfejs użytkownika (UI). Niektóre aplikacje mają graficzne interfejsy użytkownika (GUI), w których klika się przyciski, wpisuje tekst, wybiera opcje i wykonuje inne czynności.
+- Oparta na poleceniach. Aplikacje konsolowe to typowe aplikacje, w których wpisujesz polecenie, a program wykonuje zadanie. Na przykład `git` jest aplikacją opartą na poleceniach.
+- Interfejs użytkownika (UI). Niektóre aplikacje mają graficzne interfejsy użytkownika (GUI) , w których klikasz przyciski, wpisujesz tekst, wybierasz opcje i wykonujesz inne czynności.
 
-### Ograniczenia aplikacji konsolowych i z interfejsem użytkownika
+### Ograniczenia aplikacji konsolowych i interfejsów użytkownika
 
-Porównajmy to z aplikacją opartą na poleceniach, w której wpisuje się polecenie:
+Porównaj to z aplikacją opartą na poleceniach, w której wpisujesz polecenie:
 
-- **Jest ograniczona**. Nie można wpisać dowolnego polecenia, tylko te obsługiwane przez aplikację.
-- **Zależna od języka**. Niektóre aplikacje obsługują wiele języków, ale domyślnie aplikacja jest tworzona dla określonego języka, nawet jeśli można dodać obsługę kolejnych języków.
+- **Jest ograniczona**. Nie możesz wpisać dowolnego polecenia, a jedynie te obsługiwane przez aplikację.
+- **Zależna od języka**. Niektóre aplikacje obsługują wiele języków, ale domyślnie są tworzone z myślą o konkretnym języku, nawet jeśli można dodać obsługę kolejnych języków.
 
 ### Zalety aplikacji do generowania tekstu
 
-Czym zatem różni się aplikacja do generowania tekstu?
+Czym więc różni się aplikacja do generowania tekstu?
 
-Aplikacja do generowania tekstu zapewnia większą elastyczność — nie ogranicza Cię zestaw poleceń ani określony język wprowadzania danych. Zamiast tego możesz używać języka naturalnego do interakcji z aplikacją. Kolejną zaletą jest to, że korzystasz już ze źródła danych wytrenowanego na ogromnym zbiorze informacji, podczas gdy tradycyjna aplikacja może być ograniczona do zawartości bazy danych.
+Aplikacja do generowania tekstu zapewnia większą elastyczność — nie ogranicza Cię do określonego zestawu poleceń ani konkretnego języka wejściowego. Zamiast tego możesz wchodzić z nią w interakcje za pomocą języka naturalnego. Kolejną zaletą jest to, że korzystasz już ze źródła danych wytrenowanego na ogromnym zbiorze informacji, podczas gdy tradycyjna aplikacja może być ograniczona zawartością bazy danych.
 
-### Co można zbudować za pomocą aplikacji do generowania tekstu?
+### Co mogę zbudować za pomocą aplikacji do generowania tekstu?
 
-Można zbudować wiele różnych rzeczy. Na przykład:
+Możesz zbudować wiele rzeczy. Na przykład:
 
-- **Chatbota**. Chatbot odpowiadający na pytania dotyczące różnych tematów, takich jak Twoja firma i jej produkty, może być dobrym rozwiązaniem.
-- **Asystenta**. LLM-y świetnie sprawdzają się w takich zadaniach jak streszczanie tekstu, uzyskiwanie informacji z tekstu, tworzenie tekstów takich jak życiorysy i nie tylko.
-- **Asystenta programowania**. W zależności od używanego modelu językowego można stworzyć asystenta programowania, który pomaga pisać kod. Można na przykład używać produktów takich jak GitHub Copilot i ChatGPT, aby pomagały w pisaniu kodu.
+- **Chatbot**. Chatbot odpowiadający na pytania dotyczące tematów takich jak Twoja firma i jej produkty może być dobrym rozwiązaniem.
+- **Asystent**. LLM-y świetnie sprawdzają się w takich zadaniach jak streszczanie tekstu, wydobywanie z niego informacji, tworzenie tekstów, na przykład życiorysów, i nie tylko.
+- **Asystent programistyczny**. W zależności od używanego modelu językowego możesz zbudować asystenta programistycznego, który pomoże Ci pisać kod. Możesz na przykład korzystać z produktu takiego jak GitHub Copilot lub ChatGPT, aby ułatwić sobie pisanie kodu.
 
 ## Jak zacząć?
 
-Trzeba znaleźć sposób na integrację z LLM, co zazwyczaj wiąże się z jednym z dwóch poniższych podejść:
+Musisz znaleźć sposób na integrację z LLM, co zazwyczaj oznacza zastosowanie jednego z dwóch podejść:
 
-- Użycie interfejsu API. Tworzysz żądania internetowe zawierające prompt i otrzymujesz wygenerowany tekst.
-- Użycie biblioteki. Biblioteki pomagają enkapsulować wywołania API i ułatwiają korzystanie z nich.
+- Użyj interfejsu API. W tym podejściu tworzysz żądania internetowe zawierające prompt i otrzymujesz wygenerowany tekst.
+- Użyj biblioteki. Biblioteki ukrywają szczegóły wywołań API i ułatwiają korzystanie z nich.
+
+W przypadku Microsoft Foundry przed wdrożeniem zapoznaj się z [konfiguracją dostawcy i cyklem życia](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+. Przykładowy [samodzielny skrypt w języku Python](../../../06-text-generation-apps/python/githubmodels-app.py?WT.mc_id=academic-105485-koreyst)
+obsługuje dozwolony klucz zasobu lub [uwierzytelnianie bez klucza za pomocą Microsoft Entra ID](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation).
+To przełączanie metody uwierzytelniania dotyczy tylko tego skryptu; notatniki i przykłady w języku
+TypeScript nadal korzystają z udokumentowanej konfiguracji opartej na kluczu.
 
 ## Biblioteki/SDK
 
 Istnieje kilka znanych bibliotek do pracy z LLM-ami, takich jak:
 
-- **openai** — ta biblioteka ułatwia łączenie się z modelem i wysyłanie promptów.
+- **openai**, ta biblioteka ułatwia połączenie z modelem i przesyłanie promptów.
 
-Istnieją też biblioteki działające na wyższym poziomie, takie jak:
+Istnieją też biblioteki działające na wyższym poziomie abstrakcji, takie jak:
 
 - **Langchain**. Langchain jest dobrze znany i obsługuje język Python.
 - **Semantic Kernel**. Semantic Kernel to biblioteka firmy Microsoft obsługująca języki C#, Python i Java.
 
 ## Pierwsza aplikacja z użyciem openai
 
-Zobaczmy, jak stworzyć pierwszą aplikację, jakich bibliotek potrzebujemy, ile pracy to wymaga i tak dalej.
+Zobaczmy, jak zbudować pierwszą aplikację, jakich bibliotek potrzebujemy i ile pracy to wymaga.
 
-### Instalacja openai
+### Instalowanie openai
 
-Istnieje wiele bibliotek do interakcji z OpenAI lub Azure OpenAI. Można też używać wielu języków programowania, takich jak C#, Python, JavaScript, Java i inne. Wybraliśmy bibliotekę Python `openai`, więc zainstalujemy ją za pomocą `pip`.
+Istnieje wiele bibliotek do interakcji z OpenAI lub Azure OpenAI. Można też korzystać z wielu języków programowania, takich jak C#, Python, JavaScript, Java i inne. Wybraliśmy `openai` bibliotekę języka Python, więc użyjemy `pip` , aby ją zainstalować.
 
 ```bash
 pip install openai
@@ -84,34 +90,34 @@ pip install openai
 
 ### Tworzenie zasobu
 
-Wykonaj następujące kroki:
+Wykonaj następujące czynności:
 
 - Utwórz konto na platformie Azure [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
 - Uzyskaj dostęp do Azure OpenAI. Przejdź do [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) i złóż wniosek o dostęp.
 
   > [!NOTE]
-  > W chwili pisania tego tekstu trzeba złożyć wniosek o dostęp do Azure OpenAI.
+  > W chwili pisania tego tekstu, aby uzyskać dostęp do Azure OpenAI, należy złożyć wniosek.
 
-- Zainstaluj język Python <https://www.python.org/>
-- Utwórz zasób Azure OpenAI Service. Instrukcje tworzenia zasobu znajdziesz w tym przewodniku: [tworzenie zasobu](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Zainstaluj Python <https://www.python.org/>
+- Utwórz zasób Azure OpenAI Service. W tym przewodniku opisano, jak [utworzyć zasób](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
 ### Znajdowanie klucza API i punktu końcowego
 
-Na tym etapie trzeba wskazać bibliotece `openai`, którego klucza API ma używać. Aby znaleźć klucz API, przejdź do sekcji „Keys and Endpoint” zasobu Azure OpenAI i skopiuj wartość „Key 1”.
+Na tym etapie musisz wskazać bibliotece `openai` , którego klucza API ma używać. Aby znaleźć klucz API, przejdź do sekcji „Keys and Endpoint” zasobu Azure OpenAI i skopiuj wartość „Key 1”.
 
-![Panel Keys and Endpoint zasobu w witrynie Azure Portal](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Karta zasobu Keys and Endpoint w witrynie Azure Portal](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
 Po skopiowaniu tych informacji poinstruujmy biblioteki, aby z nich korzystały.
 
 > [!NOTE]
-> Warto oddzielić klucz API od kodu. Można to zrobić za pomocą zmiennych środowiskowych.
+> Warto przechowywać klucz API oddzielnie od kodu. Można to zrobić za pomocą zmiennych środowiskowych.
 >
 > - Ustaw zmienną środowiskową `OPENAI_API_KEY` na wartość klucza API.
 >   `export OPENAI_API_KEY='sk-...'`
 
 ### Konfigurowanie platformy Azure
 
-Jeśli używasz Azure OpenAI (obecnie części Microsoft Foundry), konfigurację ustawisz w następujący sposób. Używamy standardowego klienta `OpenAI` wskazującego na punkt końcowy Azure OpenAI `/openai/v1/`, który współpracuje z interfejsem Responses API i nie wymaga `api_version`:
+Jeśli korzystasz z Azure OpenAI (obecnie części Microsoft Foundry), oto sposób konfiguracji. Używamy standardowego klienta `OpenAI` wskazującego punkt końcowy Azure OpenAI `/openai/v1/` , który współpracuje z interfejsem Responses API i nie wymaga `api_version`:
 
 ```python
 import os
@@ -123,22 +129,22 @@ client = OpenAI(
 )
 ```
 
-Powyżej ustawiamy następujące elementy:
+Powyższy kod ustawia następujące wartości:
 
-- `api_key` — to klucz API dostępny w witrynie Azure Portal lub Microsoft Foundry.
-- `base_url` — to punkt końcowy zasobu Foundry z dodanym `/openai/v1/`. Stabilny punkt końcowy v1 działa zarówno z OpenAI, jak i Azure OpenAI, bez zarządzania `api_version`.
+- `api_key`, to klucz API znaleziony w witrynie Azure Portal lub portalu Microsoft Foundry.
+- `base_url`, to punkt końcowy zasobu Foundry z dołączonym `/openai/v1/` . Stabilny punkt końcowy v1 działa zarówno z OpenAI, jak i Azure OpenAI, bez konieczności `api_version` zarządzania.
 
-> [!NOTE] > `os.environ` odczytuje zmienne środowiskowe. Można go użyć do odczytywania takich zmiennych jak `AZURE_OPENAI_API_KEY` i `AZURE_OPENAI_ENDPOINT`. Ustaw te zmienne środowiskowe w terminalu lub za pomocą biblioteki takiej jak `dotenv`.
+> [!NOTE] > `os.environ` odczytuje zmienne środowiskowe. Można go użyć do odczytu zmiennych środowiskowych, takich jak `AZURE_OPENAI_API_KEY` oraz `AZURE_OPENAI_ENDPOINT`. Ustaw te zmienne środowiskowe w terminalu lub za pomocą biblioteki takiej jak `dotenv`.
 
 ## Generowanie tekstu
 
-Tekst generuje się za pomocą interfejsu Responses API i metody `responses.create`. Oto przykład:
+Tekst można generować za pomocą interfejsu Responses API, korzystając z metody `responses.create` . Oto przykład:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # this is your model deployment name
+    model="gpt-6-luna",  # this is your model deployment name
     input=prompt,
     store=False,
 )
@@ -147,24 +153,24 @@ print(response.output_text)
 
 W powyższym kodzie tworzymy odpowiedź i przekazujemy model, którego chcemy użyć, oraz prompt. Następnie wyświetlamy wygenerowany tekst za pomocą `response.output_text`.
 
-### Rozmowy wieloturowe
+### Rozmowy wieloetapowe
 
-Interfejs Responses API doskonale nadaje się zarówno do generowania tekstu w jednej turze, jak i do tworzenia chatbotów prowadzących rozmowy wieloturowe — aby zbudować rozmowę, przekazujesz listę wiadomości w `input`:
+Interfejs Responses API dobrze nadaje się zarówno do generowania tekstu w jednej turze, jak i do tworzenia chatbotów prowadzących rozmowy w wielu turach — aby zbudować rozmowę, przekazujesz listę wiadomości w `input` :
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(api_key="sk-...")
 
-response = client.responses.create(model="gpt-5-mini", input="Hello world", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Hello world", store=False)
 print(response.output_text)
 ```
 
-Więcej informacji o tej funkcji znajdziesz w jednym z kolejnych rozdziałów.
+Więcej o tej funkcji w jednym z kolejnych rozdziałów.
 
 ## Ćwiczenie — pierwsza aplikacja do generowania tekstu
 
-Wiemy już, jak skonfigurować openai, więc pora stworzyć pierwszą aplikację do generowania tekstu. Wykonaj następujące kroki:
+Po zapoznaniu się z konfiguracją openai pora zbudować pierwszą aplikację do generowania tekstu. Wykonaj następujące czynności:
 
 1. Utwórz środowisko wirtualne i zainstaluj openai:
 
@@ -175,10 +181,10 @@ Wiemy już, jak skonfigurować openai, więc pora stworzyć pierwszą aplikację
    ```
 
    > [!NOTE]
-   > Jeśli używasz systemu Windows, wpisz `venv\Scripts\activate` zamiast `source venv/bin/activate`.
+   > W systemie Windows wpisz `venv\Scripts\activate` zamiast `source venv/bin/activate`.
 
    > [!NOTE]
-   > Znajdź klucz Azure OpenAI, przechodząc do [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst), wyszukując `Open AI`, wybierając `Open AI resource`, a następnie `Keys and Endpoint` i kopiując wartość `Key 1`.
+   > Znajdź klucz Azure OpenAI, przechodząc do [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) i wyszukując `Open AI` oraz wybierając `Open AI resource` a następnie wybierając `Keys and Endpoint` i kopiując wartość `Key 1` .
 
 1. Utwórz plik _app.py_ i wstaw do niego następujący kod:
 
@@ -203,9 +209,9 @@ Wiemy już, jak skonfigurować openai, więc pora stworzyć pierwszą aplikację
    ```
 
    > [!NOTE]
-   > Jeśli używasz zwykłego OpenAI (a nie Azure), użyj `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (bez `base_url`) i podaj nazwę modelu, taką jak `gpt-5-mini`, zamiast nazwy wdrożenia.
+   > Jeśli korzystasz ze zwykłego OpenAI (a nie z Azure), użyj `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (bez `base_url`) i podaj nazwę modelu, na przykład `gpt-6-luna` zamiast nazwy wdrożenia. Sprawdź [przegląd cyklu życia właściwego dla dostawcy](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review); harmonogramy Azure i bezpośredniego OpenAI są różne.
 
-   Powinien pojawić się wynik podobny do poniższego:
+   Powinny zostać wyświetlone wyniki podobne do poniższych:
 
    ```output
     very unhappy _____.
@@ -215,21 +221,21 @@ Wiemy już, jak skonfigurować openai, więc pora stworzyć pierwszą aplikację
 
 ## Różne rodzaje promptów do różnych zadań
 
-Wiesz już, jak generować tekst za pomocą promptu. Masz też działający program, który możesz modyfikować i zmieniać, aby generować różne rodzaje tekstu.
+Wiesz już, jak generować tekst za pomocą promptu. Masz też działający program, który możesz modyfikować, aby generować różne rodzaje tekstu.
 
-Prompty można wykorzystywać do rozmaitych zadań. Na przykład:
+Prompty można wykorzystywać do najróżniejszych zadań. Na przykład:
 
-- **Generowanie określonego rodzaju tekstu**. Można na przykład wygenerować wiersz, pytania do quizu itp.
-- **Wyszukiwanie informacji**. Można używać promptów do wyszukiwania informacji, na przykład: „Co oznacza CORS w tworzeniu aplikacji internetowych?”.
-- **Generowanie kodu**. Można używać promptów do generowania kodu, na przykład do utworzenia wyrażenia regularnego służącego do sprawdzania poprawności adresów e-mail, a nawet do wygenerowania całego programu, takiego jak aplikacja internetowa.
+- **Generowanie tekstu określonego rodzaju**. Możesz na przykład wygenerować wiersz, pytania do quizu itp.
+- **Wyszukiwanie informacji**. Możesz używać promptów do wyszukiwania informacji, tak jak w przykładzie: „Co oznacza CORS w programowaniu internetowym?”.
+- **Generowanie kodu**. Możesz używać promptów do generowania kodu, na przykład do utworzenia wyrażenia regularnego służącego do weryfikowania adresów e-mail. Możesz też wygenerować cały program, taki jak aplikacja internetowa.
 
-## Bardziej praktyczny przykład: generator przepisów
+## Bardziej praktyczne zastosowanie: generator przepisów
 
-Wyobraź sobie, że masz w domu składniki i chcesz coś ugotować. Potrzebujesz do tego przepisu. Przepisów można szukać za pomocą wyszukiwarki albo użyć do tego LLM.
+Wyobraź sobie, że masz w domu składniki i chcesz coś ugotować. Potrzebujesz więc przepisu. Możesz wyszukać przepisy w wyszukiwarce albo poprosić o nie LLM.
 
-Możesz napisać prompt, na przykład taki:
+Możesz napisać prompt, na przykład:
 
-> „Pokaż mi 5 przepisów na danie z następujących składników: kurczak, ziemniaki i marchew. Wymień wszystkie składniki użyte w każdym przepisie”
+> „Pokaż mi 5 przepisów na danie z następujących składników: kurczaka, ziemniaków i marchewki. W przypadku każdego przepisu wymień wszystkie użyte składniki”
 
 Na podstawie powyższego promptu możesz otrzymać odpowiedź podobną do tej:
 
@@ -295,16 +301,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-To świetny wynik — wiem, co ugotować. Na tym etapie przydatne mogą być następujące ulepszenia:
+To świetny wynik — wiem już, co ugotować. Na tym etapie przydatne mogą być następujące ulepszenia:
 
 - Odfiltrowanie składników, których nie lubię lub na które mam alergię.
-- Przygotowanie listy zakupów na wypadek, gdybym nie miał wszystkich składników w domu.
+- Przygotowanie listy zakupów na wypadek, gdyby nie wszystkie składniki były dostępne w domu.
 
-W powyższych przypadkach dodajmy kolejny prompt:
+W takich przypadkach dodajmy kolejny prompt:
 
-> „Usuń przepisy zawierające czosnek, ponieważ mam na niego alergię, i zastąp go czymś innym. Przygotuj też listę zakupów dla tych przepisów, uwzględniając, że mam już w domu kurczaka, ziemniaki i marchew”.
+> „Usuń proszę przepisy zawierające czosnek, ponieważ mam na niego alergię, i zastąp go czymś innym. Przygotuj też listę zakupów, uwzględniając, że mam już w domu kurczaka, ziemniaki i marchewkę”.
 
-Otrzymujemy teraz nowy wynik, a mianowicie:
+Oto nowy wynik:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +377,20 @@ Shopping List:
 - Pepper
 ```
 
-Oto pięć przepisów, w których nie ma czosnku, oraz lista zakupów uwzględniająca to, co masz już w domu.
+Oto pięć przepisów bez czosnku oraz lista zakupów uwzględniająca składniki, które masz już w domu.
 
-## Ćwiczenie — stwórz generator przepisów
+## Ćwiczenie — zbuduj generator przepisów
 
-Przeanalizowaliśmy już przykładowy scenariusz. Napiszmy teraz kod, który go odtworzy. Wykonaj następujące kroki:
+Po przeanalizowaniu scenariusza napiszmy kod, który go odtworzy. W tym celu wykonaj następujące czynności:
 
-1. Jako punktu wyjścia użyj istniejącego pliku _app.py_.
+1. Użyj istniejącego pliku _app.py_ jako punktu wyjścia
 1. Znajdź zmienną `prompt` i zmień jej kod na następujący:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   Po uruchomieniu kodu powinien pojawić się wynik podobny do tego:
+   Po uruchomieniu kodu powinny zostać wyświetlone wyniki podobne do poniższych:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,9 +402,9 @@ Przeanalizowaliśmy już przykładowy scenariusz. Napiszmy teraz kod, który go 
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > UWAGA: Twój LLM jest niedeterministyczny, więc za każdym uruchomieniem programu możesz otrzymać inny wynik.
+   > UWAGA: wyniki LLM nie są deterministyczne, więc za każdym uruchomieniem programu możesz otrzymać inne rezultaty.
 
-   Świetnie, zobaczmy, jak możemy to ulepszyć. Chcemy, aby kod był elastyczny, tak by można było zmieniać składniki i liczbę przepisów.
+   Świetnie, zobaczmy, jak możemy to ulepszyć. Chcemy, aby kod był elastyczny, dzięki czemu można zmieniać składniki i liczbę przepisów.
 
 1. Zmieńmy kod w następujący sposób:
 
@@ -411,7 +417,7 @@ Przeanalizowaliśmy już przykładowy scenariusz. Napiszmy teraz kod, który go 
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Uruchomienie testowe tego kodu może wyglądać tak:
+   Przykładowe uruchomienie kodu testowego może wyglądać tak:
 
    ```output
    No of recipes (for example, 5): 3
@@ -422,13 +428,13 @@ Przeanalizowaliśmy już przykładowy scenariusz. Napiszmy teraz kod, który go 
    -Strawberry milk: milk, strawberries, sugar, vanilla extract
    ```
 
-### Ulepszenie przez dodanie filtra i listy zakupów
+### Ulepszanie przez dodanie filtra i listy zakupów
 
-Mamy teraz działającą aplikację, która potrafi generować przepisy i jest elastyczna, ponieważ korzysta z danych wprowadzanych przez użytkownika — zarówno liczby przepisów, jak i użytych składników.
+Mamy już działającą aplikację, która potrafi generować przepisy. Jest elastyczna, ponieważ wykorzystuje dane wprowadzane przez użytkownika — zarówno liczbę przepisów, jak i użyte składniki.
 
-Aby ją jeszcze bardziej ulepszyć, chcemy dodać następujące funkcje:
+Aby ją jeszcze bardziej ulepszyć, dodajmy następujące funkcje:
 
-- **Filtrowanie składników**. Chcemy mieć możliwość filtrowania składników, których nie lubimy lub na które mamy alergię. Aby to zrobić, możemy edytować istniejący prompt i dodać na jego końcu warunek filtrowania, na przykład taki:
+- **Odfiltrowywanie składników**. Chcemy mieć możliwość odfiltrowywania składników, których nie lubimy lub na które mamy alergię. Aby wprowadzić tę zmianę, możemy edytować istniejący prompt i dodać na jego końcu warunek filtrowania, na przykład:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -438,7 +444,7 @@ Aby ją jeszcze bardziej ulepszyć, chcemy dodać następujące funkcje:
 
   Powyżej dodajemy `{filter}` na końcu promptu, a także pobieramy wartość filtra od użytkownika.
 
-  Przykładowe dane wejściowe po uruchomieniu programu mogą teraz wyglądać tak:
+  Przykładowe dane wejściowe podczas uruchamiania programu mogą teraz wyglądać następująco:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,20 +511,20 @@ Aby ją jeszcze bardziej ulepszyć, chcemy dodać następujące funkcje:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Jak widać, wszystkie przepisy zawierające mleko zostały odfiltrowane. Jeśli jednak nie tolerujesz laktozy, możesz chcieć odfiltrować również przepisy zawierające ser, więc trzeba jasno określić, czego należy unikać.
+  Jak widać, wszystkie przepisy zawierające mleko zostały odfiltrowane. Jeśli jednak nie tolerujesz laktozy, możesz chcieć odfiltrować również przepisy z serem, dlatego należy to wyraźnie określić.
 
-- **Tworzenie listy zakupów**. Chcemy utworzyć listę zakupów z uwzględnieniem tego, co mamy już w domu.
+- **Tworzenie listy zakupów**. Chcemy przygotować listę zakupów z uwzględnieniem tego, co mamy już w domu.
 
-  Możemy spróbować rozwiązać wszystko za pomocą jednego promptu albo podzielić zadanie na dwa prompty. Wypróbujmy drugie podejście. Proponujemy tutaj dodanie kolejnego promptu, ale aby to zadziałało, musimy dodać wynik pierwszego promptu jako kontekst do drugiego.
+  Tę funkcję możemy zaimplementować, próbując rozwiązać wszystko za pomocą jednego promptu albo dzieląc zadanie na dwa prompty. Spróbujmy drugiego podejścia. Proponujemy tu dodanie kolejnego promptu, ale aby to zadziałało, musimy przekazać do niego wynik pierwszego promptu jako kontekst.
 
-  Znajdź w kodzie miejsce, w którym wyświetlany jest wynik pierwszego promptu, i dodaj poniższy kod:
+  Znajdź w kodzie fragment wyświetlający wynik pierwszego promptu i dodaj poniższy kod:
 
   ```python
   old_prompt_result = response.output_text
   prompt = "Produce a shopping list for the generated recipes and please don't include ingredients that I already have."
 
   new_prompt = f"{old_prompt_result} {prompt}"
-  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
 
   # print response
   print("Shopping list:")
@@ -533,13 +539,13 @@ Aby ją jeszcze bardziej ulepszyć, chcemy dodać następujące funkcje:
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  Wysyłamy nowe żądanie, uwzględniając też liczbę tokenów, o którą prosiliśmy w pierwszym prompcie, więc tym razem ustawiamy `max_output_tokens` na 1200.
+  1. Tworzymy nowe żądanie, ale uwzględniamy też liczbę tokenów, o którą prosiliśmy w pierwszym promptcie, więc tym razem mówimy `max_output_tokens` wynosi 1200.
 
      ```python
-     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
      ```
 
-     Po uruchomieniu tego kodu otrzymujemy następujący wynik:
+     Uruchamiając ten kod, otrzymujemy teraz następujący wynik:
 
      ```output
      No of recipes (for example, 5): 2
@@ -553,13 +559,13 @@ Aby ją jeszcze bardziej ulepszyć, chcemy dodać następujące funkcje:
      -Flour, baking powder, baking soda, salt, sugar, egg, buttermilk, butter, apple, nutmeg, cinnamon, allspice
      ```
 
-## Ulepsz konfigurację
+## Ulepsz swoją konfigurację
 
-To, co mamy do tej pory, to działający kod, ale warto wprowadzić kilka poprawek, aby jeszcze bardziej go ulepszyć. Oto kilka rzeczy, które warto zrobić:
+Jak dotąd mamy działający kod, ale warto wprowadzić kilka poprawek, aby jeszcze bardziej go ulepszyć. Oto kilka rzeczy, które powinniśmy zrobić:
 
-- **Oddzielenie sekretów od kodu**, takich jak klucz API. Sekrety nie powinny znajdować się w kodzie i należy przechowywać je w bezpiecznym miejscu. Aby oddzielić sekrety od kodu, możemy użyć zmiennych środowiskowych i bibliotek takich jak `python-dotenv`, które wczytują je z pliku. Oto jak mogłoby to wyglądać w kodzie:
+- **Oddziel dane poufne od kodu**, takie jak klucz API. Dane poufne nie powinny znajdować się w kodzie — należy przechowywać je w bezpiecznym miejscu. Aby oddzielić dane poufne od kodu, możemy użyć zmiennych środowiskowych oraz bibliotek, takich jak `python-dotenv` aby wczytać je z pliku. Oto jak może to wyglądać w kodzie:
 
-  1. Utwórz plik `.env` o następującej zawartości:
+  1. Utwórz plik `.env` z następującą zawartością:
 
      ```bash
      OPENAI_API_KEY=sk-...
@@ -573,7 +579,7 @@ To, co mamy do tej pory, to działający kod, ale warto wprowadzić kilka popraw
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     W kodzie zmienne środowiskowe wczytuje się w następujący sposób:
+     W kodzie zmienne środowiskowe można wczytać w ten sposób:
 
      ```python
      import os
@@ -585,45 +591,45 @@ To, co mamy do tej pory, to działający kod, ale warto wprowadzić kilka popraw
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Kilka słów o długości tekstu w tokenach**. Warto zastanowić się, ilu tokenów potrzebujemy, aby wygenerować tekst, którego chcemy. Tokeny kosztują, dlatego w miarę możliwości starajmy się oszczędnie z nich korzystać. Na przykład, czy możemy sformułować prompt tak, aby użyć mniej tokenów?
+- **Kilka słów o długości odpowiedzi**. Powinniśmy zastanowić się, ilu tokenów potrzebujemy, aby wygenerować oczekiwany tekst. Tokeny kosztują, więc w miarę możliwości starajmy się oszczędnie z nich korzystać. Na przykład: czy możemy sformułować prompt tak, aby użyć mniejszej liczby tokenów?
 
-  Aby zmienić liczbę używanych tokenów, możesz użyć parametru `max_output_tokens`. Na przykład, jeśli chcesz użyć 100 tokenów, zrób tak:
-
-  ```python
-  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
-  ```
-
-- **Eksperymentowanie z temperaturą**. Do tej pory nie wspominaliśmy o temperaturze, ale ma ona istotny wpływ na działanie naszego programu. Im wyższa wartość temperatury, tym bardziej losowy będzie wynik. I odwrotnie: im niższa wartość temperatury, tym bardziej przewidywalny będzie wynik. Zastanów się, czy chcesz, aby wyniki się różniły.
-
-  Aby zmienić temperaturę, możesz użyć parametru `temperature`. Na przykład, jeśli chcesz ustawić temperaturę na 0.5, zrób tak:
+  Aby zmienić liczbę używanych tokenów, możesz użyć parametru `max_output_tokens` . Na przykład, jeśli chcesz użyć 100 tokenów, zrobisz to tak:
 
   ```python
-  response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
+  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, reasoning={"effort": "none"}, store=False)
   ```
 
-  > Uwaga: im bliżej wartości 1.0, tym bardziej zróżnicowany będzie wynik.
+- **Eksperymentowanie z temperaturą**. Do tej pory nie wspominaliśmy o temperaturze, ale jest ona ważnym czynnikiem wpływającym na działanie naszego programu. Im wyższa wartość temperatury, tym bardziej losowy będzie wynik. Z kolei im niższa wartość temperatury, tym bardziej przewidywalny będzie wynik. Zastanów się, czy zależy Ci na zróżnicowanych wynikach.
 
-- **Modele rozumujące nie używają `temperature`**. To ważna zmiana w 2026 roku. Obecne, nieprzestarzałe modele w Microsoft Foundry to **modele rozumujące** (rodzina GPT-5, seria o) — i **nie obsługują `temperature` ani `top_p`** (ani `max_tokens`; użyj `max_output_tokens`). Jeśli przekażesz `temperature` do `gpt-5-mini`, otrzymasz błąd „parameter not supported”. Aby więc wypróbować powyższy przykład z temperaturą, użyj modelu, który nadal obsługuje kontrolę próbkowania — na przykład otwartego modelu **Llama**, takiego jak `Llama-3.3-70B-Instruct` z [katalogu modeli Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), wywoływanego przez punkt końcowy Foundry Models / Azure AI Inference (tak samo jak w przykładach `githubmodels-*`). W przypadku modeli rozumujących, takich jak GPT-5, steruje się wynikami w inny sposób:
-  - **Inżynieria promptów** — jasne instrukcje, przykłady i ustrukturyzowany wynik (zobacz lekcję [04 - Inżynieria promptów](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) zastępują ustawienia próbkowania.
-  - **Kontrola rozumowania** — parametry takie jak poziom wysiłku włożonego w rozumowanie i jego szczegółowość pozwalają wyważyć głębię rozumowania, opóźnienie i koszt.
+  Aby zmienić temperaturę, możesz użyć parametru `temperature` . Na przykład, jeśli chcesz ustawić temperaturę na 0,5, zrobisz to tak:
 
-  Krótko mówiąc: `temperature`/`top_p` są nadal obsługiwane przez wiele modeli (Llama, Mistral, Phi i rodzinę GPT-4.x — choć GPT-4.x jest wycofywany), ale w przypadku modeli rozumujących, takich jak GPT-5, kierunek rozwoju prowadzi ku inżynierii promptów i kontroli rozumowania.
+  ```python
+  response = client.responses.create(model=deployment, input=prompt, reasoning={"effort": "none"}, temperature=0.5, store=False)
+  ```
+
+  > Uwaga: im bliżej wartości 1,0, tym bardziej zróżnicowany wynik.
+
+- **Próbkowanie zależy od modelu i ustawień rozumowania**. W tych przykładach używamy `gpt-6-luna` z wyłączonym rozumowaniem. Notatniki dotyczące temperatury i przykład w JavaScript korzystają z Chat Completions, dlatego ustawiają `githubmodels-*` i `reasoning_effort="none"` zamiast tego. Zachowaj te ustawienia podczas porównywania temperatur. Starsze `max_completion_tokens` przykłady nie obsługiwały tych parametrów próbkowania, a poprzedni hostowany model Llama zostanie wycofany przed datą graniczną naszej weryfikacji. W przypadku modelu działającego z włączonym rozumowaniem użyj: `gpt-5-mini` Inżynieria promptów
+  - **— jasne instrukcje, przykłady i uporządkowany format odpowiedzi** — parametry takie jak wysiłek włożony w rozumowanie (zobacz lekcję [04 — Inżynieria promptów](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) zastępują funkcje, które wcześniej pełniły parametry próbkowania.
+  - **Kontrola rozumowania** — parametry takie jak wysiłek włożony w rozumowanie/i szczegółowość pozwalają znaleźć równowagę między głębokością rozumowania a opóźnieniem i kosztami.
+
+  Zapoznaj się ze wskazówkami dotyczącymi parametrów [GPT-6](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) oraz [obsługi rozumowania w Azure](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst) przed zmianą modelu. Model obsługujący rozumowanie nie musi automatycznie akceptować parametrów próbkowania. Niewielki limit tokenów obejmuje również tokeny rozumowania, dlatego w tych krótkich ćwiczeniach wyłączamy rozumowanie, aby pozostawić miejsce na widoczny wynik.
 
 ## Zadanie
 
-W tym zadaniu możesz wybrać, co zbudujesz.
+W tym zadaniu możesz wybrać, co chcesz zbudować.
 
 Oto kilka propozycji:
 
-- Ulepsz aplikację do generowania przepisów. Poeksperymentuj z wartościami temperatury i promptami, aby sprawdzić, co uda Ci się osiągnąć.
-- Zbuduj „pomocnika w nauce”. Ta aplikacja powinna umieć odpowiadać na pytania dotyczące danego tematu, na przykład języka Python. Możesz używać promptów takich jak „Czym jest [dany temat] w Pythonie?” albo prosić o pokazanie kodu dotyczącego danego zagadnienia itp.
-- Bot historyczny: ożyw historię, instruując bota, by wcielił się w wybraną postać historyczną, a następnie zadaj mu pytania o jej życie i czasy, w których żyła.
+- Ulepsz aplikację do generowania przepisów. Poeksperymentuj z wartościami temperatury i promptami, aby zobaczyć, co uda Ci się uzyskać.
+- Zbuduj aplikację „kumpel do nauki”. Powinna odpowiadać na pytania dotyczące danego tematu, na przykład Pythona. Możesz użyć promptów takich jak „Czym jest określone zagadnienie w Pythonie?” albo poprosić o pokazanie kodu dotyczącego danego zagadnienia.
+- Bot historyczny — ożyw historię, każ botowi odgrywać wybraną postać historyczną i zadawaj mu pytania o jej życie i czasy, w których żyła.
 
 ## Rozwiązanie
 
-### Pomocnik w nauce
+### Kumpel do nauki
 
-Poniżej znajduje się przykładowy prompt początkowy. Sprawdź, jak możesz go wykorzystać i dostosować do swoich potrzeb.
+Poniżej znajdziesz przykładowy prompt. Zobacz, jak możesz go wykorzystać i dostosować do swoich potrzeb.
 
 ```text
 - "You're an expert on the Python language
@@ -649,21 +655,21 @@ Oto kilka promptów, których możesz użyć:
 
 ## Sprawdź swoją wiedzę
 
-Jaką funkcję pełni parametr temperatury?
+Jak działa parametr temperatury?
 
-1. Kontroluje, jak losowy jest wynik.
-1. Kontroluje długość odpowiedzi.
-1. Kontroluje liczbę użytych tokenów.
+1. Określa, jak losowy jest wynik.
+1. Określa, jak długa jest odpowiedź.
+1. Określa, ile tokenów jest używanych.
 
 ## 🚀 Wyzwanie
 
-Podczas wykonywania zadania spróbuj zmieniać temperaturę: ustaw ją na 0, 0.5 i 1. Pamiętaj, że 0 oznacza najmniejsze zróżnicowanie, a 1 — największe. Która wartość najlepiej sprawdza się w Twojej aplikacji?
+Wykonując zadanie, poeksperymentuj z temperaturą: ustaw ją na 0, 0,5 i 1. Pamiętaj, że wartość 0 oznacza najmniejsze zróżnicowanie, a 1 — największe. Która wartość najlepiej sprawdza się w Twojej aplikacji?
 
 ## Świetna robota! Kontynuuj naukę
 
-Po ukończeniu tej lekcji zajrzyj do naszej [kolekcji materiałów do nauki generatywnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby dalej poszerzać swoją wiedzę na temat generatywnej AI!
+Po ukończeniu tej lekcji zapoznaj się z naszą [kolekcją materiałów edukacyjnych o generatywnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) i dalej poszerzaj swoją wiedzę o generatywnej AI!
 
-Przejdź do lekcji 7, w której przyjrzymy się temu, jak [tworzyć aplikacje czatowe](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Przejdź do lekcji 7, w której przyjrzymy się temu, jak [budować aplikacje czatu](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

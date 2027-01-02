@@ -1,11 +1,11 @@
-# ਟੁੱਟੇ ਹੋਏ URL ਜਾਂਚੋ
+# ਟੁੱਟੇ ਹੋਏ URLs ਦੀ ਜਾਂਚ ਕਰੋ
 
-ਅਸੀਂ ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤੇ ਟੁੱਟੇ ਹੋਏ URL ਆਪਣੇ ਆਪ ਖੋਜੇ ਹਨ। ਇਸ ਸਮੱਸਿਆ ਨੂੰ ਹੱਲ ਕਰਨ ਲਈ ਪਾਥਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ ਅਤੇ ਠੀਕ ਕਰੋ।
+ਅਸੀਂ ਤੁਹਾਡੀਆਂ ਫਾਈਲਾਂ ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤੇ ਟੁੱਟੇ ਹੋਏ URLs ਆਪਣੇ ਆਪ ਖੋਜੇ ਹਨ। ਇਸ ਸਮੱਸਿਆ ਨੂੰ ਹੱਲ ਕਰਨ ਲਈ ਪਾਥਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ ਅਤੇ ਠੀਕ ਕਰੋ।
 
-ਫ਼ਾਈਲ ਪਾਥਾਂ ਅਤੇ ਉਨ੍ਹਾਂ ਵਿੱਚ ਮੌਜੂਦ ਸੰਬੰਧਿਤ ਟੁੱਟੇ ਹੋਏ URL ਦੀ ਜਾਂਚ ਕਰੋ।
- ਹੋਰ ਵੇਰਵਿਆਂ ਲਈ, ਸਾਡੀ ਯੋਗਦਾਨ ਗਾਈਡ ਵੇਖੋ।
+ਫਾਈਲ ਦੇ ਪਾਥਾਂ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਅੰਦਰ ਮੌਜੂਦ ਸੰਬੰਧਿਤ ਟੁੱਟੇ ਹੋਏ URLs ਦੀ ਜਾਂਚ ਕਰੋ।
+ ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ, ਸਾਡੀ ਯੋਗਦਾਨ ਗਾਈਡ ਵੇਖੋ।
 
-| ਫ਼ਾਈਲ ਦਾ ਪੂਰਾ ਪਾਥ | ਸਮੱਸਿਆਵਾਂ |
+| ਫਾਈਲ ਦਾ ਪੂਰਾ ਪਾਥ | ਸਮੱਸਿਆਵਾਂ |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>ਲਿੰਕ</th><th>ਲਾਈਨ ਨੰਬਰ</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

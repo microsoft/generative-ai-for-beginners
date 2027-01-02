@@ -1,19 +1,19 @@
-# Підготовка даних транскрибування
+# Підготовка даних транскрипції
 
-Скрипти підготовки даних транскрибування завантажують транскрипти відео з YouTube і готують їх до використання зі зразком семантичного пошуку з вбудовуваннями та функціями OpenAI.
+Скрипти підготовки даних транскрипції завантажують транскрипти відео з YouTube і готують їх до використання в прикладі семантичного пошуку з вбудовуваннями та функціями OpenAI.
 
-Скрипти підготовки даних транскрибування перевірено на найновіших версіях Windows 11, macOS Ventura та Ubuntu 22.04 (і новіших).
+Скрипти підготовки даних транскрипції протестовано в найновіших випусках Windows 11, macOS Ventura та Ubuntu 22.04 (і новіших).
 
 ## Створення необхідних ресурсів Azure OpenAI Service
 
 > [!IMPORTANT]
-> Рекомендуємо оновити Azure CLI до останньої версії, щоб забезпечити сумісність з OpenAI
-> Див. [Документація](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Радимо оновити Azure CLI до найновішої версії, щоб забезпечити сумісність з OpenAI
+> Див. [документацію](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Створіть групу ресурсів
 
 > [!NOTE]
-> У цих інструкціях ми використовуємо групу ресурсів із назвою «semantic-video-search» у регіоні East US.
+> У цих інструкціях ми використовуємо групу ресурсів із назвою "semantic-video-search" у регіоні East US.
 > Ви можете змінити назву групи ресурсів, але якщо змінюєте розташування ресурсів, 
 > перевірте [таблицю доступності моделей](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Розгорніть такі моделі:
-   - `text-embedding-3-small` версії `1`, під назвою `text-embedding-3-small`
-   - `gpt-5-mini` під назвою `gpt-5-mini`
+   - `text-embedding-3-small` версії `1`, з назвою `text-embedding-3-small`
+   - `gpt-6-luna` версії `2026-09-22`, з назвою `gpt-6-luna`; спершу перевірте [огляд життєвого циклу постачальника](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) та регіональну доступність
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,37 +53,38 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## Необхідне програмне забезпечення
 
-- [Python 3.12 або новішої версії](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); для нового середовища рекомендується Python 3.14.11.
+- [Python 3.12 або новішої версії](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); для нового середовища рекомендовано Python 3.14.11.
 
 ## Змінні середовища
 
-Для запуску скриптів підготовки даних транскрибування з YouTube потрібні такі змінні середовища.
+Для запуску скриптів підготовки даних транскрипції YouTube потрібні такі змінні середовища.
 
 ### У Windows
 
-Рекомендуємо додати змінні до ваших `user` змінних середовища.
+Радимо додати змінні до розділу `user` змінних середовища.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` для [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### У Linux і macOS
 
-Рекомендуємо додати такі команди export до вашого `~/.bashrc` або `~/.zshrc` файлу.
+Радимо додати наведені нижче команди експорту до файлу `~/.bashrc` або `~/.zshrc` .
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,9 +94,9 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Установлення необхідних бібліотек Python
+## Встановлення необхідних бібліотек Python
 
-Скрипти підготовки даних містяться в цьому репозиторії; клонувати окремий репозиторій зі зразком не потрібно. Перейдіть із кореневої папки репозиторію до папки зі скриптами та створіть віртуальне середовище.
+Скрипти підготовки даних містяться в цьому репозиторії; клонувати окремий репозиторій із прикладом не потрібно. У кореневому каталозі репозиторію перейдіть до папки scripts і створіть віртуальне середовище.
 
 У Windows:
 
@@ -115,9 +116,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Запуск скриптів підготовки даних транскрибування з YouTube
+## Запуск скриптів підготовки даних транскрипції YouTube
 
-Виконайте команду для вашої операційної системи з папки `08-building-search-applications/scripts` . Скрипти викликають YouTube Data API та Azure OpenAI, за використання яких може стягуватися плата.
+Запустіть команду для своєї операційної системи з папки `08-building-search-applications/scripts` . Скрипти викликають YouTube Data API та Azure OpenAI, за використання яких може стягуватися плата.
 
 ### У Windows
 
@@ -131,7 +132,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-Індекс пошуку для трихвилинного фрагмента записується до `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Індекс пошуку за три хвилини записується до `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

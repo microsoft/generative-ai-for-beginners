@@ -2,56 +2,56 @@
 
 [![Integrarea cu apelarea funcțiilor](../../../translated_images/ro/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Ai învățat destul de multe până acum în lecțiile anterioare. Totuși, putem să ne perfecționăm și mai mult. Câteva aspecte pe care le putem aborda sunt modul în care putem obține un format de răspuns mai consecvent pentru a face mai ușoară lucrul cu răspunsul ulterior. De asemenea, este posibil să vrem să adăugăm date din alte surse pentru a îmbogăți și mai mult aplicația noastră.
+Până acum, în lecțiile anterioare, ați învățat destul de multe. Totuși, putem îmbunătăți lucrurile în continuare. Putem aborda, de exemplu, modul în care obținem un format de răspuns mai consecvent, pentru a putea folosi mai ușor răspunsul în etapele ulterioare. De asemenea, am putea dori să adăugăm date din alte surse pentru a ne îmbogăți și mai mult aplicația.
 
-Problemele menționate mai sus sunt cele pe care acest capitol dorește să le rezolve.
+Problemele menționate mai sus sunt cele pe care acest capitol își propune să le abordeze.
 
 ## Introducere
 
-Această lecție va acoperi:
+În această lecție vom aborda:
 
-- Explicarea ce este apelarea funcțiilor și cazurile ei de utilizare.
+- Explicarea apelării funcțiilor și a cazurilor sale de utilizare.
 - Crearea unui apel de funcție folosind Azure OpenAI.
-- Cum să integrezi un apel de funcție într-o aplicație.
+- Integrarea unui apel de funcție într-o aplicație.
 
 ## Obiective de învățare
 
-La finalul acestei lecții vei fi capabil să:
+La sfârșitul acestei lecții, veți putea să:
 
-- Explici scopul utilizării apelării funcțiilor.
-- Configurezi Apelul Funcției folosind serviciul Azure OpenAI.
-- Proiectezi apeluri eficiente ale funcțiilor pentru cazul de utilizare al aplicației tale.
+- Explicați scopul utilizării apelării funcțiilor.
+- Configurați apelarea funcțiilor folosind serviciul Azure OpenAI.
+- Proiectați apeluri de funcții eficiente pentru cazul de utilizare al aplicației dvs.
 
-## Scenariu: Îmbunătățirea chatbot-ului nostru cu funcții
+## Scenariu: Îmbunătățirea chatbotului nostru cu funcții
 
-Pentru această lecție, vrem să construim o caracteristică pentru startup-ul nostru educațional care permite utilizatorilor să utilizeze un chatbot pentru a găsi cursuri tehnice. Vom recomanda cursuri care corespund nivelului lor de abilități, rolului actual și tehnologiei de interes.
+În această lecție, vrem să construim o funcționalitate pentru startupul nostru din domeniul educației, care să le permită utilizatorilor să folosească un chatbot pentru a găsi cursuri tehnice. Vom recomanda cursuri potrivite nivelului lor de competență, rolului actual și tehnologiei de interes.
 
-Pentru a realiza acest scenariu, vom folosi o combinație de:
+Pentru a finaliza acest scenariu, vom folosi o combinație de:
 
 - `Azure OpenAI` pentru a crea o experiență de chat pentru utilizator.
-- `Microsoft Learn Catalog API` pentru a ajuta utilizatorii să găsească cursuri în funcție de solicitarea lor.
-- `Function Calling` pentru a prelua întrebarea utilizatorului și a o trimite către o funcție care să facă cererea API.
+- `Microsoft Learn Catalog API` pentru a-i ajuta pe utilizatori să găsească cursuri pe baza solicitării lor.
+- `Function Calling` pentru a prelua interogarea utilizatorului și a o trimite unei funcții care să efectueze solicitarea API.
 
-Ca să începem, să vedem de ce am vrea să folosim apelarea funcțiilor în primul rând:
+Pentru început, să vedem de ce am dori să folosim apelarea funcțiilor:
 
-## De ce Apelarea Funcțiilor
+## De ce să folosim apelarea funcțiilor
 
-Înainte de apelarea funcțiilor, răspunsurile de la un LLM erau nestructurate și inconsistente. Dezvoltatorii trebuiau să scrie coduri complexe de validare pentru a se asigura că pot gestiona fiecare variație a unui răspuns. Utilizatorii nu puteau obține răspunsuri la întrebări precum „Care este vremea curentă în Stockholm?”. Acest lucru se datorează faptului că modelele erau limitate la momentul pentru care datele fuseseră antrenate.
+Înainte de apariția apelării funcțiilor, răspunsurile unui LLM erau nestructurate și inconsecvente. Dezvoltatorii trebuiau să scrie cod complex de validare pentru a se asigura că pot gestiona fiecare variație a unui răspuns. Utilizatorii nu puteau primi răspunsuri la întrebări precum „Care este vremea acum în Stockholm?”. Acest lucru se întâmpla deoarece modelele erau limitate la datele disponibile la momentul antrenării.
 
-Apelarea Funcțiilor este o caracteristică a serviciului Azure OpenAI pentru a depăși următoarele limitări:
+Apelarea funcțiilor este o caracteristică a serviciului Azure OpenAI care ajută la depășirea următoarelor limitări:
 
-- **Format de răspuns consecvent**. Dacă putem controla mai bine formatul răspunsului, putem integra mai ușor răspunsul ulterior în alte sisteme.
-- **Date externe**. Capacitatea de a utiliza date din alte surse ale unei aplicații într-un context de chat.
+- **Format de răspuns consecvent**. Dacă putem controla mai bine formatul răspunsului, îl putem integra mai ușor, în etapele ulterioare, cu alte sisteme.
+- **Date externe**. Posibilitatea de a folosi, într-un context de chat, date din alte surse ale unei aplicații.
 
 ## Ilustrarea problemei printr-un scenariu
 
-> Îți recomandăm să folosești [notebook-ul inclus](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) dacă vrei să execuți scenariul de mai jos. De asemenea, poți doar să citești în continuare, deoarece încercăm să ilustrăm o problemă în care funcțiile pot ajuta să o rezolvi.
+> Vă recomandăm să folosiți [notebookul inclus](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) dacă doriți să rulați scenariul de mai jos. Puteți și doar să urmăriți explicația, în timp ce ilustrăm o problemă pe care funcțiile o pot rezolva.
 
-Să ne uităm la exemplul care ilustră problema formatării răspunsului:
+Să vedem exemplul care ilustrează problema formatului răspunsurilor:
 
-Să spunem că vrem să creăm o bază de date cu datele studenților pentru a le sugera cursul potrivit. Mai jos avem două descrieri ale studenților care sunt foarte asemănătoare în datele conținute.
+Să presupunem că vrem să creăm o bază de date cu informațiile studenților, astfel încât să le putem recomanda cursurile potrivite. Mai jos avem două descrieri ale unor studenți, foarte asemănătoare prin datele pe care le conțin.
 
-1. Creează o conexiune la resursa noastră Azure OpenAI:
+1. Creați o conexiune la resursa noastră Azure OpenAI:
 
    ```python
    import os
@@ -71,9 +71,9 @@ Să spunem că vrem să creăm o bază de date cu datele studenților pentru a l
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Mai jos este un cod Python pentru configurarea conexiunii noastre la Azure OpenAI. Deoarece folosim punctul final v1, trebuie doar să setăm `api_key` și `base_url` (nu este necesar `api_version`).
+   Mai jos este un fragment de cod Python pentru configurarea conexiunii noastre la Azure OpenAI. Deoarece folosim endpointul v1, trebuie doar să setăm `api_key` și `base_url` (nu `api_version` este necesar).
 
-1. Crearea a două descrieri ale studenților folosind variabilele `student_1_description` și `student_2_description`.
+1. Crearea a două descrieri de studenți folosind variabile `student_1_description` și `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@ Să spunem că vrem să creăm o bază de date cu datele studenților pentru a l
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Vrem să trimitem descrierile studenților de mai sus către un LLM pentru a analiza datele. Aceste date pot fi utilizate ulterior în aplicația noastră și pot fi trimise către un API sau stocate într-o bază de date.
+   Vrem să trimitem descrierile studenților de mai sus unui LLM pentru a analiza datele. Acestea pot fi folosite ulterior în aplicația noastră și trimise unui API sau stocate într-o bază de date.
 
-1. Să creăm două prompturi identice în care instruim LLM-ul ce informații ne interesează:
+1. Să creăm două solicitări identice, în care îi indicăm LLM-ului ce informații ne interesează:
 
    ```python
    prompt1 = f'''
@@ -113,9 +113,9 @@ Să spunem că vrem să creăm o bază de date cu datele studenților pentru a l
    '''
    ```
 
-   Prompturile de mai sus instruiesc LLM-ul să extragă informațiile și să returneze răspunsul în format JSON.
+   Solicitările de mai sus îi cer LLM-ului să extragă informații și să returneze răspunsul în format JSON.
 
-1. După ce am configurat prompturile și conexiunea la Azure OpenAI, vom trimite prompturile către LLM folosind `client.responses.create`. Depozităm promptul în variabila `input` și atribuim rolul `user`. Acest lucru imită un mesaj scris de un utilizator către un chatbot.
+1. După ce configurăm solicitările și conexiunea la Azure OpenAI, vom trimite solicitările LLM-ului folosind `client.responses.create`. Stocăm solicitarea în variabila `input` și atribuim rolul `user`. Astfel, simulăm un mesaj scris de un utilizator către un chatbot.
 
    ```python
    # response from prompt one
@@ -135,9 +135,9 @@ Să spunem că vrem să creăm o bază de date cu datele studenților pentru a l
    openai_response2.output_text
    ```
 
-Acum putem trimite ambele cereri către LLM și examina răspunsurile primite căutându-le astfel `openai_response1.output_text`.
+Acum putem trimite ambele solicitări LLM-ului și examina răspunsul primit, extrăgându-l astfel `openai_response1.output_text`.
 
-1. În final, putem converti răspunsul în format JSON apelând `json.loads`:
+1. În cele din urmă, putem converti răspunsul în format JSON apelând `json.loads`:
 
    ```python
    # Loading the response as a JSON object
@@ -145,7 +145,7 @@ Acum putem trimite ambele cereri către LLM și examina răspunsurile primite c�
    json_response1
    ```
 
-   Răspuns 1:
+   Răspunsul 1:
 
    ```json
    {
@@ -157,7 +157,7 @@ Acum putem trimite ambele cereri către LLM și examina răspunsurile primite c�
    }
    ```
 
-   Răspuns 2:
+   Răspunsul 2:
 
    ```json
    {
@@ -169,55 +169,55 @@ Acum putem trimite ambele cereri către LLM și examina răspunsurile primite c�
    }
    ```
 
-   Deși prompturile sunt aceleași și descrierile sunt similare, vedem valori ale proprietății `Grades` formatate diferit, deoarece uneori putem primi formatul `3.7` sau `3.7 GPA` de exemplu.
+   Deși solicitările sunt identice, iar descrierile sunt asemănătoare, observăm că valorile proprietății `Grades` sunt formatate diferit, deoarece uneori putem obține formatul `3.7` sau `3.7 GPA` de exemplu.
 
-   Acest rezultat se datorează faptului că LLM ia date nestructurate sub forma promptului scris și returnează tot date nestructurate. Avem nevoie de un format structurat ca să știm la ce să ne așteptăm când stocăm sau folosim aceste date.
+   Acest rezultat apare deoarece LLM-ul preia date nestructurate sub forma solicitării scrise și returnează, la rândul său, date nestructurate. Avem nevoie de un format structurat, ca să știm la ce să ne așteptăm atunci când stocăm sau folosim aceste date
 
-Deci cum rezolvăm problema formatării? Folosind apelarea funcțiilor, ne asigurăm că primim înapoi date structurate. Când folosim apelarea funcțiilor, LLM-ul nu apelează sau rulează efectiv funcții. În schimb, noi creăm o structură pe care LLM-ul trebuie să o urmeze în răspunsuri. Apoi folosim aceste răspunsuri structurate ca să știm ce funcție să rulăm în aplicațiile noastre.
+Așadar, cum rezolvăm problema formatării? Apelarea funcțiilor ne permite să ne asigurăm că primim date structurate. Atunci când folosim apelarea funcțiilor, LLM-ul nu apelează și nu execută efectiv nicio funcție. În schimb, creăm o structură pe care LLM-ul să o urmeze în răspunsuri. Apoi folosim aceste răspunsuri structurate pentru a ști ce funcție să rulăm în aplicațiile noastre.
 
 ![fluxul funcțiilor](../../../translated_images/ro/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Putem lua apoi ce este returnat de funcție și să trimitem înapoi la LLM. LLM va răspunde apoi folosind limbaj natural pentru a răspunde la întrebarea utilizatorului.
+Putem apoi prelua rezultatul funcției și îl putem trimite înapoi LLM-ului. Acesta va răspunde apoi în limbaj natural la interogarea utilizatorului.
 
-## Cazuri de utilizare pentru apelarea funcțiilor
+## Cazuri de utilizare a apelurilor de funcții
 
-Există multe cazuri diferite unde apelarea funcțiilor poate îmbunătăți aplicația ta, precum:
+Există multe cazuri de utilizare în care apelurile de funcții vă pot îmbunătăți aplicația, de exemplu:
 
-- **Apelarea Instrumentelor Externe**. Chatbot-urile sunt excelente pentru a oferi răspunsuri la întrebările utilizatorilor. Folosind apelarea funcțiilor, chatbot-urile pot folosi mesajele utilizatorilor pentru a realiza anumite sarcini. De exemplu, un student poate cere chatbot-ului să „Trimită un email instructorului meu spunând că am nevoie de mai multă asistență la acest subiect”. Aceasta poate face un apel de funcție către `send_email(to: string, body: string)`
+- **Apelarea instrumentelor externe**. Chatboții sunt foarte buni la a răspunde întrebărilor utilizatorilor. Prin apelarea funcțiilor, chatboții pot folosi mesajele utilizatorilor pentru a îndeplini anumite sarcini. De exemplu, un student îi poate cere chatbotului: „Trimite-i un e-mail instructorului meu și spune-i că am nevoie de mai mult ajutor la această materie”. Acest lucru poate apela o funcție care să `send_email(to: string, body: string)`
 
-- **Crearea de Interogări API sau Bază de Date**. Utilizatorii pot găsi informații folosind limbaj natural care este convertit în interogări formatate sau solicitări API. Un exemplu ar fi un profesor care cere „Cine sunt studenții care au terminat ultima temă?” ceea ce poate apela o funcție numită `get_completed(student_name: string, assignment: int, current_status: string)`
+- **Crearea interogărilor API sau de bază de date**. Utilizatorii pot găsi informații folosind limbaj natural, care este transformat într-o interogare formatată sau într-o solicitare API. De exemplu, un profesor poate întreba „Care sunt studenții care au finalizat ultima temă?”, ceea ce poate apela o funcție numită `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Crearea Datelor Structurate**. Utilizatorii pot prelua un bloc de text sau CSV și pot folosi LLM pentru a extrage informații importante. De exemplu, un student poate converti un articol Wikipedia despre acorduri de pace pentru a crea fișe AI. Acest lucru se poate face folosind o funcție numită `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Crearea datelor structurate**. Utilizatorii pot folosi LLM-ul pentru a extrage informații importante dintr-un bloc de text sau dintr-un fișier CSV. De exemplu, un student poate transforma un articol Wikipedia despre acorduri de pace în carduri de memorare generate cu IA. Acest lucru se poate face folosind o funcție numită `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
 ## Crearea primului apel de funcție
 
 Procesul de creare a unui apel de funcție include 3 pași principali:
 
-1. **Apelarea** API-ului de răspunsuri cu o listă a funcțiilor (instrumentelor) tale și un mesaj de la utilizator.
-2. **Citirea** răspunsului modelului pentru a executa o acțiune, adică rularea unei funcții sau apel API.
-3. **Făcând** un alt apel la API-ul de răspunsuri cu răspunsul funcției tale pentru a folosi acea informație ca să creezi un răspuns pentru utilizator.
+1. **Apelarea** API-ului Responses cu o listă de funcții (instrumente) și un mesaj de la utilizator.
+2. **Citirea** răspunsului modelului pentru a efectua o acțiune, de exemplu, executarea unei funcții sau a unui apel API.
+3. **Efectuarea** unui alt apel către API-ul Responses, cu răspunsul funcției, pentru a folosi acele informații și a crea un răspuns pentru utilizator.
 
-![Flux LLM](../../../translated_images/ro/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
+![Fluxul LLM](../../../translated_images/ro/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Pasul 1 - crearea mesajelor
 
-Primul pas este să creezi un mesaj al utilizatorului. Poate fi atribuit dinamic prin preluarea valorii unui câmp de text sau poți atribui o valoare aici. Dacă este prima dată când folosești API-ul de răspunsuri, trebuie să definim `role` și `content` ale mesajului.
+Primul pas este crearea unui mesaj de la utilizator. Acesta poate fi atribuit dinamic preluând valoarea unui câmp de introducere a textului sau puteți atribui aici o valoare. Dacă folosiți pentru prima dată API-ul Responses, trebuie să definiți `role` și `content` al mesajului.
 
-`role` poate fi fie `system` (crearea regulilor), `assistant` (modelul) sau `user` (utilizatorul final). Pentru apelarea funcțiilor, vom atribui `user` și o întrebare exemplu.
+Rolul `role` poate fi `system` (crearea regulilor), `assistant` (modelului) sau `user` (utilizatorului final). Pentru apelarea funcțiilor, îl vom seta la `user` și vom adăuga o întrebare ca exemplu.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Prin atribuirea rolurilor diferite, este clar pentru LLM dacă sistemul spune ceva sau utilizatorul, ceea ce ajută la construirea unui istoric al conversației pe care LLM-ul îl poate utiliza.
+Prin atribuirea unor roluri diferite, LLM-ul poate distinge clar dacă vorbește sistemul sau utilizatorul, ceea ce ajută la construirea unui istoric al conversației pe care LLM-ul îl poate folosi.
 
 ### Pasul 2 - crearea funcțiilor
 
-Următorul pas este să definim o funcție și parametrii ei. Vom folosi o singură funcție aici numită `search_courses`, dar poți crea mai multe funcții.
+În continuare, vom defini o funcție și parametrii acesteia. Aici vom folosi o singură funcție, numită `search_courses` , dar puteți crea mai multe funcții.
 
-> **Important** : Funcțiile sunt incluse în mesajul de sistem către LLM și vor fi incluse în limita de tokeni disponibili.
+> **Important** : Funcțiile sunt incluse în mesajul de sistem trimis LLM-ului și vor ocupa din numărul de tokenuri disponibile.
 
-Mai jos creăm funcțiile ca un array de itemi. Fiecare item este un instrument în formatul plat al API-ului de răspunsuri, cu proprietățile `type`, `name`, `description` și `parameters`:
+Mai jos, creăm funcțiile ca o matrice de elemente. Fiecare element este un instrument în formatul plat al API-ului Responses și are proprietățile `type`, `name`, `description` și `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Să descriem fiecare instanță a funcției mai detaliat mai jos:
+Să descriem mai detaliat fiecare instanță de funcție:
 
 - `name` - Numele funcției pe care vrem să o apelăm.
-- `description` - Aceasta este descrierea modului în care funcția funcționează. Aici este important să fii specific și clar.
-- `parameters` - O listă de valori și formate pe care vrei să le producă modelul în răspunsul său. Array-ul de parametri conține elemente care au următoarele proprietăți:
+- `description` - Aceasta este descrierea modului de funcționare a funcției. Este important să fie specifică și clară.
+- `parameters` - O listă de valori și formate pe care vrem ca modelul să le genereze în răspuns. Matricea parameters conține elemente care au următoarele proprietăți:
   1.  `type` - Tipul de date în care vor fi stocate proprietățile.
-  1.  `properties` - Lista valorilor specifice pe care modelul le va folosi în răspunsul său
+  1.  `properties` - Lista valorilor specifice pe care modelul le va folosi în răspuns.
       1. `name` - Cheia este numele proprietății pe care modelul o va folosi în răspunsul formatat, de exemplu, `product`.
       1. `type` - Tipul de date al acestei proprietăți, de exemplu, `string`.
       1. `description` - Descrierea proprietății specifice.
 
-Există și o proprietate opțională `required` - proprietate obligatorie pentru ca apelarea funcției să fie completă.
+Există și o proprietate opțională `required` - proprietate required pentru ca apelul funcției să fie finalizat.
 
-### Pasul 3 - Efectuarea apelului funcției
+### Pasul 3 - efectuarea apelului de funcție
 
-După ce am definit o funcție, trebuie să o includem în apelul către API-ul de răspunsuri. Facem acest lucru adăugând `tools` la cerere. În acest caz `tools=functions`.
+După ce definim o funcție, trebuie să o includem în apelul către API-ul Responses. Facem acest lucru adăugând `tools` la solicitare. În acest caz, `tools=functions`.
 
-Există și opțiunea de a seta `tool_choice` la `auto`. Aceasta înseamnă că lăsăm LLM să decidă ce funcție trebuie apelată în funcție de mesajul utilizatorului, în loc să o atribuim noi.
+Există și opțiunea de a seta `tool_choice` la `auto`. Astfel, lăsăm LLM-ul să decidă ce funcție să apeleze pe baza mesajului utilizatorului, în loc să alegem noi funcția.
 
-Mai jos este un cod în care apelăm `client.responses.create`, observă cum setăm `tools=functions` și `tool_choice="auto"` și astfel oferim LLM-ului posibilitatea de a decide când să apeleze funcțiile pe care i le oferim:
+Mai jos este un exemplu de cod în care apelăm `client.responses.create`, observați cum setăm `tools=functions` și `tool_choice="auto"` oferindu-i astfel LLM-ului posibilitatea de a alege când să apeleze funcțiile pe care i le punem la dispoziție:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Răspunsul primit conține acum un element `function_call` în `response.output` care arată astfel:
+Răspunsul primit include acum un element `function_call` în `response.output` care arată astfel:
 
 ```json
 {
@@ -291,27 +291,27 @@ Răspunsul primit conține acum un element `function_call` în `response.output`
 }
 ```
 
-Aici putem vedea cum funcția `search_courses` a fost apelată și cu ce argumente, listate în proprietatea `arguments` din răspunsul JSON.
+Aici putem vedea cum a fost apelată funcția `search_courses` și cu ce argumente, așa cum sunt enumerate în proprietatea `arguments` din răspunsul JSON.
 
-Concluzia este că LLM a reușit să găsească datele pentru a se potrivi argumentelor funcției, extrăgându-le din valoarea oferită parametrului `input` în apelul API Responses. Mai jos este un memento al valorii `messages`:
+LLM-ul a reușit să identifice datele care se potrivesc argumentelor funcției, extrăgându-le din valoarea furnizată parametrului `input` în apelul către API-ul Responses. Mai jos vă reamintim valoarea `messages` :
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-După cum vezi, `student`, `Azure` și `beginner` au fost extrase din `messages` și setate ca intrare pentru funcție. Folosirea funcțiilor în acest mod este o metodă excelentă pentru a extrage informații dintr-un prompt dar și pentru a oferi structură LLM-ului și a avea funcționalitate reutilizabilă.
+După cum puteți vedea, `student`, `Azure` și `beginner` au fost extrase din `messages` și setate ca intrări ale funcției. Folosirea funcțiilor în acest mod este o metodă excelentă de a extrage informații dintr-o solicitare, dar și de a oferi structură LLM-ului și funcționalități reutilizabile.
 
-Acum trebuie să vedem cum putem folosi asta în aplicația noastră.
+În continuare, trebuie să vedem cum putem folosi acest lucru în aplicația noastră.
 
-## Integrarea Apelurilor Funcțiilor într-o Aplicație
+## Integrarea apelurilor de funcții într-o aplicație
 
-După ce am testat răspunsul formatat de LLM, îl putem integra acum într-o aplicație.
+După ce am testat răspunsul formatat al LLM-ului, îl putem integra acum într-o aplicație.
 
 ### Gestionarea fluxului
 
-Pentru a integra asta în aplicația noastră, să urmăm pașii următori:
+Pentru a integra acest lucru în aplicația noastră, să parcurgem următorii pași:
 
-1. Mai întâi, să facem apelul către serviciile OpenAI și să extragem elementele apelurilor funcției din răspuns `output`.
+1. Mai întâi, să apelăm serviciile OpenAI și să extragem elementele de apelare a funcțiilor din răspuns `output`.
 
    ```python
    response_items = response.output
@@ -340,11 +340,11 @@ Pentru a integra asta în aplicația noastră, să urmăm pașii următori:
      return str(results)
    ```
 
-   Observă cum creăm o funcție Python reală care corespunde numelor de funcții introduse în variabila `functions`. De asemenea, facem apeluri reale către API-uri externe pentru a prelua datele necesare. În acest caz, apelăm API-ul Microsoft Learn pentru a căuta module de training.
+   Observați că acum creăm o funcție Python reală, care corespunde numelor funcțiilor introduse în variabila `functions` . De asemenea, efectuăm apeluri reale către API-uri externe pentru a prelua datele de care avem nevoie. În acest caz, folosim API-ul Microsoft Learn pentru a căuta module de instruire.
 
-Ok, deci am creat variabile `functions` și o funcție Python corespunzătoare, cum îi spunem LLM-ului cum să le mapăm astfel încât să fie apelată funcția noastră Python?
+Bun, am creat variabilele `functions` și o funcție Python corespunzătoare. Cum îi spunem LLM-ului să le asocieze, astfel încât să fie apelată funcția noastră Python?
 
-1. Ca să vedem dacă trebuie să apelăm o funcție Python, trebuie să verificăm răspunsul LLM să vedem dacă un element `function_call` face parte din el și să apelăm funcția indicată. Iată cum faci această verificare mai jos:
+1. Pentru a afla dacă trebuie să apelăm o funcție Python, trebuie să examinăm răspunsul LLM-ului și să verificăm dacă include un element `function_call` și să apelăm funcția indicată. Mai jos puteți vedea cum să efectuați verificarea menționată:
 
    ```python
    # Check if the model wants to call a function
@@ -381,7 +381,7 @@ Ok, deci am creat variabile `functions` și o funcție Python corespunzătoare, 
      )
    ```
 
-   Aceste trei linii asigură extragerea numelui funcției, a argumentelor și efectuarea apelului:
+   Aceste trei linii ne permit să extragem numele funcției și argumentele, apoi să o apelăm:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -411,7 +411,7 @@ Ok, deci am creat variabile `functions` și o funcție Python corespunzătoare, 
    <class 'str'>
    ```
 
-1. Acum vom trimite mesajul actualizat, `messages` la LLM pentru a primi un răspuns în limbaj natural în loc de un răspuns formatat JSON API.
+1. Acum vom trimite mesajul actualizat, `messages` către LLM pentru a primi un răspuns în limbaj natural în locul unui răspuns formatat ca JSON de API.
 
    ```python
    print("Messages in next request:")
@@ -444,21 +444,21 @@ Ok, deci am creat variabile `functions` și o funcție Python corespunzătoare, 
    You can click on the links to access the courses.
    ```
 
-## Exercițiu
+## Sarcină
 
-Pentru a-ți continua învățarea despre Apelarea Funcțiilor Azure OpenAI poți construi:
+Pentru a-ți continua învățarea despre Azure OpenAI Function Calling, poți construi:
 
-- Mai mulți parametri ai funcției care ar putea ajuta cursanții să găsească mai multe cursuri.
-- Crearea unui alt apel de funcție care să preia mai multe informații de la cursant, cum ar fi limba lor maternă
-- Crearea gestionării erorilor atunci când apelul funcției și/sau apelul API nu returnează niciun curs potrivit
+- Mai mulți parametri ai funcției care i-ar putea ajuta pe cursanți să găsească mai multe cursuri.
+- Creează un alt apel de funcție care să colecteze mai multe informații de la cursant, precum limba sa maternă
+- Adaugă tratarea erorilor atunci când apelul funcției și/sau apelul API nu returnează cursuri potrivite
 
-Sugestie: Urmează pagina [Documentației de referință API pentru învățare](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) pentru a vedea cum și unde sunt disponibile aceste date.
+Indiciu: Urmează [documentația de referință a API-ului Learn](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) pentru a vedea cum și unde sunt disponibile aceste date.
 
-## Efort excelent! Continuă călătoria
+## Treabă excelentă! Continuă călătoria
 
-După ce ai terminat această lecție, consultă colecția noastră de [Învățare AI Generativ](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a-ți continua perfecționarea cunoștințelor despre AI Generativ!
+După ce termini această lecție, consultă colecția noastră [de învățare despre IA generativă](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a-ți aprofunda în continuare cunoștințele despre IA generativă!
 
-Mergi la Lecția 12, unde vom vedea cum să [proiectăm UX pentru aplicații AI](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Treci la Lecția 12, unde vom vedea cum să [proiectăm experiența utilizatorului pentru aplicațiile IA](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

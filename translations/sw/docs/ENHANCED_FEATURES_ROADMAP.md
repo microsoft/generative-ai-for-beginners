@@ -1,10 +1,10 @@
 # Ramani ya Vipengele Vilivyoboreshwa na Maboresho
 
-Hati hii inaeleza maboresho na nyongeza zinazopendekezwa kwa mtaala wa AI Zalishi kwa Wanaoanza, kulingana na ukaguzi wa kina wa msimbo na uchanganuzi wa mbinu bora za sekta.
+Waraka huu unaeleza maboresho yanayopendekezwa kwa mtaala wa Generative AI for Beginners, kwa kuzingatia ukaguzi na uchanganuzi wa kina wa msimbo pamoja na mbinu bora za sekta.
 
-## Muhtasari wa Utendaji
+## Muhtasari wa Uongozi
 
-Msingi wa msimbo umechanganuliwa kwa kuzingatia usalama, ubora wa msimbo na ufanisi wa elimu. Hati hii inatoa mapendekezo ya marekebisho ya haraka, maboresho ya muda mfupi na nyongeza za siku zijazo.
+Msingi wa msimbo umechanganuliwa kuhusu usalama, ubora wa msimbo na ufanisi wa kielimu. Waraka huu unatoa mapendekezo ya marekebisho ya haraka, maboresho ya muda mfupi na maboresho ya siku zijazo.
 
 ---
 
@@ -14,25 +14,25 @@ Msingi wa msimbo umechanganuliwa kwa kuzingatia usalama, ubora wa msimbo na ufan
 
 | Tatizo | Faili Zilizoathiriwa | Hali |
 |-------|----------------|--------|
-| SECRET_KEY iliyowekwa moja kwa moja kwenye msimbo | `05-advanced-prompts/python/aoai-solution.py` | Limerekebishwa |
-| Uthibitishaji wa env haupo | Faili nyingi za JS/TS | Limerekebishwa |
-| Miito ya vitendaji isiyo salama | `11-integrating-with-function-calling/js-githubmodels/app.js` | Limerekebishwa |
-| Uvujaji wa vishikio vya faili | `08-building-search-applications/scripts/` | Limerekebishwa |
-| Muda wa kusubiri wa maombi haupo | `09-building-image-applications/python/` | Limerekebishwa |
+| Iliyowekwa moja kwa moja kwenye msimbo SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Imerekebishwa |
+| Uthibitishaji wa env haupo | Faili nyingi za JS/na TS | Imerekebishwa |
+| Miito ya vitendaji isiyo salama | `11-integrating-with-function-calling/js-githubmodels/app.js` | Imerekebishwa |
+| Uvujaji wa vidhibiti vya faili | `08-building-search-applications/scripts/` | Imerekebishwa |
+| Muda wa kusubiri wa maombi haupo | `09-building-image-applications/python/` | Imerekebishwa |
 
 ### 1.2 Vipengele vya Ziada vya Usalama Vinavyopendekezwa
 
-1. **Mifano ya Kuweka Kikomo cha Kiwango cha Maombi**
-   - Ongeza msimbo wa mfano unaoonyesha jinsi ya kuweka kikomo cha kiwango cha maombi ya API
-   - Onyesha mifumo ya kusubiri inayoongezeka kwa kasi ya kielelezo
+1. **Mifano ya Kupunguza Kiwango cha Maombi**
+   - Ongeza msimbo wa mfano unaoonyesha jinsi ya kupunguza kiwango cha miito ya API
+   - Onyesha mifumo ya kusubiri kwa muda unaoongezeka kwa kasi
 
-2. **Mzunguko wa Ubadilishaji wa Funguo za API**
-   - Ongeza nyaraka kuhusu mbinu bora za kubadilisha funguo za API
+2. **Kubadilisha API Key**
+   - Ongeza nyaraka kuhusu mbinu bora za kubadilisha API keys
    - Jumuisha mifano ya kutumia Azure Key Vault au huduma zinazofanana
 
 3. **Ujumuishaji wa Usalama wa Maudhui**
-   - Ongeza mifano inayotumia API ya Azure Content Safety
-   - Onyesha mifumo ya usimamizi wa maudhui ya ingizo/tokeo
+   - Ongeza mifano inayotumia Azure Content Safety API
+   - Onyesha mifumo ya udhibiti wa/ingizo na matokeo
 
 ---
 
@@ -42,30 +42,30 @@ Msingi wa msimbo umechanganuliwa kwa kuzingatia usalama, ubora wa msimbo na ufan
 
 | Faili | Madhumuni |
 |------|---------|
-| `.eslintrc.json` | Kanuni za uchanganuzi wa makosa za JavaScript/TypeScript |
+| `.eslintrc.json` | JavaScript/sheria za ukaguzi wa msimbo za TypeScript |
 | `.prettierrc` | Viwango vya uumbizaji wa msimbo |
 | `pyproject.toml` | Usanidi wa zana za Python (Black, Ruff, mypy) |
 
-### 2.2 Vifaa vya Pamoja Vilivyoundwa
+### 2.2 Zana za Pamoja Zilizoundwa
 
-Moduli mpya ya `shared/python/` iliyo na:
+Moduli mpya `shared/python/` yenye:
 - `env_utils.py` - Ushughulikiaji wa vigeu vya mazingira
 - `input_validation.py` - Uthibitishaji na usafishaji wa ingizo
 - `api_utils.py` - Vifungashio salama vya maombi ya API
 
 ### 2.3 Maboresho ya Msimbo Yanayopendekezwa
 
-1. **Ufikiaji wa Vidokezo vya Aina**
+1. **Ufunikaji wa Vidokezo vya Aina**
    - Ongeza vidokezo vya aina kwenye faili zote za Python
    - Washa hali kali ya TypeScript katika miradi yote ya TS
 
 2. **Viwango vya Nyaraka**
-   - Ongeza docstring kwenye vitendaji vyote vya Python
-   - Ongeza maoni ya JSDoc kwenye vitendaji vyote vya JavaScript/TypeScript
+   - Ongeza docstrings kwenye vitendaji vyote vya Python
+   - Ongeza maoni ya JSDoc kwenye vitendaji vyote vya JavaScript/na TypeScript
 
 3. **Mfumo wa Majaribio**
-   - Ongeza usanidi wa pytest na majaribio ya mfano _(yamefanywa: usanidi wa pytest katika `pyproject.toml`; majaribio ya mfano ya vifaa vya pamoja katika [`tests/`](../../../tests) yanaendeshwa katika CI)_
-   - Ongeza usanidi wa Jest kwa JavaScript/TypeScript
+   - Ongeza usanidi wa pytest na majaribio ya mfano _(imekamilika: usanidi wa pytest katika `pyproject.toml`; majaribio ya mfano ya zana za pamoja katika [`tests/`](../../../tests) yaendeshwe katika CI)_
+   - Ongeza usanidi wa Jest kwa JavaScript/na TypeScript
 
 ---
 
@@ -73,22 +73,22 @@ Moduli mpya ya `shared/python/` iliyo na:
 
 ### 3.1 Mada Mpya za Masomo
 
-1. **Usalama katika Programu za AI** (Somo la 22 Lililopendekezwa)
-   - Mashambulizi ya kuingiza maagizo ya ulaghai na ulinzi dhidi yake
-   - Usimamizi wa funguo za API
-   - Usimamizi wa maudhui
-   - Kuweka kikomo cha kiwango cha maombi na kuzuia matumizi mabaya
+1. **Usalama katika Programu za AI** (Somo Linalopendekezwa la 22)
+   - Mashambulizi ya kuingiza maagizo kwenye prompt na ulinzi dhidi yake
+   - Usimamizi wa API key
+   - Udhibiti wa maudhui
+   - Kupunguza kiwango cha maombi na kuzuia matumizi mabaya
 
-2. **Utekelezaji katika Mazingira ya Uzalishaji** (Somo la 23 Lililopendekezwa)
-   - Uwekaji kwenye kontena kwa kutumia Docker
-   - Mifuatano ya CI/CD
-   - Ufuatiliaji na uwekaji kumbukumbu
+2. **Uwekaji wa Programu katika Mazingira ya Uzalishaji** (Somo Linalopendekezwa la 23)
+   - Uwekaji kwenye kontena kwa Docker
+   - Mabomba ya CI/na CD
+   - Ufuatiliaji na uwekaji wa kumbukumbu
    - Usimamizi wa gharama
 
-3. **Mbinu za Kina za RAG** (Somo la 24 Lililopendekezwa)
-   - Utafutaji mseto (neno muhimu + wa kisemantiki)
-   - Mikakati ya kupanga upya matokeo
-   - RAG ya aina nyingi za data
+3. **Mbinu za Kina za RAG** (Somo Linalopendekezwa la 24)
+   - Utafutaji mseto (neno muhimu + kisemantiki)
+   - Mikakati ya kupanga upya
+   - RAG ya njia nyingi
    - Vipimo vya tathmini
 
 ### 3.2 Maboresho ya Masomo Yaliyopo
@@ -98,39 +98,39 @@ Moduli mpya ya `shared/python/` iliyo na:
 | 06 - Uzalishaji wa Maandishi | Ongeza mifano ya majibu yanayotiririshwa |
 | 07 - Programu za Gumzo | Ongeza mifumo ya kumbukumbu ya mazungumzo |
 | 08 - Programu za Utafutaji | Ongeza ulinganisho wa hifadhidata za vekta |
-| 09 - Uzalishaji wa Picha | Ongeza mifano ya kuhariri/kutofautisha picha |
-| 11 - Kuitisha Vitendaji | Ongeza uitishaji sambamba wa vitendaji |
+| 09 - Uzalishaji wa Picha | Ongeza uhariri wa picha/na mifano ya kubadilisha picha |
+| 11 - Kuita Vitendaji | Ongeza miito sambamba ya vitendaji |
 | 15 - RAG | Ongeza ulinganisho wa mikakati ya kugawa vipande |
-| 17 - Mawakala wa AI | Ongeza uratibu wa mawakala wengi |
+| 17 - Ajenti za AI | Ongeza uratibu wa ajenti nyingi |
 
 ---
 
-## 4. Uboreshaji wa Kisasa wa API
+## 4. Uboreshaji wa API
 
-### 4.1 Miundo ya API Iliyopitwa na Wakati (Uhamishaji Umekamilika)
+### 4.1 Miundo ya API Iliyoacha Kutumika (Uhamishaji Umekamilika)
 
-Sampuli zote za **gumzo** za Python na TypeScript zimehamishwa kutoka Chat Completions API hadi **Responses API** (`client.responses.create(...)` → `response.output_text`).
+Mifano yote ya Python na TypeScript ya **chat** imehamishwa kutoka Chat Completions API kwenda **Responses API** (`client.responses.create(...)` → `response.output_text`).
 
 | Muundo wa Zamani | Muundo Mpya | Hali |
 |-------------|-------------|--------|
-| `openai.api_type = "azure"` / `AzureOpenAI()` (gumzo) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Umekamilika |
-| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Umekamilika |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | kifurushi cha `openai` `client.responses.create()` → `response.output_text` | Umekamilika |
-| `df.append()` (pandas) | `pd.concat()` | Umekamilika |
+| `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Imekamilika |
+| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Imekamilika |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` kifurushi `client.responses.create()` → `response.output_text` | Imekamilika |
+| `df.append()` (pandas) | `pd.concat()` | Imekamilika |
 
-> **Dokezo:** SDK ya beta ya `azure-ai-inference` / `@azure-rest/ai-inference` (`client.complete()`) ilistaafishwa tarehe 2026-08-26. Sampuli za Microsoft Foundry Models sasa zinatumia SDK ya `openai` dhidi ya endpoint ya Foundry `/openai/v1/`: `client.responses.create()` kwa modeli za OpenAI kama vile `gpt-5-mini`, na `client.chat.completions.create()` kwa modeli zisizo za OpenAI (kwa mfano, Llama) na maonyesho ya `temperature`. `AzureOpenAI()` imehifadhiwa kimakusudi pale ambapo bado ni halali (ujumuishaji wa vekta na uzalishaji wa picha).
+> **Dokezo:** Beta ya `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) ilisitishwa tarehe 2026-08-26. Mifano ya Microsoft Foundry Models sasa inatumia `openai` SDK dhidi ya endpoint ya Foundry `/openai/v1/` : `client.responses.create()` kwa modeli za OpenAI kama vile `gpt-5-mini`, na `client.chat.completions.create()` kwa modeli zisizo za OpenAI (kwa mfano Llama) na `temperature` mifano ya maonyesho. `AzureOpenAI()` imeachwa kwa makusudi pale ambapo bado ni halali (embeddings na uzalishaji wa picha).
 
 ### 4.2 Vipengele Vipya vya API vya Kuonyesha
 
 1. **Matokeo Yenye Muundo** (OpenAI)
    - Hali ya JSON
-   - Uitishaji wa vitendaji wenye michoro ya data iliyo thabiti
+   - Kuita vitendaji kwa kutumia miundo thabiti
 
 2. **Uwezo wa Maono**
-   - Uchambuzi wa picha kwa kutumia GPT-4o (maono)
-   - Maagizo ya aina nyingi za data
+   - Uchanganuzi wa picha kwa GPT-4o (vision)
+   - Maagizo ya njia nyingi
 
-3. **Zana Zilizojengewa Ndani za Responses API** (zinachukua nafasi ya Assistants API ya zamani)
+3. **Zana Zilizojengewa Ndani za Responses API** (inachukua nafasi ya Assistants API ya zamani)
    - Mkalimani wa msimbo
    - Utafutaji wa faili
    - Utafutaji wa wavuti na zana maalum
@@ -139,9 +139,9 @@ Sampuli zote za **gumzo** za Python na TypeScript zimehamishwa kutoka Chat Compl
 
 ## 5. Maboresho ya Miundombinu
 
-### 5.1 Maboresho ya CI/CD
+### 5.1 CI/na Maboresho ya CD
 
-Yalitekelezwa katika [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): uchanganuzi/uumbizaji wa Python (Ruff + Black) **unatekelezwa kwa lazima** kwenye moduli ya zana za `shared/` inayodumishwa na unatumika kama **ushauri** kwenye sehemu nyingine za mtaala; pia kuna ukaguzi wa ushauri wa ESLint kwa JavaScript/TypeScript. Msingi wa mfano ulikuwa:
+Imetekelezwa katika [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): ukaguzi wa msimbo wa Python/na uumbizaji (Ruff + Black) unatekelezwa **kwa lazima** kwenye moduli ya `shared/` utilities **kwa ushauri** katika sehemu nyingine za mtaala, pamoja na ukaguzi wa ushauri wa ESLint kwa JavaScript/na TypeScript. Msingi wa mfano ulikuwa:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -174,7 +174,7 @@ jobs:
 
 ### 5.2 Uchanganuzi wa Usalama
 
-Yalitekelezwa katika [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): uchanganuzi wa CodeQL kwa Python na JavaScript/TypeScript (wakati wa kusukuma mabadiliko, ombi la kuvuta mabadiliko na ratiba ya kila wiki), pamoja na ukaguzi wa vitegemezi kwenye maombi ya kuvuta mabadiliko. Msingi wa mfano ulikuwa:
+Imetekelezwa katika [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): uchanganuzi wa CodeQL kwa Python na JavaScript/na TypeScript (wakati wa push, pull request na ratiba ya kila wiki) pamoja na ukaguzi wa utegemezi kwenye pull requests. Msingi wa mfano ulikuwa:
 
 ```yaml
 # .github/workflows/security.yml
@@ -205,7 +205,7 @@ jobs:
 
 ### 6.1 Maboresho ya DevContainer
 
-Yalitekelezwa katika [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) na [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): kontena sasa linajumuisha viendelezi vya Pylance, kiumbizaji cha Black, Ruff, ESLint, Prettier na Copilot; linawasha uumbizaji wakati wa kuhifadhi uliounganishwa na usanidi wa Black/Prettier wa repo; na linasakinisha zana za msanidi (`ruff`, `black`, `mypy`, `pytest`) ili [mchakato wa ubora wa msimbo](../../../.github/workflows/code-quality.yml) uweze kuigwa kwenye kompyuta ya ndani. Picha msingi ya `mcr.microsoft.com/devcontainers/universal` tayari inajumuisha Python na Node, kwa hivyo hakuna vipengele vya ziada vinavyohitajika. Msingi wa mfano ulikuwa:
+Imetekelezwa katika [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) na [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): kontena sasa linajumuisha viendelezi vya Pylance, Black formatter, Ruff, ESLint, Prettier na Copilot, linawezesha uumbizaji wakati wa kuhifadhi uliounganishwa na usanidi wa Black/na Prettier wa hazina, na kusakinisha zana za msanidi (`ruff`, `black`, `mypy`, `pytest`) ili [mtiririko wa kazi wa ubora wa msimbo](../../../.github/workflows/code-quality.yml) uweze kutekelezwa tena ndani ya kompyuta ya ndani. Picha ya msingi `mcr.microsoft.com/devcontainers/universal` tayari inajumuisha Python na Node, kwa hivyo hakuna vipengele vya ziada vinavyohitajika. Msingi wa mfano ulikuwa:
 
 ```json
 {
@@ -239,20 +239,20 @@ Yalitekelezwa katika [`.devcontainer/devcontainer.json`](../../../.devcontainer/
 }
 ```
 
-### 6.2 Uwanja wa Majaribio Shirikishi
+### 6.2 Eneo la Majaribio Shirikishi
 
 Fikiria kuongeza:
-- Notibuku za Jupyter zenye funguo za API zilizojazwa mapema (kupitia mazingira)
-- Maonyesho ya Gradio/Streamlit kwa wanafunzi wanaojifunza kwa kuona
+- Daftari za Jupyter zenye API keys zilizojazwa mapema (kupitia mazingira)
+- Mifano ya maonyesho ya Gradio/na Streamlit kwa wanafunzi wanaojifunza kwa kuona
 - Maswali shirikishi ya kupima maarifa
 
 ---
 
 ## 7. Usaidizi wa Lugha Nyingi
 
-### 7.1 Upatikanaji wa Lugha kwa Sasa
+### 7.1 Ufunikaji wa Lugha wa Sasa
 
-| Teknolojia | Masomo Yanayoshughulikiwa | Hali |
+| Teknolojia | Masomo Yaliyofunikwa | Hali |
 |------------|-----------------|--------|
 | Python | Yote | Imekamilika |
 | TypeScript | 06-09, 11 | Sehemu |
@@ -261,55 +261,55 @@ Fikiria kuongeza:
 
 ### 7.2 Nyongeza Zinazopendekezwa
 
-1. **Go** - Inazidi kutumika katika zana za AI/ML
-2. **Rust** - Programu zinazohitaji utendaji wa hali ya juu
-3. **Java/Kotlin** - Programu za biashara
+1. **Go** - Inaongezeka katika zana za AI/na ML
+2. **Rust** - Programu zinazohitaji utendaji wa juu
+3. **Java/na Kotlin** - Programu za biashara
 
 ---
 
 ## 8. Uboreshaji wa Utendaji
 
-### 8.1 Uboreshaji katika Kiwango cha Msimbo
+### 8.1 Maboresho katika Kiwango cha Msimbo
 
-1. **Miundo ya Async/Await**
+1. **Mifumo ya Async/na Await**
    - Ongeza mifano ya async ya uchakataji wa kundi
    - Onyesha miito sambamba ya API
 
-2. **Mikakati ya Kuhifadhi Akiba**
-   - Ongeza mifano ya kuhifadhi akiba ya ujumuishaji wa vekta
-   - Onyesha mifumo ya kuhifadhi akiba ya majibu
+2. **Mikakati ya Kuhifadhi Kwenye Akiba**
+   - Ongeza mifano ya kuhifadhi embeddings kwenye akiba
+   - Onyesha mifumo ya kuhifadhi majibu kwenye akiba
 
-3. **Uboreshaji wa Tokeni**
+3. **Uboreshaji wa Token**
    - Ongeza mifano ya matumizi ya tiktoken
-   - Onyesha mbinu za kubana maagizo
+   - Onyesha mbinu za kufupisha prompt
 
-### 8.2 Mifano ya Uboreshaji wa Gharama
+### 8.2 Mifano ya Kuboresha Gharama
 
 Ongeza mifano inayoonyesha:
 - Uteuzi wa modeli kulingana na utata wa kazi
-- Uhandisi wa maagizo kwa matumizi bora ya tokeni
+- Uhandisi wa prompt kwa matumizi bora ya token
 - Uchakataji wa kundi kwa shughuli nyingi
 
 ---
 
-## 9. Ufikikaji na Ujanibishaji wa Kimataifa
+## 9. Ufikikaji na Ujanibishaji
 
 ### 9.1 Hali ya Sasa ya Tafsiri
 
-Tafsiri zote **zimekamilika** na hutengenezwa kiotomatiki na [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), ambayo hutengeneza na kusawazisha matoleo ya mtaala katika lugha zaidi ya 50 na chanzo cha Kiingereza. Maudhui yaliyotafsiriwa yanapatikana chini ya `translations/` na picha zilizojanibishwa chini ya `translated_images/`; orodha kamili ya lugha zinazopatikana imechapishwa juu ya README ya hazina.
+Tafsiri zote **zimekamilika** na zinatengenezwa kiotomatiki na [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), ambayo hutengeneza na kusawazisha matoleo 50+ ya lugha ya mtaala na chanzo cha Kiingereza. Maudhui yaliyotafsiriwa yako ndani ya `translations/` na picha zilizojanibishwa ndani ya `translated_images/`; orodha kamili ya lugha zinazopatikana imechapishwa juu ya README ya hazina.
 
 | Kipengele | Hali |
 |--------|--------|
-| Ufikiaji wa tafsiri | Umekamilika — lugha zaidi ya 50, masomo yote |
-| Mbinu ya tafsiri | Kiotomatiki kupitia [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| Kusawazishwa na chanzo cha Kiingereza | Ndiyo — huzalishwa upya kiotomatiki |
+| Ufunikaji wa tafsiri | Umekamilika — lugha 50+, masomo yote |
+| Mbinu ya tafsiri | Imejiendesha kupitia [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Inasawazishwa na chanzo cha Kiingereza | Ndiyo — hutengenezwa upya kiotomatiki |
 
 ### 9.2 Maboresho ya Ufikikaji
 
 1. Ongeza maandishi mbadala kwenye picha zote
-2. Hakikisha sampuli za msimbo zina uangazishaji sahihi wa sintaksia
-3. Ongeza nakala za maandishi za video kwa maudhui yote ya video
-4. Hakikisha utofauti wa rangi unakidhi miongozo ya WCAG
+2. Hakikisha mifano ya msimbo ina uangaziaji sahihi wa sintaksia
+3. Ongeza nakala za video kwa maudhui yote ya video
+4. Hakikisha utofautishaji wa rangi unafuata miongozo ya WCAG
 
 ---
 
@@ -318,34 +318,34 @@ Tafsiri zote **zimekamilika** na hutengenezwa kiotomatiki na [Azure Co-op Transl
 ### Awamu ya 1: Mara Moja (Wiki 1-2)
 - [x] Rekebisha masuala muhimu ya usalama
 - [x] Ongeza usanidi wa ubora wa msimbo
-- [x] Unda vifaa vya pamoja
+- [x] Unda zana za pamoja
 - [x] Andika miongozo ya usalama
 
 ### Awamu ya 2: Muda Mfupi (Wiki 3-4)
-- [x] Sasisha miundo ya API iliyopitwa na wakati (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Ongeza vidokezo vya aina kwenye faili zote za Python (imefanywa kwa moduli ya `shared/` inayodumishwa; sampuli za masomo zimeachwa rahisi)
-- [x] Ongeza mifuatano ya CI/CD ya ubora wa msimbo
-- [x] Unda mchakato wa uchanganuzi wa usalama
+- [x] Sasisha miundo ya API iliyoacha kutumika (Chat Completions → Responses API, Python + TypeScript)
+- [ ] Ongeza vidokezo vya aina kwenye faili zote za Python (imekamilika kwa moduli ya `shared/` utilities)
+- [x] Ongeza mtiririko wa kazi wa CI/na CD kwa ubora wa msimbo
+- [x] Unda mtiririko wa kazi wa uchanganuzi wa usalama
 
-### Awamu ya 3: Muda wa Kati (Mwezi wa 2-3)
+### Awamu ya 3: Muda wa Kati (Mwezi 2-3)
 - [ ] Ongeza somo jipya la usalama
-- [ ] Ongeza somo la utekelezaji katika mazingira ya uzalishaji
+- [ ] Ongeza somo la uwekaji wa programu katika mazingira ya uzalishaji
 - [x] Boresha usanidi wa DevContainer
 - [ ] Ongeza maonyesho shirikishi
 
 ### Awamu ya 4: Muda Mrefu (Mwezi wa 4 na kuendelea)
 - [ ] Ongeza somo la kina la RAG
-- [ ] Panua upatikanaji wa lugha
-- [ ] Ongeza seti kamili ya majaribio
-- [ ] Unda mpango wa uidhinishaji
+- [ ] Panua ufunikaji wa lugha
+- [ ] Ongeza mkusanyiko kamili wa majaribio
+- [ ] Unda programu ya uthibitishaji wa ujuzi
 
 ---
 
 ## Hitimisho
 
-Ramani hii inatoa mbinu iliyopangwa ya kuboresha mtaala wa AI Zalishi kwa Wanaoanza. Kwa kushughulikia masuala ya usalama, kuboresha API na kuongeza maudhui ya kielimu, kozi hii itawaandaa vyema zaidi wanafunzi kwa ajili ya utengenezaji wa programu za AI za ulimwengu halisi.
+Ramani hii ya hatua inatoa mbinu yenye muundo ya kuboresha mtaala wa Generative AI for Beginners. Kwa kushughulikia masuala ya usalama, kusasisha API na kuongeza maudhui ya kielimu, kozi itawaandaa wanafunzi vyema zaidi kwa ajili ya uundaji wa programu za AI za ulimwengu halisi.
 
-Kwa maswali au michango, tafadhali fungua suala kwenye hazina ya GitHub.
+Kwa maswali au michango, tafadhali fungua issue kwenye hazina ya GitHub.
 
 ---
 

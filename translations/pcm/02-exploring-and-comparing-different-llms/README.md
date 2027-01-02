@@ -1,61 +1,61 @@
-# Explorim an compare different LLM dem
+# Wetin dey happen as we explore and compare different LLMs
 
-[![Explorim an compare different LLM dem](../../../translated_images/pcm/02-lesson-banner.ef94c84979f97f60.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
+[![Wetin dey happen as we explore and compare different LLMs](../../../translated_images/pcm/02-lesson-banner.ef94c84979f97f60.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
 
-> _Click di pikin wey dey up make you fit see video for dis lesson_
+> _Click the image wey dey up to watch video of this lesson_
 
-Wit di lesson wey we do before, we don see how Generative AI dey change di technology area, how dem Large Language Models (LLMs) dey work and how business like our startup fit use am for their own mata dem make dem grow! For dis chapter, we go try make we compare an see wetin different kind big language models (LLMs) fit do, we go try sabi their good an bad side dem.
+For the lesson wey come before this one, we don see how Generative AI dey change the technology landscape, how Large Language Models (LLMs) dey work and how business—like our startup—fit use dem for their own cases and grow! For this chapter, we wan compare different kinds of large language models (LLMs) make we sabi their good sides and bad sides.
 
-Di next step for our startup journey na to find out di koko for di LLM dem wey dey now an see which one go match well wit our own kind use.
+The next step for our startup journey na to explore the LLMs wey dey available now and understand which ones fit our use case.
 
 ## Introduction
 
-Dis lesson go talk bout:
+This lesson go cover:
 
-- Different kind LLM dem wey dey for di present market.
-- How you go fit test, change small-small, and compare different models for your own use case for Azure.
-- How you go fit deploy one LLM.
+- Different kinds of LLMs wey dey available now.
+- How to test, make changes, and compare different models for your use case for Azure.
+- How to deploy LLM.
 
-## Wetin you go learn
+## Learning Goals
 
-After you finish dis lesson, you go fit:
+After you don finish this lesson, you go fit:
 
-- Choose di correct model wey go work for your use case.
-- Understand how to test, change, and make your model better.
-- Know how business dem dey deploy models.
+- Choose the correct model for your use case.
+- Understand how to test, make changes, and improve how your model dey perform.
+- Know how businesses dey deploy models.
 
-## Understand different kind LLM dem
+## Understand different kinds of LLMs
 
-LLM dem fit get plenti ways to categorize am based on how dem built am, di data dem use to train am, and how you wan use am. To sabi these kind difference go help our startup choose correct model for di work and sabi how to test, change, and make am better.
+LLMs fit get different categories based on their architecture, training data, and use case. If you understand these differences, e go help our startup choose the right model for the situation, and understand how to test, make changes, and improve performance.
 
-Plenty different kind LLM models dey, di model wey you go pick depend on wetin you want use am for, your data, how much money you fit spend, an more.
+Different kinds of LLM models dey, and the model wey you choose depend on wetin you wan use am do, your data, how much you ready to pay, and other things.
 
-If you wan use di model for text, audio, video, picture generation, and so on, you fit select different kind model.
+Depending on whether you wan use the models for text, audio, video, image generation, and so on, you fit choose different kinds of models.
 
-- **Audio an speech recognition**. Whisper-style models still dey useful for general speech recognition but now for production you fit also choose newer speech-to-text models like `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, and diarization variants dem. Check language coverage, diarization, real-time support, latency, plus cost for your own situation. Learn more for di [OpenAI speech-to-text documentation](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
+- **Audio and speech recognition**. Whisper-style models still dey useful as general-purpose speech recognition models, but choices for production now include newer speech-to-text models like `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, and different diarization versions. Check language coverage, diarization, real-time support, latency, and cost for your situation. Learn more for [OpenAI speech-to-text documentation](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
 
-- **Image generation**. DALL-E an Midjourney na well-known image generation options but di current OpenAI image APIs center on GPT Image models like `gpt-image-2`, while Stable Diffusion, Imagen, Flux, an other model family dem dey common too. Compare prompt follow-up, editing support, style control, safety need, an licensing. Learn more for di [OpenAI image generation guide](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) an Chapter 9 for dis curriculum.
+- **Image generation**. DALL-E and Midjourney na well-known options for image generation, but OpenAI image APIs wey dey now mainly use GPT Image models like `gpt-image-2`, while Stable Diffusion, Imagen, Flux, and other model families na common choices too. Compare how well dem follow prompts, editing support, style control, safety needs, and licensing. Learn more for [OpenAI image generation guide](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) and Chapter 9 of this curriculum.
 
-- **Text generation**. Text model dem get frontier models, reasoning models, smaller low-latency models, an open-weight models. Current examples na OpenAI GPT-5.x models, Anthropic Claude 4.x models, Google Gemini 3.x models, Meta Llama 4 models, and Mistral models. No come pick based on release date or price only; compare task quality, latency, context window, tool use, safety behavior, regional availability, plus total cost. Di [Microsoft Foundry model catalog](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) na good place to compare models wey dey for Azure.
+- **Text generation**. Text models now include frontier models, reasoning models, smaller models wey get low latency, and open-weight models. Examples wey dey now include OpenAI GPT-5.x models, Anthropic Claude 4.x models, Google Gemini 3.x models, Meta Llama 4 models, and Mistral models. No choose based only on release date or price; compare task quality, latency, context window, tool use, safety behavior, regional availability, and total cost. The [Microsoft Foundry model catalog](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) na good place to compare models wey dey available for Azure.
 
-- **Multi-modality**. Plenty current models fit do pass text. Some fit accept image, audio, or video inputs; some fit call tools; and specialized models fit generate images, audio, or video. For example, current OpenAI models fit support text and image input, Gemini models fit support text, code, image, audio, and video inputs based on di version, and Llama 4 Scout an Maverick na open-weight natively multimodal models. Always check model card for wetin e fit handle for input and output before you build your workflow.
+- **Multi-modality**. Many models wey dey now fit handle more than text. Some fit take image, audio, or video as input; some fit call tools; and special models fit generate images, audio, or video. For example, current OpenAI models support text and image input, Gemini models fit support text, code, image, audio, and video input depending on the version, and Llama 4 Scout and Maverick na open-weight models wey get multimodal ability from the start. Always check each model card to see the input and output types wey e support before you build workflow around am.
 
-To pick model mean say you get some basic power, but dat one no too strong sometimes. Mostly, you get your company own data wey you need to tell LLM about. You get some ways to do am and we go talk more about am later for next sections.
+When you choose model, e come with some basic abilities, but dem fit no reach wetin you need. Many times, your company get its own data wey you need to somehow give the LLM. You get different ways to handle this, and we go talk more about am for the sections wey dey come.
 
 ### Foundation Models versus LLMs
 
-Di word Foundation Model na [Stanford researchers](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) coin am and dem define am as AI model wey get some criteria like:
+Stanford researchers na the first to use the term Foundation Model [wey Stanford researchers coin am](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) and dem define am as AI model wey meet some requirements, such as:
 
-- **Dem train am with unsupervised learning or self-supervised learning**, mean say dem train am on unlabeled multi-modal data and no need human dem for annotate or label di data to train am.
-- **Dem big model well well**, based on deep neural networks wey dem train on billions of parameters.
-- **Dem suppose be ‘foundation’ for other models**, mean say you fit use am as starting point to build other models on top, by fine-tuning.
+- **Dem train am with unsupervised learning or self-supervised learning**, meaning say dem train am with unlabeled multi-modal data, and dem no need people to annotate or label the data for the training process.
+- **Dem na very large models**, wey dey based on very deep neural networks trained with billions of parameters.
+- **Dem usually dey meant to act as a ‘foundation’ for other models**, meaning say dem fit serve as starting point to build other models on top, and fine-tuning fit do this.
 
 ![Foundation Models versus LLMs](../../../translated_images/pcm/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
 
 Image source: [Essential Guide to Foundation Models and Large Language Models | by Babar M Bhatti | Medium
 ](https://thebabar.medium.com/essential-guide-to-foundation-models-and-large-language-models-27dab58f7404)
 
-To make dis clearer, make we take ChatGPT as example from history. Early version of ChatGPT use GPT-3.5 as foundation model. OpenAI then use chat-specific data an alignment techniques to make tuned version wey dey better for conversational mata like chatbots. Modern AI services dey often waka between different model versions, so di service name and di base model name no always one sama tin.
+To make this difference clearer, make we use ChatGPT as historical example. Early versions of ChatGPT use GPT-3.5 as foundation model. OpenAI then use data for chat and alignment techniques to create tuned version wey perform better for conversation situations, like chatbots. Modern AI services often switch between different model versions, so the service name and the model name wey dey under am no always mean the same thing.
 
 ![Foundation Model](../../../translated_images/pcm/Multimodal.2c389c6439e0fc51.webp?WT.mc_id=academic-105485-koreyst)
 
@@ -63,144 +63,144 @@ Image source: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?
 
 ### Open-Weight/Open-Source versus Proprietary Models
 
-Another way to waka through LLMs na if dem be open-weight, open-source, or proprietary.
+Another way to put LLMs into categories na to check whether dem dey open-weight, open-source, or proprietary.
 
-Open-source an open-weight models dem make di model artifact open for inspection, download, or customization, but their license different. Some pure open source, others na open-weight wey get some usage restrictions. Dem fit help if business need more control for deployment, data location, cost or customization. But team still need check license terms, serving costs, maintenance, security updates, and evaluation quality before dem use for production. Examples na [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), some [Mistral models](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst), and plenty models wey dey for [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
+Open-source and open-weight models make model files available for people to inspect, download, or customize, but their licenses no be the same. Some ones na fully open source, while others na open-weight models wey get restrictions on how to use dem. Dem fit help when business need more control over deployment, where data dey, cost, or customization. But teams still need to check license terms, serving costs, maintenance, security updates, and evaluation quality before dem use dem for production. Examples include [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), some [Mistral models](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst), and many models wey dey hosted on [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
 
-Proprietary models na those wey provider get an dem dey host am. These models dey usually optimized for managed production use and fit offer strong support, safety systems, tool integration, and scale. But customers no too fit inspect or change di model weights, and dem must check provider terms about privacy, retention, compliance, and acceptable use. Examples na [OpenAI models](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst), an [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
+Proprietary models belong to provider and na the provider dey host dem. These models often dey optimized for managed production use and fit offer strong support, safety systems, tool integration, and scale. But customers usually no fit inspect or change the model weights, and dem need check provider terms for privacy, how long data dey kept, compliance, and acceptable use. Examples include [OpenAI models](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst), and [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
 
 ### Embedding versus Image generation versus Text and Code generation
 
-LLMs fit categorize based on wetin dem generate as output.
+We fit also group LLMs based on the kind of output wey dem generate.
 
-Embeddings na set of models wey fit turn text into numbers, wey dem dey call embedding, and dat one na numerical way to represent the input text. Embeddings make am easier for machine to sabi relationship between words or sentences and other models fit use am as input like classification models or clustering models wey better for numerical data. Embedding models dey often used for transfer learning, wey mean say dem build one model for one kind task wey get plenty data, then dem reuse di model weights (embeddings) for other tasks wey come after. Example na [OpenAI embeddings](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
+Embeddings na a group of models wey fit change text into number format, wey dem call embedding, and wey represent the input text as numbers. Embeddings make am easier for machines to understand how words or sentences relate to each other, and other models fit use dem as input, like classification models or clustering models wey perform better with number data. People often use embedding models for transfer learning, where dem build model for another task wey get plenty data, then use the model weights (embeddings) again for other tasks wey come after. One example for this category na [OpenAI embeddings](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
 ![Embedding](../../../translated_images/pcm/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-Image generation models na those models wey dey generate pictures. Dem dey often use am for image editing, image synthesis, and image translation. These models dey train on big datasets like [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), and fit generate new pictures or edit old pictures wit inpainting, super-resolution, and colorization techniques. Examples na [GPT Image models](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion models](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst), an Imagen models.
+Image generation models na models wey dey generate images. People often use these models for image editing, image synthesis, and image translation. Dem often train image generation models with large image datasets, like [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), and people fit use dem to generate new images or edit images wey already dey, with inpainting, super-resolution, and colorization techniques. Examples include [GPT Image models](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion models](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst), and Imagen models.
 
 ![Image generation](../../../translated_images/pcm/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 
-Text an code generation models na models wey dey produce text or code. Dem dey use am for text summarization, translation, an question answering. Text generation models dey train on big datasets like [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), and fit generate new text or answer question. Code generation models like [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst) dey train on code datasets like GitHub, and fit generate new code or fix bugs for code wey dey.
+Text and code generation models na models wey dey generate text or code. People often use dem for text summarization, translation, and question answering. Dem often train text generation models with large text datasets, like [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), and people fit use dem to generate new text or answer questions. People often train code generation models, like [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), with large code datasets, like GitHub, and people fit use dem to generate new code or fix bugs for code wey already dey.
 
 ![Text and code generation](../../../translated_images/pcm/Text.a8c0cf139e5cc2a0.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Encoder-Decoder versus Decoder-only
 
-To talk about how LLM architectures different, make we use analogy.
+To talk about different kinds of LLM architecture, make we use one example.
 
-Imagine say your manager give you work to write quiz for students. You get two colleagues; one dey create content, the other dey check am.
+Imagine say your manager give you task to write quiz for students. You get two colleagues; one dey in charge of creating the content and the other dey in charge of reviewing am.
 
-Di content creator like decoder-only model: dem fit look di topic, see wetin you don write and then continue to write more based on dat. Dem sabi write good, interesting and informative content, but no always best if di work na just to classify, retrieve or encode info. Examples of decoder-only models na GPT an Llama.
+The person wey dey create content resemble decoder-only model: dem fit look the topic, see wetin you don already write, then continue to generate content based on that context. Dem dey very good at writing interesting and useful content, but dem no always be the best choice when the task na only to classify, retrieve, or encode information. Examples of decoder-only model families include GPT and Llama models.
 
-Di person wey dey check content na like Encoder-only model; dem dey look course plus answers, dey see relationship and understand context but dem no too sabi generate content. Example of encoder-only model na BERT.
+The reviewer resemble Encoder-only model: dem dey look the course wey you write and the answers, notice how dem relate, and understand the context, but dem no too good at generating content. BERT na one example of Encoder-only model.
 
-Imagine say we fit get person wey fit create and check quiz too, dis one na Encoder-Decoder model. Examples na BART and T5.
+Imagine say we fit get person wey fit create and review the quiz too; na Encoder-Decoder model be that. BART and T5 na some examples.
 
 ### Service versus Model
 
-Now, make we talk about difference between service and model. Service na wetin Cloud Service Provider offer you, e fit be mix of models, data, an other tins. Model na core part of service and e fit be foundation model like LLM.
+Now, make we talk about the difference between service and model. Service na product wey Cloud Service Provider dey offer, and e often combine models, data, and other parts. Model na the main part of service, and e often be foundation model, like LLM.
 
-Services dey usually optimized for production use and dey easier to use pass models, dem get graphic user interface. But services no dey always free, e fit need subscription or payment so dem fit use di service owner equipment an resources, optimize expenses an make scaling easy. Example na [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst) wey get pay-as-you-go plan wey mean say user go pay based on how much dem use di service. Azure OpenAI Service get enterprise-grade security plus responsible AI framework on top of di model power.
+Services often dey optimized for production use and dem often dey easier to use than models because of graphical user interface. But services no always free, and dem fit need subscription or payment to use am. In return, you dey use the service owner’s equipment and resources, manage expenses better, and scale easily. One example of service na [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), wey get pay-as-you-go price plan, meaning say users pay based on how much dem use the service. Azure OpenAI Service also get enterprise-grade security and responsible AI framework on top of the models' abilities.
 
-Models na neural network tins: parameters, weights, architecture, tokenizer and configuration. To run model locally or private, you go need correct hardware, serving infrastructure, monitoring, plus license wey fit be open-source/open-weight or commercial license. Open-weight models like Llama 4 or Mistral fit self-host, but still dem need computational power and people wey sabi run am.
+Models na neural network files: parameters, weights, architecture, tokenizer, and supporting configuration. To run model locally or for private environment, you need suitable hardware, serving infrastructure, monitoring, and either compatible open-source/open-weight license or commercial license. You fit host open-weight models like Llama 4 or Mistral models yourself, but dem still need computing power and operational knowledge.
 
-## How to test an make changes with different models to sabi performance for Azure
+## How to test and make changes with different models to understand how dem perform on Azure
 
-When our team don explore current LLMs market and find better candidates for their own case, di next step na to test dem on their data and workload. Dis na small-small process wey dem dey do by experiments and measurement.
-Most models wey we mention for before paragraphs (OpenAI models, open-weight like Llama 4 and Mistral, and Hugging Face models) dey available for [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
+After our team don explore the LLMs wey dey available now and find some good options for their situations, the next step na to test dem with their data and workload. Na process wey you dey repeat, using experiments and measurements.
+Most of the models wey we mention for the paragraphs before this one (OpenAI models, open-weight models like Llama 4 and Mistral, and Hugging Face models) dey available for [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
 
-[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), wey before na Azure AI Studio/Azure AI Foundry, na one platform on Azure wey help build AI apps and agents. E dey help developers manage everything from experimentation, evaluation, deploy, monitoring, and governance. Model catalog for Microsoft Foundry dey let user:
+[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), wey dem dey call Azure AI Studio before/Azure AI Foundry na one Azure platform for building AI apps and agents. E help developers manage the whole process, from trying things out and evaluation to deployment, monitoring, and governance. The model catalog for Microsoft Foundry allow user to:
 
-- Find foundation model wey dem like for catalog, including models wey Azure sell and from partners plus community providers. Users fit filter by task, provider, license, deployment option, or name.
+- Find the foundation model wey dem want for the catalog, including models wey Azure dey sell and models from partners and community providers. Users fit filter by task, provider, license, deployment option, or name.
 
 ![Model catalog](../../../translated_images/pcm/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp?WT.mc_id=academic-105485-koreyst)
 
-- Look model card, with full description of intended use, training data, code samples and results from internal evaluation.
+- Check the model card, including detailed information about wetin dem intend to use am for and the training data, code examples, and evaluation results for the internal evaluations library.
 
 ![Model card](../../../translated_images/pcm/ModelCard.598051692c6e400d.webp?WT.mc_id=academic-105485-koreyst)
 
-- Compare benchmarks from many models an datasets wey dey industry to know which one fit business case well, for [Model Benchmarks](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) panel.
+- Compare benchmarks for different models and datasets wey dey available for the industry, to check which one fit the business situation, using the [Model Benchmarks](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) pane.
 
 ![Model benchmarks](../../../translated_images/pcm/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
 
-- Fine-tune supported models with your own training data to make model better for your specific work, using the experimentation and tracking inside Microsoft Foundry.
+- Fine-tune models wey dem support with your own training data to improve how the model perform for specific workload, using the experimentation and tracking abilities of Microsoft Foundry.
 
 ![Model fine-tuning](../../../translated_images/pcm/FineTuning.aac48f07142e36fd.webp?WT.mc_id=academic-105485-koreyst)
 
-- Deploy original pre-trained model or fine-tuned version to remote real-time inference endpoint, use managed compute or serverless deployment options, to let apps use am.
+- Deploy the original pre-trained model or the fine-tuned version to remote real-time inference endpoint, using managed compute or serverless deployment options, so apps fit use am.
 
 ![Model deployment](../../../translated_images/pcm/ModelDeploy.890da48cbd0bccdb.webp?WT.mc_id=academic-105485-koreyst)
 
 > [!NOTE]
-> Not all models in the catalog dey available now for fine-tuning and/or pay-as-you-go deployment. Check the model card to sabi the model capabilities and wetin e no fit do.
+> No be all models for catalog dey available now for fine-tuning and/or deployment wey you dey pay as you use am. Check the model card to see details about wetin the model fit do and the things wey e no fit do.
 
-## How to Make LLM Results Beta Pass
+## How to make LLM results better
 
-Our startup team don try different kain LLMs plus one cloud platform (Microsoft Foundry) weh dey help us compare different models, test dem on test data, make dem beta, and put dem for inference endpoints.
+We don explore different kinds of LLMs with our startup team, using one cloud platform (Microsoft Foundry) wey dey allow us compare different models, test dem with test data, improve how dem perform, and deploy dem on inference endpoints.
 
-But when dem go fit think say make dem fine-tune model instead make dem use pre-trained one? E get other way to make model beta on special work?
+But when person suppose fine-tune model instead of using one wey don already train? Any other ways to improve how model perform for specific work?
 
-E get different way wey business fit use take get the kind results dem want from LLM. You fit choose different kain models wey dem train reach different level when you dey deploy LLM for production, with different level of wahala, cost, and quality. Here na some kain way:
+Business fit use different approaches to get the results wey dem need from LLM. When you dey deploy LLM for production, you fit choose different model types wey don get different levels of training, complexity, cost, and quality. Here be some different approaches:
 
-- **Prompt engineering with context**. Di idea na to give enough context when you dey ask so say you go get the correct answers.
+- **Prompt engineering with context**. The idea na to give enough context for your prompt so you go get the answers wey you need.
 
-- **Retrieval Augmented Generation, RAG**. Your data fit dey inside database or web endpoint, for example, so to make sure say the data or part of am dey for the time you dey ask, you fit bring the data join for the prompt wey the user go ask.
+- **Retrieval Augmented Generation, RAG**. Your data fit dey for database or web endpoint, for example. To make sure say this data, or part of am, dey included when you dey prompt, you fit fetch the relevant data and put am inside the user prompt.
 
-- **Fine-tuned model**. For here, you go train the model more with your data, make e dey more accurate and fit your need well but e fit cost you.
+- **Fine-tuned model**. For this one, you don train the model more with your own data, wey make am more accurate and responsive to wetin you need, but e fit cost plenty.
 
-![LLMs deployment](../../../translated_images/pcm/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
+![How dem dey deploy LLMs](../../../translated_images/pcm/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
 
-Img source: [Four Ways that Enterprises Deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
+Image source: [Four ways wey businesses dey deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
 
 ### Prompt Engineering with Context
 
-Pre-trained LLMs dey very good for general natural language tasks, even if you just call dem with short prompt, like one sentence to complete or question – na so dem dey do “zero-shot” learning.
+Pre-trained LLMs dey do general natural language tasks well well, even if you call dem with short prompt, like one sentence to complete or one question — the learning wey dem call “zero-shot”.
 
-But di more you fit frame your question well, with detailed request and examples – the Context – di answer go dey correct and closer to wetin you want. For this case, we dey talk “one-shot” learning if prompt get one example and “few shot learning” if e get many examples.
-Prompt engineering with context na the cheapest way to start with.
+But the more the user fit explain wetin e want, with detailed request and examples — the Context — the more accurate the answer go be and the more e go match wetin the user expect. For this case, we dey talk about “one-shot” learning if the prompt get only one example, and “few-shot learning” if e get many examples.
+Prompt engineering with context na the cheapest way to start.
 
 ### Retrieval Augmented Generation (RAG)
 
-LLMs get limit say dem fit only use data wey dem use train dem to generate answer. This mean say dem no sabi anything about wetin happen after dem finish training, and dem no fit see private info (like company data).
-This one fit solve with RAG, one technique wey dey add external data as chunks of documents join prompt, based on prompt length limit. This one dey supported by Vector database tools (like [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)) wey fit find the correct chunks from different data source dem and add am to prompt Context.
+LLMs get one limitation: dem fit use only the data wey dem use train dem to generate answer. This mean say dem no know anything about things wey happen after dem finish training, and dem no fit access information wey no dey public (like company data).
+You fit solve this with RAG, one technique wey dey add external data to the prompt as document chunks, while e dey consider the prompt length limit. Vector database tools dey support this (like [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)) wey dey find useful chunks from different data sources wey don already set, then add dem to the prompt Context.
 
-This kind technique beta well well when business no get enough data, no get enough time, or no get resource to fine-tune LLM, but still want make e beta for special task and reduce the chance say model go lie, give old info, or talk wrong.
+This technique dey very useful when business no get enough data, time, or resources to fine-tune LLM, but still want make e perform better for one specific kind of work and reduce the risk of answers wey model make up, wey don old, or wey no get support.
 
 ### Fine-tuned model
 
-Fine-tuning na process wey use transfer learning to ‘adapt’ model to one kain specific work or solve one kind problem. E different from few-shot learning and RAG, e produce new model with updated weights and biases. E need training examples wey get one input (the prompt) and the output (the completion).
-This one na better way if:
+Fine-tuning na process wey dey use transfer learning to ‘adapt’ model for one downstream task or solve one specific problem. Unlike few-shot learning and RAG, e dey create one new model with updated weights and biases. E need training examples wey each get one input (the prompt) and the output wey go with am (the completion).
+This na the better approach if:
 
-- **Using smaller task-specific models**. Business fit want fine-tune smaller model for one narrow task instead of dey ask bigest model plenty times, so e go cheaper and faster.
+- **Using smaller models for specific tasks**. Business want fine-tune smaller model for one narrow task instead of prompting bigger frontier model again and again, so the solution go cost less and work faster.
 
-- **Considering latency**. Latency important for one kain use-case, so you no fit use long prompts or many examples wey the model suppose learn no fit enter prompt length limit.
+- **Thinking about latency**. Latency dey important for one specific use case, so person no fit use very long prompts, or the number of examples wey model need learn from no fit inside the prompt length limit.
 
-- **Adapting stable behavior**. Business get many good examples and want model always follow one pattern, output format, tone, or domain style. If di main palava na fresh facts or private info wey dey change often, better use RAG than fine-tune only.
+- **Adapting behavior wey no dey change**. Business get plenty high-quality examples and want the model to follow one task pattern, output format, tone, or style for one domain every time. If the main problem na new facts or private knowledge wey dey change often, use RAG instead of depending on fine-tuning alone.
 
 ### Trained model
 
-Training LLM from start na the hardest and most complex way, e need plenty data, skillful people, plus power for computer. This one you go try only if business get special domain use case and plenty domain-focused data.
+To train LLM from scratch na surely the hardest and most complex approach to use. E need huge amount of data, skilled people, and enough computing power. Person suppose consider this option only when business get one use case for specific domain and plenty data wey relate to that domain.
 
-## Knowledge check
+## Test wetin you don learn
 
-Wetin fit be correct way to make LLM completion results beta?
+Which approach fit help improve LLM completion results?
 
 1. Prompt engineering with context
 1. RAG
 1. Fine-tuned model
 
-A: All three fit help. Start with prompt engineering and context for quick beta, and use RAG when model need current facts or private business data. Choose fine-tune if you get enough good examples and want model to always follow task, format, tone or domain pattern.
+A: All three fit help. Start with prompt engineering and context for quick improvements, then use RAG when the model need current facts or private business data. Choose fine-tuning when you get enough high-quality examples and need the model to follow one task, format, tone, or domain pattern every time.
 
 ## 🚀 Challenge
 
-Read more on how you fit [use RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) for your business.
+Read more about how you fit [use RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) for your business.
 
-## Great Work, Continue Your Learning
+## Good Work, Continue Your Learning
 
-After you finish this lesson, check our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to sabi more about Generative AI!
+After you finish this lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue improving wetin you know about Generative AI!
 
-Go Lesson 3 where we go see how to [build with Generative AI Responsibly](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
+Go to Lesson 3, where we go look at how to [build with Generative AI in a responsible way](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

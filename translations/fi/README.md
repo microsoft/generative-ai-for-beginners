@@ -1,6 +1,6 @@
 ![Generatiivinen tekoäly aloittelijoille](../../translated_images/fi/repo-thumbnailv4-fixed.11f1ce6a85d01461.webp?WT.mc_id=academic-105485-koreyst)
 
-### 21 oppituntia, joissa opit kaiken tarvittavan generatiivisten tekoälysovellusten rakentamisen aloittamiseen
+### 21 oppituntia, jotka opettavat kaiken tarvittavan generatiivisia tekoälysovelluksia rakentamisen aloittamiseen
 
 [![GitHub-lisenssi](https://img.shields.io/github/license/microsoft/Generative-AI-For-Beginners.svg)](https://github.com/microsoft/Generative-AI-For-Beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst)
 [![GitHub-avustajat](https://img.shields.io/github/contributors/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
@@ -16,14 +16,14 @@
 
 ### 🌐 Monikielinen tuki
 
-#### Käännökset ylläpidetään yhdessä [Co-op Translatorin](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst)
+#### Käännöksiä ylläpitää [Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabia](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgaria](../bg/README.md) | [Burma (Myanmar)](../my/README.md) | [Kiina (Yksinkertaistettu)](../zh-CN/README.md) | [Kiina (Perinteinen, Hongkong)](../zh-HK/README.md) | [Kiina (Perinteinen, Macao)](../zh-MO/README.md) | [Kiina (Perinteinen, Taiwan)](../zh-TW/README.md) | [Kroatia](../hr/README.md) | [Tšekki](../cs/README.md) | [Tanska](../da/README.md) | [Hollanti](../nl/README.md) | [Viro](../et/README.md) | [Suomi](./README.md) | [Ranska](../fr/README.md) | [Saksa](../de/README.md) | [Kreikka](../el/README.md) | [Heprea](../he/README.md) | [Hindi](../hi/README.md) | [Unkari](../hu/README.md) | [Indonesia](../id/README.md) | [Italia](../it/README.md) | [Japani](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korea](../ko/README.md) | [Liettua](../lt/README.md) | [Malaiji](../ms/README.md) | [Malajalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian pidgin](../pcm/README.md) | [Norja](../no/README.md) | [Persia (Farsi)](../fa/README.md) | [Puola](../pl/README.md) | [Portugali (Brasilia)](../pt-BR/README.md) | [Portugali (Portugali)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romania](../ro/README.md) | [Venäjä](../ru/README.md) | [Serbia (Kyrillinen)](../sr/README.md) | [Slovakki](../sk/README.md) | [Sloveeni](../sl/README.md) | [Espanja](../es/README.md) | [Swahili](../sw/README.md) | [Ruotsi](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamili](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkki](../tr/README.md) | [Ukraina](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnam](../vi/README.md)
+[arabia](../ar/README.md) | [bengali](../bn/README.md) | [bulgaria](../bg/README.md) | [burma (Myanmar)](../my/README.md) | [kiina (yksinkertaistettu)](../zh-CN/README.md) | [kiina (perinteinen, Hongkong)](../zh-HK/README.md) | [kiina (perinteinen, Macao)](../zh-MO/README.md) | [kiina (perinteinen, Taiwan)](../zh-TW/README.md) | [kroatia](../hr/README.md) | [tšekki](../cs/README.md) | [tanska](../da/README.md) | [hollanti](../nl/README.md) | [viro](../et/README.md) | [suomi](./README.md) | [ranska](../fr/README.md) | [saksa](../de/README.md) | [kreikka](../el/README.md) | [heprea](../he/README.md) | [hindi](../hi/README.md) | [unkari](../hu/README.md) | [indonesia](../id/README.md) | [italia](../it/README.md) | [japani](../ja/README.md) | [kannada](../kn/README.md) | [khmer](../km/README.md) | [korea](../ko/README.md) | [liettua](../lt/README.md) | [malaiji](../ms/README.md) | [malajalam](../ml/README.md) | [marathi](../mr/README.md) | [nepali](../ne/README.md) | [nigerianpidgin](../pcm/README.md) | [norja](../no/README.md) | [persia (farsi)](../fa/README.md) | [puola](../pl/README.md) | [portugali (Brasilia)](../pt-BR/README.md) | [portugali (Portugali)](../pt-PT/README.md) | [pandžabi (gurmukhi)](../pa/README.md) | [romania](../ro/README.md) | [venäjä](../ru/README.md) | [serbia (kyrillinen)](../sr/README.md) | [slovakki](../sk/README.md) | [sloveeni](../sl/README.md) | [espanja](../es/README.md) | [swahili](../sw/README.md) | [ruotsi](../sv/README.md) | [tagalog (filipino)](../tl/README.md) | [tamili](../ta/README.md) | [telugu](../te/README.md) | [thai](../th/README.md) | [turkki](../tr/README.md) | [ukraina](../uk/README.md) | [urdu](../ur/README.md) | [vietnam](../vi/README.md)
 
 > **Kloonaa mieluummin paikallisesti?**
 >
-> Tässä repositoriossa on yli 50 kielikäännöstä, mikä kasvattaa ladattavan sisällön kokoa huomattavasti. Voit kloonata repositorion ilman käännöksiä käyttämällä harvaa checkoutia:
+> Tämä tietovarasto sisältää yli 50 kielikäännöstä, mikä kasvattaa latauskokoa merkittävästi. Voit kloonata sen ilman käännöksiä käyttämällä harvaa uloskuittausta:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -39,96 +39,96 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Näin saat kaiken kurssin suorittamiseen tarvittavan paljon nopeammalla latauksella.
+> Näin saat kaiken kurssin suorittamiseen tarvittavan huomattavasti nopeammalla latauksella.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
 # Generatiivinen tekoäly aloittelijoille (Versio 3) - kurssi
 
-Opi generatiivisten tekoälysovellusten rakentamisen perusteet Microsoft Cloud Advocatesin kattavalla 21 oppitunnin kurssilla.
+Opi generatiivisten tekoälysovellusten rakentamisen perusteet Microsoft Cloud Advocatesin laatimalla kattavalla 21 oppitunnin kurssilla.
 
 ## 🌱 Aloittaminen
 
 Kurssilla on 21 oppituntia. Jokainen oppitunti käsittelee omaa aihettaan, joten voit aloittaa mistä haluat!
 
-Oppitunnit on merkitty joko "Opi"-oppitunneiksi, joissa selitetään generatiivisen tekoälyn käsitettä, tai "Rakenna"-oppitunneiksi, joissa käsite selitetään koodiesimerkkien avulla **Python** ja **TypeScript** soveltuvin osin. Oppitunti 17 sisältää **Python-** ja **..NET-** agenttiesimerkkejä.
+Oppitunnit on merkitty joko ”Opiskele”-oppitunneiksi, joissa selitetään generatiivisen tekoälyn käsitettä, tai ”Rakenna”-oppitunneiksi, joissa käsitettä havainnollistetaan koodiesimerkein kielillä **Python** ja **TypeScript** soveltuvin osin. Oppitunti 17 sisältää **Python** ja **.NET** agenttiesimerkkejä.
 
-.NET-kehittäjät, tutustukaa kurssiin [Generatiivinen tekoäly aloittelijoille (.NET-versio)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)!
+Jos olet .NET-kehittäjä, tutustu kurssiin [Generatiivinen tekoäly aloittelijoille (.NET-versio)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)!
 
-Jokaisessa oppitunnissa on myös "Jatka oppimista" -osio, jossa on lisää oppimateriaaleja.
+Jokaisessa oppitunnissa on myös ”Jatko-opiskelu”-osio, jossa on lisäoppimateriaaleja.
 
-## Tarvittavat työkalut
-### Voit suorittaa tämän kurssin koodin jommallakummalla seuraavista: 
- - [Azure OpenAI Service](https://aka.ms/genai-beginners/azure-open-ai?WT.mc_id=academic-105485-koreyst) - **Oppitunnit:** "aoai-assignment"
- - [Microsoft Foundry -mallit](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) - Sisältää esimerkkejä, joiden tiedostonimen etuliite on vanha `githubmodels` tiedostonimen etuliite
- - [OpenAI API](https://aka.ms/genai-beginners/open-ai?WT.mc_id=academic-105485-koreyst) - **Oppitunnit:** "oai-assignment" 
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) - Suorita mallit kokonaan offline-tilassa omalla laitteellasi ilman pilvipalvelutilausta
+## Tarvittavat asiat
+### Kurssin koodia voi suorittaa jommallakummalla seuraavista: 
+ - [Azure OpenAI Service](https://aka.ms/genai-beginners/azure-open-ai?WT.mc_id=academic-105485-koreyst) - **Oppitunneissa käytetään:** ”aoai-assignment”
+ - [Microsoft Foundry -malleja](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) - Sisältää esimerkkejä, joissa käytetään vanhaa `githubmodels` tiedostonimen etuliitettä
+ - [OpenAI API](https://aka.ms/genai-beginners/open-ai?WT.mc_id=academic-105485-koreyst) - **Oppitunneissa käytetään:** ”oai-assignment” 
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) - Suorita malleja täysin offline-tilassa omalla laitteellasi ilman pilvitilausta
    
-- Pythonin tai TypeScriptin perusteiden tuntemuksesta on hyötyä - \*Täysin aloittelijoille suosittelemme tutustumaan näihin [Python-](https://aka.ms/genai-beginners/python?WT.mc_id=academic-105485-koreyst) ja [TypeScript-](https://aka.ms/genai-beginners/typescript?WT.mc_id=academic-105485-koreyst) kursseihin
-- GitHub-tili, jolla voit [forkata koko tämän repositorion](https://aka.ms/genai-beginners/github?WT.mc_id=academic-105485-koreyst) omalle GitHub-tilillesi
+- Pythonin tai TypeScriptin perustuntemuksesta on hyötyä - \*Jos olet aivan aloittelija, tutustu näihin [Python](https://aka.ms/genai-beginners/python?WT.mc_id=academic-105485-koreyst) ja [TypeScript](https://aka.ms/genai-beginners/typescript?WT.mc_id=academic-105485-koreyst) kursseihin
+- GitHub-tili, jolla voit [tehdä haaran tästä koko tietovarastosta](https://aka.ms/genai-beginners/github?WT.mc_id=academic-105485-koreyst) omaan GitHub-tiliisi
 
-Olemme luoneet **[Kurssin määritys](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)** -oppitunnin, jonka avulla voit määrittää kehitysympäristösi.
+Olemme luoneet **[Kurssin käyttöönotto](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)** -oppitunnin, joka auttaa sinua kehitysympäristön käyttöönotossa.
 
-Kurssilla suositellaan versiota **Python 3.14.11**, ja vähimmäisvaatimuksena on **Python 3.12** . [Oppitunti 17](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) vaatii myös omat riippuvuutensa, Microsoft Foundry -projektin ja Microsoft Entra ID -kirjautumisen; vaihtoehtona on **..NET 8 SDK tai uudempi**. Noudata oppitunnin omia riippuvuus- ja ympäristöohjeita äläkä tukeudu pelkästään juurihakemiston määrityksiin.
+Kurssilla suositellaan versiota **Python 3.14.11**, ja vähintään versiota **Python 3.12** . [Oppitunti 17](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) vaatii lisäksi omat riippuvuutensa, Microsoft Foundry -projektin ja Microsoft Entra ID -kirjautumisen; vaihtoehtona on **.NET 8 SDK tai uudempi**. Noudata kyseisen oppitunnin omia riippuvuus- ja ympäristöohjeita sen sijaan, että turvautuisit pelkästään juuritason käyttöönotto-ohjeisiin.
 
-Muista [antaa tähti (🌟) tälle repositoriolle](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) jotta löydät sen myöhemmin helpommin.
+Muista myös [antaa tähti (🌟) tälle tietovarastolle](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) niin löydät sen myöhemmin helpommin.
 
-## 🧠 Valmis käyttöönottoon?
+## 🧠 Valmiina käyttöönottoon?
 
-Jos etsit edistyneempiä koodiesimerkkejä, tutustu [generatiivisen tekoälyn koodiesimerkkikokoelmaamme](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst) sekä **Python-** että **TypeScript-kielellä**.
+Jos etsit edistyneempiä koodiesimerkkejä, tutustu [generatiivisen tekoälyn koodiesimerkkikokoelmaamme](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst) kielillä **Python** ja **TypeScript**.
 
 ## 🗣️ Tapaa muita oppijoita ja saa tukea
 
-Liity [viralliselle Microsoft Foundry -Discord-palvelimellemme](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) tavataksesi muita tätä kurssia suorittavia oppijoita, verkostoituaksesi ja saadaksesi tukea.
+Liity [viralliselle Microsoft Foundry -Discord-palvelimellemme](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) tapaamaan ja verkostoitumaan tätä kurssia suorittavien muiden oppijoiden kanssa sekä saamaan tukea.
 
-Esitä kysymyksiä tai anna palautetta tuotteista [Microsoft Foundry -kehittäjäfoorumillamme](https://aka.ms/azureaifoundry/forum?WT.mc_id=academic-105485-koreyst) GitHubissa.
+Esitä kysymyksiä tai jaa palautetta tuotteista [Microsoft Foundry -kehittäjäfoorumillamme](https://aka.ms/azureaifoundry/forum?WT.mc_id=academic-105485-koreyst) GitHubissa.
 
 ## 🚀 Perustamassa startup-yritystä?
 
-Tutustu [Microsoft for Startups](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) -ohjelmaan ja selvitä, miten voit aloittaa kehittämisen Azure-krediiteillä jo tänään.
+Tutustu [Microsoft for Startups](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) -ohjelmaan ja selvitä, miten voit aloittaa Azure-krediittien hyödyntämisen jo tänään.
 
 ## 🙏 Haluatko auttaa?
 
-Onko sinulla ehdotuksia tai huomasitko kirjoitus- tai koodivirheitä? [Ilmoita ongelmasta](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) tai [tee pull-pyyntö](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
+Onko sinulla ehdotuksia tai huomasitko kirjoitus- tai koodivirheitä? [Ilmoita ongelmasta](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) tai [Luo pull-pyyntö](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
 
 ## 📂 Jokainen oppitunti sisältää:
 
-- Lyhyen aihetta käsittelevän esittelyvideon
+- Lyhyen videon aiheesta
 - Kirjallisen oppitunnin README-tiedostossa
-- Tarvittaessa koodiesimerkkejä: Python ja TypeScript oppitunnin mallipalveluntarjoajalla tai Python ja .NET oppitunnilla 17
+- Soveltuvin osin koodiesimerkkejä: Python ja TypeScript oppitunnin mallipalveluntarjoajaa käyttäen tai Python ja .NET oppitunnilla 17
 - Linkkejä lisämateriaaleihin oppimisen jatkamiseksi
 
 ## 🗃️ Oppitunnit
 
 | #   | **Oppitunnin linkki**                                                                                                                              | **Kuvaus**                                                                                 | **Video**                                                                   | **Lisäoppimateriaalia**                                                             |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| 00  | [Kurssin määritys](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)                                                                 | **Opiskele:** Kehitysympäristön määrittäminen                                            | Video tulossa pian                                                                 | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 01  | [Johdatus generatiiviseen tekoälyyn ja LLM-malleihin](./01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)                              | **Opiskele:** Ymmärrä, mitä generatiivinen tekoäly on ja miten suuret kielimallit (LLM:t) toimivat.       | [Video](https://aka.ms/gen-ai-lesson-1-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 02  | [Eri LLM-mallien tutkiminen ja vertailu](./02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)             | **Opiskele:** Näin valitset käyttötarkoitukseesi sopivan mallin                                      | [Video](https://aka.ms/gen-ai-lesson2-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 00  | [Kurssin käyttöönotto](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)                                                                 | **Opiskele:** Kehitysympäristön käyttöönotto                                            | Video tulossa pian                                                                 | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 01  | [Johdanto generatiiviseen tekoälyyn ja LLM-kielimalleihin](./01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)                              | **Opiskele:** Ymmärrä, mitä generatiivinen tekoäly ja suuret kielimallit (LLM:t) ovat.       | [Video](https://aka.ms/gen-ai-lesson-1-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 02  | [Tutustu eri LLM-malleihin ja vertaile niitä](./02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)             | **Opiskele:** Näin valitset käyttötarkoitukseesi sopivan mallin                                      | [Video](https://aka.ms/gen-ai-lesson2-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 03  | [Generatiivisen tekoälyn vastuullinen käyttö](./03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)                           | **Opiskele:** Näin rakennat generatiivisia tekoälysovelluksia vastuullisesti                                  | [Video](https://aka.ms/gen-ai-lesson3-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 04  | [Kehotesuunnittelun perusteiden ymmärtäminen](./04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)             | **Opiskele:** Kehotesuunnittelun parhaat käytännöt käytännössä                                           | [Video](https://aka.ms/gen-ai-lesson4-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 05  | [Edistyneiden kehotteiden luominen](./05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)                                                | **Opiskele:** Näin sovellat kehotesuunnittelutekniikoita, jotka parantavat kehotteidesi tuloksia. | [Video](https://aka.ms/gen-ai-lesson5-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 06  | [Tekstinluontisovellusten rakentaminen](./06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)                                | **Rakenna:** Tekstinluontisovellus Azure OpenAI -palvelulla / OpenAI API                                | [Video](https://aka.ms/gen-ai-lesson6-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 05  | [Edistyneiden kehotteiden luominen](./05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)                                                | **Opiskele:** Näin sovellat kehotesuunnittelun tekniikoita, joilla parannat kehotteidesi tuloksia. | [Video](https://aka.ms/gen-ai-lesson5-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 06  | [Tekstin luontisovellusten rakentaminen](./06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)                                | **Rakenna:** Tekstinluontisovellus Azure OpenAI- / OpenAI API                                | [Video](https://aka.ms/gen-ai-lesson6-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 07  | [Keskustelusovellusten rakentaminen](./07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)                                     | **Rakenna:** Tekniikoita keskustelusovellusten tehokkaaseen rakentamiseen ja integrointiin.               | [Video](https://aka.ms/gen-ai-lessons7-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 08  | [Hakusovellusten ja vektoritietokantojen rakentaminen](./08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **Rakenna:** Hakusovellus, joka käyttää upotuksia tietojen hakuun.                        | [Video](https://aka.ms/gen-ai-lesson8-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 09  | [Kuvien generointisovellusten rakentaminen](./09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **Rakenna:** Kuvien generointisovellus                                                       | [Video](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 08  | [Hakusovellusten ja vektoritietokantojen rakentaminen](./08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **Rakenna:** Hakusovellus, joka käyttää upotuksia tietojen etsimiseen.                        | [Video](https://aka.ms/gen-ai-lesson8-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 09  | [Kuvien luontisovellusten rakentaminen](./09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **Rakenna:** Kuvien luontisovellus                                                       | [Video](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)  | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 10  | [Vähäkoodisten tekoälysovellusten rakentaminen](./10-building-low-code-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                       | **Rakenna:** Generatiivinen tekoälysovellus vähäkoodisilla työkaluilla                                     | [Video](https://aka.ms/gen-ai-lesson10-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 11  | [Ulkoisten sovellusten integrointi funktiokutsujen avulla](./11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst) | **Rakenna:** Mitä funktiokutsut ovat ja miten sovellukset voivat hyödyntää niitä                          | [Video](https://aka.ms/gen-ai-lesson11-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 12  | [Käyttöliittymäsuunnittelu tekoälysovelluksille](./12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **Opi:** Kuinka soveltaa käyttöliittymäsuunnittelun periaatteita generatiivisia tekoälysovelluksia kehitettäessä         | [Video](https://aka.ms/gen-ai-lesson12-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 11  | [Ulkoisten sovellusten integrointi funktiokutsujen avulla](./11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst) | **Rakenna:** Mitä funktiokutsut ovat ja mihin niitä voidaan käyttää sovelluksissa                          | [Video](https://aka.ms/gen-ai-lesson11-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 12  | [UX-suunnittelu tekoälysovelluksille](./12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **Opi:** Miten UX-suunnittelun periaatteita sovelletaan generatiivisia tekoälysovelluksia kehitettäessä         | [Video](https://aka.ms/gen-ai-lesson12-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 13  | [Generatiivisten tekoälysovellusten suojaaminen](./13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **Opi:** Tekoälyjärjestelmiin kohdistuvat uhat ja riskit sekä menetelmät niiden suojaamiseen.             | [Video](https://aka.ms/gen-ai-lesson13-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 14  | [Generatiivisen tekoälyn sovelluksen elinkaari](./14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)           | **Opi:** Työkalut ja mittarit LLM-elinkaaren ja LLMOps-toiminnan hallintaan                         | [Video](https://aka.ms/gen-ai-lesson14-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 15  | [Hakuun perustuva täydennetty generointi (RAG) ja vektoritietokannat](./15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst)        | **Rakenna:** Sovellus, joka hakee upotuksia vektoritietokannoista RAG-kehyksen avulla  | [Video](https://aka.ms/gen-ai-lesson15-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 14  | [Generatiivisen tekoälyn sovellusten elinkaari](./14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)           | **Opi:** LLM-elinkaaren ja LLMOpsin hallintaan tarvittavat työkalut ja mittarit                         | [Video](https://aka.ms/gen-ai-lesson14-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 15  | [Hakua hyödyntävä generointi (RAG) ja vektoritietokannat](./15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst)        | **Rakenna:** Sovellus, joka käyttää RAG-kehystä upotusten hakemiseen vektoritietokannoista  | [Video](https://aka.ms/gen-ai-lesson15-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 16  | [Avoimen lähdekoodin mallit ja Hugging Face](./16-open-source-models/README.md?WT.mc_id=academic-105485-koreyst)                                    | **Rakenna:** Sovellus, joka käyttää Hugging Facessa saatavilla olevia avoimen lähdekoodin malleja                    | [Video](https://aka.ms/gen-ai-lesson16-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 17  | [Tekoälyagenttien rakentaminen](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Rakenna:** Agentteja Microsoft Agent Frameworkin ja Foundry Agent Servicen avulla                      | [Video (aiemmat kehykset)](https://aka.ms/gen-ai-lesson17-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 18  | [LLM-mallien hienosäätö](./18-fine-tuning/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Opi:** LLM-mallien hienosäädön mitä, miksi ja miten                                            | [Video](https://aka.ms/gen-ai-lesson18-gh?WT.mc_id=academic-105485-koreyst) | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 19  | [Pienillä kielimalleilla rakentaminen](./19-slm/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Opi:** Pienillä kielimalleilla rakentamisen edut                                            | Video tulossa pian | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 20  | [Mistral-malleilla rakentaminen](./20-mistral/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Opi:** Mistral-malliperheen ominaisuudet ja erot                                           | Video tulossa pian | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 21  | [Meta-malleilla rakentaminen](./21-meta/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Opi:** Meta-malliperheen ominaisuudet ja erot                                           | Video tulossa pian | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 19  | [Pienten kielimallien hyödyntäminen](./19-slm/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Opi:** Pienten kielimallien hyödyntämisen edut                                            | Video tulossa pian | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 20  | [Mistral-mallien hyödyntäminen](./20-mistral/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Opi:** Mistral-malliperheen ominaisuudet ja erot                                           | Video tulossa pian | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 21  | [Meta-mallien hyödyntäminen](./21-meta/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Opi:** Meta-malliperheen ominaisuudet ja erot                                           | Video tulossa pian | [Lue lisää](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 
 ### 🌟 Erityiskiitokset
 
 Erityiskiitokset [**John Aziz**](https://github.com/john0isaac?WT.mc_id=academic-105485-koreyst) kaikkien GitHub Actions -toimintojen ja työnkulkujen luomisesta
 
-[**Bernhard Merkle**](https://github.com/bmerkle?WT.mc_id=academic-105485-koreyst) merkittävistä panoksista jokaiselle oppitunnille oppimiskokemuksen ja koodikokemuksen parantamiseksi.
+[**Bernhard Merkle**](https://github.com/bmerkle?WT.mc_id=academic-105485-koreyst) merkittävistä panoksista jokaisen oppitunnin kehittämiseen oppimiskokemuksen ja koodin käytettävyyden parantamiseksi.
 
 ## 🎒 Muita kursseja
 
@@ -170,17 +170,17 @@ Tiimimme tuottaa muitakin kursseja! Tutustu:
  
 ### Copilot-sarja
 [![Copilot tekoälyavusteiseen pariohjelmointiin](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilotin käyttö C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
 [![Copilot-seikkailu](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## Ohjeita ja tukea
+## Ohjeita ja apua
 
-Jos jäät jumiin tai sinulla on kysyttävää tekoälysovellusten rakentamisesta, liity muiden oppijoiden ja kokeneiden kehittäjien seuraan keskustelemaan MCP:stä. Tämä on kannustava yhteisö, jossa kysymykset ovat tervetulleita ja tietoa jaetaan avoimesti.
+Jos jäät jumiin tai sinulla on kysyttävää tekoälysovellusten rakentamisesta, liity muiden oppijoiden ja kokeneiden kehittäjien seuraan keskustelemaan MCP:stä. Yhteisö on kannustava: kysymykset ovat tervetulleita ja tietoa jaetaan avoimesti.
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Jos haluat antaa palautetta tuotteesta tai ilmoittaa virheistä rakentamisen aikana, käy osoitteessa:
+Jos haluat antaa palautetta tuotteesta tai ilmoittaa virheistä rakentamisen aikana, käy täällä:
 
 [![Microsoft Foundryn kehittäjäfoorumi](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum?WT.mc_id=academic-105485-koreyst)
 

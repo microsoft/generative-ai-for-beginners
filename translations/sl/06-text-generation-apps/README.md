@@ -4,17 +4,17 @@
 
 > _(Kliknite zgornjo sliko za ogled videoposnetka te lekcije)_
 
-V tem učnem programu ste doslej spoznali osnovne pojme, kot so pozivi, in celo celotno področje, imenovano »inženiring pozivov«. Številna orodja, s katerimi lahko komunicirate, kot so ChatGPT, Office 365, Microsoft Power Platform in druga, vam omogočajo uporabo pozivov za izvedbo različnih nalog.
+V tem učnem načrtu ste doslej spoznali temeljne koncepte, kot so pozivi, in celo celotno področje, imenovano »inženirstvo pozivov«. Številna orodja, s katerimi lahko komunicirate, kot so ChatGPT, Office 365, Microsoft Power Platform in druga, podpirajo uporabo pozivov za izvajanje različnih nalog.
 
-Če želite takšno izkušnjo dodati v aplikacijo, morate razumeti pojme, kot so pozivi in generirana besedila, ter izbrati knjižnico, s katero boste delali. Prav to se boste naučili v tem poglavju.
+Če želite takšno izkušnjo dodati v aplikacijo, morate razumeti koncepte, kot so pozivi in dokončanja, ter izbrati knjižnico, s katero boste delali. Prav to se boste naučili v tem poglavju.
 
 ## Uvod
 
 V tem poglavju boste:
 
-- Spoznali knjižnico openai in njene osnovne pojme.
+- Spoznali knjižnico openai in njene temeljne koncepte.
 - Z uporabo knjižnice openai izdelali aplikacijo za generiranje besedila.
-- Spoznali, kako uporabiti pojme, kot so poziv, temperatura in žetoni, za izdelavo aplikacije za generiranje besedila.
+- Razumeli, kako uporabiti koncepte, kot so poziv, temperatura in žetoni, za izdelavo aplikacije za generiranje besedila.
 
 ## Cilji učenja
 
@@ -22,61 +22,67 @@ Ob koncu te lekcije boste znali:
 
 - Pojasniti, kaj je aplikacija za generiranje besedila.
 - Z uporabo knjižnice openai izdelati aplikacijo za generiranje besedila.
-- Aplikacijo konfigurirati tako, da uporablja več ali manj žetonov, in spremeniti temperaturo za raznolik izhod.
+- Aplikacijo nastaviti tako, da uporablja več ali manj žetonov, ter spremeniti temperaturo za raznolikejše rezultate.
 
 ## Kaj je aplikacija za generiranje besedila?
 
-Običajno ima aplikacija, ki jo izdelate, nekakšen vmesnik, kot je naslednji:
+Običajno ima aplikacija, ki jo izdelate, nekakšen vmesnik, na primer:
 
-- Na ukaze. Konzolne aplikacije so značilen primer aplikacij, v katerih vnesete ukaz, aplikacija pa izvede nalogo. Primer: `git` je aplikacija, ki deluje na ukaze.
-- Uporabniški vmesnik (UI). Nekatere aplikacije imajo grafične uporabniške vmesnike (GUI) , v katerih klikate gumbe, vnašate besedilo, izbirate možnosti in drugo.
+- Na podlagi ukazov. Konzolne aplikacije so značilne aplikacije, v katerih vnesete ukaz, aplikacija pa izvede nalogo. Primer je `git` je aplikacija, ki deluje na podlagi ukazov.
+- Uporabniški vmesnik (UI). Nekatere aplikacije imajo grafični uporabniški vmesnik (GUI) , v katerem klikate gumbe, vnašate besedilo, izbirate možnosti in podobno.
 
 ### Omejitve konzolnih aplikacij in aplikacij z uporabniškim vmesnikom
 
-Primerjajte jo z aplikacijo, ki deluje na ukaze in v katero vnesete ukaz:
+Primerjajte jo z aplikacijo, ki deluje na podlagi ukazov in v kateri vnesete ukaz:
 
 - **Je omejena**. Ne morete vnesti poljubnega ukaza, temveč samo tiste, ki jih aplikacija podpira.
-- **Določen jezik**. Nekatere aplikacije podpirajo več jezikov, vendar je aplikacija privzeto izdelana za določen jezik, tudi če lahko dodate podporo za druge jezike.
+- **Omejena na jezik**. Nekatere aplikacije podpirajo več jezikov, vendar je aplikacija privzeto izdelana za določen jezik, čeprav ji lahko dodate podporo za druge jezike.
 
 ### Prednosti aplikacij za generiranje besedila
 
 V čem se torej aplikacija za generiranje besedila razlikuje?
 
-V aplikaciji za generiranje besedila imate več prilagodljivosti; niste omejeni na nabor ukazov ali določen jezik za vnos. Namesto tega lahko z aplikacijo komunicirate v naravnem jeziku. Dodatna prednost je, da že uporabljate vir podatkov, naučen na obsežnem korpusu informacij, medtem ko je tradicionalna aplikacija morda omejena na podatke v zbirki podatkov.
+Aplikacija za generiranje besedila je prilagodljivejša, saj niste omejeni na določen nabor ukazov ali določen jezik vnosa. Z aplikacijo lahko namesto tega komunicirate v naravnem jeziku. Dodatna prednost je, da že komunicirate z virom podatkov, naučenim na obsežnem korpusu informacij, medtem ko je tradicionalna aplikacija lahko omejena na vsebino podatkovne zbirke.
 
 ### Kaj lahko izdelam z aplikacijo za generiranje besedila?
 
 Izdelate lahko marsikaj. Na primer:
 
 - **Klepetalni robot**. Klepetalni robot, ki odgovarja na vprašanja o temah, kot sta vaše podjetje in njegovi izdelki, je lahko dobra izbira.
-- **Pomočnik**. Veliki jezikovni modeli so odlični za naloge, kot so povzemanje besedila, pridobivanje vpogledov iz besedila, ustvarjanje besedil, kot so življenjepisi, in drugo.
-- **Pomočnik za programiranje**. Glede na jezikovni model, ki ga uporabljate, lahko izdelate pomočnika za programiranje, ki vam pomaga pisati kodo. Pri pisanju kode si lahko na primer pomagate z izdelkom GitHub Copilot ali ChatGPT.
+- **Pomočnik**. Veliki jezikovni modeli so odlični za naloge, kot so povzemanje besedila, pridobivanje vpogledov iz besedila ter ustvarjanje besedil, kot so življenjepisi, in še veliko več.
+- **Pomočnik za kodo**. Glede na jezikovni model, ki ga uporabljate, lahko izdelate pomočnika za kodo, ki vam pomaga pisati kodo. Pri pisanju kode si lahko na primer pomagate z izdelkom, kot je GitHub Copilot, pa tudi s ChatGPT.
 
-## Kako lahko začnem?
+## Kako začeti?
 
-Najti morate način za povezavo z velikim jezikovnim modelom, kar običajno vključuje enega od naslednjih dveh pristopov:
+Poiskati morate način za povezavo z velikim jezikovnim modelom (LLM), kar običajno vključuje enega od naslednjih dveh pristopov:
 
-- Uporabite API. V tem primeru ustvarite spletne zahteve s svojim pozivom in prejmete ustvarjeno besedilo.
-- Uporabite knjižnico. Knjižnice poenostavijo klice API-ja in olajšajo njihovo uporabo.
+- Uporaba API-ja. V tem primeru sestavite spletne zahteve s svojim pozivom in prejmete ustvarjeno besedilo.
+- Uporaba knjižnice. Knjižnice poenostavijo klice API-ja in olajšajo njihovo uporabo.
+
+Za Microsoft Foundry upoštevajte [nastavitve ponudnika in življenjskega cikla](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+pred uvedbo. Vzorec [samostojnega recepta za Python](../../../06-text-generation-apps/python/githubmodels-app.py?WT.mc_id=academic-105485-koreyst)
+podpira uporabo dovoljenega ključa vira ali [preverjanje pristnosti Microsoft Entra ID brez ključa](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation).
+Ta preklop načina preverjanja pristnosti velja samo za ta skript; zvezki in
+primeri v TypeScriptu ohranjajo dokumentirano nastavitev na podlagi ključa.
 
 ## Knjižnice/SDK-ji
 
-Za delo z velikimi jezikovnimi modeli je na voljo nekaj znanih knjižnic, na primer:
+Za delo z velikimi jezikovnimi modeli je na voljo nekaj znanih knjižnic, kot so:
 
-- **openai**, ta knjižnica olajša povezavo z vašim modelom in pošiljanje pozivov.
+- **openai**, ta knjižnica omogoča preprosto povezavo z vašim modelom in pošiljanje pozivov.
 
-Obstajajo tudi knjižnice, ki delujejo na višji ravni, na primer:
+Obstajajo tudi knjižnice na višji ravni, kot sta:
 
 - **Langchain**. Langchain je dobro poznan in podpira Python.
 - **Semantic Kernel**. Semantic Kernel je Microsoftova knjižnica, ki podpira jezike C#, Python in Java.
 
 ## Prva aplikacija z uporabo knjižnice openai
 
-Poglejmo, kako izdelati prvo aplikacijo, katere knjižnice potrebujemo in koliko je potrebno ter podobno.
+Oglejmo si, kako izdelati prvo aplikacijo, katere knjižnice potrebujemo, koliko je treba narediti in podobno.
 
 ### Namestitev knjižnice openai
 
-Za interakcijo z OpenAI ali Azure OpenAI je na voljo veliko knjižnic. Uporabljate lahko tudi številne programske jezike, kot so C#, Python, JavaScript, Java in drugi. Odločili smo se za uporabo knjižnice za `openai` Python, zato jo bomo namestili z ukazom `pip` .
+Za interakcijo z OpenAI ali Azure OpenAI je na voljo veliko knjižnic. Uporabljate lahko tudi številne programske jezike, na primer C#, Python, JavaScript, Java in druge. Odločili smo se za uporabo `openai` knjižnice Python, zato jo bomo namestili z ukazom `pip` .
 
 ```bash
 pip install openai
@@ -84,34 +90,34 @@ pip install openai
 
 ### Ustvarjanje vira
 
-Izvedite naslednje korake:
+Izvesti morate naslednje korake:
 
-- Ustvarite račun v Azure [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
+- Ustvarite račun Azure [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
 - Pridobite dostop do Azure OpenAI. Obiščite [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) in zaprosite za dostop.
 
   > [!NOTE]
-  > V času pisanja tega besedila je treba za dostop do Azure OpenAI oddati prijavo.
+  > V času pisanja tega besedila morate zaprositi za dostop do Azure OpenAI.
 
 - Namestite Python <https://www.python.org/>
-- Ustvarite vir Azure OpenAI Service. Navodila za [ustvarjanje vira](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Ustvarite vir storitve Azure OpenAI. Navodila za [ustvarjanje vira](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
-### iskanje ključa API in končne točke
+### Iskanje ključa API-ja in končne točke
 
-Zdaj morate svoji knjižnici `openai` povedati, kateri ključ API naj uporabi. Če želite poiskati ključ API, odprite razdelek »Keys and Endpoint« v viru Azure OpenAI in kopirajte vrednost »Key 1«.
+Na tej točki morate knjižnici `openai` povedati, kateri ključ API-ja naj uporabi. Če želite poiskati ključ API-ja, v viru Azure OpenAI odprite razdelek »Keys and Endpoint« in kopirajte vrednost »Key 1«.
 
-![Podokno vira »Keys and Endpoint« na portalu Azure](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Podokno vira Keys and Endpoint na portalu Azure](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Ko ste te podatke kopirali, naročimo knjižnicam, naj jih uporabijo.
+Ko kopirate te podatke, naročimo knjižnicam, naj jih uporabijo.
 
 > [!NOTE]
-> Ključ API je priporočljivo hraniti ločeno od kode. To lahko storite z uporabo okoljskih spremenljivk.
+> Priporočljivo je, da ključ API-ja hranite ločeno od kode. To lahko storite z uporabo spremenljivk okolja.
 >
-> - Nastavite okoljsko spremenljivko `OPENAI_API_KEY` na vrednost svojega ključa API.
+> - Nastavite spremenljivko okolja `OPENAI_API_KEY` na svoj ključ API-ja.
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Nastavitev konfiguracije Azure
+### Nastavitev konfiguracije za Azure
 
-Če uporabljate Azure OpenAI (ki je zdaj del Microsoft Foundry), konfiguracijo nastavite tako. Uporabimo standardni odjemalec `OpenAI` s končno točko Azure OpenAI, ki podpira Responses API in ne potrebuje `/openai/v1/` končne točke. `api_version`:
+Če uporabljate Azure OpenAI (ki je zdaj del Microsoft Foundry), konfiguracijo nastavite tako. Uporabljamo standardni odjemalec `OpenAI` za Azure OpenAI, usmerjen na končno točko `/openai/v1/` , ki deluje z API-jem Responses in ne potrebuje `api_version`:
 
 ```python
 import os
@@ -125,48 +131,48 @@ client = OpenAI(
 
 Zgornja koda nastavi naslednje:
 
-- `api_key`, to je vaš ključ API, ki ga najdete na portalu Azure ali Microsoft Foundry.
-- `base_url`, to je končna točka vašega vira Foundry z dodanim `/openai/v1/` . Stabilna končna točka v1 deluje tako z OpenAI kot Azure OpenAI, brez `api_version` upravljanja.
+- `api_key`, to je vaš ključ API-ja, ki ga najdete na portalu Azure ali Microsoft Foundry.
+- `base_url`, to je končna točka vašega vira Foundry z dodanim `/openai/v1/` . Stabilna končna točka v1 deluje tako z OpenAI kot z Azure OpenAI in ne potrebuje `api_version` upravljanja.
 
-> [!NOTE] > `os.environ` bere okoljske spremenljivke. Z njo lahko preberete okoljske spremenljivke, kot sta `AZURE_OPENAI_API_KEY` in `AZURE_OPENAI_ENDPOINT`. Te okoljske spremenljivke nastavite v terminalu ali z uporabo knjižnice, kot je `dotenv`.
+> [!NOTE] > `os.environ` prebere spremenljivke okolja. Z njo lahko preberete spremenljivke okolja, kot sta `AZURE_OPENAI_API_KEY` in `AZURE_OPENAI_ENDPOINT`. Te spremenljivke okolja nastavite v terminalu ali z uporabo knjižnice, kot je `dotenv`.
 
-## Generiranje besedila
+## Ustvarjanje besedila
 
-Besedilo ustvarimo tako, da uporabimo Responses API prek metode `responses.create` . Tukaj je primer:
+Besedilo ustvarimo tako, da uporabimo API Responses prek metode `responses.create` . Tukaj je primer:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # this is your model deployment name
+    model="gpt-6-luna",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-V zgornji kodi ustvarimo odgovor in podamo model, ki ga želimo uporabiti, ter poziv. Nato izpišemo ustvarjeno besedilo z uporabo `response.output_text`.
+V zgornji kodi ustvarimo odgovor ter podamo model, ki ga želimo uporabiti, in poziv. Nato ustvarjeno besedilo izpišemo z uporabo `response.output_text`.
 
-### Večstopenjski pogovori
+### Večkratni pogovori
 
-Responses API je primeren tako za generiranje besedila v enem koraku kot za večstopenjske klepetalne robote – za vzpostavitev pogovora podate seznam sporočil v `input` :
+API Responses je primeren tako za generiranje besedila v enem koraku kot za klepetalne robote z več koraki – navedete seznam sporočil v `input` , da sestavite pogovor:
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(api_key="sk-...")
 
-response = client.responses.create(model="gpt-5-mini", input="Hello world", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Hello world", store=False)
 print(response.output_text)
 ```
 
-Več o tej funkcionalnosti boste izvedeli v prihodnjem poglavju.
+Več o tej funkcionalnosti v prihodnjem poglavju.
 
-## Vaja – prva aplikacija za generiranje besedila
+## Vaja – vaša prva aplikacija za generiranje besedila
 
-Zdaj, ko smo se naučili nastaviti in konfigurirati openai, je čas, da izdelate svojo prvo aplikacijo za generiranje besedila. Sledite tem korakom:
+Zdaj, ko smo se naučili nastaviti in konfigurirati knjižnico openai, je čas, da izdelate svojo prvo aplikacijo za generiranje besedila. Sledite tem korakom:
 
-1. Ustvarite navidezno okolje in namestite openai:
+1. Ustvarite navidezno okolje in namestite knjižnico openai:
 
    ```bash
    python -m venv venv
@@ -178,7 +184,7 @@ Zdaj, ko smo se naučili nastaviti in konfigurirati openai, je čas, da izdelate
    > Če uporabljate Windows, vnesite `venv\Scripts\activate` namesto `source venv/bin/activate`.
 
    > [!NOTE]
-   > Poiščite ključ Azure OpenAI tako, da odprete [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) in poiščete `Open AI` ter izberete `Open AI resource` nato pa izberete `Keys and Endpoint` in kopirate vrednost `Key 1` .
+   > Poiščite ključ Azure OpenAI tako, da obiščete [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) in poiščete `Open AI` ter izberete `Open AI resource` nato pa izberete `Keys and Endpoint` in kopirate vrednost `Key 1` .
 
 1. Ustvarite datoteko _app.py_ in vanjo vnesite to kodo:
 
@@ -203,9 +209,9 @@ Zdaj, ko smo se naučili nastaviti in konfigurirati openai, je čas, da izdelate
    ```
 
    > [!NOTE]
-   > Če uporabljate običajni OpenAI (in ne Azure), uporabite `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (brez `base_url`) ter podajte ime modela, na primer `gpt-5-mini` namesto imena uvedbe.
+   > Če uporabljate običajni OpenAI (in ne Azure), uporabite `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (ne `base_url`) in namesto imena uvedbe podajte ime modela, kot je `gpt-6-luna` . Preverite [pregled življenjskega cikla za posameznega ponudnika](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review); Azure in neposredna uporaba OpenAI imata različna časovna načrta.
 
-   Prikazal bi se moral izhod, podoben naslednjemu:
+   Prikazati bi se moral približno takšen rezultat:
 
    ```output
     very unhappy _____.
@@ -215,21 +221,21 @@ Zdaj, ko smo se naučili nastaviti in konfigurirati openai, je čas, da izdelate
 
 ## Različne vrste pozivov za različne namene
 
-Zdaj veste, kako ustvariti besedilo s pozivom. Imate tudi delujoč program, ki ga lahko spreminjate in prilagajate za ustvarjanje različnih vrst besedila.
+Zdaj ste videli, kako ustvariti besedilo s pozivom. Imate tudi delujoč program, ki ga lahko spreminjate in prilagajate za ustvarjanje različnih vrst besedila.
 
 Pozive lahko uporabite za najrazličnejše naloge. Na primer:
 
-- **Ustvarjanje določene vrste besedila**. Ustvarite lahko na primer pesem, vprašanja za kviz in podobno.
-- **Iskanje informacij**. Pozive lahko uporabite za iskanje informacij, kot v naslednjem primeru: »Kaj pomeni CORS pri spletnem razvoju?«.
-- **Ustvarjanje kode**. Pozive lahko uporabite za ustvarjanje kode, na primer za razvoj regularnega izraza za preverjanje veljavnosti e-poštnih naslovov, ali pa z njimi ustvarite celoten program, denimo spletno aplikacijo.
+- **Ustvarjanje določene vrste besedila**. Ustvarite lahko na primer pesem, vprašanja za kviz itd.
+- **Iskanje informacij**. Pozive lahko uporabite za iskanje informacij, kot v naslednjem primeru: »Kaj pomeni CORS pri spletnem razvoju?«
+- **Ustvarjanje kode**. Pozive lahko uporabite za ustvarjanje kode, na primer za razvoj regularnega izraza za preverjanje e-poštnih naslovov. Zakaj ne bi ustvarili kar celotnega programa, kot je spletna aplikacija?
 
-## Bolj praktičen primer uporabe: generator receptov
+## Praktičnejši primer uporabe: generator receptov
 
-Predstavljajte si, da imate doma sestavine in bi radi nekaj skuhali. Za to potrebujete recept. Recepte lahko poiščete z iskalnikom ali pa za to uporabite velik jezikovni model.
+Predstavljajte si, da imate doma sestavine in želite nekaj skuhati. Za to potrebujete recept. Recept lahko poiščete z iskalnikom ali pa za to uporabite veliki jezikovni model.
 
-Poziv bi lahko bil takšen:
+Poziv bi lahko zapisali takole:
 
-> »Predlagaj mi 5 receptov za jedi z naslednjimi sestavinami: piščanec, krompir in korenje. Za vsak recept navedi vse uporabljene sestavine.«
+> »Pokaži mi 5 receptov za jed z naslednjimi sestavinami: piščanec, krompir in korenje. Za vsak recept navedi vse uporabljene sestavine.«
 
 Na podlagi zgornjega poziva bi lahko dobili podoben odgovor:
 
@@ -295,16 +301,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-To je odličen rezultat, zdaj vem, kaj bom skuhal. Koristne izboljšave bi bile:
+Ta rezultat je odličen, saj vem, kaj skuhati. Na tej točki bi bile koristne naslednje izboljšave:
 
-- Izločitev sestavin, ki jih ne maram ali na katere sem alergičen.
-- Ustvarjanje nakupovalnega seznama, če doma nimam vseh sestavin.
+- Izločanje sestavin, ki jih ne maram ali na katere sem alergičen.
+- Priprava nakupovalnega seznama, če doma nimam vseh sestavin.
 
 Za zgornja primera dodajmo še en poziv:
 
-> »Odstrani recepte s česnom, ker sem nanj alergičen, in ga nadomesti z nečim drugim. Ustvari tudi nakupovalni seznam za recepte, pri čemer upoštevaj, da imam doma že piščanca, krompir in korenje.«
+> »Prosim, odstrani recepte s česnom, ker sem nanj alergičen, in ga nadomesti z nečim drugim. Pripravi tudi nakupovalni seznam za recepte, pri čemer upoštevaj, da imam piščanca, krompir in korenje že doma.«
 
-Zdaj dobite nov rezultat, in sicer:
+Zdaj imate nov rezultat, in sicer:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +377,20 @@ Shopping List:
 - Pepper
 ```
 
-To je vaših pet receptov, v katerih ni česna, poleg tega pa imate še nakupovalni seznam, ki upošteva, kaj že imate doma.
+To je vaših pet receptov brez česna in nakupovalni seznam, ki upošteva sestavine, ki jih že imate doma.
 
 ## Vaja – izdelava generatorja receptov
 
-Zdaj, ko smo preizkusili ta scenarij, napišimo kodo, ki bo izvedla prikazano. Sledite tem korakom:
+Zdaj, ko smo preizkusili scenarij, napišimo kodo, ki ustreza prikazanemu primeru. Sledite tem korakom:
 
 1. Za izhodišče uporabite obstoječo datoteko _app.py_ .
-1. Poiščite spremenljivko `prompt` in njeno kodo zamenjajte z naslednjo:
+1. Poiščite spremenljivko `prompt` in spremenite njeno kodo takole:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   Če zdaj zaženete kodo, bi morali dobiti podoben izhod:
+   Če zdaj zaženete kodo, bi morali dobiti podoben rezultat:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,11 +402,11 @@ Zdaj, ko smo preizkusili ta scenarij, napišimo kodo, ki bo izvedla prikazano. S
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > OPOMBA: vaš veliki jezikovni model ni determinističen, zato so lahko rezultati ob vsakem zagonu programa različni.
+   > OPOMBA: vaš LLM je nedeterminističen, zato lahko ob vsakem zagonu programa dobite drugačne rezultate.
 
-   Odlično, poglejmo, kako lahko stvari izboljšamo. Kodo želimo narediti prilagodljivo, tako da bomo lahko spreminjali sestavine in število receptov.
+   Odlično, poglejmo, kako lahko zadeve izboljšamo. Kodo želimo narediti prilagodljivo, tako da lahko spreminjamo sestavine in število receptov.
 
-1. Kodo spremenimo tako:
+1. Kodo spremenimo takole:
 
    ```python
    no_recipes = input("No of recipes (for example, 5): ")
@@ -411,7 +417,7 @@ Zdaj, ko smo preizkusili ta scenarij, napišimo kodo, ki bo izvedla prikazano. S
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Če to kodo preizkusite, je lahko izhod videti takole:
+   Preizkusni zagon kode bi lahko bil videti takole:
 
    ```output
    No of recipes (for example, 5): 3
@@ -424,11 +430,11 @@ Zdaj, ko smo preizkusili ta scenarij, napišimo kodo, ki bo izvedla prikazano. S
 
 ### Izboljšava z dodajanjem filtra in nakupovalnega seznama
 
-Zdaj imamo delujočo aplikacijo, ki lahko ustvarja recepte in je prilagodljiva, saj se opira na uporabnikov vnos tako glede števila receptov kot uporabljenih sestavin.
+Zdaj imamo delujočo aplikacijo, ki lahko ustvari recepte in je prilagodljiva, saj upošteva uporabnikove vnose glede števila receptov in uporabljenih sestavin.
 
 Za nadaljnjo izboljšavo želimo dodati naslednje:
 
-- **Filtriranje sestavin**. Omogočiti želimo filtriranje sestavin, ki jih ne maramo ali na katere smo alergični. To dosežemo tako, da uredimo obstoječi poziv in mu na koncu dodamo pogoj za filtriranje, kot sledi:
+- **Filtriranje sestavin**. Želimo imeti možnost izločiti sestavine, ki jih ne maramo ali na katere smo alergični. To spremembo lahko izvedemo tako, da uredimo obstoječi poziv in mu na koncu dodamo pogoj za filtriranje, kot je prikazano:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +442,9 @@ Za nadaljnjo izboljšavo želimo dodati naslednje:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  Zgoraj na konec poziva dodamo `{filter}` in od uporabnika zajamemo tudi vrednost filtra.
+  Zgoraj dodamo `{filter}` na konec poziva, vrednost filtra pa zajamemo tudi od uporabnika.
 
-  Primer vnosa pri zagonu programa je lahko videti takole:
+  Primer vnosa ob zagonu programa je lahko videti takole:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,11 +511,11 @@ Za nadaljnjo izboljšavo želimo dodati naslednje:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Kot vidite, so bili vsi recepti z mlekom izločeni. Če pa ne prenašate laktoze, boste morda želeli izločiti tudi recepte s sirom, zato morate biti natančni.
+  Kot lahko vidite, so bili izločeni vsi recepti, ki vsebujejo mleko. Če pa ne prenašate laktoze, boste morda želeli izločiti tudi recepte s sirom, zato morate biti natančni.
 
-- **Ustvarjanje nakupovalnega seznama**. Ustvariti želimo nakupovalni seznam, ki upošteva, kaj že imamo doma.
+- **Priprava nakupovalnega seznama**. Želimo pripraviti nakupovalni seznam, ki upošteva, kaj že imamo doma.
 
-  To funkcionalnost bi lahko poskusili izvesti z enim pozivom ali pa jo razdelili na dva poziva. Poskusimo z drugim pristopom. Predlagamo dodaten poziv, vendar moramo za njegovo delovanje rezultat prvega poziva dodati kot kontekst drugemu.
+  To funkcionalnost bi lahko poskusili rešiti z enim samim pozivom ali pa jo razdelili na dva poziva. Poskusimo z drugim pristopom. Predlagamo dodajanje novega poziva, vendar moramo za to, da bo deloval, rezultat prvega poziva dodati kot kontekst drugega.
 
   V kodi poiščite del, ki izpiše rezultat prvega poziva, in pod njega dodajte naslednjo kodo:
 
@@ -518,7 +524,7 @@ Za nadaljnjo izboljšavo želimo dodati naslednje:
   prompt = "Produce a shopping list for the generated recipes and please don't include ingredients that I already have."
 
   new_prompt = f"{old_prompt_result} {prompt}"
-  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
 
   # print response
   print("Shopping list:")
@@ -527,19 +533,19 @@ Za nadaljnjo izboljšavo želimo dodati naslednje:
 
   Upoštevajte naslednje:
 
-  1. Nov poziv sestavimo tako, da mu dodamo rezultat prvega poziva:
+  1. Nov poziv sestavimo tako, da rezultatu prvega poziva dodamo nov poziv:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. Pošljemo novo zahtevo, pri tem pa upoštevamo tudi število žetonov, ki smo ga zahtevali v prvem pozivu; tokrat določimo, da je `max_output_tokens` enako 1200.
+  1. Ustvarimo novo zahtevo, pri tem pa upoštevamo tudi število žetonov, ki smo jih zahtevali v prvem pozivu, zato tokrat določimo `max_output_tokens` je 1200.
 
      ```python
-     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
      ```
 
-     Ko preizkusimo to kodo, dobimo naslednji izhod:
+     Preizkusimo to kodo; rezultat je naslednji:
 
      ```output
      No of recipes (for example, 5): 2
@@ -555,17 +561,17 @@ Za nadaljnjo izboljšavo želimo dodati naslednje:
 
 ## Izboljšajte svojo nastavitev
 
-To, kar imamo za zdaj, je delujoča koda, vendar bi jo lahko še nekoliko prilagodili in izboljšali. Nekaj stvari, ki bi jih morali narediti:
+Za zdaj imamo delujočo kodo, vendar bi morali narediti nekaj prilagoditev, da bi stvari še izboljšali. Med drugim bi morali:
 
-- **Ločite skrivnosti od kode**, na primer ključ API. Skrivnosti ne sodijo v kodo, temveč jih je treba hraniti na varnem mestu. Za ločevanje skrivnosti od kode lahko uporabimo spremenljivke okolja in knjižnice, kot je `python-dotenv`, da jih naložimo iz datoteke. Tako bi to lahko izgledalo v kodi:
+- **Ločiti skrivnosti od kode**, kot je ključ API-ja. Skrivnosti ne sodijo v kodo in shranjene morajo biti na varnem mestu. Za ločevanje skrivnosti od kode lahko uporabimo spremenljivke okolja in knjižnice, kot je `python-dotenv` za nalaganje iz datoteke. Tako bi bilo to videti v kodi:
 
-  1. Ustvarite datoteko `.env` z naslednjo vsebino:
+  1. Ustvarite `.env` datoteko z naslednjo vsebino:
 
      ```bash
      OPENAI_API_KEY=sk-...
      ```
 
-     > Opomba: za Azure OpenAI v Microsoft Foundry morate namesto tega nastaviti naslednje spremenljivke okolja:
+     > Upoštevajte, da morate za Azure OpenAI v okolju Microsoft Foundry namesto tega nastaviti naslednje spremenljivke okolja:
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -585,45 +591,45 @@ To, kar imamo za zdaj, je delujoča koda, vendar bi jo lahko še nekoliko prilag
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Nekaj o dolžini žetonov**. Premisliti moramo, koliko žetonov potrebujemo za ustvarjanje želenega besedila. Žetoni stanejo, zato si moramo, kadar je mogoče, prizadevati za gospodarno rabo žetonov. Ali lahko na primer poziv oblikujemo tako, da porabimo manj žetonov?
+- **Nekaj besed o dolžini poziva**. Premisliti moramo, koliko žetonov potrebujemo za ustvarjanje želenega besedila. Žetoni stanejo, zato si moramo prizadevati, da jih porabimo čim manj. Ali lahko na primer poziv oblikujemo tako, da porabimo manj žetonov?
 
-  Število uporabljenih žetonov lahko spremenite s parametrom `max_output_tokens`. Če želite na primer uporabiti 100 žetonov, bi zapisali:
-
-  ```python
-  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
-  ```
-
-- **Eksperimentiranje s temperaturo**. Temperature doslej še nismo omenili, vendar je pomemben dejavnik, ki vpliva na delovanje našega programa. Višja kot je vrednost temperature, bolj naključen bo izhod. Nasprotno pa bo izhod tem bolj predvidljiv, čim nižja bo vrednost temperature. Premislite, ali želite, da se izhod spreminja.
-
-  Temperaturo lahko spremenite s parametrom `temperature`. Če želite na primer uporabiti temperaturo 0,5, bi zapisali:
+  Če želite spremeniti število uporabljenih žetonov, lahko uporabite `max_output_tokens` parameter. Če želite na primer uporabiti 100 žetonov, bi zapisali:
 
   ```python
-  response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
+  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, reasoning={"effort": "none"}, store=False)
   ```
 
-  > Opomba: čim bližje je vrednost 1,0, tem bolj raznolik je izhod.
+- **Eksperimentiranje s temperaturo**. Temperature doslej še nismo omenili, vendar je pomemben dejavnik, ki vpliva na delovanje našega programa. Višja kot je vrednost temperature, bolj naključen bo rezultat. Nasprotno pa je pri nižji vrednosti temperature rezultat bolj predvidljiv. Premislite, ali želite, da se vaši rezultati razlikujejo ali ne.
 
-- **Modeli za sklepanje ne uporabljajo parametra `temperature`**. To je pomembna sprememba v letu 2026. Trenutni modeli v Microsoft Foundry, ki niso zastareli, so **modeli za sklepanje** (družina GPT-5 in modeli serije o) – ti pa **ne podpirajo `temperature` ali `top_p`** (niti `max_tokens`; uporabite `max_output_tokens`). Če pošljete `temperature` modelu `gpt-5-mini`, boste prejeli napako »parameter not supported«. Če želite preizkusiti zgornji primer s temperaturo, ga torej usmerite na model, ki še podpira nastavitve vzorčenja – na primer odprti model **Llama**, kot je `Llama-3.3-70B-Instruct` iz [kataloga modelov Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), ki ga pokličete prek končne točke Foundry Models / Azure AI Inference (enako kot v primerih `githubmodels-*`). Pri modelih za sklepanje, kot je GPT-5, usmerjate izhod drugače:
-  - **Oblikovanje pozivov** – jasna navodila, primeri in strukturiran izhod (glejte lekcijo [04 - Oblikovanje pozivov](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) nadomestijo nastavitve vzorčenja, ki so se uporabljale prej.
-  - **Nastavitve sklepanja** – parametri, kot sta zahtevnost oziroma obširnost sklepanja, predstavljajo kompromis med globino sklepanja, zakasnitvijo in stroški.
+  Če želite spremeniti temperaturo, lahko uporabite `temperature` parameter. Če želite na primer uporabiti temperaturo 0,5, bi zapisali:
 
-  Skratka: `temperature`/`top_p` še vedno veljata za številne modele (Llama, Mistral, Phi in družino GPT-4.x, čeprav GPT-4.x postaja zastarela), vendar se razvoj pri modelih za sklepanje, kot je GPT-5, usmerja v oblikovanje pozivov in nastavitve sklepanja.
+  ```python
+  response = client.responses.create(model=deployment, input=prompt, reasoning={"effort": "none"}, temperature=0.5, store=False)
+  ```
+
+  > Upoštevajte, da so rezultati tem bolj raznoliki, čim bližje je vrednost 1,0.
+
+- **Vzorčenje je odvisno od modela in nastavitve sklepanja**. Ti primeri uporabljajo `gpt-6-luna` z onemogočenim sklepanjem. Beležnice za `githubmodels-*` in vzorec JavaScript uporabljata Chat Completions, zato nastavita `reasoning_effort="none"` in `max_completion_tokens` namesto tega. To nastavitev ohranite pri primerjavi temperatur. Starejši `gpt-5-mini` vzorci niso podpirali teh kontrol vzorčenja, prejšnji izbor gostovanega modela Llama pa bo ukinjen pred rokom za naš pregled. Za model z omogočenim sklepanjem uporabite:
+  - **Oblikovanje pozivov** – jasna navodila, primeri in strukturiran izhod (glejte lekcijo [04 – Oblikovanje pozivov](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) opravijo delo, ki so ga prej opravljali parametri vzorčenja.
+  - **Kontrole sklepanja** – parametri, kot sta intenzivnost sklepanja/jedrnatost odgovora uravnotežita globino sklepanja z zakasnitvijo in stroški.
+
+  Oglejte si [navodila za parametre GPT-6](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) in [podporo za sklepanje v Azure](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst) pred zamenjavo modelov. Model, ki podpira sklepanje, ne sprejema samodejno tudi kontrol vzorčenja. Majhna omejitev števila žetonov vključuje tudi žetone za sklepanje, zato je v teh kratkih vajah sklepanje onemogočeno, da ostane dovolj prostora za vidni izhod.
 
 ## Naloga
 
-Za to nalogo lahko izberete, kaj boste ustvarili.
+Pri tej nalogi lahko izberete, kaj boste ustvarili.
 
 Nekaj predlogov:
 
-- Še izboljšajte aplikacijo za ustvarjanje receptov. Preizkusite različne vrednosti temperature in pozive ter poglejte, kaj lahko ustvarite.
-- Ustvarite »študijskega pomočnika«. Ta aplikacija bi morala znati odgovarjati na vprašanja o določeni temi, na primer o Pythonu. Lahko bi uporabili pozive, kot je »Kaj je določena tema v Pythonu?«, ali pa poziv, ki zahteva, naj prikaže kodo za določeno temo.
+- Nadgradite aplikacijo za ustvarjanje receptov. Preizkušajte različne vrednosti temperature in pozive ter odkrijte, kaj lahko ustvarite.
+- Ustvarite »učnega pomočnika«. Ta aplikacija bi morala znati odgovarjati na vprašanja o določeni temi, na primer o Pythonu. Uporabite lahko pozive, kot je »Kaj je določena tema v Pythonu?«, ali pa poziv, ki zahteva prikaz kode za določeno temo.
 - Zgodovinski bot: oživite zgodovino tako, da botu naročite, naj igra določeno zgodovinsko osebnost, nato pa mu postavljajte vprašanja o njenem življenju in času.
 
 ## Rešitev
 
-### Študijski pomočnik
+### Učni pomočnik
 
-Spodaj je začetni poziv. Oglejte si, kako ga lahko uporabite in prilagodite po svojih željah.
+Spodaj je začetni poziv. Oglejte si, kako ga lahko uporabite in prilagodite svojim željam.
 
 ```text
 - "You're an expert on the Python language
@@ -638,7 +644,7 @@ Spodaj je začetni poziv. Oglejte si, kako ga lahko uporabite in prilagodite po 
 
 ### Zgodovinski bot
 
-Tukaj je nekaj pozivov, ki jih lahko uporabite:
+Uporabite lahko naslednje pozive:
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -651,19 +657,19 @@ Tukaj je nekaj pozivov, ki jih lahko uporabite:
 
 Kaj počne nastavitev temperature?
 
-1. Nadzoruje, kako naključen je izhod.
-1. Nadzoruje, kako dolg je odgovor.
-1. Nadzoruje, koliko žetonov se uporabi.
+1. Določa, kako naključen je rezultat.
+1. Določa, kako dolg je odgovor.
+1. Določa, koliko žetonov se uporabi.
 
 ## 🚀 Izziv
 
-Med delom na nalogi preizkušajte različne vrednosti temperature: nastavite jo na 0, 0,5 in 1. Ne pozabite, da je pri 0 izhod najmanj raznolik, pri 1 pa najbolj. Katera vrednost najbolje deluje za vašo aplikacijo?
+Pri delu na nalogi preizkusite različne vrednosti temperature: 0, 0,5 in 1. Ne pozabite, da je 0 najmanj raznolika vrednost, 1 pa najbolj. Katera vrednost se najbolje obnese v vaši aplikaciji?
 
 ## Odlično opravljeno! Nadaljujte z učenjem
 
-Po končani lekciji si oglejte našo [zbirko učnih gradiv o generativni UI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še naprej poglabljajte svoje znanje o generativni UI!
+Ko končate to lekcijo, si oglejte našo [zbirko gradiv za učenje generativne UI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še naprej poglabljajte svoje znanje o generativni UI!
 
-Nadaljujte z lekcijo 7, v kateri si bomo ogledali, kako [ustvariti aplikacije za klepet](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Pojdite na lekcijo 7, kjer si bomo ogledali, kako [ustvarjati klepetalne aplikacije](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

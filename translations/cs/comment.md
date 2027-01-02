@@ -1,9 +1,9 @@
 # Zkontrolovat nefunkční URL
 
-V souborech jsme automaticky zjistili následující nefunkční URL. Projděte cesty a opravte je, abyste tento problém vyřešili.
+V souborech jsme automaticky zjistili následující nefunkční URL. Zkontrolujte a opravte cesty, abyste tento problém vyřešili.
 
 Zkontrolujte cesty k souborům a nefunkční URL, které obsahují.
- Další podrobnosti najdete v našem průvodci přispíváním.
+ Další informace najdete v naší příručce pro přispěvatele.
 
 | Úplná cesta k souboru | Problémy |
 |--------|--------|

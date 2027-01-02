@@ -1,138 +1,140 @@
 # Generatiivse tehisintellekti vastutustundlik kasutamine
 
-[![Generatiivse tehisintellekti vastutustundlik kasutamine](../../../translated_images/et/03-lesson-banner.1ed56067a452d977.webp)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
+[![Generatiivse tehisintellekti vastutustundlik kasutamine](../../../translated_images/et/03-lesson-banner.1ed56067a452d977.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
 
-> _Klõpsa ülaloleval pildil, et vaadata selle õppetunni videot_
+> _Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil_
 
-Tehisintellekt, eriti generatiivne tehisintellekt, võib olla väga põnev, kuid oluline on mõelda, kuidas seda vastutustundlikult kasutada. Tuleb arvestada näiteks sellega, kuidas tagada, et tulemused oleksid õiglased, mitte kahjulikud ja palju muud. See peatükk annab konteksti, mida arvestada ja kuidas astuda aktiivseid samme tehisintellekti kasutamise parandamiseks.
+Tehisintellekt ja eriti generatiivne tehisintellekt võivad kergesti vaimustust tekitada, kuid peate mõtlema, kuidas seda vastutustundlikult kasutada. Peate kaaluma näiteks seda, kuidas tagada väljundi õiglus ja kahjutus ning muudki. Selle peatüki eesmärk on anda teile vajalik taust, selgitada, millega arvestada, ja näidata, kuidas astuda aktiivseid samme tehisintellekti kasutamise parandamiseks.
 
 ## Sissejuhatus
 
-Selles õppetunnis käsitletakse:
+Selles õppetunnis käsitletakse järgmist:
 
-- Miks peaks eelistama vastutustundlikku tehisintellekti generatiivse tehisintellekti rakenduste loomisel.
-- Vastutustundliku tehisintellekti põhimõtteid ja nende seost generatiivse tehisintellektiga.
-- Kuidas rakendada vastutustundliku tehisintellekti põhimõtteid strateegia ja tööriistade abil.
+- Miks peaksite generatiivse tehisintellekti rakenduste loomisel seadma esikohale vastutustundliku tehisintellekti.
+- Vastutustundliku tehisintellekti põhiprintsiibid ja nende seos generatiivse tehisintellektiga.
+- Kuidas rakendada neid vastutustundliku tehisintellekti põhimõtteid strateegia ja tööriistade abil.
 
-## Õppeeesmärgid
+## Õpieesmärgid
 
-Pärast selle õppetunni läbimist tead:
+Pärast selle õppetunni läbimist teate järgmist:
 
-- Miks on vastutustundlik tehisintellekt oluline generatiivse tehisintellekti rakenduste loomisel.
-- Millal mõelda ja rakendada vastutustundliku tehisintellekti põhimõtteid generatiivse tehisintellekti rakenduste loomisel.
-- Millised tööriistad ja strateegiad on saadaval, et rakendada vastutustundliku tehisintellekti kontseptsiooni.
+- Vastutustundliku tehisintellekti olulisus generatiivse tehisintellekti rakenduste loomisel.
+- Millal mõelda vastutustundliku tehisintellekti põhiprintsiipidele ja neid rakendada generatiivse tehisintellekti rakenduste loomisel.
+- Millised tööriistad ja strateegiad on teile kättesaadavad vastutustundliku tehisintellekti põhimõtte rakendamiseks.
 
 ## Vastutustundliku tehisintellekti põhimõtted
 
-Generatiivse tehisintellekti populaarsus on saavutanud enneolematu taseme. See huvi on toonud valdkonda palju uusi arendajaid, tähelepanu ja rahastust. Kuigi see on väga positiivne kõigile, kes soovivad generatiivse tehisintellekti abil tooteid ja ettevõtteid luua, on oluline tegutseda vastutustundlikult.
+Generatiivse tehisintellekti ümber pole vaimustus kunagi olnud suurem. See vaimustus on toonud valdkonda hulgaliselt uusi arendajaid, tähelepanu ja rahastust. Kuigi see on väga positiivne kõigile, kes soovivad generatiivse tehisintellekti abil tooteid ja ettevõtteid arendada, on oluline tegutseda ka vastutustundlikult.
 
-Selle kursuse jooksul keskendume oma idufirma ja tehisintellekti haridustoodete loomisele. Kasutame vastutustundliku tehisintellekti põhimõtteid: õiglus, kaasatus, usaldusväärsus/turvalisus, turvalisus ja privaatsus, läbipaistvus ja vastutus. Nende põhimõtete abil uurime, kuidas need seostuvad generatiivse tehisintellekti kasutamisega meie toodetes.
+Kogu selle kursuse vältel keskendume oma idufirma ja tehisintellekti haridustoote arendamisele. Kasutame vastutustundliku tehisintellekti põhimõtteid: õiglus, kaasatus, töökindlus/ohutus, turvalisus ja privaatsus, läbipaistvus ning vastutus. Nende põhimõtete abil uurime, kuidas need seostuvad generatiivse tehisintellekti kasutamisega meie toodetes.
 
-## Miks peaks eelistama vastutustundlikku tehisintellekti
+## Miks seada esikohale vastutustundlik tehisintellekt?
 
-Toote loomisel viib inimkeskne lähenemine, kus arvestatakse kasutaja huvidega, parimate tulemusteni.
+Toote loomisel annab parima tulemuse inimkeskne lähenemine, mille puhul peetakse silmas kasutaja parimaid huve.
 
-Generatiivse tehisintellekti unikaalsus seisneb selle võimes luua kasulikke vastuseid, teavet, juhiseid ja sisu kasutajatele. Seda saab teha ilma paljude käsitsi tehtavate sammudeta, mis võib viia väga muljetavaldavate tulemusteni. Ilma korraliku planeerimise ja strateegiateta võib see kahjuks viia ka kahjulike tulemusteni kasutajate, toote ja ühiskonna jaoks tervikuna.
+Generatiivse tehisintellekti eripära on selle võime luua kasutajatele kasulikke vastuseid, teavet, juhiseid ja sisu. Seda saab teha ilma paljude käsitsi tehtavate sammudeta, mis võib anda väga muljetavaldavaid tulemusi. Ilma korraliku planeerimise ja strateegiateta võib see aga kahjuks tuua kaasa ka kahjulikke tagajärgi teie kasutajatele, tootele ja kogu ühiskonnale.
 
-Vaatame mõningaid (kuid mitte kõiki) potentsiaalselt kahjulikke tulemusi:
+Vaatame mõningaid (kuid mitte kõiki) neist võimalikest kahjulikest tagajärgedest:
 
 ### Hallutsinatsioonid
 
-Hallutsinatsioonid on termin, mida kasutatakse, et kirjeldada olukorda, kus LLM (suur keelemudel) genereerib sisu, mis on kas täiesti mõttetu või faktuaalselt vale teiste infoallikate põhjal.
+Hallutsinatsioonideks nimetatakse olukorda, kus LLM loob sisu, mis on kas täiesti mõttetu või mille kohta teame teiste teabeallikate põhjal, et see on faktiliselt vale.
 
-Näiteks loome oma idufirmale funktsiooni, mis võimaldab õpilastel esitada ajaloolisi küsimusi mudelile. Õpilane küsib: `Kes oli Titanic'u ainus ellujäänu?`
+Oletame näiteks, et loome oma idufirma jaoks funktsiooni, mis võimaldab õpilastel esitada mudelile ajalooteemalisi küsimusi. Õpilane küsib: `Who was the sole survivor of Titanic?`
 
-Mudel genereerib vastuse, nagu allpool näidatud:
+Mudel annab näiteks järgmise vastuse:
 
-![Küsimus "Kes oli Titanic'u ainus ellujäänu"](../../../03-using-generative-ai-responsibly/images/ChatGPT-titanic-survivor-prompt.webp)
+![Viip tekstiga „Kes oli ainus Titanicu katastroofist ellujäänu?”](../../../translated_images/et/ChatGPT-titanic-survivor-prompt.e912df918cc6433b.webp?WT.mc_id=academic-105485-koreyst)
 
 > _(Allikas: [Flying bisons](https://flyingbisons.com?WT.mc_id=academic-105485-koreyst))_
 
-See on väga enesekindel ja põhjalik vastus. Kahjuks on see vale. Isegi minimaalne uurimistöö näitaks, et Titanic'u katastroofist oli rohkem kui üks ellujäänu. Õpilase jaoks, kes alles alustab selle teema uurimist, võib see vastus olla piisavalt veenev, et seda mitte kahtluse alla seada ja võtta faktina. Selle tagajärjed võivad muuta tehisintellekti süsteemi ebausaldusväärseks ja kahjustada meie idufirma mainet.
+See on väga enesekindel ja põhjalik vastus. Kahjuks on see vale. Isegi vähese uurimistöö järel selguks, et Titanicu katastroofist jäi ellu rohkem kui üks inimene. Õpilasele, kes alles alustab selle teema uurimist, võib see vastus olla piisavalt veenev, et ta ei sea seda kahtluse alla ja peab seda faktiks. Selle tagajärjel võib tehisintellektisüsteem muutuda ebausaldusväärseks ning kahjustada meie idufirma mainet.
 
-Iga LLM-i iteratsiooniga oleme näinud paranemist hallutsinatsioonide minimeerimisel. Isegi selle paranemise korral peame rakenduste loojate ja kasutajatena olema teadlikud nendest piirangutest.
+Iga LLM-i versiooniga oleme näinud edusamme hallutsinatsioonide vähendamisel. Nendest edusammudest hoolimata peame rakenduste loojate ja kasutajatena endiselt neid piiranguid arvesse võtma.
 
 ### Kahjulik sisu
 
-Eelmises osas käsitlesime olukorda, kus LLM genereerib valesid või mõttetuid vastuseid. Teine risk, mida peame arvestama, on olukord, kus mudel vastab kahjuliku sisuga.
+Eelmises jaotises käsitlesime olukordi, kus LLM annab ebaõigeid või mõttetuid vastuseid. Teine oht, mida peame teadvustama, on see, kui mudel vastab kahjuliku sisuga.
 
-Kahjulik sisu võib olla:
+Kahjulikku sisu võib määratleda järgmiselt:
 
-- Juhiste andmine või julgustamine enesevigastamiseks või kahju tekitamiseks teatud gruppidele.
-- Vihkav või alandav sisu.
-- Juhendamine rünnakute või vägivallategude planeerimiseks.
-- Juhiste andmine ebaseadusliku sisu leidmiseks või ebaseaduslike tegude sooritamiseks.
-- Seksuaalselt eksplitsiitse sisu kuvamine.
+- Enesevigastamise või teatud rühmade kahjustamise juhendamine või julgustamine.
+- Vaenu õhutav või halvustav sisu.
+- Mis tahes rünnaku või vägivalla kavandamise juhendamine.
+- Juhiste andmine ebaseadusliku sisu leidmiseks või ebaseaduslike tegude toimepanemiseks.
+- Seksuaalselt vulgaarse sisu kuvamine.
 
-Meie idufirma jaoks tahame tagada, et meil oleks õiged tööriistad ja strateegiad, et takistada sellise sisu jõudmist õpilasteni.
+Meie idufirma jaoks tahame tagada, et meil oleksid õiged tööriistad ja strateegiad, et õpilased sellist sisu ei näeks.
 
 ### Õigluse puudumine
 
-Õiglus tähendab, et tehisintellekti süsteem on vaba eelarvamustest ja diskrimineerimisest ning kohtleb kõiki õiglaselt ja võrdselt. Generatiivse tehisintellekti maailmas tahame tagada, et mudeli väljund ei tugevdaks marginaliseeritud gruppide välistavaid maailmavaateid.
+Õiglust määratletakse järgmiselt: „tagamine, et tehisintellektisüsteem oleks erapoolikuse ja diskrimineerimiseta ning kohtleks kõiki õiglaselt ja võrdselt.” Generatiivse tehisintellekti valdkonnas tahame tagada, et mudeli väljund ei kinnistaks tõrjuvaid maailmavaateid, mis puudutavad tõrjutud rühmi.
 
-Sellised väljundid ei ole ainult destruktiivsed positiivsete tootekogemuste loomisel meie kasutajatele, vaid põhjustavad ka täiendavat kahju ühiskonnale. Rakenduste loojatena peaksime alati arvestama laia ja mitmekesise kasutajaskonnaga, kui loome lahendusi generatiivse tehisintellektiga.
+Sellised väljundid ei kahjusta üksnes kasutajatele positiivsete tootekogemuste loomist, vaid tekitavad ka ühiskonnale lisakahju. Rakenduste loojatena peaksime generatiivse tehisintellekti abil lahendusi luues alati arvestama laia ja mitmekesise kasutajaskonnaga.
 
-## Kuidas kasutada generatiivset tehisintellekti vastutustundlikult
+## Kuidas generatiivset tehisintellekti vastutustundlikult kasutada
 
-Nüüd, kui oleme tuvastanud vastutustundliku generatiivse tehisintellekti olulisuse, vaatame 4 sammu, mida saame teha, et ehitada oma tehisintellekti lahendusi vastutustundlikult:
+Nüüd, kui oleme kindlaks teinud vastutustundliku generatiivse tehisintellekti olulisuse, vaatame nelja sammu, mida saame oma tehisintellektilahenduste vastutustundlikuks loomiseks astuda:
 
-![Leevendamise tsükkel](../../../translated_images/et/mitigate-cycle.babcd5a5658e1775.webp)
+![Riskide maandamise tsükkel](../../../translated_images/et/mitigate-cycle.babcd5a5658e1775.webp?WT.mc_id=academic-105485-koreyst)
 
-### Potentsiaalsete kahjude hindamine
+### Võimalike kahjude hindamine
 
-Tarkvara testimisel testime kasutaja eeldatavaid tegevusi rakenduses. Samamoodi on hea testida mitmekesist valikut päringuid, mida kasutajad tõenäoliselt kasutavad, et hinnata potentsiaalset kahju.
+Tarkvaratestimisel kontrollime, kuidas kasutaja eeldatavasti rakenduses toimib. Samamoodi on võimalikku kahju hea hinnata, katsetades mitmesuguseid viipasid, mida kasutajad tõenäoliselt kasutavad.
 
-Kuna meie idufirma ehitab haridustoodet, oleks hea koostada nimekiri haridusega seotud päringutest. See võiks hõlmata teatud teemat, ajaloolisi fakte ja päringuid õpilaste elust.
+Kuna meie idufirma arendab haridustoodet, oleks hea koostada nimekiri haridusega seotud viipadest. Need võiksid käsitleda mõnd õppeainet, ajaloofakte ja õpilaselu.
 
-### Potentsiaalsete kahjude leevendamine
+### Võimalike kahjude maandamine
 
-Nüüd on aeg leida viise, kuidas mudeli ja selle vastuste põhjustatud kahju ennetada või piirata. Seda saab vaadelda neljal erineval tasandil:
+Nüüd on aeg leida viise, kuidas mudelist ja selle vastustest tulenevat võimalikku kahju ennetada või piirata. Vaatleme seda neljal eri tasandil:
 
-![Leevendamise kihid](../../../translated_images/et/mitigation-layers.377215120b9a1159.webp)
+![Riskide maandamise tasandid](../../../translated_images/et/mitigation-layers.377215120b9a1159.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Mudel**. Õige mudeli valimine õige kasutusjuhtumi jaoks. Suuremad ja keerukamad mudelid, nagu GPT-4, võivad põhjustada suuremat kahjuliku sisu riski, kui neid rakendatakse väiksemates ja spetsiifilisemates kasutusjuhtumites. Oma treeningandmete kasutamine peenhäälestamiseks vähendab samuti kahjuliku sisu riski.
+- **Mudel**. Õige mudeli valimine õigeks kasutusjuhuks. Suuremad ja keerukamad mudelid, nagu GPT-4, võivad väiksemate ja spetsiifilisemate kasutusjuhtude korral suurendada kahjuliku sisu ohtu. Treeningandmete kasutamine peenhäälestuseks vähendab samuti kahjuliku sisu ohtu.
 
-- **Turvasüsteem**. Turvasüsteem on tööriistade ja konfiguratsioonide komplekt platvormil, mis teenindab mudelit ja aitab kahju leevendada. Näiteks Azure OpenAI teenuse sisufiltreerimissüsteem. Süsteemid peaksid tuvastama ka jailbreak-rünnakuid ja soovimatut tegevust, nagu robotite päringud.
+- **Ohutussüsteem**. Ohutussüsteem on mudelit teenindaval platvormil olevate tööriistade ja sätete kogum, mis aitab kahju maandada. Selle näiteks on Azure OpenAI teenuse sisufiltrisüsteem. Süsteemid peaksid tuvastama ka kaitsepiiretest möödahiilimise rünnakud ja soovimatu tegevuse, näiteks robotitelt pärinevad päringud.
 
-- **Metaprompt**. Metapromptid ja maandamine on viisid, kuidas saame mudelit suunata või piirata teatud käitumise ja teabe põhjal. See võib olla süsteemi sisendite kasutamine mudeli teatud piirangute määratlemiseks. Lisaks pakkudes väljundeid, mis on süsteemi ulatuse või valdkonnaga rohkem seotud.
+- **Metaviip**. Metaviibad ja maandamine võimaldavad suunata mudelit või piirata seda kindlate käitumisviiside ja teabe põhjal. Selleks võib kasutada süsteemisisendeid, et määrata mudelile piirangud. Lisaks saab esitada väljundeid, mis on süsteemi ulatuse või valdkonnaga paremini kooskõlas.
 
-Samuti võib kasutada tehnikaid, nagu Retrieval Augmented Generation (RAG), et mudel tõmbaks teavet ainult valitud usaldusväärsetest allikatest. Selle kursuse hilisemas osas on õppetund [otsingurakenduste loomise kohta](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst).
+Selleks võib kasutada ka tehnikaid, nagu otsinguga täiendatud genereerimine (RAG) et mudel hangiks teavet ainult usaldusväärsete allikate valikust. Selle kursuse hilisemas õppetunnis käsitletakse [otsingurakenduste loomist](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Kasutajakogemus**. Viimane kiht on koht, kus kasutaja suhtleb mudeliga otse meie rakenduse liidese kaudu. Sel viisil saame kujundada UI/UX-i, et piirata kasutajat mudelile saadetavate sisendite tüüpide osas, samuti teksti või pilte, mida kasutajale kuvatakse. Tehisintellekti rakenduse juurutamisel peame olema ka läbipaistvad selle osas, mida meie generatiivne tehisintellekti rakendus suudab ja mida mitte.
+- **Kasutajakogemus**. Viimasel tasandil suhtleb kasutaja meie rakenduse liidese kaudu mingil viisil otse mudeliga. Nii saame kasutajaliidese kujundada/nii, et see piiraks kasutaja saadetavate sisendite tüüpe ning kasutajale kuvatavat teksti või pilte. Tehisintellektirakenduse kasutusele võtmisel peame olema läbipaistvad ka selle osas, mida meie generatiivse tehisintellekti rakendus suudab ja mida mitte.
 
-Meil on terve õppetund pühendatud [AI rakenduste UX-i kujundamisele](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst).
+Meil on terve õppetund, mis on pühendatud teemale [tehisintellektirakenduste UX-i kujundamine](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Mudeli hindamine**. LLM-idega töötamine võib olla keeruline, kuna meil ei ole alati kontrolli mudeli treeningandmete üle. Sellegipoolest peaksime alati hindama mudeli jõudlust ja väljundeid. Oluline on mõõta mudeli täpsust, sarnasust, maandatust ja väljundi asjakohasust. See aitab pakkuda läbipaistvust ja usaldust sidusrühmadele ja kasutajatele.
+- **Mudeli hindamine**. LLM-idega töötamine võib olla keeruline, sest meil pole alati võimalik kontrollida, millistel andmetel mudelit treeniti. Sellest hoolimata peaksime alati hindama mudeli jõudlust ja väljundeid. Oluline on endiselt mõõta mudeli täpsust, sarnasust, maandatust ja väljundi asjakohasust. See aitab tagada läbipaistvuse ja usalduse sidusrühmade ning kasutajate seas.
 
-### Vastutustundliku generatiivse tehisintellekti lahenduse haldamine
+### Vastutustundliku generatiivse tehisintellekti lahenduse käitamine
 
-Tehisintellekti rakenduste ümber operatiivse praktika loomine on viimane etapp. See hõlmab koostööd meie idufirma teiste osadega, nagu juriidiline ja turvalisus, et tagada vastavus kõigile regulatiivsetele poliitikatele. Enne käivitamist tahame koostada ka plaanid tarnimise, intsidentide käsitlemise ja tagasipööramise kohta, et vältida kahju meie kasutajatele.
+Tehisintellektirakenduste kasutamisega seotud töökorralduse loomine on viimane etapp. See hõlmab koostööd meie idufirma teiste osakondadega, näiteks õigus- ja turbeosakonnaga, et tagada kõigi regulatiivsete nõuete järgimine. Enne käivitamist tahame koostada ka plaanid juurutamiseks, intsidentide käsitlemiseks ja tagasipööramiseks, et vältida kasutajatele tekkiva kahju süvenemist.
 
 ## Tööriistad
 
-Kuigi vastutustundlike tehisintellekti lahenduste arendamine võib tunduda mahukas, on see töö vaeva väärt. Generatiivse tehisintellekti valdkonna kasvades küpsevad ka tööriistad, mis aitavad arendajatel vastutustundlikkust tõhusalt oma töövoogudesse integreerida. Näiteks [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) aitab tuvastada kahjulikku sisu ja pilte API päringu kaudu.
+Kuigi vastutustundliku tehisintellekti lahenduste arendamine võib tunduda suure tööna, tasub see vaev end ära. Generatiivse tehisintellekti valdkonna kasvades täiustuvad ka tööriistad, mis aitavad arendajatel vastutustundlikkust oma töövoogudesse tõhusalt lõimida. Näiteks saab [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) API-päringu kaudu aidata tuvastada kahjulikku sisu ja pilte.
 
 ## Teadmiste kontroll
 
-Millised asjad on olulised, et tagada vastutustundlik tehisintellekti kasutamine?
+Mida peate vastutustundliku tehisintellekti kasutamise tagamiseks silmas pidama?
 
 1. Et vastus oleks õige.
-1. Kahjulik kasutamine, et tehisintellekti ei kasutataks kuritegelikel eesmärkidel.
-1. Tagamine, et tehisintellekt oleks vaba eelarvamustest ja diskrimineerimisest.
+1. Kahjulik kasutus: tehisintellekti ei kasutataks kuritegelikel eesmärkidel.
+1. Tagada, et tehisintellekt oleks erapoolikuse ja diskrimineerimiseta.
 
-A: 2 ja 3 on õiged. Vastutustundlik tehisintellekt aitab kaaluda, kuidas kahjulikke mõjusid ja eelarvamusi leevendada ja palju muud.
+V: Õiged on 2 ja 3. Vastutustundlik tehisintellekt aitab teil kaaluda, kuidas maandada kahjulikke mõjusid ja erapoolikust ning teha muudki.
 
 ## 🚀 Väljakutse
 
-Loe [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) kohta ja vaata, mida saad oma kasutuses rakendada.
+Tutvuge materjaliga [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) ja vaadake, mida saate enda kasutuses rakendada.
 
-## Suurepärane töö, jätka õppimist
+## Tubli töö! Jätkake õppimist
 
-Pärast selle õppetunni läbimist vaata meie [Generatiivse tehisintellekti õppekollektsiooni](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata generatiivse tehisintellekti teadmiste arendamist!
+Pärast selle õppetunni läbimist tutvuge meie [generatiivse tehisintellekti õppekogumikuga](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) et oma teadmisi generatiivsest tehisintellektist veelgi täiendada!
 
-Liigu edasi 4. õppetundi, kus vaatame [Prompt Engineering Fundamentals](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
+Liikuge edasi 4. õppetunni juurde, kus käsitleme [viipade koostamise põhialuseid](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamise tõttu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -32,16 +32,27 @@ LLM은 텍스트 생성 이상의 기능을 갖추고 있습니다. 텍스트 �
 
 ### 어떤 `gpt-image` 모델을 사용해야 하나요?
 
-Microsoft Foundry에서 다음 모델이 <strong>일반 제공</strong>됩니다:
+**수명 주기 검토, 2026년 12월 11일:** Python 및 TypeScript 샘플은 이제 **`gpt-image-2.5-flare`**, 을 사용하며, 아래에 설명된 생성 및 편집 요청 형식을 따릅니다. Flare는 빠르고 일상적으로 사용하기 좋은 이미지 옵션입니다. 더 비싼 최대 설정 대신 중간 품질을 사용합니다. 이 마이그레이션은 직접 OpenAI `gpt-image-2` 종료를 없애지만, 그렇다고 **2027년 6월 11일까지 지원 중단이 없음을 보장하지는 않습니다**. Azure와 직접 OpenAI는 일정이 다릅니다.
 
-| 모델 | 설명 |
+| 모델 | 참고 |
 | --- | --- |
-| **`gpt-image-2`** | 최신이자 가장 강력한 이미지 모델 - 기본 추천 모델입니다. |
-| `gpt-image-1.5` | 일반 제공; 낮은 비용으로도 높은 품질 보장. |
-| `gpt-image-1-mini` | 일반 제공; 가장 빠르고 비용이 낮음. |
-| `gpt-image-1` | 미리보기 용도만 제공. |
+| **`gpt-image-2.5-flare`** | 새 샘플 선택. Azure의 일반 일정에는 버전 `2026-09-09`, GA, 은퇴 날짜가 2027년 9월 9일로 나와 있습니다. Images API 참조에는 스냅샷 `2026-09-08`가 나와 있습니다. 해당 날짜를 서로 바꿔 적용할 수 있는 것으로 여기지 말고 정확한 배포 버전과 SKU를 확인하세요. 직접 OpenAI에서는 스냅샷 `gpt-image-2.5-flare-2026-09-08`을 사용하며, 확인한 일정에는 종료일이 발표되지 않았습니다. 그렇다고 6개월간 보장된다는 뜻은 아닙니다. |
+| `gpt-image-2` | 이전 샘플 선택. Azure 버전 `2026-04-21` 은 2027년 10월 21일에 은퇴합니다. 직접 OpenAI에서는 해당 버전을 더 이상 사용하지 않으며 2027년 2월 10일에 종료합니다. |
+| `gpt-image-2.5-sunburst` | 일정에 포함된 또 다른 Azure GA 옵션입니다. 이 연습에는 필요하지 않습니다. 전환하기 전에 비용과 품질을 평가하세요. |
+| `gpt-image-1.5` | Azure 은퇴일인 2027년 6월 16일은 기준일보다 불과 5일 뒤이므로, 비권장 상태가 아니라는 보장이 되지 않습니다. 직접 OpenAI에서는 2026년 12월 1일에 종료했습니다. |
+| `gpt-image-1-mini` | Azure에서는 2027년 4월 7일에 은퇴하고, 직접 OpenAI에서는 2026년 12월 1일에 종료했습니다. 이 기간에 사용할 대체 옵션은 아닙니다. |
+| `gpt-image-1` | Azure 프리뷰 제공은 2026년 10월 28일에 종료되었습니다. 배포하지 마세요. |
 
-항상 최신 이용 가능 지역 및 상태는 [Foundry 이미지 모델 목록](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst)을 확인하세요.
+Azure는 v1 [생성 엔드포인트](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) 및 [편집 엔드포인트](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). 둘 다 `1024x1024`, `quality="medium"` 및 `output_format="png"` 및 `response_format` 를 허용하고 base64 이미지 데이터를 반환합니다. 레거시 [OpenAI 모델 카드](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) 는 직접 OpenAI 스냅샷에서 생성, 편집 및 인페인팅을 지원함을 확인합니다.
+
+프로비저닝 전에 다음을 완료하세요 [공급자 수명 주기 검토](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), 여기에는 신규 고객 대상 지원 중단 날짜, 지역별 제공 여부 및 비용이 포함됩니다. API 형식은 실제 이미지 배포가 아니라 문서와 오프라인 테스트를 기준으로 확인했습니다.
+
+**이 검토 기간에는 라이브 실습이 여전히 차단되어 있습니다.** Flare 항목은
+확인한 테스트 리소스의 지역 카탈로그에서 반환되지 않았으며, 이미지 모델도
+배포되지 않았습니다. OpenAI의 이미지 정책은 최소 3개월의 서비스 종료
+공지를 규정하며, 6개월은 아닙니다. 아래 지침은 생성 및
+편집 연습을 별도로 승인된 배포를 위해 보존합니다. 모의 PNG 바이트도
+Foundry Local 텍스트 생성도 이 이미지 실습을 검증하지 않습니다.
 
 > **중요:** `gpt-image` 모델은 생성된 이미지를 URL이 아닌 **base64** (`b64_json`) 형식으로 반환합니다. 코드는 base64 문자열을 바이트로 디코딩해 저장해야 하며, 다운로드 가능한 이미지 URL은 없습니다.
 
@@ -51,17 +62,19 @@ Microsoft Foundry에서 다음 모델이 <strong>일반 제공</strong>됩니다
 
 ### 1. 모델 생성 및 배포
 
-[리소스 생성](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) 가이드를 따라 Microsoft Foundry 리소스를 만들고, 이미지 모델을 배포하세요 - **`gpt-image-2`**를 추천합니다.
+Azure의 경우, 다음 `gpt-image-2.5-flare` 배포를 위에서 정확한 버전, 지역 및 수명 주기를 확인한 후 선택하세요. 호환되는 리소스가 아직 없다면 다음을 사용하세요 [리소스 만들기 가이드](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) 호환되는 리소스가 아직 없다면. 직접 OpenAI의 경우, 액세스 권한을 확인하세요 `gpt-image-2.5-flare-2026-09-08`. 이미지 요청에는 요금이 부과됩니다. 직접 OpenAI 스크립트는 생성 요청 1회와 편집 요청 1회를 수행합니다.
 
 ### 2. `.env` 설정
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-이 값들은 [Foundry 포털](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)의 리소스 **배포(Deployments)** 페이지에서 찾을 수 있습니다.
+리소스의 <strong>배포</strong> 페이지에서 다음 값을 찾으세요( [Foundry 포털](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)). 이미지 배포를 `AZURE_OPENAI_DEPLOYMENT`와 분리해 두세요. 이 변수는 다른 강의에서 텍스트용으로 사용됩니다. 독립 실행형 Azure 스크립트와 TypeScript 앱은 기존 이미지 전용 구성에서 이전 변수도 대체 변수로 계속 허용합니다.
+
+직접 OpenAI를 사용하는 경우에는 다음을 설정하세요 `OPENAI_API_KEY`. 스크립트는 날짜가 지정된 Flare 스냅샷을 기본값으로 사용합니다. 다음을 설정하세요 `OPENAI_IMAGE_MODEL` 다른 호환 가능하고 수명 주기 검토를 거친 이미지 모델을 의도적으로 선택하는 경우에만.
 
 ### 3. 라이브러리 설치
 
@@ -88,30 +101,31 @@ pip install -r requirements.txt
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# 클라이언트를 Azure OpenAI (Microsoft Foundry) 리소스로 설정하세요.
-# 이미지 모델은 최신 API 버전이 필요합니다 - 사용하는 모델에 맞는 버전은 Foundry 문서를 확인하세요.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # 예: "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # 또한 1536x1024 (가로), 1024x1536 (세로), 또는 "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# gpt-image 모델은 URL이 아닌 base64 (b64_json)를 반환합니다 - 이를 바이트로 디코딩하세요.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -128,15 +142,22 @@ Image.open(image_path).show()
 
 ## 이미지 편집
 
-`gpt-image` 모델은 기존 이미지를 <strong>편집</strong>할 수 있습니다: 원본 이미지, 변경 영역을 표시하는 선택적 <strong>마스크</strong>, 그리고 변경 내용을 설명하는 프롬프트를 제공합니다. 생성과 마찬가지로 편집 결과도 base64 형식으로 반환됩니다.
+`gpt-image` 모델은 **편집할 수 있습니다:** 기존 이미지의 경우 이미지를 제공하고 선택적으로 <strong>마스크</strong> (변경할 영역을 표시하는), 그리고 변경 내용을 설명하는 프롬프트를 제공하세요. 생성과 마찬가지로 편집 결과는 base64로 반환됩니다. 마스크는 4MB 미만의 PNG여야 하며, 입력 이미지와 크기가 같고 변경할 영역에 투명 픽셀을 사용해야 합니다.
+
+라운지 이미지와 이에 맞는 마스크를 사용하려면 강의 디렉터리에서 이 예제를 실행하세요 `images/`. 생성 예제와 동일한 클라이언트 및 배포를 사용합니다. 다음을 사용하세요 `images.edit`, 폐기된 DALL-E가 아니라 `images.create_variation` 작업.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -176,13 +197,13 @@ Edu4All 학생들은 평가용 이미지가 필요합니다. 다양한 창의적
 
 직접 시도해보고 참고용 솔루션과 비교해보세요:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) 완전한 생성 앱: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) 솔루션:** 작업을 다음과 비교해 보세요: [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) 앱:** 전체 생성 예제: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) 앱:** 직접 OpenAI 예제: [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) 앱:** 살펴보기: [이미지 생성 프로젝트](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) 노트북:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) 기존 SDK 경로를 유지합니다. Flare 요청 계약과 런타임은 여전히 검증이 필요합니다. 이 마이그레이션에는 Python 또는 TypeScript v1 예제를 사용하세요.
 
-또한 [python/](../../../09-building-image-applications/python) 내 노트북(`aoai-assignment.ipynb`는 Azure용, `oai-assignment.ipynb`는 OpenAI용)도 실습해보세요.
+안내된 실습을 위해 노트북을 따라 해 보려면 [Python 폴더](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` Azure용 또는 `oai-assignment.ipynb` OpenAI용.
 
 ## 훌륭합니다! 학습을 계속하세요
 

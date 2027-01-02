@@ -1,142 +1,148 @@
-[![Atviro kodo modeliai](../../../translated_images/lt/18-lesson-banner.f30176815b1a5074.webp)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
+[![Atvirojo kodo modeliai](../../../translated_images/lt/18-lesson-banner.f30176815b1a5074.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
 
-# Didžiųjų kalbų modelių (LLM) smulkus perdavimas
+# LLM tikslinimas
 
-Naudojant didelius kalbos modelius generatyvių DI programėlių kūrimui kyla naujų iššūkių. Pagrindinė problema yra užtikrinti atsakymų kokybę (tikslumą ir aktualumą) generuojant turinį pagal vartotojo užklausą. Ankstesnėse pamokose aptarėme tokias technikas kaip užklausų inžinerija ir paiešką integruojančią generaciją, kurios bando spręsti šią problemą _keitimo užklausos įvestį_ esamam modeliui.
+Naudojant didelius kalbos modelius generatyvinio DI programoms kurti, kyla naujų iššūkių. Vienas svarbiausių – užtikrinti atsakymų kokybę (tikslumą ir aktualumą) modelio generuojamame turinyje, atsižvelgiant į konkrečią naudotojo užklausą. Ankstesnėse pamokose aptarėme tokius metodus kaip užklausų inžinerija ir paieška papildytas generavimas, kuriais bandoma spręsti šią problemą _keičiant įvesties užklausą_ esamam modeliui.
 
-Šios pamokos metu aptarsime trečią metodą, **smulkų perdavimą** (fine-tuning), kuris bando išspręsti iššūkį _permokant patį modelį_ su papildomais duomenimis. Panagrinėkime detales.
+Šiandienos pamokoje aptarsime trečią metodą – **tikslinimą**, kuriuo problemą bandoma spręsti _iš naujo mokant patį modelį_ naudojant papildomus duomenis. Panagrinėkime tai išsamiau.
 
 ## Mokymosi tikslai
 
-Ši pamoka pristato smulkaus perdavimo sąvoką išankstiniuose kalbos modeliuose, nagrinėja šio metodo privalumus ir iššūkius bei teikia rekomendacijas, kada ir kaip naudoti smulkų perdavimą generatyvių DI modelių veiklos gerinimui.
+Šioje pamokoje pristatoma iš anksto apmokytų kalbos modelių tikslinimo sąvoka, aptariami šio metodo privalumai ir iššūkiai bei pateikiama rekomendacijų, kada ir kaip tikslinti modelius, kad pagerėtų jūsų generatyvinio DI modelių našumas.
 
-Pamokos pabaigoje turėtumėte sugebėti atsakyti į šiuos klausimus:
+Baigę šią pamoką turėtumėte gebėti atsakyti į šiuos klausimus:
 
-- Kas yra smulkus perdavimas kalbos modeliams?
-- Kada ir kodėl smulkus perdavimas yra naudingas?
-- Kaip galiu smulkiai perdaryti išankstinį modelį?
-- Kokios smulkaus perdavimo ribos?
+- Kas yra kalbos modelių tikslinimas?
+- Kada ir kodėl verta tikslinti modelį?
+- Kaip galiu tikslinti iš anksto apmokytą modelį?
+- Kokie yra modelio tikslinimo apribojimai?
 
 Pasiruošę? Pradėkime.
 
 ## Iliustruotas vadovas
 
-Norite gauti bendrą vaizdą apie tai, ką aptarsime prieš panirdami giliau? Peržiūrėkite šį iliustruotą vadovą, apibūdinantį mokymosi kelionę šioje pamokoje - nuo pagrindinių smulkaus perdavimo sąvokų ir motyvacijos supratimo iki proceso ir geriausių praktikų vykdymo. Tai įdomi tema tyrinėjimui, todėl nepamirškite apsilankyti [Ištekliai](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) puslapyje dėl papildomų nuorodų, palaikančių jūsų savarankišką mokymosi kelionę!
+Norite susidaryti bendrą vaizdą apie tai, ką aptarsime, prieš pradėdami? Peržiūrėkite šį iliustruotą vadovą, kuriame pavaizduotas šios pamokos mokymosi kelias – nuo pagrindinių tikslinimo sąvokų ir motyvų supratimo iki paties proceso ir geriausios tikslinimo užduoties vykdymo praktikos. Tai išties įdomi tema, todėl nepamirškite peržiūrėti ir [išteklių](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) puslapio, kuriame rasite papildomų nuorodų savarankiško mokymosi kelionei!
 
-![Iliustruotas vadovas kaip smulkiai perdaryti kalbos modelius](../../../translated_images/lt/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp)
+![Iliustruotas kalbos modelių tikslinimo vadovas](../../../translated_images/lt/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp?WT.mc_id=academic-105485-koreyst)
 
-## Kas yra smulkus perdavimas kalbos modeliams?
+## Kas yra kalbos modelių tikslinimas?
 
-Apibrėžimu, dideli kalbos modeliai yra _išankstiniame etape apmokyti_ dideliais kiekius teksto iš įvairių šaltinių, įskaitant internetą. Kaip sužinojome ankstesnėse pamokose, mums reikia tokių metodų kaip _užklausų inžinerija_ ir _paiešką integruojanti generacija_, kad pagerintume modelio atsakymų į vartotojo užklausas („užklausas“) kokybę.
+Pagal apibrėžimą didieji kalbos modeliai yra _iš anksto apmokomi_ naudojant didelius įvairių šaltinių, įskaitant internetą, tekstų kiekius. Kaip sužinojome ankstesnėse pamokose, modelio atsakymų į naudotojų klausimus, arba _užklausų_ kokybei pagerinti reikia tokių metodų kaip _paieška papildytas generavimas_ ir („užklausomis“).
 
-Populiari užklausų inžinerijos technika yra suteikti modeliui daugiau nurodymų, ko tikimasi atsakyme, pateikiant _instrukcijas_ (aiškias gaires) arba _pavyzdžius_ (neaiškias gaires). Tai vadinama _mažo pavyzdžių mokymu_ (few-shot learning), tačiau ji turi du apribojimus:
+Populiarus užklausų inžinerijos metodas – pateikti modeliui daugiau nurodymų, kokio atsakymo tikimasi: galima pateikti _instrukcijas_ (aiškius nurodymus) arba _kelis pavyzdžius_ (numanomus nurodymus). Tai vadinama _mokymusi iš kelių pavyzdžių_ , tačiau šis metodas turi du apribojimus:
 
-- Modelio žetonų ribos gali apriboti pateikiamų pavyzdžių skaičių ir efektyvumą.
-- Modelio žetonų kainos gali padaryti brangų kiekvienos užklausos papildymą pavyzdžiais ir apriboti lankstumą.
+- Modelio žetonų limitai gali apriboti pateikiamų pavyzdžių skaičių ir sumažinti metodo veiksmingumą.
+- Dėl žetonų kainos kiekvienos užklausos papildymas pavyzdžiais gali brangiai kainuoti ir sumažinti lankstumą.
 
-Smulkus perdavimas yra įprasta praktika mašininio mokymosi sistemose, kai imame išankstinį modelį ir perkartojame jį su naujais duomenimis, kad pagerintume jo darbą tam tikroje užduotyje. Kalbos modelių atveju galime smulkiai perdaryti išankstinį modelį _su parinktu pavyzdžių rinkiniu tam tikrai užduočiai ar taikymo sričiai_, kad sukurtume **individualų modelį**, kuris gali būti tikslesnis ir aktualesnis konkrečiai užduočiai ar sričiai. Papildomas smulkaus perdavimo privalumas yra tas, kad jis gali sumažinti reikalingų pavyzdžių skaičių mažojo pavyzdžių mokymui – mažinant žetonų naudojimą ir susijusias išlaidas.
+Mašininio mokymosi sistemose dažnai imamas iš anksto apmokytas modelis ir jis iš naujo apmokomas naujais duomenimis, kad geriau atliktų konkrečią užduotį. Kalbos modelių atveju iš anksto apmokytą modelį galima tikslinti _naudojant kruopščiai atrinktų konkrečios užduoties ar taikymo srities pavyzdžių rinkinį_ ir sukurti **pritaikytą modelį** kuris gali tiksliau ir aktualiau atlikti konkrečią užduotį ar veikti konkrečioje srityje. Papildomas tikslinimo privalumas – gali sumažėti kelių pavyzdžių mokymuisi reikalingų pavyzdžių skaičius, taigi ir žetonų naudojimas bei susijusios išlaidos.
 
-## Kada ir kodėl verta smulkiai perdaryti modelius?
+## Kada ir kodėl reikėtų tikslinti modelius?
 
-Šiuo atžvilgiu kalbėdami apie smulkų perdavimą turime omenyje **prižiūrimą** smulkų perdavimą, kai perkartojimas atliekamas **pridedant naujų duomenų**, kurie nebuvo originalaus treniruočių duomenų rinkinio dalis. Tai skiriasi nuo nepriežiūros (unsupervised) smulkaus perdavimo, kai modelis perkartojamas su originaliais duomenimis, bet keičiant hiperparametrus.
+Šiame _kontekste_ kalbėdami apie tikslinimą, turime omenyje **prižiūrimąjį** tikslinimą, kai modelis iš naujo apmokomas **pridedant naujų duomenų** kurių nebuvo pradiniame mokymo duomenų rinkinyje. Tai skiriasi nuo neprižiūrimojo tikslinimo, kai modelis iš naujo apmokomas naudojant pradinius duomenis, bet kitus hiperparametrus.
 
-Svarbiausia prisiminti, kad smulkus perdavimas yra pažangi technika, reikalaujanti tam tikrų žinių norint pasiekti pageidaujamus rezultatus. Netinkamai atlikus, tai gali nesuteikti laukiamų patobulinimų ir netgi pabloginti modeliavimo našumą jūsų tikslinėje srityje.
+Svarbiausia atminti, kad tikslinimas yra pažangus metodas, kuriam norint pasiekti norimų rezultatų reikia tam tikros kompetencijos. Netinkamai atliktas tikslinimas gali neduoti laukiamo pagerėjimo ir netgi pabloginti modelio našumą jūsų tikslinėje srityje.
 
-Taigi, prieš išmokdami „kaip“ smulkiai perdaryti kalbos modelius, turite žinoti „kodėl“ turėtumėte tai daryti ir „kada“ pradėti smulkaus perdavimo procesą. Pradėkite nuo šių klausimų sau:
+Taigi, prieš mokydamiesi, „kaip“ tikslinti kalbos modelius, turite žinoti, „kodėl“ verta rinktis šį metodą ir „kada“ pradėti tikslinimo procesą. Pirmiausia užduokite sau šiuos klausimus:
 
-- **Pritaikymo atvejis**: Koks yra jūsų _pritaikymo atvejis_ smulkiajam perdavimui? Kokį aspektą išankstiniame modelyje norite patobulinti?
-- **Alternatyvos**: Ar bandėte _kitas technikas_ pasiekti pageidaujamus rezultatus? Naudokite jas kaip pagrindą palyginimui.
-  - Užklausų inžinerija: išbandykite tokius metodus kaip mažo pavyzdžių skaičiaus užklausos pateikimas su atitinkamais atsakymų pavyzdžiais. Įvertinkite atsakymų kokybę.
-  - Paiešką integruojanti generacija: pabandykite papildyti užklausas užklausų rezultatų paieška jūsų duomenyse. Įvertinkite atsakymų kokybę.
-- **Išlaidos**: Ar nustatėte smulkaus perdavimo kaštus?
-  - Perdavimo galimybė – ar modelis leidžia smulkų perdavimą?
-  - Pastangos – treniruočių duomenų paruošimas, modelio vertinimas ir tobulinimas.
-  - Skaičiavimas – smulkaus perdavimo užduočių vykdymas ir smulkiai perduoto modelio diegimas.
-  - Duomenys – prieiga prie pakankamai kokybiškų pavyzdžių smulkiai perdavimui.
-- **Privalumai**: Ar patvirtinote smulkaus perdavimo naudą?
-  - Kokybė – ar smulkiai perduotas modelis pralenkė bazinį?
-  - Kaina – ar sumažėjo žetonų naudojimas supaprastinus užklausas?
-  - Praplėtimas – ar galite baseinį modelį pritaikyti naujoms sritims?
+- **Pritaikymo atvejis**: Koks yra jūsų _pritaikymo atvejis_ tikslinant modelį? Kokią dabartinio iš anksto apmokyto modelio savybę norite pagerinti?
+- **Alternatyvos**: Ar bandėte _kitus metodus_ norimam rezultatui pasiekti? Naudokite juos kaip atskaitos tašką palyginimui.
+  - Užklausų inžinerija: išbandykite tokius metodus kaip užklausų papildymas aktualių atsakymų pavyzdžiais. Įvertinkite atsakymų kokybę.
+  - Paieška papildytas generavimas: papildykite užklausas savo duomenyse atliktos paieškos rezultatais. Įvertinkite atsakymų kokybę.
+- **Išlaidos**: Ar nustatėte tikslinimo išlaidas?
+  - Galimybė tikslinti – ar iš anksto apmokytą modelį galima tikslinti?
+  - Pastangos – mokymo duomenims paruošti, modeliui įvertinti ir tobulinti.
+  - Skaičiavimo ištekliai – tikslinimo užduotims vykdyti ir patikslintam modeliui diegti.
+  - Duomenys – ar yra pakankamai kokybiškų pavyzdžių, kad tikslinimas duotų naudos?
+- **Privalumai**: Ar patvirtinote tikslinimo naudą?
+  - Kokybė – ar patikslintas modelis pranoko atskaitos modelį?
+  - Kaina – ar supaprastinus užklausas sumažėja žetonų naudojimas?
+  - Pritaikomumas – ar galima pritaikyti bazinį modelį naujoms sritims?
 
-Atsakydami į šiuos klausimus turėtumėte sugebėti nuspręsti, ar smulkus perdavimas yra tinkamas jūsų atvejui. Idealiu atveju šis metodas yra prasmingas tik tada, kai privalumai viršija išlaidas. Pasirinkus tęsti, laikas pagalvoti, _kaip_ galima smulkiai perdaryti išankstinį modelį.
+Atsakę į šiuos klausimus turėtumėte galėti nuspręsti, ar tikslinimas tinka jūsų pritaikymo atvejui. Idealiu atveju šį metodą verta rinktis tik tada, kai nauda viršija išlaidas. Nusprendus tęsti, metas pagalvoti, _kaip_ galite tikslinti iš anksto apmokytą modelį.
 
-Norite gauti daugiau įžvalgų sprendimų priėmimo procese? Žiūrėkite [Fine-tune or not to fine-tune](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
+Norite sužinoti daugiau apie sprendimo priėmimo procesą? Peržiūrėkite vaizdo įrašą [Tikslinti ar netikslinti](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
 
-## Kaip smulkiai perdaryti išankstinį modelį?
+## Kaip galima tikslinti iš anksto apmokytą modelį?
 
-Norint smulkiai perdaryti išankstinį modelį, reikia turėti:
+Norint tikslinti iš anksto apmokytą modelį, reikia turėti:
 
-- išankstinį modelį, kurį galima smulkiai perlankstyti
-- duomenų rinkinį smulkiajam perdavimui
-- treniruočių aplinką smulkiojo perdavimo užduočiai vykdyti
-- talpinimo aplinką smulkiai perduoto modelio diegimui
+- iš anksto apmokytą modelį, kurį norite tikslinti
+- duomenų rinkinį tikslinimui
+- mokymo aplinką, kurioje vykdysite tikslinimo užduotį
+- aplinką, kurioje galėsite įdiegti patikslintą modelį
 
-## Smulkus perdavimas Microsoft Foundry platformoje
+## Tikslinimas naudojant Microsoft Foundry
 
-[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) yra vieta, kur šiandien smulkiai perdarote, diegiate ir valdote individualius modelius Azure platformoje (tai apjungia anksčiau buvusius Azure OpenAI Studio ir Azure AI Studio). Prieš pradėdami užduotį, naudinga suprasti Foundry jums suteikiamus pasirinkimus ir platformos rekomenduojamas gerąsias praktikas. Foundry naudoja **LoRA (žemo rango adaptaciją)** efektyviam modelių smulkiam perdavimui, kuris leidžia treniruotes vykdyti greičiau ir pigiau nei perkartojant visus svorius.
+[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) šiuo metu yra vieta, kurioje Azure platformoje galite tikslinti, diegti ir valdyti pritaikytus modelius (joje sujungtos anksčiau naudotos Azure OpenAI Studio ir Azure AI Studio). Prieš paleidžiant užduotį verta suprasti, kokias parinktis siūlo Foundry ir kokią geriausią praktiką rekomenduoja platforma. Viduje Foundry naudoja **LoRA (žemo rango adaptaciją)** efektyviam modelių tikslinimui, todėl mokymas vyksta greičiau ir kainuoja mažiau nei iš naujo apmokant visus svorius.
 
-### 1 žingsnis: Pasirinkite treniruočių metodą
+### 1 žingsnis: pasirinkite mokymo metodą
 
-Foundry palaiko tris smulkaus perdavimo būdus. **Pradėkite nuo SFT** – jis apima plačiausią scenarijų spektrą.
+Foundry palaiko tris tikslinimo metodus. **Pradėkite nuo SFT** – jis tinka plačiausiam scenarijų spektrui.
 
-| Metodas | Ką daro | Kada naudoti |
+| Metodas | Veikimo principas | Kada naudoti |
 | --- | --- | --- |
-| **Prižiūrimas smulkus perdavimas (SFT)** | Treniruojamas pagal poras įvesties/išvesties pavyzdžių, kad modelis išmoktų generuoti pageidaujamus atsakymus. | Numatytoji daugeliui užduočių: domeno specializavimas, užduočių atlikimas, stiliaus ir tono pritaikymas, nurodymų vykdymas ir kalbos adaptacija. |
-| **Tiesioginis pageidavimų optimizavimas (DPO)** | Mokosi iš porų _pageidaujami vs. nepageidaujami_ atsakymai, kad išvestys atitiktų žmonių pageidavimus. | Atsakymų kokybės, saugumo ir atitikimo gerinimas, kai turite palyginamą grįžtamąjį ryšį. |
-| **Pastiprinamas smulkus perdavimas (RFT)** | Naudoja apdovanojimo signalus iš _vertintojų_, kad optimizuotų sudėtingus elgesio modelio aspektus pastiprinamo mokymosi būdu. | Objektyvūs, intensyviai mąstymui skirti domenai (matematika, chemija, fizika) su aiškiais teisingais/neteisingais atsakymais. Reikia daugiau ML žinių. |
+| **Prižiūrimasis tikslinimas (SFT)** | Mokoma naudojant įvesties ir/išvesties pavyzdžių poras, kad modelis išmoktų pateikti norimus atsakymus. | Numatytasis pasirinkimas daugumai užduočių: specializacijai konkrečioje srityje, užduočių atlikimui, stiliui ir tonui, instrukcijų vykdymui bei kalbos pritaikymui. |
+| **Tiesioginis preferencijų optimizavimas (DPO)** | Mokosi iš _pageidaujamų ir nepageidaujamų_ atsakymų porų, kad rezultatai atitiktų žmonių pageidavimus. | Atsakymų kokybei, saugai ir suderinamumui gerinti, kai turite lyginamąjį grįžtamąjį ryšį. |
+| **Pastiprinamasis tikslinimas (RFT)** | Naudoja vertinimo signalus, gaunamus iš _vertintojų_ sudėtingam elgesiui optimizuoti pasitelkiant pastiprinamąjį mokymąsi. | Objektyviose srityse, kuriose reikia daug samprotauti (matematikoje, chemijoje, fizikoje) ir aiškiai atskirti teisingus/bei neteisingus atsakymus. Reikia daugiau mašininio mokymosi patirties. |
 
-### 2 žingsnis: Pasirinkite treniruočių lygį
+### 2 žingsnis: pasirinkite mokymo lygį
 
-Foundry leidžia pasirinkti, kaip ir kur vykdoma treniruotė:
+Foundry leidžia pasirinkti, kaip ir kur vyks mokymas:
 
-- **Standartinis** – treniruotė vyksta jūsų Regiono ištekliuose ir užtikrinama duomenų lokalizacija. Naudokite, kai duomenys privalo likti tam tikrame regione.
-- **Pasaulinis** – pigesnis ir greitesnis eilės sudėjimas naudojant pajėgumus už jūsų regiono ribų (duomenys ir svoriai kopijuojami į treniravimo regioną). Gera numatytoji parinktis, kai duomenų lokalizacija nėra būtina.
-- **Vystytojo** – žemiausia kaina, naudojant laisvą pajėgumą be vėlavimų / SLA garantijų (užduotys gali būti sustabdytos ir tęsiamos). Idealus eksperimentavimui.
+- **Standartinis** – mokoma jūsų ištekliaus regione ir užtikrinama duomenų rezidavimo vieta. Rinkitės, kai duomenys turi likti konkrečiame regione.
+- **Globalusis** – užduotys į eilę įtraukiamos pigiau ir greičiau, pasitelkiant jūsų regiono ribas peržengiančius išteklius (duomenys ir svoriai nukopijuojami į mokymo regioną). Tinkamas numatytasis pasirinkimas, kai duomenų rezidavimo vieta nėra reikalavimas.
+- **Kūrėjams** – mažiausia kaina, naudojant laisvus išteklius, be delsos/SLA garantijų (užduotys gali būti sustabdytos ir vėliau tęsiamos). Puikiai tinka eksperimentams.
 
-### 3 žingsnis: Pasirinkite bazinį modelį
+### 3 žingsnis: pasirinkite bazinį modelį
 
-Smulkiai perduodami modeliai apima OpenAI `gpt-4o-mini`, `gpt-4o`, `gpt-4.1`, `gpt-4.1-mini` ir `gpt-4.1-nano` (SFT; 4o/4.1 šeimai taip pat palaikomas DPO), samprotavimo modelius `o4-mini` ir `gpt-5` (RFT), bei atviro kodo modelius, pvz., `Ministral-3B`, `Qwen-32B`, `Llama-3.3-70B-Instruct` ir `gpt-oss-20b` (SFT Foundry ištekliuose). Visada tikrinkite dabartinį [Smulkaus perdavimo modelių sąrašą](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?WT.mc_id=academic-105485-koreyst#fine-tuning-models) dėl palaikomų metodų, regionų ir prieinamumo.
+> **Gyvavimo ciklo kliūtis (patikrinta 2026 m. gruodžio 11 d.):** Tikslinimo SFT užduotis nėra sertifikuota iki `gpt-4.1-mini` 2027 m. birželio 11 d. **Azure atskirai nurodo mokymo nutraukimo datą**. ne anksčiau kaip (2027 m. balandžio 14 d. **esamiems klientams** ir patikslinto modelio diegimo nutraukimo datą –) 2027 m. spalio 14 d. (**. Tiesioginio OpenAI savitarnos tikslinimo paslauga nutraukiama**)2026 m. gruodžio 15 d. **Išlaikykite SFT mokymosi tikslą: modelis, palaikantis išvadų generavimą ar pastiprinamąjį tikslinimą, automatiškai nėra SFT pakaitalas. Prieš paleisdami užduotį patikrinkite**. teikėjo gyvavimo ciklo apžvalgą [.](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) Dabartinėje mokymo palaikymo lentelėje
 
-> Foundry siūlo dvi vietas treniravimui: **serveryje be valdymo** (kainodara pagal vartojimą, nereikia valdyti GPU kvotų, OpenAI ir kai kurie modeliai) ir **valdoma skaičiavimo aplinka** (gaukite savo VM per Azure Machine Learning su plačiausiu modelių asortimentu). Daugelis turėtų pradėti nuo serverio be valdymo.
+pateikiama konkrečių modelių SFT, DPO ir RFT palaikymo informacija. Mokymo palaikymas skiriasi nuo jau apmokyto modelio naudojimo palaikymo: išvadų generavimo modelio nutraukimo data negarantuoja mokymo palaikymo. [OpenAI](https://learn.microsoft.com/azure/foundry/fine-tuning/overview?WT.mc_id=academic-105485-koreyst#supported-models) yra galimas SFT perkėlimo būdas, bet ne patvirtintas pakaitalas. Foundry dokumentacijoje aprašytas valdomasis mokymas naudojant duomenų zoną arba globalųjį mokymą ir
 
-### Foundry geriausios praktikos
+tik Global Standard serverless diegimas `gpt-oss-20b` ; mokymo GPU išteklių paruošti nereikia. Tačiau patikrintame nutraukimo grafike nenurodyta, kad šio modelio mokymas ir patikslinto modelio naudojimas būtų palaikomi iki **2027 m. birželio 11 d.**; Išvadų generavimo pasiūlymo data netaikoma **Prieš perkeldamas bloknotą, prižiūrėtojas turi patvirtinti palaikymo laikotarpį, tinkamą mokymo išteklių ir regioną, prieigą prie pasirinkto modelio bei mokymo ir naudojimo biudžetą. Vadove**. SFT su Python `gpt-oss-120b` aprašoma Azure v1 įkėlimo ir užduočių API. Perkėlimui taip pat reikia aiškaus diegimo veiksmo prieš išvadų generavimą; tiesioginis OpenAI patikslinto modelio ID nėra Azure diegimo pavadinimas. Kol šie patikrinimai neatlikti, palikite esamą užduotį pažymėtą kaip blokuojamą, o ne tyliai pakeiskite SFT į RFT. `gpt-oss-20b`.
 
-- **Pirmiausia sukurkite pagrindinį rodiklį.** Išmatuokite bazinį modelį su užklausų inžinerija ir RAG _prieš_ smulkų perdavimą, kad galėtumėte įrodyti pelną.
-- **Pradėkite su mažais duomenų rinkiniais, tada didinkite.** Pradėkite nuo 50-100 aukštos kokybės pavyzdžių požiūrį patvirtinti, tada auginkite iki 500+ gamybai. Kiekis nesvarbu, svarbu kokybė – šalinate žemos kokybės pavyzdžius.
-- **Formatuokite duomenis teisingai.** Treniruočių ir patvirtinimo failai turi būti JSONL, UTF-8 **su BOM**, iki 512 MB, naudojant chat-completions žinučių formatą. Visada įtraukite patvirtinimo failą, kad galėtumėte stebėti pasimokymo perviršį.
-- **Išsaugokite sistemos promptą inference metu.** Naudokite tą pačią sistemos žinutę, kuri buvo naudojama treniruočių metu.
-- **Vertinkite tarpinius rezultatus – nepradėkite diegti paskutinio epoch rezultato aklai.** Foundry saugo tris paskutines epochs kaip diegimui tinkamus taškus; rinkitės tą, kuris geriausiai generalizuoja stebint `train_loss` / `valid_loss` ir žetonų tikslumą.
-- **Vertinkite žetonų kainą kartu su kokybe** lygindami smulkiai perduotą modelį su baze.
-- **Iteruokite nuolatiniu smulkiu perdavimu.** Galite smulkiai perdaryti jau smulkiai perduotą modelį su naujais duomenimis (palaikoma OpenAI modeliuose).
-- **Atkreipkite dėmesį į talpinimo išlaidas.** Individuliai diegiamas modelis sąskaitojamas kas valandą, o nenaudojamas diegimas pašalinamas po 15 dienų – išvalykite, ko nereikia.
+Foundry siūlo du veikimo režimus: [serverless](https://learn.microsoft.com/azure/foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst) – mokama už naudojimą, nereikia valdyti GPU kvotos, palaikomi OpenAI ir pasirinkti modeliai
 
-Išbandykite pilną žingsnis po žingsnio vadovą [Individualizuokite modelį smulkiu perdavimu](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst) ir peržiūrėkite gaires apie [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) ir [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst), kai būsite pasiruošę kitoms technikoms.
+> ir **valdomieji skaičiavimo ištekliai** (– nuosavos virtualiosios mašinos per Azure Machine Learning, palaikančios plačiausią modelių spektrą) . Daugumai naudotojų verta pradėti nuo serverless. **Geriausia Foundry praktika** (Pirmiausia nustatykite atskaitos tašką)Prieš tikslindami modelį įvertinkite bazinį modelį naudodami užklausų inžineriją ir RAG
 
-## Smulkus perdavimas praktikoje
+### kad galėtumėte įrodyti pagerėjimą.
 
-Toliau pateikti ištekliai siūlo žingsnis po žingsnio pamokas, kurios veda per realų pavyzdį su šiuo metu palaikomu modeliu ir parinktu duomenų rinkiniu. Norint dirbti su jais, jums reikia paskyros atitinkamame tiekėjo platformoje bei prieigos prie reikiamo modelio bei duomenų rinkinių.
+- **Pradėkite nuo mažo masto, tada plėskite.** Pradėkite nuo 50–100 aukštos kokybės pavyzdžių, kad patikrintumėte metodą, tada padidinkite jų skaičių iki 500 ar daugiau, kai ruošiatės naudoti gamyboje. Kokybė svarbiau už kiekį – pašalinkite nekokybiškus pavyzdžius. _Tinkamai suformatuokite duomenis_ Mokymo ir validavimo failai turi būti JSONL formato, UTF-8 koduotės
+- **su BOM.** ir ne didesni nei 512 MB; naudokite pokalbių užbaigimo pranešimų formatą. Visada pateikite validavimo failą, kad galėtumėte stebėti persimokymą.
+- **Išsaugokite mokymo sistemos raginimą išvadų generavimui.** Kreipdamiesi į modelį naudokite tą patį sistemos pranešimą, kurį naudojote jį mokydami. **Įvertinkite kontrolinius taškus – aklai nediekite paskutinio**, Foundry išsaugo paskutinių trijų epochų diegiamus kontrolinius taškus; stebėdami
+- **ir žetonų tikslumą.** pasirinkite geriausiai apibendrinantį modelį.
+- **Vertindami patikslintą modelį, kartu su kokybe įvertinkite ir žetonų kainą.** palygindami jį su atskaitos modeliu. `train_loss` / `valid_loss` Nuolat tobulinkite modelį
+- **Galite tikslinti jau patikslintą modelį naudodami naujus duomenis** ši galimybė palaikoma OpenAI modeliuose
+- **Atsižvelkite į prieglobos išlaidas.** Už pritaikytą įdiegtą modelį mokama kas valandą, o nenaudojamas diegimas pašalinamas po 15 dienų – išvalykite tai, ko nereikia. (Atlikite visą nuo pradžios iki pabaigos aprašytą darbą vadove).
+- **Modelio pritaikymas tikslinant.** ; kai būsite pasiruošę išbandyti kitus metodus, peržiūrėkite
 
-| Tiekėjas     | Mokomoji medžiaga                                                                                                                                                                 | Aprašymas                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OpenAI       | [Kaip smulkiai perduoti pokalbių modelius](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)       | Išmokite smulkiai perduoti neseniai sukurtą OpenAI pokalbių modelį konkrečiam domenui („receptų asistentas“) paruošiant treniruočių duomenis, vykdant smulkų perdavimą ir naudojant smulkiai perduotą modelį inference.                                                                                                                                                                                                                 |
-| Microsoft Foundry | [Individualizuokite modelį smulkiu perdavimu](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst)                      | Išmokite smulkiai perduoti šiuo metu palaikomą modelį, pavyzdžiui, `gpt-4.1-mini` **Azure platformoje** su Microsoft Foundry: paruoškite ir įkelkite treniruočių bei patvirtinimo duomenis, vykdykite smulkaus perdavimo užduotį, tada diegkite ir naudokite naują modelį.                                                                                                                                                            |
-| Hugging Face | [LLM modelių tobulinimas su Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Šiame tinklaraščio įraše pristatoma, kaip tobulinti _atvirą LLM_ (pvz., `CodeLlama 7B`) naudojant [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) biblioteką ir [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) kartu su atvirais [duomenų rinkiniais](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) Hugging Face platformoje. |
+DPO [ir](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst)RFT [vadovus.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) Tikslinimas praktiškai [Toliau pateikti ištekliai parodo tikslinimo darbo eigą naudojant kruopščiai atrinktus duomenų rinkinius. Prieš pradėdami mokamą užduotį, pagal pirmiau pateiktą gyvavimo ciklo apžvalgą patikrinkite kiekvieno vadovo modelį ir prieglobos paslaugą. Jums reikės paskyros pas konkrečią teikėją ir prieigos prie atitinkamo modelio bei duomenų rinkinių.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) Teikėjas
+
+## Vadovas
+
+Aprašas
+
+| OpenAI     | Kaip tikslinti pokalbių modelius                                                                                                                                                                       | Sužinokite, kaip tikslinti naujausią OpenAI pokalbių modelį konkrečiai sričiai, pavyzdžiui,                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| „receptų asistentui“       | [paruošiant mokymo duomenis, vykdant tikslinimo užduotį ir naudojant patikslintą modelį išvadoms generuoti.](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Microsoft Foundry (Modelio pritaikymas tikslinant) Sužinokite, kaip tikslinti šiuo metu palaikomą modelį, pavyzdžiui,                                                                                                                                                                                                                                              |
+| Azure | [platformoje](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | naudojant Microsoft Foundry: paruoškite ir įkelkite mokymo bei validavimo duomenis, vykdykite tikslinimo užduotį, tada įdiekite ir naudokite naująjį modelį. `gpt-4.1-mini` **Su Microsoft Foundry** pasirinkus palaikomą modelį                                                                                                                                                                                                                                                                 |
+| Hugging Face | [LLM tikslinimas naudojant Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Šiame tinklaraščio įraše žingsnis po žingsnio parodoma, kaip tikslinti _atvirąjį LLM_ (pvz.: `CodeLlama 7B`) naudojant [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) biblioteką ir [Transformerių pastiprinamąjį mokymąsi (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) su atvirais [duomenų rinkiniais](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) Hugging Face platformoje. |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🤗 AutoTrain | [LLM modelių tobulinimas su AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (arba AutoTrain Advanced) yra python biblioteka sukurta Hugging Face, leidžianti tobulinti modelius įvairioms užduotims, įskaitant LLM tobulinimą. AutoTrain yra be kodo sprendimas, o tobulinimą galima atlikti savo debesyje, Hugging Face Spaces arba lokaliai. Jis palaiko tiek internetinę GUI, tiek komandų eilutę ir mokymą per yaml konfigūracijos failus.                                                                               |
+| 🤗 AutoTrain | [LLM tikslinimas naudojant AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (arba AutoTrain Advanced) yra Hugging Face sukurta Python biblioteka, leidžianti tikslinti modelius atliekant daugybę skirtingų užduočių, įskaitant LLM tikslinimą. AutoTrain yra sprendimas be kodo, o modelius galima tikslinti savo debesijos aplinkoje, Hugging Face Spaces arba vietoje. Jis palaiko žiniatinklio GUI, CLI ir mokymą naudojant yaml konfigūracijos failus.                                                                               |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🦥 Unsloth | [LLM modelių tobulinimas su Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth yra atvirojo kodo sistema, palaikanti LLM tobulinimą ir stiprinamąjį mokymąsi (RL). Unsloth supaprastina lokalius mokymus, vertinimą ir diegimą su paruoštais naudoti [užrašais](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). Ji taip pat palaiko teksto į kalbą (TTS), BERT ir multimodalinius modelius. Norėdami pradėti, perskaitykite jų žingsnis po žingsnio [LLM tobulinimo vadovą](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
+| 🦥 Unsloth | [LLM tikslinimas naudojant Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth yra atvirojo kodo sistema, palaikanti LLM tikslinimą ir pastiprinamąjį mokymąsi (RL). Unsloth supaprastina vietinį mokymą, vertinimą ir diegimą, pasitelkiant paruoštas naudoti [užrašų knygeles](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). Ji taip pat palaiko teksto vertimą į kalbą (TTS), BERT ir multimodalinius modelius. Norėdami pradėti, perskaitykite jų nuoseklų [LLM tikslinimo vadovą](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 ## Užduotis
 
-Pasirinkite vieną iš aukščiau pateiktų mokymų ir juos peržiūrėkite. _Gali būti, kad šių mokymų versijos bus atkartotos Jupyter užrašų knygelėse šiame repozitorijoje tik nuorodai. Prašome naudoti tiesiogiai originalius šaltinius, kad gautumėte naujausias versijas_.
+Pasirinkite vieną iš anksčiau pateiktų vadovėlių ir atlikite jame nurodytus veiksmus. _Galime šiame repo pateikti šių vadovėlių versiją Jupyter Notebooks formatu, tačiau tik kaip nuorodą. Norėdami gauti naujausias versijas, naudokitės tiesiogiai originaliais šaltiniais._.
 
-## Puikiai padirbėta! Tęskite mokymąsi.
+## Puikus darbas! Tęskite mokymąsi.
 
-Baigę šią pamoką, apsilankykite mūsų [Generatyvios AI mokymosi kolekcijoje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kad toliau gilintumėte žinias apie generatyviąją AI!
+Baigę šią pamoką, peržiūrėkite mūsų [generatyvinio DI mokymosi rinkinį](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ir toliau gilinkite savo generatyvinio DI žinias!
 
-Sveikiname!! Jūs baigėte šios kursų serijos v2 paskutinę pamoką! Nesustokite mokytis ir kurti. \*\*Peržiūrėkite [RESURSŲ](RESOURCES.md?WT.mc_id=academic-105485-koreyst) puslapį, kuriame rasite papildomų pasiūlymų šia tema.
+Sveikiname!! Baigėte paskutinę šio kurso v2 serijos pamoką! Nustokite mokytis ir kurti? Jokiu būdu. \*\*Peržiūrėkite [IŠTEKLIŲ](RESOURCES.md?WT.mc_id=academic-105485-koreyst) puslapį, kuriame rasite papildomų pasiūlymų būtent šia tema.
 
-Mūsų v1 pamokų serija taip pat buvo atnaujinta su daugiau užduočių ir koncepcijų. Skirkite minutėlę, kad atnaujintumėte savo žinias - ir prašome [pasidalinti savo klausimais ir atsiliepimais](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst), kad padėtumėte mums tobulinti šias pamokas bendruomenei.
+Mūsų v1 pamokų serija taip pat atnaujinta – joje pateikiama daugiau užduočių ir sąvokų. Tad skirkite minutę žinioms atnaujinti ir [pasidalykite klausimais bei atsiliepimais](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) – taip padėsite mums tobulinti šias pamokas visai bendruomenei.
 
 ---
 

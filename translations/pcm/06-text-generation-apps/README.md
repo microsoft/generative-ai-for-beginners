@@ -1,82 +1,88 @@
-# Di Building Text Generation Applications
+# How to Build Apps Wey Dey Generate Text
 
-[![Building Text Generation Applications](../../../translated_images/pcm/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
+[![How to Build Apps Wey Dey Generate Text](../../../translated_images/pcm/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
-> _(Click di image wey dey top to watch di video for dis lesson)_
+> _(Click the image wey dey top to watch video of this lesson)_
 
-As you don see so far for dis curriculum, get core concepts like prompts and even one koko discipline wey dem dey call "prompt engineering". Plenti tools wey you fit take talk to like ChatGPT, Office 365, Microsoft Power Platform and more, dem dey help you use prompts to fit do something.
+As you don see for this course so far, some important ideas dey like prompts, and even one whole field wey dem dey call "prompt engineering". Plenty tools wey you fit use, like ChatGPT, Office 365, Microsoft Power Platform and others, support prompts wey you fit use to do different things.
 
-To add dis kain experience for app, you go need sabi concepts like prompts, completions and choose one library to work with. Na wetin you go learn for dis chapter.
+If you wan add this kind experience to an app, you need to understand ideas like prompts and completions, and choose one library to work with. Na exactly wetin you go learn for this chapter.
 
 ## Introduction
 
-For dis chapter, you go:
+For this chapter, you go:
 
-- Learn about di openai library and di core concepts wey dey inside am.
-- Build text generation app using openai.
-- Understand how to take use concepts like prompt, temperature, and tokens to make text generation app.
+- Learn about openai library and the main ideas wey dey inside am.
+- Build app wey dey generate text with openai.
+- Understand how to use ideas like prompt, temperature, and tokens to build app wey dey generate text.
 
-## Di goals to learn
+## Learning goals
 
-By di time you finish dis lesson, you go fit:
+When you finish this lesson, you go fit:
 
 - Explain wetin text generation app be.
-- Build text generation app using openai.
-- Configure your app to use more or less tokens and fit change di temperature, to make di output different.
+- Build app wey dey generate text with openai.
+- Set your app to use more or fewer tokens, and change the temperature too, so the output fit vary.
 
 ## Wetin be text generation app?
 
-Normally when you dey build app e get one kain interface like dis one:
+Normally, when you build app, e get some kind interface like this one:
 
-- Command-based. Console apps na typical apps where you type command and e go do di work. Example, `git` na command-based app.
-- User interface (UI). Some apps get graphical user interfaces (GUIs) wey you fit click buttons, enter text, choose options and more.
+- Command-based. Console apps na common apps wey you dey type command for, and e go do one task. For example, `git` na command-based app.
+- User interface (UI). Some apps get graphical user interfaces (GUIs) wey you fit click buttons, type text, choose options and do other things.
 
-### Console and UI apps get limits
+### Console and UI apps get limit
 
-Compare am with command-based app where you go just type command:
+Compare am with command-based app wey you dey type command for:
 
-- **E get limit**. You no fit type any command you want, only those wey di app dey support.
-- **Specific language**. Some apps fit support many languages, but by default di app dey for one specific language, even if you fit add more language.
+- **E get limit**. You no fit just type any command; na only the commands wey the app support you fit use.
+- **Language-specific**. Some apps support plenty languages, but by default dem build the app for one particular language, even if you fit add support for more languages.
 
-### Why text generation apps good
+### Wetin text generation apps fit do
 
-So, how text generation app different?
+So, wetin make text generation app different?
 
-For text generation app, you get more freedom, e no limit to set commands or one language. You fit use natural language talk with di app. One other benefit be say you dey interact with one big information base wey dem train well, while traditional app fit dey limited for wetin dey database.
+For text generation app, you get more freedom; no be only set of commands or one particular input language you fit use. Instead, you fit use natural language to interact with the app. Another benefit be say, you don already dey interact with data source wey dem train with plenty information, while traditional app fit get limit to wetin dey inside database.
 
 ### Wetin I fit build with text generation app?
 
-Plenty things you fit build. For example:
+Plenty things dey wey you fit build. For example:
 
-- **Chatbot**. Chatbot wey go dey answer questions about tins like your company and di products fit work well.
-- **Helper**. LLMs sabi do things like summarizing text, finding important points for text, producing text like resumes and more.
-- **Code assistant**. Depending on di language model you use, you fit build code assistant wey go help you write code. For example, you fit use GitHub Copilot or ChatGPT to help you write code.
+- **Chatbot**. Chatbot wey dey answer questions about topics, like your company and the products wey e get, fit work well.
+- **Helper**. LLMs dey very good for things like summarizing text, finding useful information inside text, creating text like CVs and more.
+- **Code assistant**. E depend on the language model wey you use; you fit build code assistant wey go help you write code. For example, you fit use product like GitHub Copilot and ChatGPT to help you write code.
 
 ## How I fit start?
 
-Well, you need find way to join with LLM, usually two ways dey:
+Well, you need find way to connect with LLM, and normally you fit do am in two ways:
 
-- Use API. You go dey make web requests with your prompt and e go give you generated text back.
-- Use library. Libraries dey wrap API calls make am easy to use.
+- Use API. Here, you go create web requests wey get your prompt inside, then receive the generated text back.
+- Use library. Libraries dey package the API calls and make dem easier to use.
+
+For Microsoft Foundry, follow the [provider and lifecycle setup](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+before you deploy. The [standalone Python recipe sample](../../../06-text-generation-apps/python/githubmodels-app.py?WT.mc_id=academic-105485-koreyst)
+fit use either resource key wey dem allow, or [keyless Microsoft Entra ID authentication](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation).
+That authentication change apply to this script only; the notebooks and
+TypeScript examples still use the documented key-based setup.
 
 ## Libraries/SDKs
 
-Some libraries wey people sabi dey for work with LLMs be:
+Some popular libraries dey wey you fit use to work with LLMs, like:
 
-- **openai**, dis library dey easy to connect to your model and send prompts.
+- **openai**, This library make am easy to connect to your model and send prompts give am.
 
-Then some libraries dem dey operate for higher level like:
+Then some libraries dey work for higher level, like:
 
-- **Langchain**. Langchain dey popular and e support Python.
-- **Semantic Kernel**. Semantic Kernel na Microsoft library, e support languages like C#, Python, and Java.
+- **Langchain**. Langchain well known, and e support Python.
+- **Semantic Kernel**. Semantic Kernel na library from Microsoft wey support languages like C#, Python, and Java.
 
 ## First app with openai
 
-Make we see how to build our first app, wetin libraries we need, and how much e need and so on.
+Make we see how to build our first app, which libraries we need, how much e go need, and so on.
 
 ### Install openai
 
-Plenty libraries dey for interacting with OpenAI or Azure OpenAI. You fit use many programming languages like C#, Python, JavaScript, Java and more. We pick `openai` Python library, so we go use `pip` to install am.
+Plenty libraries dey wey you fit use to interact with OpenAI or Azure OpenAI. You fit also use plenty programming languages like C#, Python, JavaScript, Java and others. We don choose to use the `openai` Python library, so we go use `pip` to install am.
 
 ```bash
 pip install openai
@@ -84,34 +90,34 @@ pip install openai
 
 ### Create resource
 
-You need do dis steps:
+You need do these steps:
 
-- Create Azure account [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-- Get access to Azure OpenAI. Go [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) and apply for access.
+- Create account for Azure [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
+- Get access to Azure OpenAI. Go to [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) and request access.
 
   > [!NOTE]
-  > As we dey write dis, you need apply for access to Azure OpenAI.
+  > As e be when dem write this, you need apply to get access to Azure OpenAI.
 
 - Install Python <https://www.python.org/>
-- Make Azure OpenAI Service resource don create. See dis guide for how to [create resource](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Create Azure OpenAI Service resource. See this guide to learn how to [create resource](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
 ### Find API key and endpoint
 
-Now you need tell your `openai` library wetin API key be. To find the key, go "Keys and Endpoint" section for your Azure OpenAI resource and copy "Key 1".
+For this stage, you need tell your `openai` library which API key to use. To find your API key, go to "Keys and Endpoint" section of your Azure OpenAI resource and copy the "Key 1" value.
 
 ![Keys and Endpoint resource blade for Azure Portal](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Now wey you don copy dis info, make we tell libraries to use am.
+Now wey you don copy this information, make we tell the libraries to use am.
 
 > [!NOTE]
-> E good make you separate your API key from your code. You fit do am by using environment variables.
+> E good to keep your API key separate from your code. You fit do this by using environment variables.
 >
-> - Set environment variable `OPENAI_API_KEY` to your API key.
+> - Set the environment variable `OPENAI_API_KEY` to your API key.
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Setup Azure config
+### Set up Azure configuration
 
-If you dey use Azure OpenAI (wey now be part of Microsoft Foundry), na so you go set am. We dey use `OpenAI` client wey dey point to Azure OpenAI `/openai/v1/` endpoint, e dey work with Responses API and no need `api_version`:
+If you dey use Azure OpenAI (wey don become part of Microsoft Foundry), na so you go set up the configuration. We dey use the standard `OpenAI` client wey point to the Azure OpenAI `/openai/v1/` endpoint, wey dey work with the Responses API and no need `api_version`:
 
 ```python
 import os
@@ -123,48 +129,48 @@ client = OpenAI(
 )
 ```
 
-For top, we dey set:
+For the code above, we dey set these things:
 
-- `api_key`, na your API key wey you find for Azure or Microsoft Foundry portal.
-- `base_url`, na your Foundry resource endpoint plus `/openai/v1/`. This stable v1 endpoint dey work for OpenAI and Azure OpenAI with no `api_version` control.
+- `api_key`, na your API key wey dey Azure Portal or Microsoft Foundry portal.
+- `base_url`, na your Foundry resource endpoint, with `/openai/v1/` join am. The stable v1 endpoint dey work with OpenAI and Azure OpenAI, and e no need `api_version` management.
 
-> [!NOTE] > `os.environ` read environment variables. You fit use am to read variables like `AZURE_OPENAI_API_KEY` and `AZURE_OPENAI_ENDPOINT`. Set dis variables for terminal or use library like `dotenv`.
+> [!NOTE] > `os.environ` dey read environment variables. You fit use am to read environment variables like `AZURE_OPENAI_API_KEY` and `AZURE_OPENAI_ENDPOINT`. Set these environment variables for your terminal or use library like `dotenv`.
 
 ## Generate text
 
-Di way to generate text na to use Responses API with `responses.create` method. Example be dis:
+To generate text, use Responses API through the `responses.create` method. Here get example:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # this is your model deployment name
+    model="gpt-6-luna",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-For di code above, we create response and pass di model plus prompt. Then we print di generated text with `response.output_text`.
+For the code above, we create response and pass the model we wan use plus the prompt. Then we print the generated text with `response.output_text`.
 
 ### Multi-turn conversations
 
-Responses API dey good for single-turn text generation and multi-turn chatbots - you go provide list of messages in `input` to make conversation:
+Responses API dey work well for both single-turn text generation and multi-turn chatbots - you go provide list of messages inside `input` to build conversation:
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(api_key="sk-...")
 
-response = client.responses.create(model="gpt-5-mini", input="Hello world", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Hello world", store=False)
 print(response.output_text)
 ```
 
-More about dis functionality go dey for next chapter.
+You go learn more about this feature for one coming chapter.
 
 ## Exercise - your first text generation app
 
-Now we don learn how to setup and configure openai, time don reach to build your first text generation app. To build am, make you follow these steps:
+Now we don learn how to set up and configure openai, na time to build your first text generation app. Follow these steps to build your app:
 
 1. Create virtual environment and install openai:
 
@@ -178,9 +184,9 @@ Now we don learn how to setup and configure openai, time don reach to build your
    > If you dey use Windows, type `venv\Scripts\activate` instead of `source venv/bin/activate`.
 
    > [!NOTE]
-   > Find your Azure OpenAI key by going to [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) and search for `Open AI` then pick `Open AI resource` and select `Keys and Endpoint` and copy `Key 1`.
+   > Find your Azure OpenAI key by going to [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) and search for `Open AI` then choose the `Open AI resource` then choose `Keys and Endpoint` and copy the `Key 1` value.
 
-1. Create _app.py_ file and put dis code:
+1. Create _app.py_ file and put this code inside am:
 
    ```python
    import os
@@ -203,9 +209,9 @@ Now we don learn how to setup and configure openai, time don reach to build your
    ```
 
    > [!NOTE]
-   > If you dey use plain OpenAI (no Azure), use `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (no `base_url`) and pass model name like `gpt-5-mini` instead of deployment name.
+   > If you dey use plain OpenAI (no be Azure), use `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (no `base_url`) and pass model name like `gpt-6-luna` instead of deployment name. Check the [provider-specific lifecycle review](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review); Azure and direct OpenAI get different schedules.
 
-   You go see output like dis:
+   You suppose see output like this one:
 
    ```output
     very unhappy _____.
@@ -213,25 +219,25 @@ Now we don learn how to setup and configure openai, time don reach to build your
    Once upon a time there was a very unhappy mermaid.
    ```
 
-## Different types of prompts, for different tins
+## Different kinds of prompts for different things
 
-Now you don see how to generate text with prompt. You even get program wey dey run wey you fit change to generate different text types.
+Now you don see how to generate text with a prompt. You even get program wey dey run, and you fit change am to generate different kinds of text.
 
-Prompts fit use for many tasks. For example:
+You fit use prompts for all kinds of tasks. For example:
 
-- **Generate kind text**. E fit be poem, quiz questions and more.
-- **Lookup information**. You fit use prompt find info like "Wetin CORS mean for web development?"
-- **Generate code**. You fit use prompt generate code, make regular expression for email validation or whole web app.
+- **Generate one kind of text**. For example, you fit generate poem, questions for quiz, and so on.
+- **Find information**. You fit use prompts to find information, like this example: 'Wetin CORS mean for web development?'.
+- **Generate code**. You fit use prompts to generate code. For example, you fit develop regular expression wey dey check whether email address correct, or generate whole program like web app.
 
-## One practical example: recipe generator
+## One use case wey make sense: recipe generator
 
-Imagine say you get ingredients for house and you wan cook. For dat, you need recipe. One way na to use search engine or use LLM.
+Imagine say ingredients dey your house and you wan cook something. You go need recipe for that. One way to find recipes na to use search engine, or you fit use LLM.
 
 You fit write prompt like this:
 
-> "Show me 5 recipes for dish with dis ingredients: chicken, potatoes, carrots. Per recipe, list all di ingredients."
+> "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
 
-With dis prompt, you fit get response like:
+If you use the prompt above, you fit get answer like this:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +301,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-Dis outcome good, I sabi wetin to cook. Now, wetin fit improve na:
+This result good; I don know wetin to cook. For this stage, these improvements fit help:
 
-- Filter ingredients wey I no like or I dey allergic.
-- Make shopping list, if i no get all ingredients.
+- Remove ingredients wey I no like or wey dey give me allergy.
+- Make shopping list, in case I no get all the ingredients for house.
 
-For dis cases, make we add extra prompt:
+For these cases above, make we add one more prompt:
 
-> "Please remove recipes with garlic as I dey allergic and replace am with something else. Also, produce shopping list for recipes, considering I get chicken, potatoes and carrots for house."
+> "Please remove recipes with garlic as I'm allergic and replace it with something else. Also, please produce a shopping list for the recipes, considering I already have chicken, potatoes and carrots at home."
 
-Now you get new result:
+Now you get new result, wey be:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +377,20 @@ Shopping List:
 - Pepper
 ```
 
-Dis na your five recipes with no garlic and shopping list based on wetin you get for house.
+Na your five recipes be this, no garlic inside, and you get shopping list wey consider wetin you already get for house.
 
 ## Exercise - build recipe generator
 
-Since we don play dis scenario, make we write code for am. Follow these steps:
+Now we don try out one example, make we write code wey go do the same thing. Follow these steps:
 
-1. Use _app.py_ file as starting point
-1. Find `prompt` variable and change im code to:
+1. Use the existing _app.py_ file as the starting point
+1. Find the `prompt` variable and change the code to this:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   If you run now, output fit be like:
+   If you run the code now, you suppose see output like this:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,11 +402,11 @@ Since we don play dis scenario, make we write code for am. Follow these steps:
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > NOTE, your LLM no go give same output each time as e be nondeterministic.
+   > NOTE, your LLM no dey always give the same result, so you fit get different results each time you run the program.
 
-   Good, make we see how to improve. To improve, we wan make code flexible so ingredients and recipe number fit change.
+   Good, make we see how to improve things. To improve am, we wan make sure say the code fit change easily, so we fit change the ingredients and number of recipes.
 
-1. Make code change like dis:
+1. Make we change the code like this:
 
    ```python
    no_recipes = input("No of recipes (for example, 5): ")
@@ -411,7 +417,7 @@ Since we don play dis scenario, make we write code for am. Follow these steps:
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Test run fit be like dis:
+   If you run this code to test am, e fit look like this:
 
    ```output
    No of recipes (for example, 5): 3
@@ -422,13 +428,13 @@ Since we don play dis scenario, make we write code for am. Follow these steps:
    -Strawberry milk: milk, strawberries, sugar, vanilla extract
    ```
 
-### Improve by filter and shopping list
+### Improve am by adding filter and shopping list
 
-Now we get app wey fit produce recipes and e flexible cos e dey take user input for recipe number and ingredients.
+Now we get app wey dey work and fit produce recipes, and e fit change easily because e dey use wetin the user enter, both the number of recipes and the ingredients.
 
-To make am better, we wan add:
+To improve am more, we wan add these things:
 
-- **Filter ingredients**. Make we fit filter ingredients we no like or we dey allergic to. To do dis, make we add filter instruction to prompt end like dis:
+- **Filter out ingredients**. We wan fit remove ingredients wey we no like or wey dey give us allergy. To make this change, we fit edit the prompt we already get and add filter condition for the end, like this:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +442,9 @@ To make am better, we wan add:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  For top we add `{filter}` to prompt end and we fit capture filter from user.
+  For the code above, we add `{filter}` to the end of the prompt, and we also get the filter value from the user.
 
-  For example, output fit be like dis now:
+  Example of input when you run the program fit look like this:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,41 +511,41 @@ To make am better, we wan add:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  As you see, any recipes wey get milk don comot. But if lactose intolerant, you fit still wan filter cheese, so make e clear.
+  As you fit see, dem don remove any recipe wey get milk. But if lactose dey affect you, you fit also wan remove recipes wey get cheese, so you need make your instruction clear.
 
-- **Make shopping list**. We wan get shopping list based on wetin we already get.
+- **Make shopping list**. We wan make shopping list wey consider wetin we already get for house.
 
-  For dis one, we fit try solve both for one prompt or split am into two prompts. Make we try two prompts way. For that, make we add result from first prompt as context to second prompt.
+  For this feature, we fit try solve everything with one prompt, or split am into two prompts. Make we try the second way. Here, we dey suggest to add one more prompt, but for that one to work, we need add the result from the first prompt as context for the second prompt.
 
-  Find code part wey dey print first prompt result and add dis code below:
+  Find the part of the code wey dey print the result from the first prompt, then add this code underneath:
 
   ```python
   old_prompt_result = response.output_text
   prompt = "Produce a shopping list for the generated recipes and please don't include ingredients that I already have."
 
   new_prompt = f"{old_prompt_result} {prompt}"
-  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
 
   # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
-  Note dis:
+  Note this:
 
-  1. We dey build new prompt by adding first prompt result to new prompt:
+  1. We dey build new prompt by adding result from di first prompt join di new prompt:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. We make new request, also consider number of tokens we ask for first time, now `max_output_tokens` be 1200.
+  1. We make new request, but we still consider di number of tokens we ask for inside di first prompt, so dis time we talk say `max_output_tokens` na 1200.
 
      ```python
-     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
      ```
 
-     If you run dis code, output fit be:
+     As we try dis code, we now get dis output:
 
      ```output
      No of recipes (for example, 5): 2
@@ -555,17 +561,17 @@ To make am better, we wan add:
 
 ## Make your setup better
 
-Wetin we get so far na code wey dey work, but some small adjustments dey we for do to make am better. Some tin dem we for do be:
+Wetin we get so far na code wey dey work, but we suppose make some small changes to improve am more. Some things we suppose do na:
 
-- **Make secrets separate from code**, like the API key. Secrets no suppose dey inside code, dem suppose dey for one secure place. To separate secrets from code, we fit use environment variables and libraries like `python-dotenv` to load dem from file. Na so e go be for code:
+- **Keep secrets separate from code**, like di API key. Secrets no suppose dey inside code; make we store dem for safe place. To keep secrets separate from code, we fit use environment variables and libraries like `python-dotenv` to load dem from file. Na so e go look inside code:
 
-  1. Make `.env` file with dis kind content:
+  1. Create `.env` file wey get dis content:
 
      ```bash
      OPENAI_API_KEY=sk-...
      ```
 
-     > Note, for Azure OpenAI for Microsoft Foundry, you gats set dis environment variables instead:
+     > Note, for Azure OpenAI for Microsoft Foundry, you need set dis environment variables instead:
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -573,7 +579,7 @@ Wetin we get so far na code wey dey work, but some small adjustments dey we for 
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     For code, you go load environment variables like dis:
+     For code, you go load di environment variables like dis:
 
      ```python
      import os
@@ -585,45 +591,45 @@ Wetin we get so far na code wey dey work, but some small adjustments dey we for 
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **One word about token length**. We for reason how many tokens we need to generate di text we want. Tokens dey cost money, so where we fit, make we try spend tokens small. For example, fit we arrange di prompt so dat we go use less tokens?
+- **Small talk about token length**. We suppose think about how many tokens we need to generate di text we want. Tokens cost money, so when we fit, make we try use as few tokens as possible. For example, we fit phrase di prompt so we go use fewer tokens?
 
-  To change tokens wey you dey use, you fit use `max_output_tokens` parameter. For example, if you want use 100 tokens, you go do like dis:
-
-  ```python
-  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
-  ```
-
-- **To dey experiment with temperature**. Temperature na tin we never talk before but na big context for how program go perform. The higher the temperature value, the more random output go be. The lower di temperature, di more predictable output go be. You fit dey think if you want variation for your output or no.
-
-  To change temperature, you fit use `temperature` parameter. For example, if you want use temperature of 0.5, you go do like dis:
+  To change di tokens wey we use, you fit use di `max_output_tokens` parameter. For example, if you wan use 100 tokens, you go do dis:
 
   ```python
-  response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
+  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, reasoning={"effort": "none"}, store=False)
   ```
 
-  > Note, the closer to 1.0, the more varied di output.
+- **Try different temperature settings**. We never talk about temperature before, but e dey important for how our program dey work. Di higher di temperature value, di more random di output go be. But di lower di temperature value, di more predictable di output go be. Think whether you want your output to get variations or not.
 
-- **Reasoning models no dey use `temperature`**. Dis one na important change for 2026. The current non-deprecated models for Microsoft Foundry na **reasoning models** (di GPT-5 family, o-series) - and dem **no dey support `temperature` or `top_p`** (nor `max_tokens`; make you use `max_output_tokens`). If you send `temperature` to `gpt-5-mini` you go get "parameter no supported" error. So, to try the temperature example wey I yan before, point am to model wey still dey support sampling controls - like one open **Llama** model like `Llama-3.3-70B-Instruct` from [Microsoft Foundry model catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), wey you fit call through Foundry Models / Azure AI Inference endpoint (di same way wey `githubmodels-*` samples dey). For reasoning models like GPT-5, you go dey control output differently:
-  - **Prompt engineering** - clear instructions, examples, and structured output (check lesson [04 - Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) dey do di work wey sampling knobs use to do.
-  - **Reasoning controls** - parameters like reasoning effort/verbosity dey trade depth of reasoning with latency and cost.
+  To change di temperature, you fit use di `temperature` parameter. For example, if you wan use temperature of 0.5, you go do dis:
 
-  In short: `temperature`/`top_p` still dey valid on plenty models (Llama, Mistral, Phi, and GPT-4.x family - but GPT-4.x dey deprecate), but di waka na prompt engineering + reasoning controls for reasoning models like GPT-5.
+  ```python
+  response = client.responses.create(model=deployment, input=prompt, reasoning={"effort": "none"}, temperature=0.5, store=False)
+  ```
+
+  > Note, di closer e dey to 1.0, di more variation di output go get.
+
+- **Sampling depend on di model and reasoning setting**. Dis examples use `gpt-6-luna` with reasoning turned off. Di `githubmodels-*` temperature notebooks and JavaScript sample use Chat Completions, so dem set `reasoning_effort="none"` and `max_completion_tokens` instead. Keep dat setting when you dey compare temperatures. Older `gpt-5-mini` samples no support dis sampling controls, and dem retire di previous hosted Llama option before our review cutoff. For model wey dey run with reasoning turned on, use:
+  - **Prompt engineering** - clear instructions, examples, and structured output (see lesson [04 - Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) do di work wey sampling knobs used to do.
+  - **Reasoning controls** - parameters like reasoning effort/verbosity balance reasoning depth with latency and cost.
+
+  Check di [GPT-6 parameter guidance](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) and [Azure reasoning support](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst) before you change models. Model wey fit do reasoning no automatically accept sampling controls. Small token cap dey include reasoning tokens too, so dis short exercises turn reasoning off to leave space for output wey people fit see.
 
 ## Assignment
 
 For dis assignment, you fit choose wetin you wan build.
 
-Here are some suggestions:
+Na some suggestions be dis:
 
-- Tweak di recipe generator app make e better well. Try play with temperature values, and di prompts make you see wetin fit come out.
-- Build "study buddy". Dis app suppose fit answer questions about one topic like Python, you fit get prompts like "Wetin be certain topic for Python?", or you fit get prompt wey say, show me code for certain topic etc.
-- History bot, make history come alive, tell di bot to play as one historical character and ask am questions about im life and times.
+- Change di recipe generator app to make am better. Try different temperature values and prompts to see wetin you fit come up with.
+- Build one "study buddy". Dis app suppose fit answer questions about one topic, like Python. You fit use prompts like "Wetin be one particular topic for Python?", or you fit use prompt wey talk make e show you code for one particular topic.
+- History bot: make history come alive. Tell di bot to act like one historical character and ask am questions about di person life and time.
 
 ## Solution
 
 ### Study buddy
 
-Below na starter prompt, see how you fit use am and change am to your taste.
+Na starter prompt dey below; see how you fit use am and change am to your taste.
 
 ```text
 - "You're an expert on the Python language
@@ -638,7 +644,7 @@ Below na starter prompt, see how you fit use am and change am to your taste.
 
 ### History bot
 
-Here na some prompts you fit dey use:
+Na some prompts you fit use be dis:
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -647,23 +653,23 @@ Here na some prompts you fit dey use:
    Tell me about your greatest accomplishments, in 300 words"
 ```
 
-## Knowledge check
+## Check wetin you sabi
 
-Wetin temperature concept dey do?
+Wetin di temperature concept dey do?
 
-1. E dey control how random di output be.
-1. E dey control how big di response be.
-1. E dey control how many tokens wey dem use.
+1. E dey control how random di output go be.
+1. E dey control how long di response go be.
+1. E dey control how many tokens dem go use.
 
 ## 🚀 Challenge
 
-When you dey work on di assignment, try to change di temperature, try set am to 0, 0.5, and 1. Remember say 0 na di least variation, and 1 na di most. Which value dey work best for your app?
+As you dey work on di assignment, try change di temperature. Try set am to 0, 0.5, and 1. Remember say 0 get di least variation and 1 get di most. Which value dey work best for your app?
 
-## Great Work! Continue Your Learning
+## You Do Well! Continue Your Learning
 
-After you finish dis lesson, check our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to sabi more about Generative AI!
+After you finish dis lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue improving your Generative AI knowledge!
 
-Go Lesson 7 where we go look how to [build chat applications](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Go to Lesson 7, where we go look at how to [build chat applications](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

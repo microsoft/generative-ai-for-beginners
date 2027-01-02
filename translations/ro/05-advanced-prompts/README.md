@@ -2,125 +2,125 @@
 
 [![Crearea de prompturi avansate](../../../translated_images/ro/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Să recapitulez câteva învățături din capitolul anterior:
+Să recapitulăm câteva lucruri învățate în capitolul anterior:
 
-> Ingineria _prompturilor_ este procesul prin care **ghidăm modelul către răspunsuri mai relevante** oferind instrucțiuni sau context mai utile.
+> Ingineria _prompturilor_ este procesul prin care **ghidăm modelul către răspunsuri mai relevante** oferindu-i instrucțiuni sau context mai utile.
 
-Există, de asemenea, doi pași pentru scrierea prompturilor: construirea promptului, prin oferirea de context relevant, și _optimizarea_, cum să îmbunătățim treptat promptul.
+Există, de asemenea, doi pași în redactarea prompturilor: construirea promptului prin furnizarea contextului relevant și _optimizarea_, pentru a îmbunătăți treptat promptul.
 
-Până acum, avem o înțelegere de bază despre cum să scriem prompturi, dar trebuie să mergem mai în profunzime. În acest capitol, vei trece de la încercarea diverselor prompturi la înțelegerea de ce un prompt este mai bun decât altul. Vei învăța cum să construiești prompturi urmând câteva tehnici de bază care se pot aplica oricărui LLM.
+În acest moment, înțelegem câteva noțiuni de bază despre redactarea prompturilor, dar trebuie să aprofundăm subiectul. În acest capitol, veți trece de la încercarea diverselor prompturi la înțelegerea motivului pentru care un prompt este mai bun decât altul. Veți învăța să construiți prompturi folosind câteva tehnici de bază, aplicabile oricărui LLM.
 
 ## Introducere
 
-În acest capitol, vom acoperi următoarele subiecte:
+În acest capitol, vom aborda următoarele subiecte:
 
-- Extinde-ți cunoștințele despre ingineria prompturilor aplicând tehnici diferite la prompturile tale.
-- Configurarea prompturilor pentru a varia rezultatul.
+- Extindeți-vă cunoștințele despre ingineria prompturilor aplicând diferite tehnici prompturilor voastre.
+- Configurați-vă prompturile pentru a varia rezultatul.
 
-## Obiectivele învățării
+## Obiective de învățare
 
-După finalizarea acestei lecții, vei putea:
+După finalizarea acestei lecții, veți putea:
 
-- Aplica tehnici de inginerie a prompturilor care îmbunătățesc rezultatul prompturilor tale.
-- Efectua prompting care este fie variat, fie determinist.
+- Să aplicați tehnici de inginerie a prompturilor care îmbunătățesc rezultatul prompturilor voastre.
+- Să formulați prompturi care generează rezultate variate sau deterministe.
 
 ## Ingineria prompturilor
 
-Ingineria prompturilor este procesul de a crea prompturi care vor produce rezultatul dorit. Ingineria prompturilor nu se rezumă doar la scrierea unui prompt de text. Nu este o disciplină inginerească, ci mai degrabă un set de tehnici pe care le poți aplica pentru a obține rezultatul dorit.
+Ingineria prompturilor este procesul de creare a unor prompturi care produc rezultatul dorit. Ingineria prompturilor înseamnă mai mult decât simpla redactare a unui prompt text. Nu este o disciplină inginerească, ci mai degrabă un set de tehnici pe care le puteți aplica pentru a obține rezultatul dorit.
 
 ### Un exemplu de prompt
 
-Să luăm un prompt simplu ca acesta:
+Să luăm un prompt de bază, precum acesta:
 
 > Generează 10 întrebări despre geografie.
 
-În acest prompt, de fapt aplici un set diferit de tehnici de prompting.
+În acest prompt, aplicați, de fapt, o serie de tehnici diferite de formulare a prompturilor.
 
-Să descompunem acest lucru.
+Să-l descompunem.
 
-- **Context**, specifici că ar trebui să fie despre „geografie”.
-- **Limitarea rezultatului**, vrei maxim 10 întrebări.
+- **Context**, specificați că ar trebui să fie despre „geografie”.
+- **Limitarea rezultatului**, doriți să obțineți cel mult 10 întrebări.
 
-### Limitările promptingului simplu
+### Limitările prompturilor simple
 
-Este posibil să obții sau să nu obții rezultatul dorit. Vei primi întrebările generate, dar geografia este un domeniu mare și s-ar putea să nu primești ceea ce vrei din următoarele motive:
+Este posibil să obțineți sau nu rezultatul dorit. Întrebările vor fi generate, dar geografia este un domeniu vast și este posibil să nu obțineți ceea ce doriți din următoarele motive:
 
-- **Domeniu vast**, nu știi dacă va fi despre țări, capitale, râuri și așa mai departe.
-- **Format**, ce se întâmplă dacă ai vrut ca întrebările să fie formate într-un anumit mod?
+- **Domeniu vast**, nu știți dacă întrebările vor fi despre țări, capitale, râuri și așa mai departe.
+- **Format**, dar dacă ați dori ca întrebările să fie formatate într-un anumit fel?
 
-După cum vezi, sunt multe de luat în considerare când creezi prompturi.
+După cum puteți vedea, sunt multe lucruri de luat în considerare atunci când creați prompturi.
 
-Până acum am văzut un exemplu simplu de prompt, dar AI generativ este capabil de mult mai mult pentru a ajuta oamenii în diverse roluri și industrii. Să explorăm câteva tehnici de bază în continuare.
+Până acum, am văzut un exemplu simplu de prompt, însă IA generativă poate face mult mai multe pentru a ajuta oamenii în diverse roluri și industrii. Să explorăm în continuare câteva tehnici de bază.
 
-### Tehnici pentru prompting
+### Tehnici de formulare a prompturilor
 
-Mai întâi, trebuie să înțelegem că promptingul este o proprietate _emergentă_ a unui LLM, adică nu este o caracteristică inclusă în model, ci ceva ce descoperim pe măsură ce folosim modelul.
+Mai întâi, trebuie să înțelegem că formularea prompturilor este o _proprietate emergentă_ a unui LLM, ceea ce înseamnă că nu este o funcționalitate integrată în model, ci mai degrabă ceva ce descoperim pe măsură ce folosim modelul.
 
-Există câteva tehnici de bază pe care le putem folosi pentru a face prompting unui LLM. Să le explorăm.
+Există câteva tehnici de bază pe care le putem folosi pentru a formula prompturi pentru un LLM. Să le explorăm.
 
-- **Zero-shot prompting**, este forma cea mai de bază de prompting. Este un singur prompt care cere un răspuns LLM-ului bazat exclusiv pe datele sale de antrenament.
-- **Few-shot prompting**, acest tip de prompting ghidează LLM oferindu-i unul sau mai multe exemple pe care se poate baza pentru a genera răspunsul.
-- **Chain-of-thought**, acest tip de prompting spune LLM-ului cum să descompună o problemă în pași.
-- **Cunoaștere generată**, pentru a îmbunătăți răspunsul unui prompt, poți oferi fapte sau cunoștințe generate suplimentar promptului.
-- **Least to most**, ca chain-of-thought, această tehnică presupune descompunerea unei probleme într-o serie de pași și apoi cererea efectuării acestora în ordine.
-- **Self-refine**, această tehnică înseamnă să critici ieșirea LLM și apoi să îi ceri să o îmbunătățească.
-- **Maieutic prompting**. Scopul este să te asiguri că răspunsul LLM este corect și îi ceri să explice diferite părți ale răspunsului. Aceasta este o formă de self-refine.
+- **Prompting zero-shot**, aceasta este cea mai simplă formă de prompting. Este un singur prompt care solicită un răspuns de la LLM, bazându-se exclusiv pe datele cu care a fost antrenat.
+- **Prompting few-shot**, acest tip de prompting ghidează LLM-ul oferindu-i unul sau mai multe exemple pe care se poate baza pentru a genera răspunsul.
+- **Lanțul de raționament**, acest tip de prompting îi spune LLM-ului cum să descompună o problemă în pași.
+- **Cunoștințe generate**, pentru a îmbunătăți răspunsul la un prompt, puteți adăuga promptului fapte sau cunoștințe generate.
+- **De la simplu la complex**, la fel ca lanțul de raționament, această tehnică presupune descompunerea unei probleme într-o serie de pași, apoi solicitarea executării lor în ordine.
+- **Autocorectare**, această tehnică presupune criticarea rezultatului LLM-ului și apoi solicitarea îmbunătățirii acestuia.
+- **Prompting maieutic**. Aici, doriți să vă asigurați că răspunsul LLM-ului este corect și îi cereți să explice diverse părți ale răspunsului. Aceasta este o formă de autocorectare.
 
-### Zero-shot prompting
+### Prompting zero-shot
 
-Acest stil de prompting este foarte simplu, constă într-un singur prompt. Probabil aceasta este tehnica pe care o folosești când înveți despre LLM-uri. Iată un exemplu:
+Acest stil de prompting este foarte simplu și constă dintr-un singur prompt. Probabil că folosiți această tehnică deja, pe măsură ce începeți să aflați despre LLM-uri. Iată un exemplu:
 
-- Prompt: „Ce este Algebra?”
-- Răspuns: „Algebra este o ramură a matematicii care studiază simbolurile matematice și regulile pentru manipularea acestora.”
+- Prompt: „Ce este algebra?”
+- Răspuns: „Algebra este o ramură a matematicii care studiază simbolurile matematice și regulile de manipulare a acestor simboluri.”
 
-### Few-shot prompting
+### Prompting few-shot
 
-Acest stil de prompting ajută modelul, oferindu-i câteva exemple împreună cu cererea. Constă într-un singur prompt cu date suplimentare specifice sarcinii. Iată un exemplu:
+Acest stil de prompting ajută modelul oferindu-i câteva exemple împreună cu solicitarea. Constă dintr-un singur prompt cu date suplimentare specifice sarcinii. Iată un exemplu:
 
-- Prompt: „Scrie un poem în stilul lui Shakespeare. Iată câteva exemple de sonete shakespeareane:
-  Sonetul 18: „Să te compar cu o zi de vară? Ești mai frumos și mai blând...”
-  Sonetul 116: „Să nu pun piedici unirii adevăratelor minți. Dragostea nu este dragoste care se schimbă când schimbarea o găsește...”
-  Sonetul 132: „Îți iubesc ochii și ei, milostivi, știind cum inima ta mă chinuie cu dispreț,...”
+- Prompt: „Scrie o poezie în stilul lui Shakespeare. Iată câteva exemple de sonete shakespeariene:
+  Sonetul 18: «Să te asemăn cu o zi de vară? Tu ești mai minunată și mai blândă...»
+  Sonetul 116: «Să nu mi se pună piedici în calea unirii sufletelor sincere. Iubirea nu-i iubire dacă se schimbă când află că schimbarea a venit...»
+  Sonetul 132: «Îți iubesc ochii, iar ei, părând să mă compătimească, știind că inima ta mă chinuie cu dispreț,...»
   Acum, scrie un sonet despre frumusețea lunii.”
-- Răspuns: „Pe cer, luna strălucește blând, În lumină argintie care aruncă harul său blând,...”
+- Răspuns: „Pe cer, luna strălucește-ncet, cu lumină argintie ce-și revarsă blându-i farmec,...”
 
-Exemplele oferă LLM-ului contextul, formatul sau stilul rezultatului dorit. Ele ajută modelul să înțeleagă sarcina specifică și să genereze răspunsuri mai exacte și relevante.
+Exemplele îi oferă LLM-ului contextul, formatul sau stilul rezultatului dorit. Ele ajută modelul să înțeleagă sarcina specifică și să genereze răspunsuri mai precise și mai relevante.
 
-### Chain-of-thought
+### Lanțul de raționament
 
-Chain-of-thought este o tehnică foarte interesantă, deoarece este vorba despre a ghida LLM printr-o serie de pași. Ideea este să instruiești LLM astfel încât să înțeleagă cum să facă ceva. Ia în considerare următorul exemplu, cu și fără chain-of-thought:
+Lanțul de raționament este o tehnică foarte interesantă, deoarece presupune ghidarea LLM-ului printr-o serie de pași. Ideea este să formulăm instrucțiunile astfel încât LLM-ul să înțeleagă cum să facă ceva. Luați în considerare următorul exemplu, cu și fără lanțul de raționament:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
-LLM răspunde cu 5, care este incorect. Răspunsul corect este 1 măr, dat fiind calculul (5 - 3 - 2 + 1 = 1).
+LLM-ul răspunde cu 5, ceea ce este incorect. Răspunsul corect este 1 măr, conform calculului (5 -3 -2 + 1 = 1).
 
-Deci, cum îi putem învăța pe LLM să facă acest lucru corect?
+Așadar, cum putem învăța LLM-ul să facă acest lucru corect?
 
-Să încercăm chain-of-thought. Aplicarea chain-of-thought înseamnă:
+Să încercăm lanțul de raționament. Aplicarea acestei tehnici înseamnă:
 
-1. Să-i oferim LLM un exemplu similar.
-1. Să arătăm calculul și cum să-l efectuăm corect.
-1. Să furnizăm promptul original.
+1. Să-i oferim LLM-ului un exemplu asemănător.
+1. Să-i arătăm calculul și cum se efectuează corect.
+1. Să-i oferim promptul inițial.
 
 Iată cum:
 
-- Prompt: „Lisa are 7 mere, aruncă 1 măr, dă 4 mere lui Bart și Bart dă unul înapoi:
-  7 - 1 = 6
-  6 - 4 = 2
-  2 + 1 = 3  
-  Alice are 5 mere, aruncă 3 mere, dă 2 lui Bob și Bob dă unul înapoi, câte mere are Alice?”
+- Prompt: „Lisa are 7 mere, aruncă un măr, îi dă 4 mere lui Bart, iar Bart îi dă unul înapoi:
+  7 -1 = 6
+  6 -4 = 2
+  2 +1 = 3  
+  Alice are 5 mere, aruncă 3 mere, îi dă 2 lui Bob, iar Bob îi dă unul înapoi. Câte mere are Alice?”
   Răspuns: 1
 
-Observă cum scriem prompturi substanțial mai lungi cu alt exemplu, un calcul și apoi promptul original și ajungem la răspunsul corect, 1.
+Observați că redactăm prompturi considerabil mai lungi, cu un alt exemplu, un calcul și apoi promptul inițial, iar astfel ajungem la răspunsul corect: 1.
 
-După cum vezi, chain-of-thought este o tehnică foarte puternică.
+După cum puteți vedea, lanțul de raționament este o tehnică foarte puternică.
 
-### Cunoaștere generată
+### Cunoștințe generate
 
-De multe ori, când vrei să construiești un prompt, vrei să faci asta folosind datele companiei tale. Vrei ca o parte din prompt să provină de la companie, iar cealaltă parte să fie promptul propriu-zis care te interesează.
+De multe ori, atunci când doriți să construiți un prompt, vreți să folosiți datele propriei companii. O parte a promptului ar trebui să provină de la companie, iar cealaltă parte să fie promptul propriu-zis care vă interesează.
 
-De exemplu, un prompt ar putea arăta așa dacă ești în domeniul asigurărilor:
+De exemplu, dacă lucrați în domeniul asigurărilor, promptul vostru ar putea arăta astfel:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Mai sus, vezi cum promptul este construit folosind un șablon. În șablon sunt variabile, notate cu `{{variable}}`, care vor fi înlocuite cu valori reale provenite dintr-un API al companiei.
+Mai sus, puteți vedea cum este construit promptul folosind un șablon. Șablonul conține mai multe variabile, indicate prin `{{variable}}`, care vor fi înlocuite cu valori reale provenite de la un API al companiei.
 
-Iată un exemplu cum ar putea arăta promptul odată ce variabilele au fost înlocuite cu conținut din compania ta:
+Iată un exemplu de cum ar putea arăta promptul după înlocuirea variabilelor cu conținut din compania voastră:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Rularea acestui prompt printr-un LLM va produce un răspuns ca acesta:
+Rularea acestui prompt printr-un LLM va produce un răspuns precum acesta:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-După cum vezi, sugerează și asigurarea de viață, ceea ce nu ar trebui. Acest rezultat indică faptul că trebuie să optimizăm promptul, făcându-l mai clar cu privire la ce poate permite. După ceva _încercări și erori_, ajungem la următorul prompt:
+După cum puteți vedea, sugerează și asigurarea de viață, ceea ce nu ar trebui să facă. Acest rezultat indică faptul că trebuie să optimizăm promptul, reformulându-l astfel încât să fie mai clar ce poate include. După câteva încercări și erori _de tipul încercare și eroare_, ajungem la următorul prompt:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,48 +174,48 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Observă cum adăugarea _tipului_ și _costului_, precum și folosirea cuvântului cheie _restrict_ ajută LLM să înțeleagă ce vrem.
+Observați că adăugarea _tipului_ și a _costului_ și folosirea, de asemenea, a cuvântului-cheie _restricționează_ ajută LLM-ul să înțeleagă ce dorim.
 
-Acum primim următorul răspuns:
+Acum obținem următorul răspuns:
 
 ```output
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Scopul acestui exemplu a fost să arate că, deși folosim o tehnică de bază precum _cunoașterea generată_, tot trebuie să optimizăm promptul în majoritatea cazurilor pentru a obține rezultatul dorit.
+Scopul acestui exemplu a fost să arate că, deși folosim o tehnică de bază precum _cunoștințele generate_, în majoritatea cazurilor trebuie totuși să optimizăm promptul pentru a obține rezultatul dorit.
 
-### Least-to-most
+### De la simplu la complex
 
-Ideea din spatele prompting-ului Least-to-most este să descompui o problemă mai mare în subprobleme. Astfel, ajuți LLM să „cucerească” problema mai mare. Un exemplu bun poate fi pentru data science, unde poți cere LLM să împartă o problemă astfel:
+Ideea promptingului de la simplu la complex este să descompunem o problemă mai amplă în subprobleme. Astfel, ajutați la ghidarea LLM-ului în modul de „cucerire” a problemei mai mari. Un exemplu bun ar putea fi știința datelor, unde puteți cere LLM-ului să împartă o problemă astfel:
 
-> Prompt: Cum se face data science în 5 pași?
+> Prompt: Cum se desfășoară știința datelor în 5 pași?
 
-Asistentul tău AI răspunzând cu:
+Asistentul vostru IA ar putea răspunde:
 
-1. Colectează date
-1. Curăță date
-1. Analizează date
-1. Reprezintă grafic date
-1. Prezintă date
+1. Colectați date
+1. Curățați datele
+1. Analizați datele
+1. Reprezentați datele grafic
+1. Prezentați datele
 
-### Self-refine, critică rezultatele
+### Autocorectare: criticați rezultatele
 
-Cu AI generative și LLM-uri, nu poți avea încredere oarbă în rezultat. Trebuie să îl verifici. La urma urmei, LLM doar prezintă ce e cel mai probabil să urmeze în propoziție, nu ce este corect. Prin urmare, o idee bună este să ceri LLM să se critice singur, ceea ce ne conduce la tehnica self-refine.
+Nu puteți avea încredere în rezultatele IA generative și ale LLM-urilor. Trebuie să le verificați. La urma urmei, LLM-ul doar vă prezintă următorul lucru cel mai probabil de spus, nu ceea ce este corect. Prin urmare, o idee bună este să-i cereți LLM-ului să se critice singur, ceea ce ne conduce la tehnica de autocorectare.
 
-Cum funcționează este să urmezi acești pași:
+Funcționează urmând pașii de mai jos:
 
-1. Prompt inițial care cere LLM să rezolve o problemă
-1. LLM răspunde
-1. Tu critici răspunsul și ceri AI să îl îmbunătățească
-1. LLM răspunde din nou, de data aceasta luând în considerare critica și sugerează soluții la care a ajuns
+1. Prompt inițial prin care îi cereți LLM-ului să rezolve o problemă
+1. LLM-ul răspunde
+1. Criticați răspunsul și cereți-i IA-ului să-l îmbunătățească
+1. LLM-ul răspunde din nou, de data aceasta ținând cont de critică și propunând soluții la care a ajuns
 
-Poți repeta acest proces de câte ori dorești.
+Puteți repeta acest proces de câte ori doriți.
 
-Iată un exemplu folosind această tehnică:
+Iată un exemplu care folosește această tehnică:
 
-> Prompt: „Creează o API Web Python cu rutele produse și clienți”
+> Prompt: „Creează un API Web în Python cu rute pentru products și customers”
 
-Răspuns AI:
+Răspunsul IA:
 
 ```python
 import flask
@@ -232,7 +232,7 @@ def customers():
 
 > Prompt: sugerează 3 îmbunătățiri pentru codul de mai sus
 
-Răspuns AI:
+Răspunsul IA:
 
 ```text
 Sure, here are three suggestions to improve the code:
@@ -261,22 +261,22 @@ if __name__ == '__main__':
     app.run()
 ```
 
-După cum vezi, răspunsul AI de mai sus îmbunătățește primul cod sugerat mulțumită criticii primului răspuns.
+După cum puteți vedea, răspunsul IA de mai sus îmbunătățește primul cod sugerat, datorită criticării primului răspuns.
 
-### Maieutic prompting
+### Prompting maieutic
 
-Maieutic prompting este o tehnică similară cu self-refine, dar se concentrează mai mult pe a cere LLM să se explice singur. Scopul este să reduci inconsistențele în outputul LLM pentru a te asigura că ajunge la răspunsul corect. Fluxul de lucru este:
+Promptingul maieutic este o tehnică asemănătoare autocorectării, dar se concentrează mai mult pe a-i cere LLM-ului să se explice. Scopul este reducerea inconsecvențelor din rezultatul LLM-ului, pentru a ne asigura că ajunge la răspunsul corect. Fluxul de lucru este următorul:
 
-1. Cere LLM să răspundă la o întrebare
-1. Pentru fiecare parte a răspunsului, cere-i LLM să o explice mai în detaliu.
-1. Dacă sunt inconsistențe, elimină părțile inconsistente.
+1. Cereți-i LLM-ului să răspundă la o întrebare
+1. Pentru fiecare parte a răspunsului, cereți-i LLM-ului să o explice mai detaliat.
+1. Dacă există inconsecvențe, eliminați părțile inconsecvente.
 
-Repetă pașii 2 și 3 până parcurgi toate părțile și ești mulțumit de răspuns.
+Repetați pașii 2 și 3 până când ați parcurs toate părțile și sunteți mulțumiți de răspuns.
 
 Iată un exemplu de prompt:
 
-> prompt: Cum pot crea un plan de criză pentru a atenua o pandemie în 5 pași?
-> Răspuns LLM:
+> prompt: Cum pot crea un plan de criză pentru a atenua efectele unei pandemii în 5 pași?
+> Răspunsul LLM-ului:
 
 ```text
 1. Identify the risks
@@ -286,9 +286,9 @@ Iată un exemplu de prompt:
 1. Identify the communication channels
 ```
 
-Au fost identificați 5 pași, dar putem stabili dacă este corect? Să cerem LLM să explice fiecare pas:
+A identificat 5 pași, dar putem stabili dacă sunt corecți? Să-i cerem LLM-ului să explice fiecare pas:
 
-> prompt: Explică primul pas mai în detaliu, care sunt riscurile detaliat în cazul unei pandemii?
+> prompt: Explică mai detaliat primul pas. Care sunt, în detaliu, riscurile unei pandemii?
 
 ```text
 The risks are the following:
@@ -300,7 +300,7 @@ The risks are the following:
 - Loss of employees
 ```
 
-În acest moment, vrem să ne asigurăm că LLM este corect, așa că îi cerem să explice primul risc mai în detaliu și sperăm să fie consecvent cu răspunsul de mai sus:
+În acest moment, vrem să ne asigurăm că LLM-ul are dreptate, așa că îi cerem să explice mai detaliat primul risc și sperăm că explicația este consecventă cu răspunsul de mai sus:
 
 > prompt: Într-o pandemie, care este cel mai mare risc și de ce?
 
@@ -308,19 +308,19 @@ The risks are the following:
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Care sunt cele două riscuri cele mai mari într-o pandemie?
+> Care sunt cele mai mari două riscuri în timpul unei pandemii?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-În acest moment, LLM este consecvent și menționează „viața” și „afacerile” ca fiind primele două riscuri. Acum putem continua la pasul următor și să avem destulă încredere. Totuși, nu ar trebui să avem încredere oarbă în LLM, trebuie să verificăm întotdeauna rezultatul.
+În acest moment, LLM-ul este consecvent și menționează „viața” și „afacerile” drept cele mai mari două riscuri. Acum putem trece la pasul următor cu destulă încredere. Totuși, nu ar trebui să avem încredere oarbă în LLM; trebuie să verificăm întotdeauna rezultatul.
 
-## Variază-ți rezultatul
+## Variați rezultatul
 
-LLM-urile sunt în mod natural nedeterministe, ceea ce înseamnă că vei obține rezultate diferite de fiecare dată când rulezi același prompt. Încearcă următorul prompt de exemplu:
+LLM-urile sunt nedeterministe prin natura lor, ceea ce înseamnă că veți obține rezultate diferite de fiecare dată când rulați același prompt. Încercați, de exemplu, următorul prompt:
 
-> „Generează cod pentru o API Web Python”
+> „Generează cod pentru un API Web în Python”
 
 ```python
 # Import necessary modules
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Rularea aceluiași prompt din nou generează un răspuns puțin diferit:
+Rularea din nou a aceluiași prompt generează un răspuns ușor diferit:
 
 ```python
 #import necessary packages
@@ -424,17 +424,17 @@ def api_id():
 app.run()
 ```
 
-> Așadar, este o problemă rezultatul variat?
+> Așadar, este o problemă faptul că rezultatul variază?
 
-Depinde ce încerci să faci. Dacă vrei un răspuns specific, atunci e o problemă. Dacă ești ok cu un rezultat variat, cum ar fi „Generează orice 3 întrebări despre geografie”, atunci nu este o problemă.
+Depinde de ceea ce încercați să faceți. Dacă doriți un răspuns specific, atunci este o problemă. Dacă sunteți de acord cu un rezultat variabil, precum „Generează orice 3 întrebări despre geografie”, atunci nu este o problemă.
 
 ### Folosirea temperaturii pentru a varia rezultatul
 
-Ok, deci am decis că vrem să limităm rezultatul pentru a fi mai predictibil, adică mai determinist. Cum facem asta?
+Bine, am decis că vrem să limităm rezultatul pentru a-l face mai previzibil, adică mai determinist. Cum procedăm?
 
-Temperatura este o valoare între 0 și 1, unde 0 este cel mai determinist și 1 este cel mai variabil. Valoarea implicita este 0,7. Să vedem ce se întâmplă cu două rulări ale aceluiași prompt cu temperatura setată la 0,1:
+Temperatura este o valoare între 0 și 1, unde 0 este cea mai deterministă, iar 1 produce cea mai mare variație. Valoarea implicită este 0,7. Să vedem ce se întâmplă la două rulări ale aceluiași prompt, cu temperatura setată la 0,1:
 
-> „Generează cod pentru o API Web Python”
+> „Generează cod pentru un API Web în Python”
 
 ```python
 #import necessary libraries
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Rularea repetată a promptului ne oferă acest rezultat:
+Rularea din nou a promptului ne oferă acest rezultat:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Există doar o mică diferență între aceste două rezultate. Să facem opusul de data aceasta, să setăm temperatura la 0,9:
+Există doar o diferență infimă între aceste două rezultate. Să încercăm contrariul de data aceasta și să setăm temperatura la 0,9:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-și a doua încercare cu temperatura setată la 0,9:
+iar a doua încercare, cu valoarea temperaturii setată la 0,9:
 
 ```python
 import flask
@@ -568,25 +568,25 @@ def home():
 
 ```
 
-După cum vezi, rezultatele nu puteau fi mai variabile.
+După cum puteți vedea, rezultatele sunt cât se poate de diferite.
 
-> Observație, există și alți parametri pe care îi poți schimba pentru a varia rezultatul, cum ar fi top-k, top-p, penalizarea repetării, penalizarea lungimii și penalizarea diversității, dar aceștia sunt în afara scopului acestui curriculum.
+> Rețineți că există și alți parametri pe care îi puteți modifica pentru a varia rezultatul, precum top-k, top-p, penalizarea repetiției, penalizarea lungimii și penalizarea diversității, dar aceștia nu fac parte din programa acestui curs.
 
 ## Bune practici
 
-Există multe practici pe care le poți aplica pentru a încerca să obții ceea ce vrei. Îți vei găsi propriul stil pe măsură ce vei folosi mai mult și mai mult prompting-ul.
+Există multe practici pe care le poți aplica pentru a încerca să obții ceea ce dorești. Pe măsură ce folosești din ce în ce mai mult prompturi, îți vei găsi propriul stil.
 
-Pe lângă tehnicile pe care le-am acoperit, există câteva bune practici de luat în considerare atunci când folosești prompting cu un LLM.
+Pe lângă tehnicile pe care le-am abordat, există și câteva bune practici de care să ții cont atunci când formulezi prompturi pentru un LLM.
 
-Iată câteva bune practici de luat în considerare:
+Iată câteva bune practici de care să ții cont:
 
-- **Specifică contextul**. Contextul contează, cu cât poți specifica mai mult cum ar fi domeniul, subiectul, etc., cu atât mai bine.
-- Limitează rezultatul. Dacă vrei un număr specific de elemente sau o lungime anume, specifică acest lucru.
-- **Specifică atât ce vrei, cât și cum**. Amintește-ți să menționezi atât ce vrei, cât și cum vrei, de exemplu „Creează o API Web Python cu rutele products și customers, împarte-o în 3 fișiere”.
-- **Folosește șabloane**. Deseori, vei dori să îmbogățești prompturile tale cu date din compania ta. Folosește șabloane pentru a face asta. Șabloanele pot avea variabile pe care le înlocuiești cu date reale.
-- **Ortografia corectă**. LLM-urile ar putea să-ți ofere un răspuns corect, dar dacă scrii corect vei primi un răspuns mai bun.
+- **Precizează contextul**. Contextul contează: cu cât poți oferi mai multe detalii, precum domeniul, subiectul etc., cu atât mai bine.
+- Limitează răspunsul. Dacă dorești un anumit număr de elemente sau o anumită lungime, precizează acest lucru.
+- **Precizează atât ce dorești, cât și cum**. Nu uita să menționezi atât ce dorești, cât și cum dorești să fie făcut. De exemplu: „Creează un API web în Python cu rutele products și customers și împarte-l în 3 fișiere.”
+- **Folosește șabloane**. Adesea, vei dori să îmbogățești prompturile cu date din compania ta. Folosește șabloane pentru acest lucru. Șabloanele pot conține variabile pe care le înlocuiești cu date reale.
+- **Scrie corect**. LLM-urile îți pot oferi un răspuns corect, dar dacă scrii corect, vei primi un răspuns mai bun.
 
-## Tema
+## Temă
 
 Din rădăcina depozitului, instalează dependențele pentru tema Flask și soluția de referință.
 
@@ -594,13 +594,13 @@ Din rădăcina depozitului, instalează dependențele pentru tema Flask și solu
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
 ```
 
-Rulează starter-ul din rădăcina depozitului.
+Rulează aplicația de pornire din rădăcina depozitului.
 
 ```bash
 python 05-advanced-prompts/python/aoai-assignment.py
 ```
 
-Iată un cod în Python care arată cum să construiești un API simplu folosind Flask:
+Iată un exemplu de cod Python care arată cum să creezi un API simplu folosind Flask:
 
 ```python
 from flask import Flask, request
@@ -616,42 +616,42 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Folosește un asistent AI precum GitHub Copilot sau ChatGPT și aplică tehnica "self-refine" pentru a îmbunătăți codul.
+Folosește un asistent AI precum GitHub Copilot sau ChatGPT și aplică tehnica „self-refine” pentru a îmbunătăți codul.
 
 ## Soluție
 
-Te rugăm să încerci să rezolvi tema adăugând prompturi potrivite codului.
+Încearcă să rezolvi tema adăugând prompturi potrivite în cod.
 
 > [!TIP]
-> Formulează un prompt pentru a cere îmbunătățiri, este o idee bună să limitezi câte îmbunătățiri ceri. De asemenea, poți cere să fie îmbunătățit într-un anumit mod, de exemplu arhitectură, performanță, securitate, etc.
+> Formulează un prompt prin care să-i ceri să îmbunătățească soluția; este o idee bună să limitezi numărul de îmbunătățiri. Poți, de asemenea, să-i ceri să o îmbunătățească într-un anumit mod, de exemplu în ceea ce privește arhitectura, performanța, securitatea etc.
 
 [Soluție](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-După ce oprești serverul starter, rulează soluția folosind același mediu Python.
+După ce oprești serverul aplicației de pornire, rulează soluția folosind același mediu Python.
 
 ```bash
 python 05-advanced-prompts/python/aoai-solution.py
 ```
 
-## Verificare cunoștințe
+## Verificarea cunoștințelor
 
-De ce aș folosi chain-of-thought prompting? Arată-mi 1 răspuns corect și 2 răspunsuri incorecte.
+De ce aș folosi promptingul chain-of-thought? Arată-mi 1 răspuns corect și 2 răspunsuri incorecte.
 
 1. Pentru a învăța LLM-ul cum să rezolve o problemă.
 1. B, Pentru a învăța LLM-ul să găsească erori în cod.
-1. C, Pentru a instrui LLM-ul să găsească soluții diferite.
+1. C, Pentru a-i cere LLM-ului să propună soluții diferite.
 
-A: 1, pentru că chain-of-thought este despre a arăta LLM-ului cum să rezolve o problemă oferindu-i o serie de pași, și probleme similare și cum au fost rezolvate.
+A: 1, deoarece chain-of-thought presupune să-i arăți LLM-ului cum să rezolve o problemă, oferindu-i o serie de pași, precum și exemple de probleme similare și modul în care au fost rezolvate.
 
 ## 🚀 Provocare
 
-Tocmai ai folosit tehnica self-refine în tema ta. Ia orice program pe care l-ai construit și gândește-te la ce îmbunătățiri ai vrea să aplici. Acum folosește tehnica self-refine pentru a aplica schimbările propuse. Ce crezi, a fost rezultatul mai bun sau mai rău?
+Tocmai ai folosit tehnica self-refine în cadrul temei. Alege orice program pe care l-ai creat și gândește-te ce îmbunătățiri ai dori să-i aduci. Apoi folosește tehnica self-refine pentru a aplica modificările propuse. Ce părere ai despre rezultat: este mai bun sau mai rău?
 
-## Treabă grozavă! Continuă să înveți
+## Treabă excelentă! Continuă să înveți
 
-După ce ai terminat această lecție, verifică colecția noastră [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a-ți continua dezvoltarea cunoștințelor despre Generative AI!
+După ce termini această lecție, consultă colecția noastră [de materiale de învățare despre IA generativă](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a-ți aprofunda în continuare cunoștințele despre IA generativă!
 
-Du-te la Lecția 6 unde vom aplica cunoștințele despre Prompt Engineering construind [aplicații de generare de text](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Treci la Lecția 6, unde vom aplica ceea ce știm despre ingineria prompturilor prin [crearea de aplicații de generare a textului](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

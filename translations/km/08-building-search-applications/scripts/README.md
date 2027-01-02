@@ -1,21 +1,21 @@
-# ការរៀបចំទិន្នន័យសម្រាប់ការបម្លែងសំឡេងជាអត្ថបទ
+# ការរៀបចំទិន្នន័យប្រតិចារឹក
 
-ស្គ្រីបរៀបចំទិន្នន័យសម្រាប់ការបម្លែងសំឡេងជាអត្ថបទ ទាញយកប្រតិចារឹកវីដេអូ YouTube និងរៀបចំពួកវាសម្រាប់ប្រើជាមួយគំរូ Semantic Search with OpenAI Embeddings and Functions។
+ស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹកទាញយកប្រតិចារឹកវីដេអូ YouTube ហើយរៀបចំពួកវាសម្រាប់ប្រើជាមួយគំរូ Semantic Search with OpenAI Embeddings and Functions។
 
-ស្គ្រីបរៀបចំទិន្នន័យសម្រាប់ការបម្លែងសំឡេងជាអត្ថបទ ត្រូវបានសាកល្បងជាមួយកំណែចេញផ្សាយចុងក្រោយនៃ Windows 11, macOS Ventura និង Ubuntu 22.04 (និងកំណែក្រោយៗទៀត).
+ស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹកត្រូវបានសាកល្បងជាមួយកំណែចុងក្រោយបំផុតរបស់ Windows 11, macOS Ventura និង Ubuntu 22.04 (និងកំណែថ្មីជាងនេះ).
 
 ## បង្កើតធនធាន Azure OpenAI Service ដែលត្រូវការ
 
 > [!IMPORTANT]
-> យើងសូមណែនាំឱ្យធ្វើបច្ចុប្បន្នភាព Azure CLI ទៅកំណែចុងក្រោយបំផុត ដើម្បីធានាភាពឆបគ្នាជាមួយ OpenAI
+> យើងស្នើឱ្យអ្នកធ្វើបច្ចុប្បន្នភាព Azure CLI ទៅកំណែចុងក្រោយបំផុត ដើម្បីធានាភាពឆបគ្នាជាមួយ OpenAI
 > សូមមើល [ឯកសារណែនាំ](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. បង្កើតក្រុមធនធាន
 
 > [!NOTE]
-> សម្រាប់ការណែនាំទាំងនេះ យើងកំពុងប្រើក្រុមធនធានដែលមានឈ្មោះថា "semantic-video-search" នៅ East US។
-> អ្នកអាចប្តូរឈ្មោះក្រុមធនធានបាន ប៉ុន្តែនៅពេលប្តូរទីតាំងសម្រាប់ធនធាន 
-> សូមពិនិត្យមើល [តារាងភាពអាចរកបាននៃម៉ូដែល](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> សម្រាប់ការណែនាំទាំងនេះ យើងប្រើក្រុមធនធានដែលមានឈ្មោះថា "semantic-video-search" នៅ East US។
+> អ្នកអាចប្ដូរឈ្មោះក្រុមធនធានបាន ប៉ុន្តែប្រសិនបើប្ដូរទីតាំងសម្រាប់ធនធាន 
+> សូមពិនិត្យមើល [តារាងភាពអាចប្រើបាននៃម៉ូដែល](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. ដាក់ពង្រាយម៉ូដែលខាងក្រោម៖
-   - `text-embedding-3-small` កំណែ `1`ដែលមានឈ្មោះថា `text-embedding-3-small`
-   - `gpt-5-mini` ដែលមានឈ្មោះថា `gpt-5-mini`
+   - `text-embedding-3-small` កំណែ `1`, ដែលមានឈ្មោះ `text-embedding-3-small`
+   - `gpt-6-luna` កំណែ `2026-09-22`, ដែលមានឈ្មោះ `gpt-6-luna`; សូមពិនិត្យមើល [ការពិនិត្យឡើងវិញអំពីវដ្តជីវិតរបស់អ្នកផ្តល់សេវា](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) និងភាពអាចប្រើបានតាមតំបន់ជាមុនសិន
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,37 +53,38 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## កម្មវិធីដែលត្រូវការ
 
-- [Python 3.12 ឬថ្មីជាងនេះ](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); យើងណែនាំឱ្យប្រើ Python 3.14.11 សម្រាប់បរិស្ថានថ្មី។
+- [Python 3.12 ឬថ្មីជាងនេះ](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 ត្រូវបានណែនាំសម្រាប់បរិស្ថានថ្មី។
 
 ## អថេរបរិស្ថាន
 
-ត្រូវការអថេរបរិស្ថានខាងក្រោម ដើម្បីដំណើរការស្គ្រីបរៀបចំទិន្នន័យសម្រាប់ការបម្លែងសំឡេងជាអត្ថបទពី YouTube។
+អថេរបរិស្ថានខាងក្រោមត្រូវការជាចាំបាច់ ដើម្បីដំណើរការស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹក YouTube។
 
 ### នៅលើ Windows
 
-សូមណែនាំឱ្យបន្ថែមអថេរទាំងនេះទៅក្នុង `user` អថេរបរិស្ថាន។
+សូមបន្ថែមអថេរទាំងនេះទៅក្នុង `user` អថេរបរិស្ថានរបស់អ្នក។
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` សម្រាប់ [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### នៅលើ Linux និង macOS
 
-សូមណែនាំឱ្យបន្ថែមពាក្យបញ្ជា export ខាងក្រោមទៅក្នុង `~/.bashrc` ឬ `~/.zshrc` ឯកសារ។
+សូមបន្ថែមពាក្យបញ្ជា export ខាងក្រោមទៅក្នុង `~/.bashrc` ឬ `~/.zshrc` ឯកសារ។
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## ដំឡើងបណ្ណាល័យ Python ដែលត្រូវការ
 
-ស្គ្រីបរៀបចំទិន្នន័យមានរួចជាស្រេចក្នុងឃ្លាំងកូដនេះ ដូច្នេះអ្នកមិនចាំបាច់ក្លូនឃ្លាំងកូដគំរូដាច់ដោយឡែកទេ។ ពីថតឫសរបស់ឃ្លាំងកូដ សូមចូលទៅកាន់ថត scripts ហើយបង្កើតបរិស្ថាននិម្មិត។
+ស្គ្រីបរៀបចំទិន្នន័យមាននៅក្នុងឃ្លាំងកូដនេះរួចហើយ ដូច្នេះអ្នកមិនចាំបាច់ក្លូនឃ្លាំងកូដគំរូផ្សេងទៀតទេ។ ពីថតគោលរបស់ឃ្លាំងកូដ សូមចូលទៅថតស្គ្រីប ហើយបង្កើតបរិស្ថាននិម្មិត។
 
 នៅលើ Windows៖
 
@@ -115,9 +116,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## ដំណើរការស្គ្រីបរៀបចំទិន្នន័យសម្រាប់ការបម្លែងសំឡេងជាអត្ថបទពី YouTube
+## ដំណើរការស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹក YouTube
 
-ដំណើរការពាក្យបញ្ជាសម្រាប់ប្រព័ន្ធប្រតិបត្តិការរបស់អ្នកពីថត `08-building-search-applications/scripts` ។ ស្គ្រីបទាំងនេះហៅ YouTube Data API និង Azure OpenAI ដែលអាចនឹងមានការគិតថ្លៃ។
+ដំណើរការពាក្យបញ្ជាសម្រាប់ប្រព័ន្ធប្រតិបត្តិការរបស់អ្នកពីថត `08-building-search-applications/scripts` ។ ស្គ្រីបទាំងនេះហៅ YouTube Data API និង Azure OpenAI ដែលអាចបង្កើតការគិតថ្លៃ។
 
 ### នៅលើ Windows
 
@@ -131,7 +132,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-លិបិក្រមស្វែងរករយៈពេលបីនាទីត្រូវបានសរសេរទៅក្នុង `transcripts_the_ai_show/output/embedding_index_3m.json`.
+សន្ទស្សន៍ស្វែងរករយៈពេលបីនាទីត្រូវបានសរសេរទៅកាន់ `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

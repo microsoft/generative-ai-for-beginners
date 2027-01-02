@@ -1,6 +1,6 @@
 [![Videolektion om AI-agenter (inspelad före den här uppdateringen i december 2026)](../../../translated_images/sv/17-lesson-banner.a5b918fb0920e4e6.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/yAXVW-lUINc)
 
-# Bygga AI-agenter
+# Skapa AI-agenter
 
 ## Introduktion
 
@@ -12,115 +12,116 @@ Den här lektionen tar upp tre kompletterande byggstenar på Microsofts plattfor
 
 - **Microsoft Agent Framework**: skriv och orkestrera agenter i Python eller .NET.
 - **Foundry Agent Service**: använd en hanterad tjänst för agentdefinitioner, konversationer och verktyg.
-- **Microsoft Foundry Models**: hitta och distribuera modeller som dina agenter anropar.
+- **Microsoft Foundry Models**: hitta och distribuera modellerna som dina agenter anropar.
 
-Den ursprungliga videon introducerar tidigare ramverk. Följ exemplen nedan för den
+Den ursprungliga videon presenterar tidigare ramverk. Följ exemplen nedan för den
 aktuella implementeringen. Produkt- och paketinformationen kontrollerades den **4 december 2026**.
 
 ## Lärandemål
 
-När du har gått igenom den här lektionen kan du:
+Efter den här lektionen kan du:
 
-- Förklara **LLM + tillstånd + verktyg** definitionen av en agent.
-- Bygga en Agent Framework-agent med ett typat funktionsverktyg och autentisering med Microsoft Entra ID.
+- Förklara **LLM + tillstånd + verktyg** -definitionen av en agent.
+- Skapa en Agent Framework-agent med ett typat funktionsverktyg och autentisering med Microsoft Entra ID.
 - Bevara konversationstillstånd och samordna flera agenter.
 - Välja mellan att köra ett eget agentprogram och att använda Foundry Agent Service.
-- Utvärdera agenters beteende och skydda verktyg med behörigheter och mänskligt godkännande.
+- Utvärdera agentbeteende och skydda verktyg med behörigheter och mänskligt godkännande.
 
 ## Vad är AI-agenter?
 
-**AI-agenter låter stora språkmodeller (LLM:er) utföra uppgifter genom att ge dem åtkomst
+**AI-agenter gör det möjligt för stora språkmodeller (LLM:er) att utföra uppgifter genom att ge dem åtkomst
 till tillstånd och verktyg.**
 
-![En agent kombinerar en språkmodell, konversationstillstånd och verktyg för att utföra en användares begäran.](../../../translated_images/sv/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
+![En agent kombinerar en språkmodell, konversationstillstånd och verktyg för att agera på en användares begäran.](../../../translated_images/sv/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
-**Stor språkmodell** – Modellen tolkar en begäran och föreslår nästa åtgärd.
-Exempel i Foundry-katalogen är `gpt-5-mini` (version `2025-08-07`),
-`gpt-5.4-mini` (version `2026-03-17`) och `Llama-3.3-70B-Instruct`. Dessa är
-allmänt tillgängliga (GA) i den kontrollerade
-[tabellen över modellernas livscykel](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
-GA innebär inte att modellen är tillgänglig i alla regioner eller kompatibel med alla verktyg. Den här lektionen
-använder kursens standardmodell, `gpt-5-mini`, som distribueras under ett namn du väljer.
+**Stor språkmodell** - Modellen tolkar en begäran och föreslår nästa åtgärd.
+Standardvärdet i kursmaterialet är `gpt-6-luna` (Azure-versionen `2026-09-22`), som distribueras under
+Dess publicerade utfasningsdatum är **11 mars 2028**. En GA-etikett
+fastställer inte åtkomst i alla regioner, kompatibilitet med verktyg eller en garanti på sex månader.
+Följ [granskningen av leverantörens livscykel](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review),
+och validera sedan agentverktygen och konversationstillståndet i den här lektionen med din distribution.
+Använd Responses för resonemang med verktyg; funktionsanrop i Chat Completions kräver
+`reasoning_effort="none"` för den här modellen.
 
-**Tillstånd** – Konversationshistorik, verktygsresultat och programdata ger sammanhang
+**Tillstånd** - Konversationshistorik, verktygsresultat och programdata ger sammanhang
 för nästa tur. Tillstånd är inte detsamma som modellträning, och det
-bevaras inte automatiskt när en process startas om.
+överlever inte automatiskt en omstart av processen.
 
-**Verktyg** – Funktioner, söktjänster, API:er eller andra agenter utför specifika uppgifter.
-Modellen begär ett verktygsanrop; ditt program eller tjänsten utför det.
-Att ge en modell ett verktyg ger den inte tillåtelse att kringgå programmets åtkomstkontroller.
+**Verktyg** - Funktioner, söktjänster, API:er eller andra agenter utför specifika uppgifter.
+Modellen begär ett verktygsanrop; programmet eller tjänsten kör det.
+Att ge en modell ett verktyg ger den inte behörighet att kringgå programmets åtkomstkontroller.
 
 ## När ska man använda agenter?
 
 Agenter är användbara när nästa steg beror på information som upptäcks under en uppgift.
-En utbildningsassistent kan hämta vägledning för en kurs, kontrollera förkunskaper för en lektion och
-ställa en följdfråga till en deltagare. En supportagent kan diagnostisera ett problem och skriva ett utkast till
+En utbildningsassistent kan hämta kursvägledning, kontrollera förkunskapskrav för en lektion och
+ställa en följdfråga till en elev. En supportagent kan diagnostisera ett problem och utforma
 ett ärende som en person får godkänna.
 
 Använd vanlig kod för en fast beräkning eller en förutsägbar sekvens. Använd hämtning och ett
-enda modellanrop när du bara behöver ett svar som bygger på dokument. Flera agenter
-ökar fördröjning, kostnad och antalet möjliga fel: börja med en och lägg till fler bara när det finns ett tydligt skäl.
+enda modellanrop när du bara behöver ett svar som grundas på dokument. Flera agenter
+ökar fördröjning, kostnad och antal felkällor: börja med en och lägg bara till fler när det finns ett tydligt skäl.
 
 | Ditt behov | Lämplig utgångspunkt | Det du ansvarar för |
 | --- | --- | --- |
-| Anpassad Python-//.NET-logik, explicita arbetsflöden och lokala verktyg | Microsoft Agent Framework | Ditt program, din värdmiljö, lagring av tillstånd och telemetri |
-| Hanterade agentdefinitioner, verktyg på tjänstsidan och konversationer | Foundry Agent Service | Agentkonfiguration, åtkomst, utvärderingar och anslutna resurser; Foundry driver agenttjänsten |
+| Anpassad Python-//.NET-logik, explicita arbetsflöden och lokala verktyg | Microsoft Agent Framework | Ditt program, värdmiljö, lagring av tillstånd och telemetri |
+| Hanterade agentdefinitioner, verktyg på tjänstesidan och konversationer | Foundry Agent Service | Agentkonfiguration, åtkomst, utvärderingar och anslutna resurser; Foundry driver agenttjänsten |
 | Ett befintligt grafbaserat program eller ett annat ekosystem | Andra ramverk, till exempel LangGraph | Ditt program och ramverksintegreringar; Foundry kan fortfarande tillhandahålla modeller |
 
 De här alternativen utesluter inte varandra. Agent Framework kan anropa Foundry Agent Service,
-och Agent Framework-kod kan paketeras som en agent med värdtjänst i Foundry.
+och Agent Framework-kod kan paketeras som en agent som hanteras i Foundry.
 
 ## Microsoft Foundry Models
 
 [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
 tillhandahåller en katalog med modeller från Microsoft, OpenAI och andra leverantörer. Granska modellens
-kort för licens, livscykel, API:er som stöds, verktygsanrop, regioner och prissättning.
-Utgå inte från att agentens beteende förblir detsamma om du byter modellnamn.
+modellkort för licens, livscykel, API:er som stöds, verktygsanrop, regioner och prissättning.
+Utgå inte från att agentens beteende förblir detsamma när du byter modellnamn.
 
 ### Distribuera en modell och autentisera
 
-1. Följ [konfigurationen för kursens leverantör](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+1. Följ [kursens konfiguration av leverantören](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
    och [snabbstarten för Foundry-resurser](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
    för att skapa en Foundry-resurs och ett projekt i din Azure-prenumeration.
 2. I [Foundry-katalogen](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
-   väljer du `gpt-5-mini` och distribuerar den med en tillgänglig **Global Standard-** distribution.
-   Anteckna **distributionsnamnet**, inte bara modell-ID:t i katalogen.
-3. Kopiera **projektets slutpunkt** från projektets välkomstsida, under/översikt. Den ser ut så här:
+   väljer du `gpt-6-luna` version `2026-09-22` och distribuerar den med en tillgänglig **Global Standard** distribution.
+   Anteckna **distributionsnamnet**, och inte bara modell-ID:t från katalogen.
+3. Kopiera **projektets slutpunkt** från projektets välkomstsida/Översikt. Den ser ut så här:
    `https://<resource>.services.ai.azure.com/api/projects/<project>`.
-4. Be administratören om rollen **Foundry User** (Foundry-användare) ((tidigare **Azure AI User**) ) på lämpligt Foundry-omfång
-   för att anropa modeller och agenter. Det krävs ytterligare behörigheter för att skapa resurser eller distributioner; se
-   förutsättningarna i [snabbstarten](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
+4. Be administratören om rollen **Foundry User** (användare) (tidigare **Azure AI User**) på lämplig Foundry-omfattning
+   för att anropa modeller och agenter. Det krävs ytterligare behörigheter för att skapa resurser eller
+   distributioner; se [förutsättningarna i snabbstarten](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
 5. Installera [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
-   kör `az login`, och välj den avsedda prenumerationen med `az account set --subscription <subscription-id>`.
-   Exemplen använder `AzureCliCredential` lokalt. I Azure bör du använda en medvetet
-   konfigurerad hanterad identitet i stället för en utvecklares CLI-session.
+   och kör `az login`, och välj den avsedda prenumerationen med `az account set --subscription <subscription-id>`.
+   Exemplen använder `AzureCliCredential` lokalt. I Azure bör du i stället använda en medvetet
+   konfigurerad hanterad identitet, inte en utvecklares CLI-session.
 
 > [!IMPORTANT]
 > Foundry är ett enkelt sätt att utforska modeller, **inte ett löfte om kostnadsfri inferens**.
-> Kontrollera innan du kör exemplen om du omfattas av ett erbjudande, prenumerationens fakturering, kostnader för modeller och verktyg samt kvoter.
-> Sätt en budget och ta bort resurser du inte längre behöver.
+> Kontrollera behörighet till provperioden, prenumerationsfakturering, kostnader för modeller och verktyg samt kvoter innan
+> du kör exemplen. Sätt en budget och ta bort resurser som du inte längre behöver.
 
 ### Förstå distributionsalternativen
 
-**Serverless API** innebär att Microsoft driver inferensinfrastrukturen. Inom det
-alternativet **Standard-** distributioner debiteras per token, medan **Provisioned-** distributioner
-reserverar genomströmningskapacitet. Alternativen Global, Data Zone och geografiska regioner påverkar
-var inferensen bearbetas. För den här övningen behövs vanligtvis inte provisionerad kapacitet.
-Hanterad beräkning är ett separat alternativ för modeller som kräver dedikerade beräkningsresurser.
+**Serverless API** innebär att Microsoft hanterar inferensinfrastrukturen. Inom det här
+alternativet **Standard** debiteras per token, medan **Provisioned** distributioner
+reserverar kapacitet för dataflöde. Alternativen Global, Data Zone och geografiska alternativ påverkar
+var inferensen bearbetas. Reserverad kapacitet behövs vanligtvis inte för den här övningen.
+Hanterad beräkning är ett separat alternativ för modeller som behöver dedikerade beräkningsresurser.
 Se [jämförelsen av distributionstyper](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
 
-**Model router**, -versionen `2025-11-18`, är GA och väljer mellan modeller som stöds underliggande.
-Den ersätter inte kontroller av verktygskompatibilitet eller utvärdering av resultat.
-Använd en specifik distribution i den här lektionen så blir jämförelserna lättare att tolka.
+**Model router**, -versionen `2025-11-18`, är allmänt tillgänglig och väljer bland modeller som stöds
+. Den ersätter inte kontroll av verktygskompatibilitet eller utvärdering av resultat.
+Använd en specifik distribution för den här lektionen så blir jämförelserna lättare att tolka.
 
 > [!NOTE]
-> **Har du tidigare använt GitHub Models? Så här byter du.** Tjänsten lades ned den
-> **30 juli 2026**, , inklusive inferens-API:t. Skapa ett Foundry-projekt, distribuera en
-> modell, byt ut slutpunkten och ersätt den gamla åtkomsttokenen för modellen med autentisering via Entra ID.
-> Ta bort den gamla åtkomsthemligheten för modellen från din miljö.
+> **Använt GitHub Models tidigare? Så här byter du.** Tjänsten avvecklades den
+> **30 juli 2026**, , inklusive dess inferens-API. Skapa ett Foundry-projekt, distribuera en
+> modell, byt ut slutpunkten och ersätt den gamla token för modellåtkomst med autentisering med Entra ID.
+> Ta bort den gamla hemligheten för modellåtkomst från miljön.
 > Se [den officiella migreringsguiden](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
 
-Följande är en jämförelse av migreringen, **inte ett körbart exempel på den äldre lösningen**:
+Följande är en migreringsjämförelse, **inte ett körbart äldre exempel**:
 
 ```diff
 - client = OpenAI(base_url=legacy_endpoint, api_key=legacy_model_access_token)
@@ -130,13 +131,13 @@ Följande är en jämförelse av migreringen, **inte ett körbart exempel på de
 ```
 
 Det fullständiga [exemplet på modellåtkomst](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) läser in `.env`, autentiserar,
-anropar den distribuerade modellen och stänger dess klienter. Projektslutpunkter och resursslutpunkter är olika:
-lägg inte till en projektsökväg i en resursslutpunkt på måfå.
+anropar den distribuerade modellen och stänger klienterna. Projektens slutpunkter och resursers
+slutpunkter är olika: lägg inte till en projektsökväg i en resursslutpunkt på måfå.
 
-**Alternativ med API-nyckel:** befintliga kursövningar som använder en resurs `/openai/v1/`
-kan skicka en nyckel från `AZURE_INFERENCE_CREDENTIAL` slutpunkten till OpenAI-klienten.
-Det här är inte standardalternativet. Skicka inte en nyckel som Entra-autentiseringsuppgift och anta inte att en
-resursnyckel ger åtkomst till projektets agenthanterings-API:er.
+**Alternativ med API-nyckel:** befintliga kursprov som använder en resursslutpunkt `/openai/v1/`
+kan skicka en nyckel från `AZURE_INFERENCE_CREDENTIAL` till OpenAI-klienten.
+Det här är inte standardalternativet. Skicka inte en nyckel som en Entra-autentiseringsuppgift och utgå inte från att en
+resursnyckel ger åtkomst till projektets API:er för agenthantering.
 
 ## Microsoft Agent Framework
 
@@ -144,16 +145,16 @@ resursnyckel ger åtkomst till projektets agenthanterings-API:er.
 är Microsofts ramverk med öppen källkod för agenter och arbetsflöden med flera agenter i Python och
 .NET. Det är Microsofts rekommenderade kodbaserade utgångspunkt för den här lektionen.
 Ramverket körs i ditt program; valet av det innebär inte automatiskt att din
-kod driftas eller att ditt tillstånd sparas.
+kod hanteras som värd eller att tillståndet sparas.
 
 ### Konfigurera den här lektionen
 
-Använd **Python 3.14.11** för en ny miljö; **Python 3.12** är den lägsta versionen som kursen stöder.
-Ha lektionens låsta Agent Framework-paket i en separat virtuell
-miljö i stället för att blanda dem med kursens rotberoenden.
+Använd **Python 3.14.11** för en ny miljö; **Python 3.12** är minimikravet för kursen.
+Håll lektionens låsta Agent Framework-paket i en separat virtuell
+miljö i stället för att blanda dem med rotkursens beroenden.
 
-Från `17-ai-agents`, skapa och aktivera en virtuell miljö enligt
-[instruktionerna för lokal konfiguration](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst), kör sedan:
+Skapa och aktivera en virtuell miljö från `17-ai-agents`, med hjälp av
+[instruktionerna för lokal konfiguration](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst), och kör sedan:
 
 ```bash
 python -m pip install -r python/requirements.txt
@@ -161,15 +162,15 @@ python -m pip install -r python/requirements.txt
 
 Kopiera [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) till `.env` **i den här lektionskatalogen**, och ange sedan
 `FOUNDRY_PROJECT_ENDPOINT` och `FOUNDRY_MODEL` till projektets slutpunkt och distributionsnamn
-. Ingen API-nyckel för modellen behövs. Python-skripten läser in just den här filen utan att
-åsidosätta befintliga miljövariabler.
+. Ingen API-nyckel för modellen behövs. Python-skripten läser in exakt den här filen utan
+att åsidosätta befintliga miljövariabler.
 
-Exemplen låser versionerna `agent-framework-core==1.26.0`,
+Exemplen låser versionerna för `agent-framework-core==1.26.0`,
 `agent-framework-foundry==1.16.2`, `agent-framework-orchestrations==1.4.2`,
 `azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` och
 `python-dotenv==1.2.4`. Kontrollera
 [PyPI-paketet](https://pypi.org/project/agent-framework-foundry/1.16.2/)
-och [källkodsarkivet uppströms](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
+och [det uppströms liggande kodförrådet](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
 innan du uppgraderar: paketversionerna är inte alla identiska.
 
 ### En enda agent med ett typat funktionsverktyg
@@ -181,15 +182,15 @@ python python/agent.py
 ```
 
 Funktionen `get_course_policy(topic: str) -> str` returnerar en liten, tydligt märkt
-påhittad utbildningspolicy. Dekoratorn `@tool` , parameterannoteringen och docstringen
-beskriver verktyget för modellen. `FoundryChatClient` ansluter till ditt projekt med
+fiktiv utbildningspolicy. Dekoratorn `@tool` , typannoteringen för parametern och docstringen
+beskriver verktyget för modellen. `FoundryChatClient` ansluter till projektet med hjälp av
 `AzureCliCredential`; `Agent` hanterar verktygsanropsloopen.
 
-Det här är ett skrivskyddat verktyg med fast innehåll, inte en tjänst med skolpolicy i realtid.
-I ett verkligt program ska du validera verktygsargument och kontrollera den inloggade användarens
-behörigheter i själva verktyget, oberoende av modellens instruktioner.
+Det här är ett skrivskyddat verktyg med fast innehåll, inte en tjänst för aktuella skolpolicyer.
+I ett verkligt program ska du validera verktygsargument och upprätthålla den inloggade användarens
+behörigheter i verktyget, oberoende av modellens instruktioner.
 
-Installera för motsvarande .NET-exempel **..NET 8 SDK eller senare**, och kör sedan från
+För motsvarande .NET-exempel installerar du **.NET 8 SDK eller senare**, och kör sedan följande från
 `17-ai-agents`:
 
 ```bash
@@ -199,31 +200,31 @@ dotnet run --project dotnet/Agents.csproj
 
 [Program.cs](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) använder `AIProjectClient.AsAIAgent`,
 `AIFunctionFactory.Create` och `DefaultAzureCredential`, och läser in samma lektions `.env`.
-fil. Projektfilen [projektfil](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) låser versionerna `Microsoft.Agents.AI.Foundry` 1.5.0,
+Projektfilen [-filen](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) låser versionen för `Microsoft.Agents.AI.Foundry` 1.5.0,
 `Azure.AI.Projects` 3.0.0, `Azure.Identity` 1.21.0 och `dotenv.net` 4.2.0.
-. NuGet-paketet [NuGet-paketet](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
-hämtar in Agent Frameworks kärnberoenden.
+NuGet- [paketet](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
+hämtar de centrala Agent Framework-beroendena.
 
 ### Trådar, sessioner och beständig lagring
 
-I äldre handledningar kallas en konversationsbehållare för en *tråd*. . I det aktuella API:t för Agent
-Framework är den en **AgentSession**. . Återanvänd en session mellan turer; annars kan en
-uppföljning sakna sammanhang.
+I äldre handledningar kallas en konversationsbehållare för en *tråd*. I det aktuella Agent
+Framework-API:t är den en **AgentSession**. Återanvänd en session mellan turer; annars kan en
+uppföljning sakna kontext.
 
 Python-exemplet skapar en session med `agent.create_session()`, kör två turer,
 serialiserar den med `session.to_dict()` och återställer den med `AgentSession.from_dict()`.
-. Kör det igen för att återuppta den sparade sessionen. Motsvarande .NET-exempel skapar en session med
+Kör det igen för att återuppta den sparade sessionen. Motsvarande .NET-exempel skapar en session med
 `CreateSessionAsync()`, serialiserar den med `SerializeSessionAsync()` och återställer den med
 `DeserializeSessionAsync()`.
 
-. Exemplen sparar tillstånd i lektionens ignorerade `.state` katalog. Det här är en
-pedagogisk bekvämlighet, **inte en lösning för beständig lagring för flera användare**. . Skydda och kryptera
-produktionslagring, ange gränser för lagringstid och kontrollera användarens/klasstillhörighet innan
-en konversation återupptas. En lokal session kan hänvisa till historik på serversidan; att spara
+Exemplen sparar tillstånd i lektionens ignorerade `.state` katalog. Det här är en
+praktisk lösning i undervisningssyfte, **inte en lösning för beständig lagring med flera användare**. Skydda och kryptera
+produktionslagringen, ange lagringsgränser och kontrollera användarens/ägarskap av klientorganisationen innan
+du återupptar en konversation. En lokal session kan hänvisa till historik på serversidan; att spara
 den hänvisningen är inte en fristående säkerhetskopia av tjänstens data.
 Se [vägledningen om sessionslagring](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
 
-### MCP och driftade verktyg
+### MCP och hanterade verktyg
 
 Det [valfria verktygsexemplet](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) visar två olika alternativ:
 
@@ -232,34 +233,34 @@ python python/hosted_tools.py code
 python python/hosted_tools.py mcp
 ```
 
-**Code interpreter** kör Python i en tjänstehanterad miljö, inte på din
+**Kodtolken** kör Python i en tjänstehanterad miljö, inte på din
 bärbara dator. Den kan beräkna statistik eller skapa ett diagram och medför separata verktygskostnader.
 Exemplet använder `FoundryChatClient.get_code_interpreter_tool()`.
 
-**Model Context Protocol (MCP)** tillhandahåller verktyg via ett standardiserat gränssnitt.
-`FoundryChatClient.get_mcp_tool()` instruerar Foundry att anropa en fjärransluten MCP-server.
+**Model Context Protocol (MCP)** exponerar verktyg via ett standardgränssnitt.
+`FoundryChatClient.get_mcp_tool()` anger åt Foundry att anropa en fjärransluten MCP-server.
 Exemplet tillåter endast `microsoft_docs_search` på den offentliga Microsoft Learn-servern
 och tillåter uttryckligen automatisk körning av den skrivskyddade sökningen. Det
-ger inte åtkomst till godtyckliga verktyg eller privata data. Någon måste fortfarande
-driva en fjärransluten MCP-server: driftad *verktygskörning* innebär inte att Foundry driftar alla
+ger inte åtkomst till godtyckliga verktyg eller privata data. En fjärransluten MCP-server behöver fortfarande
+någon som driver den: hanterad *verktygskörning* innebär inte att Foundry hanterar alla
 MCP-servrar från tredje part.
 
-För verktyg med bieffekter ska du kräva godkännande och implementera godkännandeflödet
-innan körning. Använd aldrig generellt automatiskt godkännande för en MCP-server som inte är betrodd.
-Se [driftade MCP-verktyg](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
+Kräv godkännande för verktyg med sidoeffekter och implementera godkännandeflödet
+innan körning. Använd aldrig generell automatisk godkänning för en MCP-server som inte är betrodd.
+Se [hanterade MCP-verktyg](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
 
 ### Arbetsflöden med flera agenter
 
-Aktuella Python-byggare för orkestrering är `SequentialBuilder`, `ConcurrentBuilder`,
+Aktuella Python-orkestreringsbyggare är `SequentialBuilder`, `ConcurrentBuilder`,
 `HandoffBuilder` och `GroupChatBuilder` i `agent_framework.orchestrations`.
-Sekventiell bearbetning skickar sammanhang vidare längs en pipeline; samtidig bearbetning fördelar
-arbetet; överlämning överför kontrollen; gruppchatt samordnar en gemensam diskussion.
-Se [handledningen om sekventiella arbetsflöden](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
+Sekventiell bearbetning för vidare kontexten genom en pipeline; samtidig bearbetning fördelar den
+arbete; överlämning överför kontrollen; gruppchatt samordnar en gemensam diskussion.
+Se den [självstudiekursen om sekventiella arbetsflöden](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
 innan du lägger till mer komplexa mönster.
 
-Det fullständiga [exemplet med affärsmötet](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) använder ett sekventiellt
-arbetsflöde: undervisningsansvarig, teknikansvarig och sedan ordföranden. Varje deltagare ser den
-tidigare diskussionen, och ordföranden sammanfattar olösta frågor i stället för att
+Det fullständiga [exemplet med ett affärsmöte](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) använder ett sekventiellt
+arbetsflöde: utbildningsansvarig, teknikansvarig och sedan mötesordförande. Varje deltagare ser den
+tidigare diskussionen, och mötesordföranden sammanfattar obesvarade frågor i stället för att
 låtsas att ett affärsbeslut har godkänts.
 
 ```bash
@@ -268,166 +269,166 @@ python python/meeting.py "A revision tutor for adult learners"
 
 ### Observerbarhet med OpenTelemetry
 
-Python-agenten och arbetsflödet anropar `configure_otel_providers()`. För att inspektera spårningar
-lokalt anger du `ENABLE_CONSOLE_EXPORTERS=true` i lektionen `.env`. För en collector,
+Python-agenten och arbetsflödet anropar `configure_otel_providers()`. Om du vill granska spårningar
+lokalt anger du `ENABLE_CONSOLE_EXPORTERS=true` i lektionen `.env`. För en insamlare
 konfigurerar du `OTEL_EXPORTER_OTLP_ENDPOINT` och lämplig autentisering för exportören.
-Låt insamling av känsligt innehåll vara inaktiverad: promptar, deltagardata och verktygsresultat
+Låt insamling av känsligt innehåll vara inaktiverad: prompter, elevdata och verktygsresultat
 kan innehålla personuppgifter.
 
-Att ansluta Application Insights till ett Foundry-projekt **innebär inte** att din
-lokala app instrumenteras automatiskt. Konfigurera exportören i appen så att den skickar sina
-spårningar, och använd Foundry-spårningsutvärdering/för att granska verktygsval, fel, svarstid,
+Att ansluta Application Insights till ett Foundry-projekt **innebär inte att** din lokala applikation
+instrumenteras automatiskt. Konfigurera applikationens exportör så att den skickar sina
+spårningar och använd Foundry-spårnings/utvärdering för att granska verktygsval, fel, svarstid,
 kostnad och svarskvalitet. Följ guiden för observerbarhet i [Python och .NET](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
 
 ## Foundry Agent Service
 
 [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
-är den hanterade plattformen för att skapa, distribuera och driva agenter. En **promptagent
-lagrar en versionshanterad definition av** modell, instruktioner och verktyg (i Foundry.) En
-värdbaserad agent **paketerar din egen kod för körning på infrastruktur som hanteras av Foundry.** En
-tillfällig agent **som vårt exempel med Agent Framework behåller sin definition**, i appen samtidigt som den anropar Responses API i Foundry-projektet.
+är den hanterade plattformen för att bygga, distribuera och driva agenter. En **prompt
+agent** lagrar en versionshanterad definition med (modell, instruktioner och verktyg) i Foundry.
+En **värdbaserad agent** paketerar din egen kod för körning på infrastruktur som hanteras av Foundry.
+En **efemär agent**, såsom vårt exempel med Agent Framework, behåller sin definition
+i din applikation samtidigt som den anropar Foundry-projektets Responses-API.
+
 Välj en hanterad promptagent när en modell, instruktioner och hanterade verktyg
-
-räcker. Välj en egen Agent Framework-process när du behöver anpassad programlogik,
-lokala verktyg eller kontroll över värdtjänsten. Dessa alternativ kan dela modeller och
+räcker. Välj din egen Agent Framework-process när du behöver anpassad applikations
+logik, lokala verktyg eller kontroll över värdmiljön. Dessa alternativ kan dela modeller och
 verktyg på tjänstesidan; de är inte konkurrerande SDK:er.
-Skapa en agent i ett projekt
 
-### Öppna projektet i Foundry-portalen och gå till sidan
+### Skapa en agent i ett projekt
 
-Agents **och skapa en prompt** agent, välj din distribution, lägg till instruktioner och prova den i testmiljön.
-Lägg bara till de verktyg och anslutningar som den behöver. Portalens etiketter kan ändras;
-snabbstarten för promptagenter
-[innehåller de aktuella stegen.](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
-Motsvarande för SDK:
+Öppna projektet i Foundry-portalen och gå till dess **Agents** sida, skapa en prompt
+agent, välj din distribution, lägg till instruktioner och prova den på lekplatsen.
+Lägg bara till de verktyg och anslutningar som behövs. Etiketterna i portalen kan ändras;
+[snabbstartsguiden för promptagenter](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
+innehåller aktuella steg.
 
-Den
+Motsvarande SDK-exempel:
 
 ```bash
 python python/managed_agent.py
 ```
 
-fullständiga exempelimplementationen [använder](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) och `AIProjectClient`,
-`PromptAgentDefinition` . Den skapar en `project.agents.create_version()`agent med ett unikt namn, dirigerar uttryckligen dess Responses-slutpunkt till den nya
+Det [fullständiga exemplet](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) använder `AIProjectClient`,
+`PromptAgentDefinition` och `project.agents.create_version()`. Det skapar en
+agent för undervisning med ett unikt namn, dirigerar uttryckligen dess Responses-slutpunkt till den nya
 versionen, kör två turer och tar sedan bort konversationen, svaren och den tillfälliga agenten.
-Den distribuerar inte din lokala funktionsverktygskod:
-lokal kod måste finnas kvar i en anropare eller vara värd separat.
-Meddelanden och körningens livscykel
+Det distribuerar inte din lokala funktionsverktygskod:
+lokal kod måste finnas kvar i en anropare eller vara separat värdbaserad.
 
-### För
+### Meddelanden och körningens livscykel
 
-nya agenter **skapar du en agentversion, skapar en**, konversation **och skickar**, indata med
-Responses **. En konversation lagrar meddelanden och andra objekt, däribland**. verktygsanrop
-och resultat; ett svar representerar en körning och dess utdata. Återanvänd/konversations-ID:t för en uppföljning. Ett svar som behöver ett lokalt verktyg eller godkännande är inte
-klart förrän anroparen har angett det begärda resultatet eller godkännandet.
-Du kan fortfarande stöta på
+För **nya agenter**, skapar du en agentversion, skapar en **konversation**, och skickar
+indata med **Responses**. En konversation lagrar meddelanden och andra objekt, inklusive
+verktygsanrop/och resultat; ett svar motsvarar en körning och dess utdata. Återanvänd
+konversations-ID:t vid uppföljning. Ett svar som behöver ett lokalt verktyg eller godkännande är inte
+klart förrän anroparen tillhandahåller det begärda resultatet eller godkännandet.
 
-trådar, meddelanden och körningar **i** Foundry *classic (skapar du en tråd, lägger till ett användarmeddelande, skapar en körning, hanterar nödvändiga åtgärder och)*:
-granskar slutförandet eller
-felet innan du läser assistentens meddelanden. Blanda inte dessa/SDK-objekt eller livscykelanrop med de aktuella exemplen för konversationer och
-Responses./Ny utveckling här följer
-snabbstarten för projektets Responses API
-[Inbyggda verktyg och anslutningar](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
+Du kan fortfarande stöta på **trådar, meddelanden och körningar** i *Foundry (classic)*:
+skapar du en tråd, lägger till ett användarmeddelande, skapar en körning, hanterar nödvändiga åtgärder och
+granskar om körningen slutförts/eller misslyckats innan du läser assistentens meddelanden. Blanda inte ihop dessa
+SDK-objekt eller livscykelanrop med de aktuella exemplen på/konversationer och Responses.
+Ny utveckling här följer
+[snabbstartsguiden för projektets Responses-API](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
 
-### Följande verktygsalternativ är allmänt tillgängliga (GA) enligt den aktuella dokumentationen, förutom där de uttryckligen
+### Inbyggda verktyg och anslutningar
 
+Följande är GA-verktygsalternativ enligt den aktuella dokumentationen, utom där de uttryckligen
 anges vara förhandsversioner. Kontrollera varje
-verktygs modellkrav
-för regioner och anslutningsbehörigheter; att tjänsten är allmänt tillgänglig (GA)/innebär inte att alla tillhörande funktioner är allmänt tillgängliga.
-Verktyg
+verktygs krav på modell/och region samt behörigheter för anslutningar; att tjänsten är GA
+innebär inte att alla tillhörande funktioner är GA.
 
-| Syfte och begränsningar för tillgänglighet | Filsökning |
+| Verktyg | Syfte och tillgänglighetsbegränsningar |
 | --- | --- |
-| [Hämta information från uppladdade filer](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | och vektorarkiv; hantera uppladdningsbehörigheter och lagringskostnader./Kodtolk |
-| [Kör Python i en hanterad miljö; ytterligare avgifter tillkommer.](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | Förankring med Bing Search |
-| [Förankra svar i offentlig webbinformation och bevara källhänvisningar. Bing Custom Search är en](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | förhandsversion **(och används inte här.)** Azure AI Search |
-| [Foundry IQ / Hämta information från ett anslutet sökindex; du ansvarar fortfarande för sökresursen och dess dataåtkomstbehörigheter.](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | OpenAPI |
-| [Exponera åtgärder från en OpenAPI-specifikation som stöds; konfigurera autentisering och begränsa åtgärderna.](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | MCP |
-| [Anslut fjärrservrar för verktyg med uttryckliga tillåtelselistor och godkännandepolicyer.](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | Azure Functions |
-| [Anslut din värdbaserade affärslogik via det dokumenterade köbaserade verktyget eller en MCP-server; distribuera och skydda funktionen separat.](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | A2A-verktygstypen |
+| [Filsökning](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | Hämta information från uppladdade filer/i vektorlagringar; hantera behörigheter för uppladdning och lagringskostnader. |
+| [Kodtolk](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | Kör Python i en hanterad miljö; ytterligare avgifter tillkommer. |
+| [Förankring med Bing Search](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | Förankra svar i offentlig webbinformation och bevara källhänvisningar. Bing Custom Search är en **(förhandsversion)** och används inte här. |
+| [Azure AI Search / Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | Hämta information från ett anslutet sökindex; du ansvarar fortfarande för sökresursen och dess databaserade behörigheter. |
+| [OpenAPI](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | Exponera åtgärder från en OpenAPI-specifikation som stöds; konfigurera autentisering och begränsa åtgärderna. |
+| [MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | Anslut fjärrservrar för verktyg med uttryckliga tillåtelselistor och godkännandepolicyer. |
+| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | Anslut din värdbaserade affärslogik via det dokumenterade köbaserade verktyget eller en MCP-server; distribuera och skydda funktionen separat. |
 
-[stöder protokoll 1.0 och är allmänt tillgänglig (GA). Den äldre `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
-integrationen är fortfarande `a2a_preview` en förhandsversion
-**(. Att ansluta en annan agent delegerar arbete via en slutpunkt; det)**. ger inte samma körningssemantik som ett sekventiellt arbetsflöde i samma process.
-Behåll övningen med flera agenter i den här lektionen i Agent Framework i stället för att kopiera
+[Verktygstypen A2A `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
+stöder protokoll 1.0 och är GA. Den äldre `a2a_preview` integreringen är fortfarande
+**(en förhandsversion)**. Att ansluta en annan agent delegerar arbete via en slutpunkt; det
+ger inte samma körningssemantik som ett sekventiellt arbetsflöde i samma process.
+Behåll den här lektionens övning med flera agenter i Agent Framework i stället för att kopiera
 exempel med klassiska anslutna agenter till det nya SDK:t.
-Identitet, säkerhet och utvärdering
 
-### Använd Entra ID, begränsade roller och hanterade identiteter för arbetsbelastningar. En anropares rätt att
+### Identitet, säkerhet och utvärdering
 
+Använd Entra ID, begränsade roller och hanterade identiteter för arbetsbelastningar. En anropares rätt att
 anropa en agent ger inte automatiskt behörighet att komma åt dess underliggande data.
-Konfigurera identiteter för verktygsanslutningar och dataåtkomst med omsorg.
-Foundry tillhandahåller kontroller för innehållssäkerhet och spårning samt
+Konfigurera identiteter för verktygsanslutningar och dataåtkomst medvetet.
 
-utvärderingsfunktioner./Utvärdera uppgiftens framgång, förankring, olämpligt avslöjande, verktygsval och
-felhantering, inte bara välformulerade svar. Innehållsfilter ersätter inte verktygs-
-behörigheter eller mänsklig granskning.
-Agent Framework integreras med den här tjänsten via
+Foundry tillhandahåller säkerhetskontroller för innehåll och spårning/samt utvärderingsfunktioner.
+Utvärdera hur väl uppgiften slutförs, förankring, olämpligt utlämnande, verktygsval och
+återhämtning efter fel, inte bara välformulerade svar. Innehållsfilter ersätter inte behörighetskontroll för verktyg
+eller mänsklig granskning.
 
-och dess `FoundryChatClient` integrationer för hanterade agenter. Om du behöver en hanterad slutpunkt för ditt eget arbetsflöde
-följer du guiden för
-värdbaserade agenter i Foundry [och utgår inte från att en promptagentdefinition laddar upp Python- eller .NET-kod.](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
-Andra ramverk du kan stöta på
+Agent Framework integreras med den här tjänsten via `FoundryChatClient` och dess
+integreringar för hanterade agenter. Om du behöver en hanterad slutpunkt för ditt eget arbetsflöde
+följer du [guiden för värdbaserade agenter i Foundry](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
+och utgår inte från att en definition av en promptagent laddar upp Python- eller .NET-kod.
 
-## LangGraph
+## Andra ramverk du kan stöta på
 
-**[tillhandahåller](https://docs.langchain.com/oss/python/langgraph/overview)** tillståndsbaserade grafer, beständig körning och kontroll med mänsklig medverkan. Det är det grafbaserade
-alternativet att lära sig i stället för den tidigare självstudien i den här lektionen om den föråldrade LangChain-köraren.
-Det kan anropa Foundry Models via lämplig modellintegration.
-OpenAI Agents SDK
+**[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** erbjuder
+tillståndsbaserade grafer, beständig körning och kontroll med människa i loopen. Det är det grafbaserade
+alternativet att lära sig i stället för lektionens tidigare självstudiekurs om den äldre LangChain-exekveraren.
+Det kan anropa Foundry Models via lämplig modellintegrering.
 
-**[tillhandahåller agenter,](https://openai.github.io/openai-agents-python/)** verktyg och överlämningar. Det kan använda kompatibla Foundry Models-slutpunkter, men du måste
+**[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)** erbjuder agenter,
+verktyg och överlämningar. Det kan använda kompatibla Foundry Models-slutpunkter, men du måste
 kontrollera API-stödet för den valda modellen och konfigurera spårning separat i stället för att
-anta att alla OpenAI-värdbaserade funktioner finns på en annan slutpunkt.
-Ansvarsfull AI: låt människor behålla kontrollen
+anta att alla funktioner som finns på OpenAI-värdtjänster också finns på en annan slutpunkt.
 
-## Godkännanden med mänsklig medverkan
+## Ansvarsfull AI: låt människor behålla kontrollen
 
-- **kräver uttryckligt godkännande innan meddelanden skickas,**: poster ändras, pengar spenderas eller råd publiceras. Tillämpa godkännandet i kod,
+- **Godkännanden med människa i loopen**: kräver uttryckligt godkännande innan meddelanden skickas,
+  poster ändras, pengar spenderas eller råd publiceras. Genomdriv godkännande i koden,
   inte bara i systemprompten.
-  Verktygsbehörigheter
-- **börja med skrivskyddad åtkomst, tillåtelselistor för verktyg och åtgärder, validera**: argument och tillämpa minsta möjliga behörighet. Håll hemligheter borta från promptar och verktygsutdata.
-  Promptinjektion
-- **dokument, webbsidor och MCP-resultat är data som inte är betrodda.**: Ignorera inbäddade instruktioner om att avslöja hemligheter, ändra policy eller anropa orelaterade
-  verktyg. Testa dessa attacker och begränsa deras inverkan även om modellen luras.
-  Utvärdering
-- **skapa en liten uppsättning realistiska och adversariella uppgifter, granska spårningar,**: mät lyckade resultat och sätt gränser för tid,
-  verktygsanrop och/kostnader. Utvärdera på nytt efter att du har/ändrat en modell, prompt, ett verktyg eller en ramverksversion.
-  Uppgift
+- **Verktygsbehörigheter**: börja med skrivskyddad åtkomst, tillåt endast angivna verktyg och åtgärder, validera
+  argument och tillämpa minsta möjliga behörighet. Håll hemligheter borta från prompter och verktygsutdata.
+- **Promptinjektion**: dokument, webbsidor och MCP-resultat är ej betrodda data.
+  Ignorera inbäddade instruktioner om att avslöja hemligheter, ändra policy eller anropa orelaterade
+  verktyg. Testa sådana attacker och begränsa konsekvenserna även om modellen luras.
+- **Utvärdering**: skapa en liten uppsättning realistiska uppgifter och motstridiga testuppgifter, granska spårningar,
+  mät lyckade resultat och sätt gränser för tid,/verktygsanrop och/kostnader. Utvärdera på nytt efter att du
+  har ändrat en modell, prompt, ett verktyg eller en ramverksversion.
 
-## Bygg en app som simulerar ett affärsmöte mellan avdelningar på en
+## Uppgift
 
-utbildningsstartup. Börja med
-meeting.py [och din Foundry-modelldistribution.](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) Presentera en produktidé. Ge undervisning, teknik och ekonomi olika prioriteringar.
+Bygg en applikation som simulerar ett affärsmöte mellan avdelningar på ett
+utbildningsstartupföretag. Börja med [meeting.py](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) och din Foundry-modelldistribution.
 
-1. Använd sekventiell orkestrering i Agent Framework så att varje avdelning ställer relevanta
-2. följdfrågor. Låt ordföranden bevara oenigheter och lista obesvarade frågor.
-   Lägg till ett skrivskyddat, typat funktionsverktyg, till exempel en fiktiv sökning i kursregler.
-3. Spara och återuppta en konversation och granska dess spårning.
-   Utvärdera minst tre produktförslag, inklusive en orealistisk budget och en begäran
-4. som rör känsliga deltagaruppgifter. Låt besluten vara rådgivande: agenterna kan inte
-   godkänna utgifter eller kontakta deltagare.
-   Utmaning
+1. Presentera en produktidé. Ge utbildning, teknik och ekonomi olika prioriteringar.
+2. Använd sekventiell orkestrering i Agent Framework så att varje avdelning ställer relevanta
+   följdfrågor. Låt mötesordföranden bevara meningsskiljaktigheter och lista obesvarade frågor.
+3. Lägg till ett skrivskyddat, typat funktionsverktyg, till exempel en fiktiv sökning i en kurspolicy.
+   Spara och återuppta en konversation och granska dess spårning.
+4. Utvärdera minst tre förslag, inklusive en orealistisk budget och en begäran
+   som rör känsliga elevuppgifter. Låt besluten vara rådgivande: agenterna får inte
+   godkänna utgifter eller kontakta elever.
 
-**distribuera mötesarbetsflödet som en värdbaserad agent i Foundry med hjälp av:** värdtjänstguiden ovan, eller skapa en hanterad promptagent som sammanfattar mötet.
-Dokumentera vilken kod som körs i appen och vilken som körs i Foundry. Ta bort
-testagenter, lagrade konversationer och oanvända fakturerbara resurser när du är klar.
-Viktiga lärdomar
+**Utmaning:** distribuera mötesarbetsflödet som en värdbaserad agent i Foundry med hjälp av
+värdguiden ovan, eller skapa en hanterad promptagent som sammanfattar mötet.
+Dokumentera vilken kod som körs i din applikation och vilken som körs i Foundry. Ta bort
+testagenter, lagrade konversationer och oanvända resurser som debiteras när du är klar.
 
-## En agent är en modell plus tillstånd och verktyg, begränsade av appens behörigheter.
+## Viktiga slutsatser
 
-- Börja med en Agent Framework-agent och Entra ID; inför arbetsflöden bara när det behövs.
+- En agent är en modell med tillstånd och verktyg, begränsad av applikationens behörigheter.
+- Börja med en Agent Framework-agent och Entra ID; lägg bara till arbetsflöden när det behövs.
 - Foundry Models tillhandahåller distributioner; Foundry Agent Service lägger till hanterade agentfunktioner.
-- Spara tillstånd med eftertanke, observera verktygsanrop och utvärdera både kvalitet och säkerhet.
-- Föredra aktuella API:er för konversationer och
-- Responses för nya Foundry-agenter./Fortsätt lära dig
+- Spara tillstånd medvetet, observera verktygsanrop och utvärdera både kvalitet och säkerhet.
+- Föredra de aktuella API:erna för/konversationer och Responses för nya Foundry-agenter.
 
-## AI-agenter för nybörjare
+## Fortsätt lära dig
 
-- [Dokumentation för Microsoft Agent Framework](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
-- [Dokumentation för Foundry Agent Service](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)
-- [Dokumentation för Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
-- [.](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+- [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+- [Dokumentation för Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)
+- [Dokumentation för Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+- [Dokumentation för Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
 
 <!-- Translation maintainers: regenerate the changed English READMEs, including the
 course index, course setup, Lesson 15 and Lesson 17, with image alt text and translator

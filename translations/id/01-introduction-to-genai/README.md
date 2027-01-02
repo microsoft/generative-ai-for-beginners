@@ -1,140 +1,139 @@
-# Pengenalan AI Generatif dan Model Bahasa Besar
+# Pengantar AI Generatif dan Model Bahasa Besar
 
-[![Pengenalan AI Generatif dan Model Bahasa Besar](../../../translated_images/id/01-lesson-banner.2424cfd092f43366.webp)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
+[![Pengantar AI Generatif dan Model Bahasa Besar](../../../translated_images/id/01-lesson-banner.2424cfd092f43366.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
 
 _(Klik gambar di atas untuk menonton video pelajaran ini)_
 
-AI Generatif adalah kecerdasan buatan yang mampu menghasilkan teks, gambar, dan jenis konten lainnya. Yang membuatnya menjadi teknologi yang fantastis adalah bahwa teknologi ini mendemokratisasikan AI, siapa saja dapat menggunakannya dengan hanya sedikit perintah teks, sebuah kalimat yang ditulis dalam bahasa alami. Anda tidak perlu belajar bahasa seperti Java atau SQL untuk melakukan sesuatu yang berarti, yang Anda butuhkan hanyalah menggunakan bahasa Anda, menyatakan apa yang Anda inginkan dan keluarannya adalah saran dari model AI. Aplikasi dan dampaknya sangat besar, Anda dapat menulis atau memahami laporan, menulis aplikasi dan banyak lagi, semua dalam hitungan detik.
+AI generatif adalah kecerdasan buatan yang mampu menghasilkan teks, gambar, dan jenis konten lainnya. Hal yang menjadikannya teknologi luar biasa adalah kemampuannya mendemokratisasi AI: siapa pun dapat menggunakannya hanya dengan prompt teks, yaitu kalimat yang ditulis dalam bahasa alami. Anda tidak perlu mempelajari bahasa seperti Java atau SQL untuk melakukan sesuatu yang bermanfaat; Anda hanya perlu menggunakan bahasa Anda, menyatakan keinginan, lalu model AI akan memberikan saran. Penerapan dan dampaknya sangat besar: Anda dapat menulis atau memahami laporan, membuat aplikasi, dan banyak lagi, semuanya dalam hitungan detik.
 
-Dalam kurikulum ini, kita akan mengeksplorasi bagaimana startup kami memanfaatkan AI generatif untuk membuka skenario baru di dunia pendidikan dan bagaimana kami mengatasi tantangan yang tak terhindarkan terkait implikasi sosial dari penerapannya serta keterbatasan teknologinya.
+Dalam kurikulum ini, kita akan mempelajari cara startup kita memanfaatkan AI generatif untuk membuka berbagai peluang baru di dunia pendidikan, serta cara kita mengatasi tantangan yang tak terhindarkan terkait implikasi sosial penerapannya dan keterbatasan teknologinya.
 
-## Pengenalan
+## Pendahuluan
 
 Pelajaran ini akan membahas:
 
-- Pengenalan skenario bisnis: ide dan misi startup kami.
-- AI generatif dan bagaimana kami sampai pada lanskap teknologi saat ini.
-- Cara kerja internal sebuah model bahasa besar.
-- Kemampuan utama dan kasus penggunaan praktis dari Model Bahasa Besar.
+- Pengantar skenario bisnis: ide dan misi startup kita.
+- AI generatif dan bagaimana kita sampai pada lanskap teknologi saat ini.
+- Cara kerja internal model bahasa besar.
+- Kemampuan utama dan kasus penggunaan praktis Model Bahasa Besar.
 
 ## Tujuan Pembelajaran
 
 Setelah menyelesaikan pelajaran ini, Anda akan memahami:
 
 - Apa itu AI generatif dan bagaimana Model Bahasa Besar bekerja.
-- Bagaimana Anda dapat memanfaatkan model bahasa besar untuk berbagai kasus penggunaan, dengan fokus pada skenario pendidikan.
+- Cara memanfaatkan model bahasa besar untuk berbagai kasus penggunaan, dengan fokus pada skenario pendidikan.
 
-## Skenario: startup pendidikan kami
+## Skenario: startup pendidikan kita
 
-Kecerdasan Buatan (AI) Generatif mewakili puncak teknologi AI, mendorong batas apa yang sebelumnya dianggap mustahil. Model AI generatif memiliki beberapa kemampuan dan aplikasi, tetapi untuk kurikulum ini kita akan menjelajahi bagaimana teknologi ini merevolusi pendidikan melalui sebuah startup fiksi. Kami akan menyebutnya sebagai _startup kami_. Startup kami bergerak dalam domain pendidikan dengan pernyataan misi ambisius
+Kecerdasan Buatan Generatif (AI) merupakan puncak teknologi AI, yang mendorong batas-batas dari apa yang dahulu dianggap mustahil. Model AI generatif memiliki beberapa kemampuan dan penerapan, tetapi dalam kurikulum ini kita akan mempelajari bagaimana teknologi ini merevolusi pendidikan melalui sebuah startup fiktif. Kita akan menyebut startup ini sebagai _startup kita_. Startup kita bergerak di bidang pendidikan dengan pernyataan misi yang ambisius:
 
-> _meningkatkan aksesibilitas dalam pembelajaran, dalam skala global, memastikan akses pendidikan yang adil dan memberikan pengalaman belajar yang dipersonalisasi kepada setiap pelajar, sesuai dengan kebutuhan mereka_.
+> _meningkatkan aksesibilitas pembelajaran dalam skala global, memastikan akses yang setara terhadap pendidikan, dan menyediakan pengalaman belajar yang dipersonalisasi bagi setiap pelajar sesuai kebutuhan mereka_.
 
-Tim startup kami sadar bahwa kami tidak akan dapat mencapai tujuan ini tanpa memanfaatkan salah satu alat paling kuat di zaman modern – Model Bahasa Besar (LLM).
+Tim startup kita menyadari bahwa kita tidak akan mampu mencapai tujuan ini tanpa memanfaatkan salah satu alat paling ampuh di zaman modern – Model Bahasa Besar (LLM).
 
-AI Generatif diharapkan merevolusi cara kita belajar dan mengajar saat ini, dengan siswa mendapatkan guru virtual 24 jam sehari yang menyediakan informasi dan contoh dalam jumlah besar, dan guru dapat memanfaatkan alat inovatif untuk menilai siswa mereka dan memberikan umpan balik.
+AI generatif diperkirakan akan merevolusi cara kita belajar dan mengajar saat ini. Siswa akan memiliki guru virtual yang siap membantu 24 jam sehari, menyediakan banyak informasi dan contoh, sementara guru dapat memanfaatkan alat inovatif untuk menilai siswa dan memberikan umpan balik.
 
-![Lima siswa muda melihat monitor - gambar oleh DALLE2](../../../translated_images/id/students-by-DALLE2.b70fddaced1042ee.webp)
+![Lima siswa muda sedang melihat monitor - gambar oleh DALLE2](../../../translated_images/id/students-by-DALLE2.b70fddaced1042ee.webp?WT.mc_id=academic-105485-koreyst)
 
-Untuk memulai, mari kita definisikan beberapa konsep dasar dan terminologi yang akan kita gunakan sepanjang kurikulum.
+Sebagai awal, mari kita definisikan beberapa konsep dan istilah dasar yang akan digunakan di sepanjang kurikulum ini.
 
-## Bagaimana kita mendapatkan AI Generatif?
+## Bagaimana kita sampai pada AI Generatif?
 
-Terlepas dari _hype_ luar biasa yang baru-baru ini dibuat oleh pengumuman model AI generatif, teknologi ini telah bertahun-tahun dibangun, dengan upaya penelitian pertama yang dimulai pada tahun 60-an. Kini kita berada pada titik di mana AI memiliki kemampuan kognitif manusia, seperti percakapan seperti yang ditunjukkan oleh misalnya [OpenAI ChatGPT](https://openai.com/chatgpt) atau [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), yang juga menggunakan model GPT untuk pengalaman pencarian web percakapan.
+Terlepas dari _kehebohan_ luar biasa yang belakangan muncul akibat pengumuman model AI generatif, teknologi ini telah dikembangkan selama puluhan tahun, dengan upaya penelitian pertama yang dimulai pada tahun 60-an. Kini AI telah mencapai kemampuan kognitif manusia, seperti percakapan, sebagaimana ditunjukkan misalnya oleh [OpenAI ChatGPT](https://openai.com/chatgpt) atau [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), yang juga menggunakan model GPT untuk pengalaman pencarian web percakapannya.
 
-Sebelumnya, prototipe pertama AI terdiri dari chatbot yang diketik, bergantung pada basis pengetahuan yang diambil dari sekelompok ahli dan direpresentasikan ke dalam komputer. Jawaban dalam basis pengetahuan dipicu oleh kata kunci yang muncul dalam teks input.
-Namun, segera menjadi jelas bahwa pendekatan seperti itu, menggunakan chatbot yang diketik, tidak skalabel.
+Jika kita mundur sedikit, prototipe AI paling awal berupa chatbot yang beroperasi dengan teks, dengan mengandalkan basis pengetahuan yang dihimpun dari sekelompok pakar dan disimpan di komputer. Jawaban dalam basis pengetahuan dipicu oleh kata kunci yang muncul dalam teks masukan.
+Namun, tak lama kemudian, jelas terlihat bahwa pendekatan seperti itu dengan chatbot berbasis teks tidak dapat ditingkatkan skalanya dengan baik.
 
-### Pendekatan statistik untuk AI: Pembelajaran Mesin
+### Pendekatan statistik terhadap AI: Pembelajaran Mesin
 
-Titik balik terjadi pada tahun 90-an, dengan penerapan pendekatan statistik terhadap analisis teks. Ini mengarah pada pengembangan algoritma baru – dikenal sebagai pembelajaran mesin – yang mampu mempelajari pola dari data tanpa diprogram secara eksplisit. Pendekatan ini memungkinkan mesin mensimulasikan pemahaman bahasa manusia: sebuah model statistik dilatih pada pasangan teks-label, memungkinkan model mengklasifikasikan teks input yang tidak diketahui dengan label yang sudah ditentukan mewakili maksud pesan.
+Titik balik terjadi pada tahun 90-an, dengan penerapan pendekatan statistik untuk analisis teks. Hal ini mendorong pengembangan algoritme baru – yang dikenal sebagai pembelajaran mesin – yang mampu mempelajari pola dari data tanpa diprogram secara eksplisit. Pendekatan ini memungkinkan mesin menyimulasikan pemahaman bahasa manusia: model statistik dilatih menggunakan pasangan teks dan label, sehingga model dapat mengklasifikasikan teks masukan yang belum dikenal dengan label yang telah ditentukan sebelumnya dan mewakili maksud pesan tersebut.
 
 ### Jaringan saraf dan asisten virtual modern
 
-Dalam beberapa tahun terakhir, evolusi teknologi perangkat keras yang mampu menangani jumlah data yang lebih besar dan komputasi yang lebih kompleks, mendorong penelitian di bidang AI, yang mengarah pada pengembangan algoritma pembelajaran mesin canggih yang dikenal sebagai jaringan saraf atau algoritma pembelajaran mendalam.
+Dalam beberapa tahun terakhir, perkembangan teknologi perangkat keras yang mampu menangani lebih banyak data dan komputasi yang lebih kompleks mendorong penelitian di bidang AI, sehingga menghasilkan algoritme pembelajaran mesin canggih yang dikenal sebagai jaringan saraf atau algoritme pembelajaran mendalam.
 
-Jaringan saraf (dan khususnya Jaringan Saraf Rekursif – RNN) secara signifikan meningkatkan pemrosesan bahasa alami, memungkinkan representasi makna teks dengan cara yang lebih bermakna, menghargai konteks sebuah kata dalam kalimat.
+Jaringan saraf (dan khususnya Jaringan Saraf Berulang – RNN) secara signifikan meningkatkan pemrosesan bahasa alami, sehingga makna teks dapat direpresentasikan dengan lebih baik dengan mempertimbangkan konteks sebuah kata dalam kalimat.
 
-Ini adalah teknologi yang menggerakkan asisten virtual yang lahir pada dekade pertama abad baru ini, sangat mahir dalam menginterpretasikan bahasa manusia, mengidentifikasi kebutuhan, dan melakukan tindakan untuk memenuhinya – seperti menjawab dengan skrip yang sudah ditentukan atau menggunakan layanan pihak ketiga.
+Teknologi inilah yang mendukung asisten virtual yang lahir pada dekade pertama abad baru. Asisten ini sangat mahir menafsirkan bahasa manusia, mengenali kebutuhan, dan melakukan tindakan untuk memenuhinya – misalnya, menjawab dengan skrip yang telah ditentukan atau menggunakan layanan pihak ketiga.
 
-### Saat ini, AI Generatif
+### AI Generatif masa kini
 
-Begitulah cara kita sampai pada AI Generatif hari ini, yang bisa dilihat sebagai subset dari pembelajaran mendalam.
+Begitulah perjalanan kita hingga AI Generatif saat ini, yang dapat dianggap sebagai bagian dari pembelajaran mendalam.
 
-![AI, ML, DL dan AI Generatif](../../../translated_images/id/AI-diagram.c391fa518451a40d.webp)
+![AI, ML, DL, dan AI Generatif](../../../translated_images/id/AI-diagram.c391fa518451a40d.webp?WT.mc_id=academic-105485-koreyst)
 
-Setelah beberapa dekade penelitian di bidang AI, arsitektur model baru – yang disebut _Transformer_ – mengatasi keterbatasan RNN, mampu mengambil urutan teks yang jauh lebih panjang sebagai input. Transformer didasarkan pada mekanisme perhatian, memungkinkan model memberikan bobot berbeda pada input yang diterima, 'memberi perhatian lebih' di mana informasi paling relevan terkonsentrasi, terlepas dari urutannya dalam urutan teks.
+Setelah penelitian selama puluhan tahun di bidang AI, arsitektur model baru – yang disebut _Transformer_ – berhasil mengatasi keterbatasan RNN, dengan kemampuan menerima urutan teks yang jauh lebih panjang sebagai masukan. Transformer didasarkan pada mekanisme atensi, yang memungkinkan model memberikan bobot berbeda pada masukan yang diterimanya, ‘memberikan lebih banyak perhatian’ pada bagian yang memuat informasi paling relevan, terlepas dari urutannya dalam rangkaian teks.
 
-Sebagian besar model AI generatif terbaru – juga dikenal sebagai Model Bahasa Besar (LLM), karena mereka bekerja dengan input dan output tekstual – memang didasarkan pada arsitektur ini. Yang menarik tentang model-model ini – dilatih pada sejumlah besar data tanpa label dari berbagai sumber seperti buku, artikel, dan situs web – adalah bahwa mereka dapat diadaptasi untuk berbagai tugas dan menghasilkan teks yang secara tata bahasa benar dengan kesan kreativitas. Jadi, tidak hanya mereka sangat meningkatkan kapasitas mesin untuk ‘memahami’ teks input, tetapi juga memungkinkan kapasitas mereka untuk menghasilkan respons asli dalam bahasa manusia.
+Sebagian besar model AI generatif terbaru – yang juga dikenal sebagai Model Bahasa Besar (LLM), karena bekerja dengan masukan dan keluaran tekstual – memang didasarkan pada arsitektur ini. Hal yang menarik dari model-model ini – yang dilatih dengan sejumlah besar data tanpa label dari beragam sumber seperti buku, artikel, dan situs web – adalah kemampuannya untuk disesuaikan dengan beragam tugas dan menghasilkan teks yang benar secara tata bahasa dengan kesan kreatif. Jadi, model-model ini bukan hanya meningkatkan kemampuan mesin untuk ‘memahami’ teks masukan secara luar biasa, tetapi juga memungkinkannya menghasilkan respons orisinal dalam bahasa manusia.
 
 ## Bagaimana cara kerja model bahasa besar?
 
-Pada bab berikutnya kita akan mengeksplorasi berbagai jenis model AI generatif, tetapi untuk saat ini mari kita lihat bagaimana model bahasa besar bekerja, dengan fokus pada model OpenAI GPT (Generative Pre-trained Transformer).
+Pada bab berikutnya, kita akan menjelajahi berbagai jenis model AI Generatif. Namun, untuk saat ini, mari kita lihat cara kerja model bahasa besar, dengan fokus pada GPT OpenAI (Generative Pre-trained Transformer) .
 
-- **Tokenizer, teks ke angka**: Model Bahasa Besar menerima teks sebagai input dan menghasilkan teks sebagai output. Namun, karena merupakan model statistik, mereka bekerja jauh lebih baik dengan angka daripada urutan teks. Itulah sebabnya setiap input ke model diproses oleh tokenizer, sebelum digunakan oleh model inti. Token adalah potongan teks – terdiri dari jumlah karakter yang bervariasi, jadi tugas utama tokenizer adalah memecah input menjadi array token. Kemudian, setiap token dipetakan dengan indeks token, yang merupakan pengkodean integer dari potongan teks asli.
+- **Tokenizer, mengubah teks menjadi angka**: Model Bahasa Besar menerima teks sebagai masukan dan menghasilkan teks sebagai keluaran. Namun, karena merupakan model statistik, model ini bekerja jauh lebih baik dengan angka daripada rangkaian teks. Itulah sebabnya setiap masukan ke model diproses oleh tokenizer sebelum digunakan oleh model inti. Token adalah potongan teks – yang terdiri atas jumlah karakter yang bervariasi, sehingga tugas utama tokenizer adalah membagi masukan menjadi larik token. Kemudian, setiap token dipetakan ke indeks token, yaitu representasi bilangan bulat dari potongan teks aslinya.
 
-![Contoh tokenisasi](../../../translated_images/id/tokenizer-example.80a5c151ee7d1bd4.webp)
+![Contoh tokenisasi](../../../translated_images/id/tokenizer-example.80a5c151ee7d1bd4.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Memprediksi token output**: Diberikan n token sebagai input (dengan nilai maksimum n berbeda dari satu model ke model lain), model mampu memprediksi satu token sebagai output. Token ini kemudian dimasukkan ke dalam input iterasi berikutnya, dengan pola jendela yang berkembang, memungkinkan pengalaman pengguna yang lebih baik untuk mendapatkan satu (atau beberapa) kalimat sebagai jawaban. Ini menjelaskan mengapa, jika Anda pernah mencoba ChatGPT, Anda mungkin pernah menyadari bahwa kadang-kadang tampak berhenti di tengah kalimat.
+- **Memprediksi token keluaran**: Dengan n token sebagai masukan (dengan nilai maksimum n yang berbeda-beda pada setiap model), model dapat memprediksi satu token sebagai keluaran. Token ini kemudian ditambahkan ke masukan untuk iterasi berikutnya, dalam pola jendela yang terus meluas, sehingga pengguna mendapatkan pengalaman yang lebih baik dengan satu (atau beberapa) kalimat sebagai jawaban. Hal ini menjelaskan mengapa, jika Anda pernah mencoba ChatGPT, Anda mungkin menyadari bahwa terkadang ChatGPT tampak berhenti di tengah kalimat.
 
-- **Proses seleksi, distribusi probabilitas**: Token output dipilih oleh model sesuai probabilitas kemunculannya setelah urutan teks saat ini. Ini karena model memprediksi distribusi probabilitas atas semua 'token berikutnya' yang mungkin, dihitung berdasarkan pelatihannya. Namun, tidak selalu token dengan probabilitas tertinggi dipilih dari distribusi hasil. Sebuah tingkat randomisasi ditambahkan ke pilihan ini, dengan cara model bertindak secara non-deterministik - kita tidak mendapatkan output yang sama persis untuk input yang sama. Tingkat randomisasi ini ditambahkan untuk mensimulasikan proses berpikir kreatif dan dapat diatur menggunakan parameter model yang disebut temperature.
+- **Proses pemilihan, distribusi probabilitas**: Token keluaran dipilih oleh model berdasarkan probabilitas kemunculannya setelah rangkaian teks saat ini. Ini karena model memprediksi distribusi probabilitas atas semua kemungkinan ‘token berikutnya’, yang dihitung berdasarkan pelatihannya. Namun, token dengan probabilitas tertinggi tidak selalu dipilih dari distribusi yang dihasilkan. Pilihan ini diberi tingkat keacakan tertentu sehingga model bertindak secara nondeterministik – kita tidak mendapatkan keluaran yang persis sama untuk masukan yang sama. Tingkat keacakan ini ditambahkan untuk menyimulasikan proses berpikir kreatif dan dapat diatur menggunakan parameter model yang disebut temperature.
 
-## Bagaimana startup kami dapat memanfaatkan Model Bahasa Besar?
+## Bagaimana startup kita dapat memanfaatkan Model Bahasa Besar?
 
-Sekarang kita memiliki pemahaman yang lebih baik tentang cara kerja internal model bahasa besar, mari kita lihat beberapa contoh praktis dari tugas paling umum yang bisa mereka lakukan dengan baik, dengan perhatian pada skenario bisnis kita.
-Kami mengatakan bahwa kemampuan utama Model Bahasa Besar adalah _menghasilkan teks dari nol, mulai dari input tekstual, yang ditulis dalam bahasa alami_.
+Kini setelah kita lebih memahami cara kerja internal model bahasa besar, mari kita lihat beberapa contoh praktis tugas umum yang dapat dilakukannya dengan cukup baik, dengan mempertimbangkan skenario bisnis kita.
+Kita telah menyebutkan bahwa kemampuan utama Model Bahasa Besar adalah _menghasilkan teks dari awal berdasarkan masukan tekstual yang ditulis dalam bahasa alami_.
 
-Tapi jenis input dan output teks apa itu?
-Input dari model bahasa besar dikenal sebagai prompt, sedangkan output dikenal sebagai completion, istilah yang merujuk pada mekanisme model dalam menghasilkan token berikutnya untuk melengkapi input saat ini. Kita akan menyelami apa itu prompt dan bagaimana merancangnya agar mendapatkan hasil maksimal dari model kita. Tapi untuk saat ini, kita hanya katakan bahwa prompt dapat mencakup:
+Namun, seperti apa masukan dan keluaran tekstual itu?
+Masukan model bahasa besar disebut prompt, sedangkan keluarannya disebut completion, istilah yang merujuk pada mekanisme model untuk menghasilkan token berikutnya guna melengkapi masukan saat ini. Kita akan membahas secara mendalam apa itu prompt dan bagaimana merancangnya agar kita dapat memaksimalkan model. Namun untuk saat ini, cukup kita katakan bahwa prompt dapat mencakup:
 
-- Sebuah **instruksi** yang menentukan jenis output yang kita harapkan dari model. Instruksi ini kadang kala mungkin menyertakan beberapa contoh atau data tambahan.
+- Sebuah **instruksi** yang menentukan jenis keluaran yang kita harapkan dari model. Instruksi ini terkadang dapat memuat beberapa contoh atau data tambahan.
 
-  1. Ringkasan artikel, buku, ulasan produk, dan lainnya, beserta ekstraksi wawasan dari data tidak terstruktur.
+  1. Merangkum artikel, buku, ulasan produk, dan lainnya, serta mengekstrak wawasan dari data tidak terstruktur.
     
-    ![Contoh ringkasan](../../../translated_images/id/summarization-example.7b7ff97147b3d790.webp)
+    ![Contoh peringkasan](../../../translated_images/id/summarization-example.7b7ff97147b3d790.webp?WT.mc_id=academic-105485-koreyst)
   
-  2. Ide kreatif dan desain artikel, esai, tugas, atau lainnya.
+  2. Mengembangkan ide kreatif dan merancang artikel, esai, tugas, dan lainnya.
       
-     ![Contoh penulisan kreatif](../../../translated_images/id/creative-writing-example.e24a685b5a543ad1.webp)
+     ![Contoh penulisan kreatif](../../../translated_images/id/creative-writing-example.e24a685b5a543ad1.webp?WT.mc_id=academic-105485-koreyst)
 
-- Sebuah **pertanyaan**, diajukan dalam bentuk percakapan dengan agen.
+- Sebuah **pertanyaan**, yang diajukan dalam bentuk percakapan dengan agen.
   
-  ![Contoh percakapan](../../../translated_images/id/conversation-example.60c2afc0f595fa59.webp)
+  ![Contoh percakapan](../../../translated_images/id/conversation-example.60c2afc0f595fa59.webp?WT.mc_id=academic-105485-koreyst)
 
-- Sebuah potongan **teks yang harus dilengkapi**, yang secara implisit merupakan permintaan bantuan menulis.
+- Sebuah potongan **teks untuk dilengkapi**, yang secara tersirat merupakan permintaan bantuan penulisan.
   
-  ![Contoh penyelesaian teks](../../../translated_images/id/text-completion-example.cbb0f28403d42752.webp)
+  ![Contoh pelengkapan teks](../../../translated_images/id/text-completion-example.cbb0f28403d42752.webp?WT.mc_id=academic-105485-koreyst)
 
-- Sebuah potongan **kode** bersama permintaan untuk menjelaskannya dan mendokumentasikannya, atau komentar yang meminta untuk menghasilkan sepotong kode yang melakukan tugas tertentu.
+- Sebuah potongan **kode** beserta permintaan untuk menjelaskan dan mendokumentasikannya, atau komentar yang meminta pembuatan kode untuk menjalankan tugas tertentu.
   
-  ![Contoh coding](../../../translated_images/id/coding-example.50ebabe8a6afff20.webp)
+  ![Contoh pemrograman](../../../translated_images/id/coding-example.50ebabe8a6afff20.webp?WT.mc_id=academic-105485-koreyst)
 
-Contoh-contoh di atas cukup sederhana dan tidak dimaksudkan sebagai demonstrasi menyeluruh dari kemampuan Model Bahasa Besar. Mereka dimaksudkan untuk menunjukkan potensi penggunaan AI generatif, khususnya namun tidak terbatas pada konteks pendidikan.
+Contoh-contoh di atas cukup sederhana dan tidak dimaksudkan sebagai demonstrasi menyeluruh atas kemampuan Model Bahasa Besar. Contoh tersebut bertujuan menunjukkan potensi penggunaan AI generatif, khususnya namun tidak terbatas pada konteks pendidikan.
 
-Juga, output dari model AI generatif tidak sempurna dan terkadang kreativitas model dapat bekerja melawannya, menghasilkan output yang merupakan kombinasi kata-kata yang dapat diinterpretasikan oleh pengguna manusia sebagai mistifikasi realitas, atau bisa juga menyinggung. AI generatif bukanlah cerdas - setidaknya tidak dalam definisi kecerdasan yang lebih komprehensif, termasuk alasan kritis dan kreatif atau kecerdasan emosional; ia tidak deterministik, dan tidak bisa dipercaya, karena rekayasa seperti referensi, konten, dan pernyataan yang salah dapat dikombinasikan dengan informasi yang benar, dan disajikan dengan cara yang meyakinkan dan percaya diri. Dalam pelajaran berikutnya, kita akan menangani semua keterbatasan ini dan melihat apa yang bisa kita lakukan untuk menguranginya.
+Selain itu, keluaran model AI generatif tidak sempurna dan terkadang kreativitas model dapat merugikan, sehingga menghasilkan gabungan kata-kata yang dapat ditafsirkan pengguna manusia sebagai pemutarbalikan kenyataan, atau bahkan bersifat ofensif. AI generatif tidak cerdas – setidaknya menurut definisi kecerdasan yang lebih komprehensif, yang mencakup penalaran kritis dan kreatif atau kecerdasan emosional; AI generatif tidak deterministik dan tidak dapat dipercaya, karena hal-hal yang dibuat-buat seperti referensi, konten, dan pernyataan yang keliru dapat bercampur dengan informasi yang benar, lalu disajikan dengan cara yang meyakinkan dan penuh percaya diri. Dalam pelajaran-pelajaran berikutnya, kita akan membahas semua keterbatasan ini dan melihat cara menguranginya.
 
 ## Tugas
 
-Tugas Anda adalah membaca lebih lanjut tentang [AI generatif](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) dan mencoba mengidentifikasi area di mana Anda akan menambahkan AI generatif hari ini yang belum memilikinya. Bagaimana dampaknya berbeda dari melakukan dengan "cara lama", apakah Anda bisa melakukan sesuatu yang sebelumnya tidak bisa, atau apakah Anda lebih cepat? Tulislah ringkasan 300 kata tentang bagaimana startup AI impian Anda dan sertakan header seperti "Masalah", "Bagaimana Saya Akan Menggunakan AI", "Dampak" dan opsional rencana bisnis.
+Tugas Anda adalah membaca lebih lanjut tentang [AI generatif](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) dan mencoba mengidentifikasi bidang yang saat ini belum menggunakan AI generatif, tetapi menurut Anda sebaiknya menggunakannya. Apa perbedaan dampaknya dibandingkan dengan cara "lama"? Dapatkah Anda melakukan sesuatu yang sebelumnya tidak bisa dilakukan, atau melakukannya dengan lebih cepat? Tulislah ringkasan 300 kata tentang seperti apa startup AI impian Anda, dan sertakan judul seperti "Masalah", "Cara saya akan menggunakan AI", "Dampak", serta, jika diinginkan, rencana bisnis.
 
-Jika Anda melakukan tugas ini, Anda bahkan mungkin siap untuk mendaftar ke inkubator Microsoft, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) kami menawarkan kredit untuk Azure, OpenAI, mentoring dan banyak lagi, cek sekarang!
+Jika Anda menyelesaikan tugas ini, Anda bahkan mungkin siap mendaftar ke inkubator Microsoft, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) kami menawarkan kredit untuk Azure, OpenAI, pendampingan, dan banyak lagi. Kunjungi situsnya!
 
-## Cek Pengetahuan
+## Uji pemahaman
 
-Apa yang benar tentang model bahasa besar?
+Pernyataan mana tentang model bahasa besar yang benar?
 
-1. Anda mendapatkan respons yang sama persis setiap kali.
-1. Model melakukan segalanya dengan sempurna, hebat dalam menjumlahkan angka, menghasilkan kode yang bekerja, dll.
-1. Respons dapat bervariasi meskipun menggunakan prompt yang sama. Model ini juga hebat untuk memberikan draf pertama sesuatu, baik itu teks atau kode. Tetapi Anda perlu memperbaiki hasilnya.
+1. Anda selalu mendapatkan respons yang persis sama.
+1. Model melakukan segalanya dengan sempurna, sangat baik dalam menjumlahkan angka, menghasilkan kode yang berfungsi, dan sebagainya.
+1. Responsnya dapat bervariasi meskipun menggunakan prompt yang sama. Model juga hebat dalam memberikan draf pertama untuk sesuatu, baik berupa teks maupun kode. Namun, Anda perlu menyempurnakan hasilnya.
 
-A: 3, LLM adalah non-deterministik, responsnya bervariasi, namun Anda dapat mengontrol variasinya melalui pengaturan temperature. Anda juga tidak boleh mengharapkan model ini melakukan semuanya dengan sempurna, model ini ada untuk melakukan pekerjaan berat untuk Anda yang sering berarti Anda mendapatkan upaya pertama yang baik dari sesuatu yang perlu Anda tingkatkan secara bertahap.
+A: 3, LLM bersifat nondeterministik sehingga responsnya bervariasi. Namun, Anda dapat mengendalikan variasinya melalui pengaturan temperature. Anda juga tidak boleh mengharapkan model melakukan segala sesuatu dengan sempurna. Model hadir untuk membantu Anda menangani pekerjaan berat, yang sering kali berarti Anda mendapatkan upaya pertama yang baik untuk sesuatu yang perlu terus disempurnakan.
 
-## Kerja Hebat! Lanjutkan Perjalanan
+## Kerja Bagus! Lanjutkan Perjalanan
 
-Setelah menyelesaikan pelajaran ini, periksa koleksi kami tentang [Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan Anda tentang AI Generatif!
+Setelah menyelesaikan pelajaran ini, kunjungi [koleksi Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan Anda tentang AI Generatif!
 
-
-Lanjut ke Pelajaran 2 di mana kita akan melihat cara [menjelajahi dan membandingkan berbagai jenis LLM](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
+Lanjutkan ke Pelajaran 2, tempat kita akan mempelajari cara [menjelajahi dan membandingkan berbagai jenis LLM](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

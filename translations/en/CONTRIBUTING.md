@@ -42,7 +42,7 @@ Contributors must disclose any relevant employment, ownership, sponsorship, or o
 
 - Ensure that all your URLs are wrapped in square brackets followed by a parenthesis with no extra spaces around them or inside them `[]()`.
 - Ensure that any relative link (i.e. links to other files and folders in the repository) starts with a `./` referring to a file or a folder located in the current working directory or a `../` referring to a file or a folder located in a parent working directory.
-- Ensure that any relative link (i.e. links to other files and folders in the repository) has a tracking ID (i.e. `?` or `&` then `wt.mc_id=` or `WT.mc_id=`) at the end of it.
+- Ensure that any relative link (i.e. links to other files and folders in the repository) has a tracking ID (i.e. `?` or `&` then `wt.mc_id=` or `WT.mc_id=`) at the end of it. Links into the generated `translations/` directory are exempt from tracking IDs, but must still point to existing files.
 - Ensure that any URL from the following domains _github.com, microsoft.com, visualstudio.com, aka.ms, and azure.com_ has a tracking ID (i.e. `?` or `&` then `wt.mc_id=` or `WT.mc_id=`) at the end of it.
 - Ensure that your links don't have country specific locale in them (i.e. `/en-us/` or `/en/`).
 - Ensure that all images are stored in the `./images` folder.
@@ -87,7 +87,7 @@ If you pass the check then you are good to go.
 
 ### Check Paths Have Tracking
 
-This workflow ensures that any relative path has tracking in it.
+This workflow ensures that relative paths have tracking IDs, except links into the generated `translations/` directory. The broken-path check still validates those translation targets.
 This repository is deployed to GitHub pages so we need to track the movement between the different files and folders.
 
 To make sure your relative paths have tracking in them simply check for the following text `?wt.mc_id=` at the end of the path.

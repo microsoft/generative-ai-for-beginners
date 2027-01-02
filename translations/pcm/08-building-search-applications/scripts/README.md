@@ -1,20 +1,20 @@
 # Prepare transcription data
 
-The transcription data prep scripts dey download transcripts for YouTube videos and prepare dem make dem fit work with the Semantic Search with OpenAI Embeddings and Functions sample.
+The scripts wey dey prepare transcription data dey download YouTube video transcripts and prepare dem make dem fit work with the Semantic Search with OpenAI Embeddings and Functions sample.
 
-Dem don test the transcription data prep scripts for the latest releases of Windows 11, macOS Ventura and Ubuntu 22.04 (and newer).
+Dem don test the scripts wey dey prepare transcription data for the latest releases of Windows 11, macOS Ventura, and Ubuntu 22.04 (an newer ones).
 
 ## Create the Azure OpenAI Service resources wey you need
 
 > [!IMPORTANT]
-> We suggest make you update Azure CLI to the latest version so e go work well with OpenAI
+> We dey suggest make you update Azure CLI to the latest version so e go work well with OpenAI
 > See [Documentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Create one resource group
 
 > [!NOTE]
 > For these instructions, we dey use the resource group wey dem name "semantic-video-search" for East US.
-> You fit change the resource group name, but if you dey change the location for the resources, 
+> You fit change the name of the resource group, but if you dey change the location for the resources, 
 > check [the model availability table](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -39,7 +39,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 
 1. Deploy these models:
    - `text-embedding-3-small` version `1`, wey dem name `text-embedding-3-small`
-   - `gpt-5-mini` wey dem name `gpt-5-mini`
+   - `gpt-6-luna` version `2026-09-22`, wey dem name `gpt-6-luna`; first check [provider lifecycle review](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) and whether e dey available for your region
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,16 +53,17 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## Software wey you need
 
-- [Python 3.12 or newer](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); we recommend Python 3.14.11 for a new environment.
+- [Python 3.12 or later](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); we dey recommend Python 3.14.11 for new environment.
 
 ## Environment variables
 
@@ -70,20 +71,20 @@ You need these environment variables to run the YouTube transcription data prep 
 
 ### For Windows
 
-We recommend make you add the variables to your `user` environment variables.
+We dey recommend make you add the variables to your `user` environment variables.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### For Linux and macOS
 
-We recommend make you add these exports to your `~/.bashrc` or `~/.zshrc` file.
+We dey recommend make you add these exports to your `~/.bashrc` or `~/.zshrc` file.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Install the Python libraries wey you need
 
-The data-preparation scripts dey inside this repository; you no need to clone another sample repository. From the repository root, go inside the scripts folder and create one virtual environment.
+The data-preparation scripts dey inside this repository; you no need clone another sample repository. From the repository root, enter the scripts folder and create one virtual environment.
 
 For Windows:
 
@@ -117,7 +118,7 @@ python -m pip install -r requirements.txt
 
 ## Run the YouTube transcription data prep scripts
 
-Run the command for your operating system from the `08-building-search-applications/scripts` folder. The scripts dey call the YouTube Data API and Azure OpenAI, and this fit cost money.
+Run the command for your operating system from the `08-building-search-applications/scripts` folder. The scripts dey call the YouTube Data API and Azure OpenAI, and dem fit charge you for am.
 
 ### For Windows
 
@@ -131,7 +132,7 @@ Run the command for your operating system from the `08-building-search-applicati
 ./prepare_transcripts_ai_show.sh
 ```
 
-Dem dey write the three-minute search index to `transcripts_the_ai_show/output/embedding_index_3m.json`.
+The three-minute search index dey write go `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

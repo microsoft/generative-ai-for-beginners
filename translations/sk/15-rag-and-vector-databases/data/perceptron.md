@@ -1,6 +1,6 @@
-# Úvod do neurónových sietí: Perceptrón
+# Úvod do neurónových sietí: perceptrón
 
-Jedným z prvých pokusov o implementáciu niečoho podobného modernej neurónovej sieti urobil Frank Rosenblatt z Cornell Aeronautical Laboratory v roku 1957. Išlo o hardvérovú implementáciu nazvanú "Mark-1", navrhnutú na rozpoznávanie primitívnych geometrických tvarov, ako sú trojuholníky, štvorce a kruhy.
+Jeden z prvých pokusov o implementáciu niečoho podobného modernej neurónovej sieti uskutočnil Frank Rosenblatt z Cornell Aeronautical Laboratory v roku 1957. Išlo o hardvérovú implementáciu s názvom „Mark-1“, navrhnutú na rozpoznávanie jednoduchých geometrických útvarov, ako sú trojuholníky, štvorce a kruhy.
 
 |      |      |
 |--------------|-----------|
@@ -8,40 +8,40 @@ Jedným z prvých pokusov o implementáciu niečoho podobného modernej neuróno
 
 > Obrázky z Wikipédie
 
-Vstupný obraz bol reprezentovaný maticou 20x20 fotobuniek, takže neurónová sieť mala 400 vstupov a jeden binárny výstup. Jednoduchá sieť obsahovala jeden neurón, nazývaný aj **prahová logická jednotka**. Váhy neurónovej siete fungovali ako potenciometre, ktoré bolo potrebné manuálne nastavovať počas tréningovej fázy.
+Jednoduchá sieť obsahovala jeden neurón, nazývaný aj **prahová logická jednotka**. Váhy neurónovej siete fungovali ako potenciometre, ktoré bolo potrebné počas fázy trénovania nastavovať manuálne.
 
-> ✅ Potenciometer je zariadenie, ktoré umožňuje používateľovi nastaviť odpor v obvode.
+> ✅ Potenciometer je zariadenie, ktoré používateľovi umožňuje nastavovať odpor obvodu.
 
-> The New York Times v tom čase o perceptróne napísal: *embryo elektronického počítača, ktorý [Námorníctvo] očakáva, že bude schopný chodiť, rozprávať, vidieť, písať, rozmnožovať sa a byť si vedomý svojej existencie.*
+> Denník The New York Times v tom čase napísal o perceptróne: *zárodok elektronického počítača, ktorý [the Navy] podľa očakávaní bude schopný chodiť, hovoriť, vidieť, písať, rozmnožovať sa a uvedomovať si svoju existenciu.*
 
 ## Model perceptrónu
 
-Predpokladajme, že v našom modeli máme N vlastností, v takom prípade by vstupný vektor mal veľkosť N. Perceptrón je model **binárnej klasifikácie**, teda dokáže rozlíšiť medzi dvoma triedami vstupných dát. Predpokladáme, že pre každý vstupný vektor x bude výstup nášho perceptrónu buď +1 alebo -1, v závislosti od triedy. Výstup sa vypočíta podľa vzorca:
+Predpokladajme, že náš model má N príznakov; vstupný vektor bude mať teda veľkosť N. Perceptrón je **binárny klasifikačný** model, t. j. dokáže rozlišovať medzi dvoma triedami vstupných údajov. Predpokladajme, že výstup perceptrónu bude pre každý vstupný vektor x buď +1, alebo -1, podľa príslušnej triedy. Výstup vypočítame pomocou vzorca:
 
 y(x) = f(w<sup>T</sup>x)
 
-kde f je prahová aktivačná funkcia
+kde f je stupňová aktivačná funkcia
 
-## Tréning perceptrónu
+## Trénovanie perceptrónu
 
-Na natrénovanie perceptrónu potrebujeme nájsť vektor váh w, ktorý správne klasifikuje väčšinu hodnôt, teda vedie k najmenšej **chybe**. Táto chyba je definovaná pomocou **perceptrónového kritéria** nasledovne:
+Na natrénovanie perceptrónu musíme nájsť vektor váh w, ktorý správne klasifikuje čo najviac hodnôt, t. j. vedie k najmenšej **chybe**. Táto chyba je definovaná **kritériom perceptrónu** takto:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 kde:
 
-* súčet sa berie cez tie trénovacie dáta i, ktoré vedú k nesprávnej klasifikácii
-* x<sub>i</sub> sú vstupné dáta a t<sub>i</sub> je buď -1 alebo +1 pre negatívne a pozitívne príklady
+* súčet sa počíta za tie tréningové dátové body i, pri ktorých dôjde k nesprávnej klasifikácii
+* x<sub>i</sub> sú vstupné údaje a t<sub>i</sub> je -1 alebo +1 pre záporné, respektíve kladné príklady.
 
-Toto kritérium sa považuje za funkciu váh w, ktorú potrebujeme minimalizovať. Často sa používa metóda nazývaná **gradientný zostup**, pri ktorej začíname s nejakými počiatočnými váhami w<sup>(0)</sup> a potom v každom kroku aktualizujeme váhy podľa vzorca:
+Toto kritérium považujeme za funkciu váh w a musíme ho minimalizovať. Často sa používa metóda nazývaná **gradientný zostup** sa používa, pričom začíname s počiatočnými váhami w<sup>(0)</sup>, a potom v každom kroku aktualizujeme váhy podľa vzorca:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Kde η je tzv. **rýchlosť učenia** a ∇E(w) označuje **gradient** funkcie E. Po výpočte gradientu dostaneme
+Tu &eta; je takzvaná **rýchlosť učenia**, a &nabla;E(w) označuje **gradient** funkcie E. Po vypočítaní gradientu dostaneme
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Algoritmus v Pythone vyzerá takto:
+Algoritmus v jazyku Python vyzerá takto:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -65,24 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Záver
 
-V tejto lekcii ste sa naučili o perceptróne, ktorý je modelom binárnej klasifikácie, a ako ho natrénovať pomocou vektora váh.
+V tejto lekcii ste sa oboznámili s perceptrónom, modelom binárnej klasifikácie, a s tým, ako ho trénovať pomocou vektora váh.
 
 ## 🚀 Výzva
 
-Ak by ste si chceli vyskúšať vytvoriť vlastný perceptrón, vyskúšajte tento lab na Microsoft Learn, ktorý používa Azure ML designer.
+Ak si chcete skúsiť vytvoriť vlastný perceptrón, vyskúšajte toto laboratórne cvičenie v Microsoft Learn, ktoré využíva návrhára Azure ML.
 
-## Prehľad a samostatné štúdium
 
-Ak chcete vidieť, ako môžeme použiť perceptrón na riešenie jednoduchých aj reálnych problémov a pokračovať v učení, prejdite na Perceptron notebook.
+## Opakovanie a samostatné štúdium
 
-Tu je tiež zaujímavý článok o perceptrónoch.
+Ak sa chcete pozrieť, ako môžeme perceptrón použiť na riešenie jednoduchých aj skutočných problémov a pokračovať v štúdiu, prejdite do poznámkového bloku Perceptron.
+
+Tu je aj zaujímavý článok o perceptrónoch.
 
 ## Zadanie
 
-V tejto lekcii sme implementovali perceptrón pre úlohu binárnej klasifikácie a použili sme ho na rozlíšenie medzi dvoma ručne písanými číslicami. V tomto labe máte za úlohu vyriešiť problém klasifikácie číslic úplne, teda určiť, ktorá číslica najpravdepodobnejšie zodpovedá danému obrázku.
+V tejto lekcii sme implementovali perceptrón na úlohu binárnej klasifikácie a použili sme ho na klasifikáciu dvoch ručne písaných číslic. V tomto laboratórnom cvičení máte za úlohu vyriešiť problém klasifikácie číslic ako celok, t. j. určiť, ktorá číslica s najväčšou pravdepodobnosťou zodpovedá danému obrázku.
 
-* Inštrukcie
-* Notebook
+* Pokyny
+* Poznámkový blok
 
-**Vyhlásenie o zodpovednosti**:  
-Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, majte na pamäti, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Originálny dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

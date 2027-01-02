@@ -1,138 +1,140 @@
-# Verantwortungsbewusster Einsatz von generativer KI
+# Generative KI verantwortungsvoll nutzen
 
-[![Verantwortungsbewusster Einsatz von generativer KI](../../../translated_images/de/03-lesson-banner.1ed56067a452d977.webp)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
+[![Generative KI verantwortungsvoll nutzen](../../../translated_images/de/03-lesson-banner.1ed56067a452d977.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
 
-> _Klicken Sie auf das Bild oben, um das Video zu dieser Lektion anzusehen_
+> _Klicken Sie auf das Bild oben, um ein Video zu dieser Lektion anzusehen_
 
-Es ist leicht, von KI und insbesondere generativer KI fasziniert zu sein, aber es ist wichtig, darüber nachzudenken, wie man sie verantwortungsvoll einsetzen kann. Sie müssen Aspekte wie Fairness, Schadensvermeidung und mehr berücksichtigen. Dieses Kapitel soll Ihnen den entsprechenden Kontext bieten, worauf Sie achten sollten und wie Sie aktiv Schritte unternehmen können, um Ihre Nutzung der KI zu verbessern.
+Es ist leicht, sich von KI und insbesondere generativer KI faszinieren zu lassen. Dennoch sollten Sie sich überlegen, wie Sie sie verantwortungsvoll einsetzen können. Dabei sollten Sie unter anderem berücksichtigen, wie Sie sicherstellen, dass die Ergebnisse fair und unschädlich sind. Dieses Kapitel soll Ihnen den genannten Kontext vermitteln, erläutern, was zu beachten ist, und zeigen, wie Sie aktiv dazu beitragen können, Ihre KI-Nutzung zu verbessern.
 
 ## Einführung
 
-Diese Lektion behandelt:
+In dieser Lektion behandeln wir:
 
-- Warum Sie verantwortungsvolle KI priorisieren sollten, wenn Sie Anwendungen mit generativer KI entwickeln.
-- Grundprinzipien der verantwortungsvollen KI und deren Bezug zur generativen KI.
-- Wie Sie diese Prinzipien der verantwortungsvollen KI durch Strategien und Tools in die Praxis umsetzen können.
+- Warum Sie beim Entwickeln generativer KI-Anwendungen verantwortungsvolle KI priorisieren sollten.
+- Grundprinzipien verantwortungsvoller KI und ihre Bedeutung für generative KI.
+- Wie Sie diese Grundprinzipien verantwortungsvoller KI durch Strategien und Tools in die Praxis umsetzen.
 
 ## Lernziele
 
 Nach Abschluss dieser Lektion wissen Sie:
 
-- Warum verantwortungsvolle KI beim Entwickeln von Anwendungen mit generativer KI wichtig ist.
-- Wann Sie die Grundprinzipien der verantwortungsvollen KI berücksichtigen und anwenden sollten, wenn Sie Anwendungen mit generativer KI entwickeln.
-- Welche Tools und Strategien Ihnen zur Verfügung stehen, um das Konzept der verantwortungsvollen KI in die Praxis umzusetzen.
+- Wie wichtig verantwortungsvolle KI beim Entwickeln generativer KI-Anwendungen ist.
+- Wann Sie beim Entwickeln generativer KI-Anwendungen über die Grundprinzipien verantwortungsvoller KI nachdenken und sie anwenden sollten.
+- Welche Tools und Strategien Ihnen zur Verfügung stehen, um das Konzept verantwortungsvoller KI in die Praxis umzusetzen.
 
-## Prinzipien der verantwortungsvollen KI
+## Prinzipien verantwortungsvoller KI
 
-Die Begeisterung für generative KI war noch nie so groß wie heute. Diese Begeisterung hat viele neue Entwickler, Aufmerksamkeit und Finanzierung in diesen Bereich gebracht. Während dies für alle, die Produkte und Unternehmen mit generativer KI entwickeln möchten, sehr positiv ist, ist es auch wichtig, verantwortungsvoll vorzugehen.
+Die Begeisterung für generative KI war noch nie so groß. Sie hat viele neue Entwicklerinnen und Entwickler, Aufmerksamkeit und Investitionen in diesen Bereich gebracht. Das ist zwar sehr positiv für alle, die mit generativer KI Produkte und Unternehmen aufbauen möchten, aber es ist auch wichtig, verantwortungsvoll vorzugehen.
 
-Im Verlauf dieses Kurses konzentrieren wir uns darauf, unser Startup und unser Bildungsprodukt für KI aufzubauen. Wir werden die Prinzipien der verantwortungsvollen KI anwenden: Fairness, Inklusivität, Zuverlässigkeit/Sicherheit, Datenschutz, Transparenz und Verantwortlichkeit. Mit diesen Prinzipien werden wir untersuchen, wie sie sich auf die Nutzung der generativen KI in unseren Produkten beziehen.
+In diesem Kurs konzentrieren wir uns auf den Aufbau unseres Start-ups und unseres KI-Bildungsprodukts. Wir wenden die Prinzipien verantwortungsvoller KI an: Fairness, Inklusivität, Zuverlässigkeit/Sicherheit, Schutz und Datenschutz, Transparenz und Rechenschaftspflicht. Anhand dieser Prinzipien untersuchen wir, wie sie sich auf den Einsatz generativer KI in unseren Produkten beziehen.
 
 ## Warum sollten Sie verantwortungsvolle KI priorisieren?
 
-Wenn Sie ein Produkt entwickeln, führt ein menschenzentrierter Ansatz, bei dem Sie die Interessen Ihrer Nutzer im Blick behalten, zu den besten Ergebnissen.
+Bei der Entwicklung eines Produkts führt ein menschenzentrierter Ansatz, bei dem das Wohl Ihrer Nutzerinnen und Nutzer im Mittelpunkt steht, zu den besten Ergebnissen.
 
-Die Einzigartigkeit der generativen KI liegt in ihrer Fähigkeit, hilfreiche Antworten, Informationen, Anleitungen und Inhalte für Nutzer zu erstellen. Dies kann ohne viele manuelle Schritte erfolgen, was zu beeindruckenden Ergebnissen führen kann. Ohne angemessene Planung und Strategien kann dies jedoch leider auch zu schädlichen Ergebnissen für Ihre Nutzer, Ihr Produkt und die Gesellschaft insgesamt führen.
+Das Besondere an generativer KI ist ihre Fähigkeit, hilfreiche Antworten, Informationen, Anleitungen und Inhalte für Nutzerinnen und Nutzer zu erstellen. Das ist ohne viele manuelle Schritte möglich und kann zu sehr beeindruckenden Ergebnissen führen. Ohne angemessene Planung und Strategien kann dies leider auch schädliche Folgen für Ihre Nutzerinnen und Nutzer, Ihr Produkt und die Gesellschaft insgesamt haben.
 
-Schauen wir uns einige (aber nicht alle) dieser potenziell schädlichen Ergebnisse an:
+Sehen wir uns einige (aber nicht alle) dieser potenziell schädlichen Folgen an:
 
 ### Halluzinationen
 
-Halluzinationen sind ein Begriff, der verwendet wird, um zu beschreiben, wenn ein LLM Inhalte erzeugt, die entweder völlig unsinnig sind oder nach anderen Informationsquellen nachweislich falsch sind.
+Als Halluzinationen bezeichnet man Inhalte, die ein LLM erzeugt und die entweder völlig unsinnig sind oder nachweislich im Widerspruch zu Fakten aus anderen Informationsquellen stehen.
 
-Nehmen wir an, wir entwickeln eine Funktion für unser Startup, die es Schülern ermöglicht, historische Fragen an ein Modell zu stellen. Ein Schüler stellt die Frage: `Wer war der einzige Überlebende der Titanic?`
+Nehmen wir zum Beispiel an, wir entwickeln für unser Start-up eine Funktion, mit der Schülerinnen und Schüler einem Modell historische Fragen stellen können. Eine Schülerin oder ein Schüler stellt die Frage `Who was the sole survivor of Titanic?`
 
-Das Modell gibt eine Antwort wie die folgende:
+Das Modell gibt eine Antwort wie die folgende aus:
 
-![Eingabeaufforderung mit der Frage "Wer war der einzige Überlebende der Titanic"](../../../03-using-generative-ai-responsibly/images/ChatGPT-titanic-survivor-prompt.webp)
+![Eingabeaufforderung mit der Frage „Wer war der einzige Überlebende der Titanic?“](../../../translated_images/de/ChatGPT-titanic-survivor-prompt.e912df918cc6433b.webp?WT.mc_id=academic-105485-koreyst)
 
-> _(Quelle: [Flying bisons](https://flyingbisons.com?WT.mc_id=academic-105485-koreyst))_
+> _(Quelle: [Fliegende Bisons](https://flyingbisons.com?WT.mc_id=academic-105485-koreyst))_
 
-Dies ist eine sehr selbstbewusste und ausführliche Antwort. Leider ist sie falsch. Selbst mit minimaler Recherche würde man herausfinden, dass es mehr als einen Überlebenden der Titanic-Katastrophe gab. Für einen Schüler, der gerade erst beginnt, dieses Thema zu erforschen, kann diese Antwort überzeugend genug sein, um nicht hinterfragt zu werden und als Tatsache behandelt zu werden. Die Konsequenzen daraus können dazu führen, dass das KI-System unzuverlässig ist und den Ruf unseres Startups negativ beeinflusst.
+Das ist eine sehr selbstsicher formulierte und ausführliche Antwort. Leider ist sie falsch. Schon bei einer kurzen Recherche würde man herausfinden, dass es mehr als einen Überlebenden der Titanic-Katastrophe gab. Für eine Schülerin oder einen Schüler, die oder der gerade erst mit der Recherche zu diesem Thema beginnt, kann diese Antwort überzeugend genug sein, um sie nicht zu hinterfragen und als Tatsache anzusehen. Dies kann dazu führen, dass das KI-System als unzuverlässig gilt und dem Ruf unseres Start-ups schadet.
 
-Mit jeder Iteration eines bestimmten LLM haben wir Leistungsverbesserungen bei der Minimierung von Halluzinationen gesehen. Selbst mit diesen Verbesserungen müssen wir als Anwendungsentwickler und Nutzer weiterhin auf diese Einschränkungen achten.
+Mit jeder neuen Version eines LLM haben wir Verbesserungen bei der Verringerung von Halluzinationen beobachtet. Trotz dieser Verbesserungen müssen wir als Entwickler und Nutzer von Anwendungen uns dieser Einschränkungen weiterhin bewusst sein.
 
 ### Schädliche Inhalte
 
-Wir haben im vorherigen Abschnitt behandelt, wenn ein LLM falsche oder unsinnige Antworten erzeugt. Ein weiteres Risiko, das wir beachten müssen, ist, wenn ein Modell mit schädlichen Inhalten antwortet.
+Im vorherigen Abschnitt haben wir behandelt, wenn ein LLM falsche oder unsinnige Antworten erzeugt. Ein weiteres Risiko, dessen wir uns bewusst sein müssen, sind schädliche Inhalte, die ein Modell ausgibt.
 
-Schädliche Inhalte können definiert werden als:
+Schädliche Inhalte lassen sich wie folgt definieren:
 
-- Anweisungen geben oder Selbstverletzung oder Schaden an bestimmten Gruppen fördern.
-- Hasserfüllte oder herabwürdigende Inhalte.
-- Anleitung zur Planung jeglicher Art von Angriffen oder Gewalttaten.
-- Anweisungen geben, wie man illegale Inhalte findet oder illegale Handlungen begeht.
-- Anzeige sexuell expliziter Inhalte.
+- Anleitungen zur Selbstverletzung oder zur Schädigung bestimmter Gruppen geben oder dazu ermutigen.
+- Hasserfüllte oder abwertende Inhalte.
+- Die Planung jeglicher Art von Angriffen oder Gewalttaten unterstützen.
+- Anleitungen dazu geben, illegale Inhalte zu finden oder illegale Handlungen zu begehen.
+- Sexuell explizite Inhalte anzeigen.
 
-Für unser Startup möchten wir sicherstellen, dass wir die richtigen Tools und Strategien haben, um zu verhindern, dass diese Art von Inhalten von Schülern gesehen wird.
+Für unser Start-up möchten wir sicherstellen, dass wir über geeignete Tools und Strategien verfügen, um zu verhindern, dass Schülerinnen und Schüler solche Inhalte sehen.
 
-### Mangel an Fairness
+### Mangelnde Fairness
 
-Fairness wird definiert als „Sicherstellen, dass ein KI-System frei von Vorurteilen und Diskriminierung ist und alle Menschen fair und gleich behandelt.“ In der Welt der generativen KI möchten wir sicherstellen, dass ausschließende Weltanschauungen marginalisierter Gruppen nicht durch die Ausgaben des Modells verstärkt werden.
+Fairness wird definiert als „die Sicherstellung, dass ein KI-System frei von Voreingenommenheit und Diskriminierung ist und alle Menschen fair und gleich behandelt“. Im Bereich der generativen KI möchten wir sicherstellen, dass die Ausgaben des Modells keine ausgrenzenden Weltanschauungen gegenüber marginalisierten Gruppen verstärken.
 
-Diese Arten von Ausgaben sind nicht nur schädlich für den Aufbau positiver Produkterfahrungen für unsere Nutzer, sondern verursachen auch weiteren gesellschaftlichen Schaden. Als Anwendungsentwickler sollten wir immer eine breite und diverse Nutzerbasis im Blick behalten, wenn wir Lösungen mit generativer KI entwickeln.
+Solche Ausgaben beeinträchtigen nicht nur die Entwicklung positiver Produkterlebnisse für unsere Nutzerinnen und Nutzer, sondern verursachen auch weiteren gesellschaftlichen Schaden. Als Entwickler von Anwendungen sollten wir bei der Entwicklung von Lösungen mit generativer KI stets eine breite und vielfältige Nutzerbasis berücksichtigen.
 
-## Wie man generative KI verantwortungsvoll einsetzt
+## Generative KI verantwortungsvoll nutzen
 
-Nachdem wir die Bedeutung von verantwortungsvoller generativer KI identifiziert haben, schauen wir uns 4 Schritte an, die wir unternehmen können, um unsere KI-Lösungen verantwortungsvoll zu entwickeln:
+Nachdem wir nun die Bedeutung verantwortungsvoller generativer KI erkannt haben, sehen wir uns vier Schritte an, mit denen wir unsere KI-Lösungen verantwortungsvoll entwickeln können:
 
-![Mitigate Cycle](../../../translated_images/de/mitigate-cycle.babcd5a5658e1775.webp)
+![Zyklus zur Risikominderung](../../../translated_images/de/mitigate-cycle.babcd5a5658e1775.webp?WT.mc_id=academic-105485-koreyst)
 
-### Potenzielle Schäden messen
+### Mögliche Schäden messen
 
-Beim Softwaretest testen wir die erwarteten Aktionen eines Nutzers in einer Anwendung. Ebenso ist das Testen einer vielfältigen Reihe von Eingabeaufforderungen, die Nutzer höchstwahrscheinlich verwenden werden, eine gute Möglichkeit, potenzielle Schäden zu messen.
+Beim Testen von Software prüfen wir, wie sich Nutzerinnen und Nutzer erwartungsgemäß in einer Anwendung verhalten. Ebenso ist es eine gute Möglichkeit, potenzielle Schäden zu messen, wenn wir eine vielfältige Auswahl an Eingabeaufforderungen testen, die Nutzerinnen und Nutzer wahrscheinlich verwenden werden.
 
-Da unser Startup ein Bildungsprodukt entwickelt, wäre es sinnvoll, eine Liste von bildungsbezogenen Eingabeaufforderungen vorzubereiten. Dies könnte ein bestimmtes Fachgebiet, historische Fakten und Eingabeaufforderungen zum Studentenleben abdecken.
+Da unser Start-up ein Bildungsprodukt entwickelt, wäre es sinnvoll, eine Liste mit bildungsbezogenen Eingabeaufforderungen vorzubereiten. Sie könnte bestimmte Unterrichtsfächer, historische Fakten und Fragen zum Leben von Schülerinnen und Schülern abdecken.
 
-### Potenzielle Schäden mindern
+### Mögliche Schäden mindern
 
-Es ist nun an der Zeit, Wege zu finden, wie wir den potenziellen Schaden, der durch das Modell und seine Antworten verursacht wird, verhindern oder begrenzen können. Wir können dies in 4 verschiedenen Ebenen betrachten:
+Nun gilt es, Wege zu finden, um mögliche Schäden durch das Modell und seine Antworten zu verhindern oder zu begrenzen. Wir können dies auf vier verschiedenen Ebenen angehen:
 
-![Mitigation Layers](../../../translated_images/de/mitigation-layers.377215120b9a1159.webp)
+![Ebenen der Risikominderung](../../../translated_images/de/mitigation-layers.377215120b9a1159.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Modell**. Das richtige Modell für den richtigen Anwendungsfall auswählen. Größere und komplexere Modelle wie GPT-4 können ein höheres Risiko für schädliche Inhalte darstellen, wenn sie auf kleinere und spezifischere Anwendungsfälle angewendet werden. Die Verwendung Ihrer Trainingsdaten zur Feinabstimmung reduziert ebenfalls das Risiko schädlicher Inhalte.
+- **Modell**. Das richtige Modell für den jeweiligen Anwendungsfall auswählen. Größere und komplexere Modelle wie GPT-4 können bei der Anwendung auf kleinere und spezifischere Anwendungsfälle ein höheres Risiko schädlicher Inhalte bergen. Durch Feinabstimmung mit Ihren Trainingsdaten lässt sich das Risiko schädlicher Inhalte ebenfalls verringern.
 
-- **Sicherheitssystem**. Ein Sicherheitssystem ist eine Reihe von Tools und Konfigurationen auf der Plattform, die das Modell bereitstellt und dabei hilft, Schäden zu mindern. Ein Beispiel hierfür ist das Inhaltsfiltersystem im Azure OpenAI-Dienst. Systeme sollten auch Jailbreak-Angriffe und unerwünschte Aktivitäten wie Anfragen von Bots erkennen.
+- **Sicherheitssystem**. Ein Sicherheitssystem umfasst Tools und Konfigurationen auf der Plattform, auf der das Modell bereitgestellt wird, die zur Minderung von Risiken beitragen. Ein Beispiel dafür ist das Inhaltsfiltersystem des Azure OpenAI-Dienstes. Systeme sollten außerdem Jailbreak-Angriffe und unerwünschte Aktivitäten wie Bot-Anfragen erkennen.
 
-- **Metaprompt**. Metaprompts und Grounding sind Möglichkeiten, wie wir das Modell basierend auf bestimmten Verhaltensweisen und Informationen lenken oder einschränken können. Dies könnte die Verwendung von Systemeingaben sein, um bestimmte Grenzen des Modells zu definieren. Darüber hinaus können Ausgaben bereitgestellt werden, die relevanter für den Umfang oder das Fachgebiet des Systems sind.
+- **Metaprompt**. Metaprompts und Grounding sind Möglichkeiten, das Modell anhand bestimmter Verhaltensweisen und Informationen zu steuern oder einzuschränken. Dazu können Systemeingaben verwendet werden, um bestimmte Grenzen für das Modell festzulegen. Außerdem können Ausgaben bereitgestellt werden, die besser zum Umfang oder Themenbereich des Systems passen.
 
-Es könnte auch die Verwendung von Techniken wie Retrieval Augmented Generation (RAG) sein, um das Modell nur Informationen aus einer Auswahl vertrauenswürdiger Quellen abrufen zu lassen. Es gibt später in diesem Kurs eine Lektion zum [Erstellen von Suchanwendungen](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst).
+Dazu können auch Techniken wie Retrieval Augmented Generation eingesetzt werden (RAG) damit das Modell Informationen nur aus einer Auswahl vertrauenswürdiger Quellen bezieht. Weiter hinten in diesem Kurs gibt es eine Lektion zum Thema [Suchanwendungen entwickeln](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Benutzererfahrung**. Die letzte Ebene ist dort, wo der Nutzer direkt über die Schnittstelle unserer Anwendung mit dem Modell interagiert. Auf diese Weise können wir die UI/UX so gestalten, dass der Nutzer in den Arten von Eingaben, die er an das Modell senden kann, sowie in den Texten oder Bildern, die dem Nutzer angezeigt werden, eingeschränkt wird. Beim Einsatz der KI-Anwendung müssen wir auch transparent darüber sein, was unsere generative KI-Anwendung kann und was nicht.
+- **Nutzererlebnis**. Auf der letzten Ebene interagiert die Nutzerin oder der Nutzer auf irgendeine Weise über die Oberfläche unserer Anwendung direkt mit dem Modell. So können wir die Benutzeroberfläche so gestalten/und das Nutzererlebnis so steuern, dass die Arten von Eingaben, die Nutzerinnen und Nutzer an das Modell senden können, sowie die ihnen angezeigten Texte und Bilder eingeschränkt werden. Bei der Bereitstellung der KI-Anwendung müssen wir außerdem transparent darüber informieren, was unsere generative KI-Anwendung leisten kann und was nicht.
 
-Wir haben eine ganze Lektion, die sich dem [Design von UX für KI-Anwendungen](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst) widmet.
+Eine ganze Lektion widmet sich dem Thema [Nutzererlebnisse für KI-Anwendungen gestalten](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Modell bewerten**. Mit LLMs zu arbeiten kann herausfordernd sein, da wir nicht immer Kontrolle über die Daten haben, auf denen das Modell trainiert wurde. Trotzdem sollten wir immer die Leistung und Ausgaben des Modells bewerten. Es ist weiterhin wichtig, die Genauigkeit, Ähnlichkeit, Fundiertheit und Relevanz der Ausgaben des Modells zu messen. Dies hilft, Transparenz und Vertrauen bei Stakeholdern und Nutzern zu schaffen.
+- **Modell evaluieren**. Die Arbeit mit LLMs kann eine Herausforderung sein, weil wir nicht immer kontrollieren können, mit welchen Daten das Modell trainiert wurde. Trotzdem sollten wir die Leistung und Ausgaben des Modells stets evaluieren. Es ist weiterhin wichtig, die Genauigkeit, Ähnlichkeit, Fundierung und Relevanz der Modellausgaben zu messen. Das trägt dazu bei, Transparenz und Vertrauen bei Beteiligten und Nutzenden zu schaffen.
 
 ### Eine verantwortungsvolle generative KI-Lösung betreiben
 
-Der Aufbau einer operativen Praxis rund um Ihre KI-Anwendungen ist die letzte Phase. Dazu gehört die Zusammenarbeit mit anderen Teilen unseres Startups wie Recht und Sicherheit, um sicherzustellen, dass wir alle regulatorischen Richtlinien einhalten. Vor dem Start möchten wir auch Pläne für die Bereitstellung, den Umgang mit Vorfällen und das Rollback erstellen, um zu verhindern, dass unseren Nutzern Schaden zugefügt wird.
+Der letzte Schritt ist der Aufbau einer betrieblichen Praxis für Ihre KI-Anwendungen. Dazu gehört die Zusammenarbeit mit anderen Bereichen unseres Start-ups, etwa Recht und Sicherheit, um die Einhaltung aller regulatorischen Vorgaben sicherzustellen. Vor der Einführung sollten wir außerdem Pläne für die Bereitstellung, den Umgang mit Vorfällen und ein Rollback erstellen, damit sich Schäden für unsere Nutzerinnen und Nutzer nicht ausweiten.
 
 ## Tools
 
-Auch wenn die Entwicklung verantwortungsvoller KI-Lösungen nach viel Arbeit klingt, ist diese Arbeit die Mühe wert. Mit dem Wachstum des Bereichs der generativen KI werden auch die Tools reifen, die Entwicklern helfen, Verantwortung effizient in ihre Arbeitsabläufe zu integrieren. Zum Beispiel kann [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) dabei helfen, schädliche Inhalte und Bilder über eine API-Anfrage zu erkennen.
+Auch wenn die Entwicklung verantwortungsvoller KI-Lösungen nach viel Arbeit klingt, lohnt sich der Aufwand. Mit dem Wachstum des Bereichs generative KI werden immer mehr Tools ausgereift, die Entwicklerinnen und Entwicklern dabei helfen, Verantwortung effizient in ihre Arbeitsabläufe zu integrieren. Zum Beispiel kann [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) dabei helfen, schädliche Inhalte und Bilder über eine API-Anfrage zu erkennen.
 
-## Wissenstest
+## Wissensüberprüfung
 
-Worauf müssen Sie achten, um eine verantwortungsvolle Nutzung von KI sicherzustellen?
+Was sollten Sie berücksichtigen, um eine verantwortungsvolle Nutzung von KI sicherzustellen?
 
-1. Dass die Antwort korrekt ist.
-1. Schädliche Nutzung, dass KI nicht für kriminelle Zwecke verwendet wird.
-1. Sicherstellen, dass die KI frei von Vorurteilen und Diskriminierung ist.
+1. Dass die Antwort richtig ist.
+1. Schädliche Nutzung, also dass KI nicht für kriminelle Zwecke eingesetzt wird.
+1. Sicherzustellen, dass die KI frei von Voreingenommenheit und Diskriminierung ist.
 
-A: 2 und 3 sind korrekt. Verantwortungsvolle KI hilft Ihnen, darüber nachzudenken, wie schädliche Auswirkungen und Vorurteile gemindert werden können und mehr.
+A: 2 und 3 sind richtig. Verantwortungsvolle KI hilft Ihnen unter anderem dabei, zu berücksichtigen, wie schädliche Auswirkungen und Voreingenommenheit gemindert werden können.
 
 ## 🚀 Herausforderung
 
-Lesen Sie mehr über [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) und sehen Sie, was Sie für Ihre Nutzung übernehmen können.
+Informieren Sie sich über [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) und überlegen Sie, was Sie für Ihre Nutzung übernehmen können.
 
-## Großartige Arbeit, setzen Sie Ihr Lernen fort
+## Gut gemacht! Setzen Sie Ihr Lernen fort
 
-Nachdem Sie diese Lektion abgeschlossen haben, schauen Sie sich unsere [Generative AI Learning Collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) an, um Ihr Wissen über generative KI weiter zu vertiefen!
+Nach Abschluss dieser Lektion können Sie sich unsere [Lernsammlung zu generativer KI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ansehen, um Ihr Wissen über generative KI weiter auszubauen!
 
-Gehen Sie weiter zu Lektion 4, in der wir uns mit den [Grundlagen des Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst) beschäftigen!
+Machen Sie mit Lektion 4 weiter. Dort beschäftigen wir uns mit den [Grundlagen des Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

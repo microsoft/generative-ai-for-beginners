@@ -133,7 +133,6 @@ A: 3, ម៉ូដែល LLM គឺមិនកំណត់ ខណៈពេល�
 
 បន្ទាប់ពីបញ្ចប់មេរៀននេះ សូមមើល [ក្រមក្របៀបសិក្សា Generative AI របស់យើង](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ដើម្បីបន្តដោនឡូតចំណេះដឹង Generative AI របស់អ្នក!
 
-
 ចូលទៅមេរៀនទី 2 ដែលនឹងមើលពីរបៀប [ស្វែងយល់ និងប្រៀបធៀបប្រភេទ LLM ផ្សេងៗ](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---

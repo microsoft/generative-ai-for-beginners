@@ -1,142 +1,148 @@
-[![Open Source Models](../../../translated_images/hr/18-lesson-banner.f30176815b1a5074.webp)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
+[![Modeli otvorenog koda](../../../translated_images/hr/18-lesson-banner.f30176815b1a5074.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
 
-# Fino podešavanje vašeg LLM-a
+# Fino ugađanje vašeg LLM-a
 
-Korištenje velikih jezičnih modela za izgradnju generativnih AI aplikacija donosi nove izazove. Ključno pitanje je osigurati kvalitetu odgovora (točnost i relevantnost) u sadržaju generiranom modelom za određeni korisnički zahtjev. U prethodnim lekcijama raspravljali smo o tehnikama poput prompt inženjeringa i generacije augmentirane dohvatom koje pokušavaju riješiti problem _modificiranjem ulaza prompta_ postojećem modelu.
+Upotreba velikih jezičnih modela za izradu generativnih AI aplikacija donosi nove izazove. Ključno je pitanje osigurati kvalitetu odgovora (točnost i relevantnost) sadržaja koji model generira za određeni korisnički zahtjev. U prethodnim smo lekcijama raspravljali o tehnikama kao što su inženjerstvo upita i generiranje prošireno dohvaćanjem, koje pokušavaju riješiti taj problem _izmjenom ulaznog upita_ postojećem modelu.
 
-U današnjoj lekciji raspravljamo o trećoj tehnici, **fino podešavanju**, koja pokušava riješiti izazov _ponovnim treniranjem samog modela_ s dodatnim podacima. Pogledajmo detalje.
+U današnjoj lekciji raspravljamo o trećoj tehnici, **finom ugađanju**, koja pokušava riješiti taj izazov _ponovnim treniranjem samog modela_ uz dodatne podatke. Zaronimo u pojedinosti.
 
 ## Ciljevi učenja
 
-Ova lekcija uvodi pojam fino podešavanja za unaprijed trenirane jezične modele, istražuje prednosti i izazove ovog pristupa te daje smjernice kada i kako koristiti fino podešavanje za poboljšanje performansi vaših generativnih AI modela.
+U ovoj se lekciji predstavlja koncept finog ugađanja unaprijed treniranih jezičnih modela, istražuju prednosti i izazovi tog pristupa te daju smjernice o tome kada i kako primijeniti fino ugađanje radi poboljšanja performansi generativnih AI modela.
 
 Na kraju ove lekcije trebali biste moći odgovoriti na sljedeća pitanja:
 
-- Što je fino podešavanje za jezične modele?
-- Kada i zašto je fino podešavanje korisno?
-- Kako mogu fino podesiti unaprijed trenirani model?
-- Koja su ograničenja fino podešavanja?
+- Što je fino ugađanje jezičnih modela?
+- Kada je i zašto fino ugađanje korisno?
+- Kako mogu fino ugoditi unaprijed trenirani model?
+- Koja su ograničenja finog ugađanja?
 
-Spremni? Krenimo.
+Spremni? Započnimo.
 
 ## Ilustrirani vodič
 
-Želite li dobiti širu sliku o onome što ćemo pokriti prije nego što krenemo? Pogledajte ovaj ilustrirani vodič koji opisuje put učenja za ovu lekciju – od učenja osnovnih pojmova i motivacije za fino podešavanje do razumijevanja procesa i najboljih praksi za izvršenje zadatka fino podešavanja. Ovo je fascinantna tema za istraživanje, stoga ne zaboravite pogledati [Resurse](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) za dodatne poveznice koje podržavaju vaše samostalno učenje!
+Želite li prije nego što počnemo dobiti širu sliku o tome što ćemo obraditi? Pogledajte ovaj ilustrirani vodič koji opisuje put učenja u ovoj lekciji – od upoznavanja temeljnih koncepata i motivacije za fino ugađanje do razumijevanja postupka i najboljih praksi za provedbu zadatka finog ugađanja. Ovo je fascinantna tema za istraživanje, stoga ne zaboravite pogledati stranicu [Resursi](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) za dodatne poveznice koje će vam pomoći u samostalnom učenju!
 
-![Ilustrirani vodič za fino podešavanje jezičnih modela](../../../translated_images/hr/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp)
+![Ilustrirani vodič za fino ugađanje jezičnih modela](../../../translated_images/hr/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp?WT.mc_id=academic-105485-koreyst)
 
-## Što je fino podešavanje za jezične modele?
+## Što je fino ugađanje jezičnih modela?
 
-Prema definiciji, veliki jezični modeli su _unaprijed trenirani_ na velikim količinama teksta preuzetog iz različitih izvora, uključujući internet. Kao što smo naučili u prethodnim lekcijama, trebamo tehnike poput _prompt inženjeringa_ i _generacije augmentirane dohvatom_ da bismo poboljšali kvalitetu modelovih odgovora na korisnička pitanja ("prompte").
+Po definiciji, veliki jezični modeli _unaprijed su trenirani_ na velikim količinama teksta iz različitih izvora, uključujući internet. Kao što smo naučili u prethodnim lekcijama, potrebne su nam tehnike kao što su _inženjerstvo upita_ i _generiranje prošireno dohvaćanjem_ kako bismo poboljšali kvalitetu odgovora modela na korisnička pitanja („upite”).
 
-Popularna tehnika prompt inženjeringa uključuje davanje modelu više smjernica o tome što se očekuje u odgovoru bilo davanjem _uputa_ (izravnih smjernica) ili _davanjem nekoliko primjera_ (neizravnih smjernica). Ovo se naziva _few-shot učenje_, ali ima dvije ograničenja:
+Popularna tehnika inženjerstva upita sastoji se u tome da se modelu pruži više smjernica o očekivanom odgovoru, bilo navođenjem _uputa_ (izričitih smjernica) ili _davanjem nekoliko primjera_ (neizravnih smjernica). To se naziva _učenje s nekoliko primjera_ no ima dva ograničenja:
 
-- Ograničenja broja tokena modela mogu ograničiti broj primjera koje možete dati i ograničiti učinkovitost.
-- Troškovi tokena modela mogu učiniti da je skupo dodavati primjere svakom promptu i ograničiti fleksibilnost.
+- Ograničenja broja tokena u modelu mogu ograničiti broj primjera koje možete navesti i smanjiti učinkovitost.
+- Trošak tokena u modelu može učiniti dodavanje primjera svakom upitu skupim i ograničiti fleksibilnost.
 
-Fino podešavanje je uobičajena praksa u sustavima strojnog učenja gdje uzmemo unaprijed trenirani model i ponovno ga treniramo s novim podacima kako bismo poboljšali njegovu izvedbu na određenom zadatku. U kontekstu jezičnih modela, možemo fino podesiti unaprijed trenirani model _s odabranim skupom primjera za određeni zadatak ili domenu primjene_ kako bismo stvorili **prilagođeni model** koji može biti točniji i relevantniji za taj specifični zadatak ili domenu. Dodatna korist fino podešavanja je što može smanjiti broj potrebnih primjera za few-shot učenje – smanjujući upotrebu tokena i povezane troškove.
+Fino ugađanje uobičajena je praksa u sustavima strojnog učenja, pri kojoj uzimamo unaprijed trenirani model i ponovno ga treniramo novim podacima kako bismo poboljšali njegovu izvedbu na određenom zadatku. U kontekstu jezičnih modela možemo fino ugoditi unaprijed trenirani model _pomno odabranim skupom primjera za određeni zadatak ili domenu primjene_ kako bismo izradili **prilagođeni model** koji može biti točniji i relevantniji za taj određeni zadatak ili domenu. Dodatna je prednost finog ugađanja to što može smanjiti broj primjera potrebnih za učenje s nekoliko primjera, čime se smanjuje upotreba tokena i povezani troškovi.
 
-## Kada i zašto bismo trebali fino podešavati modele?
+## Kada i zašto bismo trebali fino ugađati modele?
 
-U _ovom_ kontekstu, kada govorimo o fino podešavanju, mislimo na **nadzorovani** proces fino podešavanja gdje se ponovno treniranje obavlja **dodavanjem novih podataka** koji nisu bili dio izvornog skupa podataka za treniranje. To se razlikuje od nenadzorovanog pristupa fino podešavanja gdje se model trenira na izvornim podacima, ali s različitim hiperparametrima.
+U _ovom_ kontekstu, kada govorimo o finom ugađanju, mislimo na **nadzirano** fino ugađanje, pri kojem se ponovno treniranje provodi **dodavanjem novih podataka** koji nisu bili dio izvornog skupa podataka za treniranje. To se razlikuje od pristupa nenadziranom finom ugađanju, pri kojem se model ponovno trenira na izvornim podacima, ali s drukčijim hiperparametrima.
 
-Ključna stvar koju treba zapamtiti je da je fino podešavanje napredna tehnika koja zahtijeva određeni nivo stručnosti da bi se postigli željeni rezultati. Ako se izvodi nepravilno, možda neće donijeti očekivana poboljšanja, pa čak može i pogoršati izvedbu modela za vašu ciljanju domenu.
+Važno je zapamtiti da je fino ugađanje napredna tehnika za koju je potrebna određena razina stručnosti kako bi se postigli željeni rezultati. Ako se ne provede ispravno, možda neće donijeti očekivana poboljšanja, pa čak može i pogoršati performanse modela u ciljanoj domeni.
 
-Dakle, prije nego što naučite "kako" fino podesiti jezične modele, trebate znati "zašto" biste trebali odabrati ovaj put i "kada" započeti proces fino podešavanja. Počnite postavljati sebi ova pitanja:
+Dakle, prije nego što naučite „kako” fino ugoditi jezične modele, trebate znati „zašto” biste se odlučili za taj pristup i „kada” započeti postupak finog ugađanja. Najprije si postavite sljedeća pitanja:
 
-- **Slučaj upotrebe**: Koji je vaš _slučaj upotrebe_ za fino podešavanje? Koji aspekt trenutnog unaprijed treniranog modela želite poboljšati?
-- **Alternative**: Jeste li isprobali _druge tehnike_ za postizanje željenih rezultata? Koristite ih za stvaranje osnovne usporedbe.
-  - Prompt inženjering: Isprobajte tehnike poput few-shot promptinga s primjerima relevantnih odgovora prompta. Procijenite kvalitetu odgovora.
-  - Generacija augmentirana dohvatom: Isprobajte nadopunjavanje prompta s rezultatima pretraživanja vaših podataka. Procijenite kvalitetu odgovora.
-- **Troškovi**: Jeste li identificirali troškove za fino podešavanje?
-  - Mogućnost fino podešavanja - je li unaprijed trenirani model dostupan za fino podešavanje?
-  - Napor - za pripremu podataka za treniranje, evaluaciju i pročišćavanje modela.
-  - Računalni kapacitet - za izvođenje poslova fino podešavanja i postavljanje fino podešenog modela
-  - Podaci - pristup dovoljnim kvalitetnim primjerima za utjecaj fino podešavanja
-- **Prednosti**: Jeste li potvrdili prednosti fino podešavanja?
-  - Kvaliteta - je li fino podešeni model nadmašio osnovni model?
-  - Troškovi - smanjuje li se upotreba tokena pojednostavljivanjem prompta?
-  - Proširivost - možete li osnovni model upotrijebiti za druge domene?
+- **Slučaj upotrebe**: Koji je vaš _slučaj upotrebe_ za fino ugađanje? Koji aspekt trenutačnog unaprijed treniranog modela želite poboljšati?
+- **Alternative**: Jeste li isprobali _druge tehnike_ za postizanje željenih rezultata? Upotrijebite ih za uspostavu osnovne vrijednosti za usporedbu.
+  - Inženjerstvo upita: Isprobajte tehnike kao što je upit s nekoliko primjera relevantnih odgovora na upite. Procijenite kvalitetu odgovora.
+  - Generiranje prošireno dohvaćanjem: Pokušajte proširiti upite rezultatima dohvaćenima pretraživanjem svojih podataka. Procijenite kvalitetu odgovora.
+- **Troškovi**: Jeste li utvrdili troškove finog ugađanja?
+  - Mogućnost finog ugađanja – je li unaprijed trenirani model dostupan za fino ugađanje?
+  - Uloženi trud – za pripremu podataka za treniranje te procjenu i doradu modela.
+  - Računalni resursi – za izvođenje zadataka finog ugađanja i implementaciju fino ugađenog modela
+  - Podaci – pristup dovoljnom broju kvalitetnih primjera kako bi fino ugađanje imalo učinka
+- **Prednosti**: Jeste li potvrdili prednosti finog ugađanja?
+  - Kvaliteta – je li fino ugađeni model nadmašio osnovni model?
+  - Trošak – smanjuje li se upotreba tokena pojednostavnjenjem upita?
+  - Proširivost – možete li osnovni model prilagoditi novim domenama?
 
-Odgovarajući na ova pitanja trebali biste moći odlučiti je li fino podešavanje pravi pristup za vašu uporabu. Idealno, pristup je opravdan samo ako prednosti nadmašuju troškove. Kada odlučite nastaviti, vrijeme je da razmislite _kako_ možete fino podesiti unaprijed trenirani model.
+Odgovori na ova pitanja trebali bi vam pomoći da odlučite je li fino ugađanje pravi pristup za vaš slučaj upotrebe. U idealnom slučaju, pristup je opravdan samo ako su koristi veće od troškova. Kada odlučite nastaviti, vrijeme je da razmislite o tome _kako_ možete fino ugoditi unaprijed trenirani model.
 
-Želite li dobiti više uvida u proces odlučivanja? Pogledajte [Fino podesiti ili ne fino podesiti](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
+Želite li saznati više o postupku donošenja odluka? Pogledajte videozapis [Fino ugoditi ili ne fino ugoditi](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
 
-## Kako možemo fino podesiti unaprijed trenirani model?
+## Kako možemo fino ugoditi unaprijed trenirani model?
 
-Da biste fino podesili unaprijed trenirani model, trebate imati:
+Za fino ugađanje unaprijed treniranog modela potrebno vam je:
 
-- unaprijed trenirani model za fino podešavanje
-- skup podataka za fino podešavanje
-- okruženje za treniranje za izvođenje posla fino podešavanja
-- okruženje za postavljanje kako biste postavili fino podešeni model
+- unaprijed trenirani model za fino ugađanje
+- skup podataka za fino ugađanje
+- okruženje za treniranje u kojem će se izvoditi zadatak finog ugađanja
+- okruženje za hosting u koje ćete implementirati fino ugađeni model
 
-## Fino podešavanje na Microsoft Foundry
+## Fino ugađanje u Microsoft Foundryju
 
-[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) je mjesto gdje danas fino podešavate, postavljate i upravljate prilagođenim modelima na Azureu (objedinjuje ono što je nekad bio Azure OpenAI Studio i Azure AI Studio). Prije nego što započnete posao, korisno je razumjeti izbore koje Foundry pruža – i najbolje prakse koje platforma preporučuje. Ispod haube, Foundry koristi **LoRA (adaptacija niskog ranga)** za učinkovito fino podešavanje modela, što održava treniranje brzim i pristupačnijim nego treniranje svakog parametra.
+[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) današnje je mjesto na kojem u Azureu fino ugađate, implementirate i upravljate prilagođenim modelima (objedinjuje ono što su prije bili Azure OpenAI Studio i Azure AI Studio). Prije pokretanja zadatka korisno je razumjeti koje vam mogućnosti Foundry nudi i koje najbolje prakse platforma preporučuje. Foundry u pozadini upotrebljava **LoRA (prilagodbu niskog ranga)** za učinkovito fino ugađanje modela, što ubrzava treniranje i čini ga pristupačnijim od ponovnog treniranja svih težina.
 
-### Korak 1: Odaberite tehniku treniranja
+### 1. korak: Odaberite tehniku treniranja
 
-Foundry podržava tri tehnike fino podešavanja. **Počnite s SFT** - pokriva najširi raspon scenarija.
+Foundry podržava tri tehnike finog ugađanja. **Započnite s SFT-om** – pokriva najširi raspon scenarija.
 
 | Tehnika | Što radi | Kada je upotrijebiti |
 | --- | --- | --- |
-| **Nadzorovano fino podešavanje (SFT)** | Treninira na parovima ulaz/izlaz primjera kako bi model naučio proizvoditi željene odgovore. | Zadano za većinu zadataka: specijalizacija domene, izvedba zadatka, stil i ton, praćenje uputa i prilagodba jeziku. |
-| **Izravna optimizacija preferencija (DPO)** | Uči iz parova _preferiranih i nepreferiranih_ odgovora kako bi uskladio izlaze s ljudskim preferencijama. | Poboljšava kvalitetu odgovora, sigurnost i usklađenost kada imate komparativne povratne informacije. |
-| **Fine podešavanje s potkrepljenjem (RFT)** | Koristi nagradne signale od _ocjenjivača_ za optimizaciju složenog ponašanja pomoću učenja s potkrepljenjem. | Objektivne, zahtjevne domene zaključivanja (matematika, kemija, fizika) s jasnim točnim/zglobnim odgovorima. Zahtijeva više stručnosti u strojnome učenju. |
+| **Nadzirano fino ugađanje (SFT)** | Trenira se na parovima primjera ulaza/i izlaza, kako bi model naučio generirati željene odgovore. | Zadani odabir za većinu zadataka: specijalizacija za domenu, izvedba zadatka, stil i ton, slijeđenje uputa te prilagodba jeziku. |
+| **Izravna optimizacija preferencija (DPO)** | Uči iz parova _poželjnih i nepoželjnih_ odgovora kako bi se izlazi uskladili s ljudskim preferencijama. | Poboljšanje kvalitete, sigurnosti i usklađenosti odgovora kada imate komparativne povratne informacije. |
+| **Fino ugađanje potkrepljivanjem (RFT)** | Upotrebljava signale nagrade od _ocjenjivača_ za optimizaciju složenih ponašanja učenjem potkrepljivanjem. | Domene s objektivnim odgovorima koje zahtijevaju intenzivno zaključivanje (matematika, kemija, fizika) s jasno određenim točnim/i netočnim odgovorima. Zahtijeva više stručnosti u ML-u. |
 
-### Korak 2: Odaberite razinu treniranja
+### 2. korak: Odaberite razinu treniranja
 
 Foundry vam omogućuje odabir načina i mjesta izvođenja treniranja:
 
-- **Standardno** - trenira se u regiji vašeg resursa i jamči boravak podataka u toj regiji. Koristite ga kada podaci moraju ostati u određenoj regiji.
-- **Globalno** - jeftinije i brže stavljanje u red koristeći kapacitete izvan vaše regije (podatci i parametri se kopiraju u regiju treniranja). Dobro zadano kada boravak podataka nije zahtjev.
-- **Razvojno** - najniži trošak, koristi neiskorišteni kapacitet bez jamstva latencije/SLA (poslovi mogu biti prekidani i nastavljeni). Idealno za eksperimentiranje.
+- **Standardno** – treniranje se izvodi u regiji vašeg resursa i jamči boravak podataka u toj regiji. Upotrijebite tu mogućnost kada podaci moraju ostati u određenoj regiji.
+- **Globalno** – jeftinije je i brže ulazi u red čekanja jer koristi kapacitet izvan vaše regije (podaci i težine kopiraju se u regiju za treniranje). Dobar zadani odabir kada boravak podataka u određenoj regiji nije uvjet.
+- **Za razvojne programere** – najniži trošak, uz upotrebu neiskorištenog kapaciteta i bez jamstava/SLA-a (zadaci se mogu prekinuti i nastaviti). Idealno za eksperimentiranje.
 
-### Korak 3: Odaberite osnovni model
+### 3. korak: Odaberite osnovni model
 
-Modeli koji se mogu fino podešavati uključuju OpenAI `gpt-4o-mini`, `gpt-4o`, `gpt-4.1`, `gpt-4.1-mini` i `gpt-4.1-nano` (SFT; obitelj 4o/4.1 također podržava DPO), modele za rezoniranje `o4-mini` i `gpt-5` (RFT), plus open-source modele poput `Ministral-3B`, `Qwen-32B`, `Llama-3.3-70B-Instruct` i `gpt-oss-20b` (SFT na Foundry resursima). Uvijek provjerite trenutni [Popis modela za fino podešavanje](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?WT.mc_id=academic-105485-koreyst#fine-tuning-models) za podržane metode, regije i dostupnost.
+> **Prepreka životnog ciklusa (provjereno 11. prosinca 2026.):** Vježba `gpt-4.1-mini` SFT nije certificirana do **11. lipnja 2027.**. Azure odvojeno određuje povlačenje iz upotrebe za treniranje (najranije **14. travnja 2027.** za postojeće korisnike) od povlačenja iz upotrebe implementacije fino ugađenog modela (**14. listopada 2027.**). Samoposlužno fino ugađanje izravno putem OpenAI-ja prestaje **15. prosinca 2026.**. Zadržite cilj učenja SFT-a: model koji podržava inferenciju ili fino ugađanje potkrepljivanjem nije automatski zamjena za SFT. Prije pokretanja zadatka provjerite [pregled životnog ciklusa davatelja usluge](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) .
 
-> Foundry nudi dvije modalitete: **serverless** (cijena po potrošnji, nema GPU kvote za upravljanje, OpenAI i odabrani modeli) i **upravljani računarski kapacitet** (donesite vlastite VM-ove preko Azure Machine Learning za najširi raspon modela). Većina korisnika trebala bi početi sa serverless.
+U [trenutačnoj tablici podrške za treniranje](https://learn.microsoft.com/azure/foundry/fine-tuning/overview?WT.mc_id=academic-105485-koreyst#supported-models) navedena je podrška za SFT, DPO i RFT za pojedine modele. Podrška za treniranje razlikuje se od podrške za posluživanje rezultata: datum povlačenja modela za inferenciju ne jamči podršku za treniranje.
+
+OpenAI-jev `gpt-oss-20b` mogući je put za migraciju SFT-a, ali nije potvrđena zamjena. Foundry dokumentira upravljano treniranje s Data zone ili globalnim treniranjem te **isključivo globalnu standardnu implementaciju bez poslužitelja**; ne morate dodjeljivati GPU-ove za treniranje. Međutim, provjereni raspored povlačenja iz upotrebe ne potvrđuje vremenski okvir treniranja i posluživanja fino ugađenog modela do **11. lipnja 2027.**. Datum `gpt-oss-120b` ponude za inferenciju ne odnosi se na `gpt-oss-20b`.
+
+Prije migracije bilježnice, osoba zadužena za održavanje mora potvrditi taj vremenski okvir životnog ciklusa, odgovarajući resurs i regiju za treniranje, pristup odabranom modelu te proračun za treniranje i posluživanje. U [vodiču za SFT u Pythonu](https://learn.microsoft.com/azure/foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst) opisana je Azureova API verzija v1 za prijenos podataka i pokretanje zadataka. Za migraciju je potreban i izričit korak implementacije prije inferencije; izravni ID fino ugađenog modela OpenAI-ja nije naziv implementacije u Azureu. Postojeću vježbu označite kao blokiranu dok se te provjere ne dovrše, umjesto da SFT neprimjetno zamijenite s RFT-om.
+
+> Foundry nudi dva načina rada: **bez poslužitelja** (cijene temeljene na potrošnji, bez upravljanja kvotama GPU-a, za OpenAI i odabrane modele) i **upravljano računalno okruženje** (vlastiti virtualni strojevi putem Azure Machine Learninga, za najširi raspon modela). Većina bi korisnika trebala započeti s opcijom bez poslužitelja.
 
 ### Najbolje prakse za Foundry
 
-- **Prvo baza.** Izmjerite osnovni model s prompt inženjeringom i RAG-om _prije_ nego što fino podesite, kako biste mogli dokazati napredak.
-- **Počnite s malim, zatim skalirajte.** Počnite s 50-100 kvalitetnih primjera za potvrdu pristupa, zatim povećajte na 500+ za produkciju. Kvaliteta nadmašuje količinu – odstranjujte primjere loše kvalitete.
-- **Ispravno formatirajte podatke.** Datoteke za treniranje i validaciju moraju biti JSONL, UTF-8 **s BOM-om**, manje od 512 MB, koristeći format poruka chat-kompletiranja. Uvijek uključite datoteku za validaciju kako biste pratili prenaučenost.
-- **Zadržite sistemski prompt za vrijeme izvođenja.** Koristite istu sistemsku poruku kada pozivate model kao i tijekom treninga.
-- **Procijenite kontrolne točke – ne implementirajte slijepo zadnju.** Foundry čuva zadnje tri epohe kao implementabilne kontrolne točke; odaberite onu koja se najbolje generalizira gledajući `train_loss` / `valid_loss` i točnost tokena.
-- **Mjerite trošak tokena uz kvalitetu** prilikom usporedbe fino podešenog modela i osnovnog.
-- **Iterirajte kontinuiranim fino podešavanjem.** Možete dodatno fino podesiti već fino podešeni model na novim podacima (podržano za OpenAI modele).
-- **Pazite na troškove hostinga.** Postavljeni prilagođeni model naplaćuje se po satu, a neaktivan deployment uklanja se nakon 15 dana – očistite što vam ne treba.
+- **Najprije uspostavite osnovnu vrijednost.** Izmjerite performanse osnovnog modela uz inženjerstvo upita i RAG _prije_ finog ugađanja kako biste mogli dokazati poboljšanje.
+- **Započnite s malim pa povećavajte opseg.** Započnite s 50–100 kvalitetnih primjera kako biste potvrdili pristup, a zatim povećajte broj na više od 500 za produkcijsku upotrebu. Kvaliteta je važnija od količine – uklonite primjere niske kvalitete.
+- **Ispravno oblikujte podatke.** Datoteke za treniranje i validaciju moraju biti u formatu JSONL, kodirane UTF-8 **s BOM-om**, i manje od 512 MB, uz format poruka za chat completions. Uvijek uključite datoteku za validaciju kako biste mogli pratiti prenaučenost.
+- **Pri inferenciji zadržite sistemski upit za treniranje.** Pri pozivanju modela upotrijebite istu sistemsku poruku kao i tijekom treniranja.
+- **Procijenite kontrolne točke – nemojte slijepo implementirati posljednju.** Foundry zadržava posljednje tri epohe kao kontrolne točke koje je moguće implementirati; odaberite onu koja najbolje generalizira prateći `train_loss` / `valid_loss` i točnost tokena.
+- **Uz kvalitetu mjerite i trošak tokena** pri usporedbi fino ugađenog modela s osnovnim modelom.
+- **Ponavljajte postupak uz kontinuirano fino ugađanje.** Već fino ugađeni model možete ponovno fino ugoditi novim podacima (podržano za modele OpenAI-ja).
+- **Imajte na umu troškove hostinga.** Za implementirani prilagođeni model naplaćuje se satna naknada, a neaktivna se implementacija uklanja nakon 15 dana – uklonite sve što vam ne treba.
 
-Prođite kroz kompletan vodič u [Prilagodba modela fino podešavanjem](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst), i pogledajte vodiče za [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) i [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) kada budete spremni za druge tehnike.
+Prođite kroz cjeloviti vodič u [Prilagodba modela finim ugađanjem](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst), a kada budete spremni za druge tehnike, pogledajte vodiče za [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) i [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) .
 
-## Fino podešavanje u praksi
+## Fino ugađanje na djelu
 
-Sljedeći resursi pružaju korak-po-korak vodiče koji vas vode kroz stvarni primjer na trenutno podržanom modelu s odabranim skupom podataka. Da biste ih koristili, trebate račun kod određenog pružatelja usluge, uz pristup relevantnom modelu i skupovima podataka.
+Sljedeći resursi prikazuju tijek rada finog ugađanja s pomno odabranim skupovima podataka. Prije pokretanja plaćenog zadatka provjerite odgovaraju li model i usluga hostinga u svakom vodiču prethodno navedenom pregledu životnog ciklusa. Potreban vam je račun kod određenog davatelja usluge te pristup odgovarajućem modelu i skupovima podataka.
 
-| Pružatelj usluge | Vodič                                                                                                                                                                      | Opis                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OpenAI       | [Kako fino podesiti chat modele](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Naučite kako fino podesiti nedavni OpenAI chat model za određenu domenu ("asistent za recepte") pripremom podataka za treniranje, pokretanjem posla fino podešavanja i korištenjem fino podešenog modela za izvođenje.                                                                                                                                                                                                                 |
-| Microsoft Foundry | [Prilagodite model fino podešavanjem](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | Naučite kako fino podesiti trenutno podržani model poput `gpt-4.1-mini` **na Azureu** pomoću Microsoft Foundry: pripremite i učitajte podatke za treniranje i validaciju, pokrenite posao fino podešavanja, zatim postavite i koristite novi model.                                                                                                                                                                                           |
-| Hugging Face | [Finotuning LLM-ova s Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Ovaj blog vodi vas kroz finotuning _otvorenog LLM-a_ (npr.: `CodeLlama 7B`) koristeći [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) biblioteku i [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) uz otvorene [datasete](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) na Hugging Face. |
+| Davatelj usluge     | Vodič                                                                                                                                                                       | Opis                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OpenAI       | [Kako fino ugoditi modele za razgovor](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Naučite fino ugoditi noviji OpenAI-jev model za razgovor za određenu domenu („pomoćnik za recepte”) pripremom podataka za treniranje, izvođenjem zadatka finog ugađanja i upotrebom fino ugađenog modela za inferenciju.                                                                                                                                                                                                                                              |
+| Microsoft Foundry | [Prilagodba modela finim ugađanjem](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | Naučite fino ugoditi trenutačno podržani model kao što je `gpt-4.1-mini` **u Azureu** putem Microsoft Foundryja: pripremite i prenesite podatke za treniranje i validaciju, pokrenite zadatak finog ugađanja, a zatim implementirajte i upotrijebite novi model.                                                                                                                                                                                                                                                                 |
+| Hugging Face | [Fino podešavanje LLM-ova uz Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Ovaj blog vodi vas kroz fino podešavanje jednog _otvorenog LLM-a_ (npr.: `CodeLlama 7B`) koristeći biblioteku [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) i [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) s otvorenim [skupovima podataka](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) na Hugging Faceu. |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🤗 AutoTrain | [Finotuning LLM-ova s AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (ili AutoTrain Advanced) je Python biblioteka koju je razvila Hugging Face i koja omogućava finotuning za mnogo različitih zadataka uključujući finotuning LLM-ova. AutoTrain je rješenje bez koda i finotuning se može obaviti u vašem oblaku, na Hugging Face Spaces ili lokalno. Podržava web-based GUI, CLI i treniranje putem YAML konfiguracijskih datoteka.                                                                               |
+| 🤗 AutoTrain | [Fino podešavanje LLM-ova uz AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (ili AutoTrain Advanced) biblioteka je za Python koju je razvio Hugging Face i koja omogućuje fino podešavanje za mnoge različite zadatke, uključujući fino podešavanje LLM-ova. AutoTrain je rješenje bez kodiranja, a fino podešavanje može se obaviti u vlastitom oblaku, na Hugging Face Spacesu ili lokalno. Podržava web-sučelje, CLI i treniranje putem konfiguracijskih datoteka yaml.                                                                               |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🦥 Unsloth | [Finotuning LLM-ova s Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth je open-source okvir koji podržava finotuning LLM-a i reinforcement learning (RL). Unsloth pojednostavljuje lokalno treniranje, evaluaciju i implementaciju uz spremne [notebooke](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). Također podržava text-to-speech (TTS), BERT i multimodalne modele. Za početak, pročitajte njihov vodič korak-po-korak [Finotuning LLM-ova](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
+| 🦥 Unsloth | [Fino podešavanje LLM-ova uz Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth je okvir otvorenog koda koji podržava fino podešavanje LLM-ova i učenje potkrepljivanjem (RL). Unsloth pojednostavljuje lokalno treniranje, evaluaciju i implementaciju uz [bilježnice](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). Podržava i pretvorbu teksta u govor (TTS), BERT i multimodalne modele. Za početak pročitajte njihov vodič korak po korak [Vodič za fino podešavanje LLM-ova](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 ## Zadatak
 
-Odaberite jedan od gore navedenih tutorijala i prođite kroz njih. _Možemo replicirati verziju ovih tutorijala u Jupyter Notebookovima u ovom repozitoriju samo za referencu. Molimo koristite originalne izvore direktno za najnovije verzije_.
+Odaberite jedan od gore navedenih vodiča i prođite kroz njega. _Možda ćemo u ovom repozitoriju izraditi inačicu ovih vodiča u Jupyter Notebooksu, isključivo kao referencu. Najnovije verzije potražite izravno u izvornim materijalima_.
 
-## Odlično! Nastavite s učenjem.
+## Odlično odrađeno! Nastavite učiti.
 
-Nakon dovršetka ove lekcije, pogledajte naš [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) da nastavite unapređivati svoje znanje o Generativnoj AI!
+Nakon što završite ovu lekciju, pogledajte našu zbirku [materijala za učenje o generativnoj umjetnoj inteligenciji](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste nastavili produbljivati svoje znanje o generativnoj umjetnoj inteligenciji!
 
-Čestitamo!! Završili ste završnu lekciju iz v2 serije ovog tečaja! Ne prestajte učiti i graditi. \*\*Pogledajte [RESURSE](RESOURCES.md?WT.mc_id=academic-105485-koreyst) stranicu za dodatne prijedloge samo za ovu temu.
+Čestitamo!! Završili ste posljednju lekciju iz serije v2 ovog tečaja! Nastavite učiti i stvarati. \*\*Pogledajte stranicu [RESURSI](RESOURCES.md?WT.mc_id=academic-105485-koreyst) na kojoj se nalazi popis dodatnih prijedloga za ovu temu.
 
-Naša v1 serija lekcija također je ažurirana s više zadataka i koncepata. Ukratko obnovite znanje - i molimo [podijelite svoja pitanja i povratne informacije](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) kako bismo poboljšali ove lekcije za zajednicu.
+Naša serija lekcija v1 također je ažurirana novim zadacima i konceptima. Stoga odvojite trenutak za obnavljanje znanja – i svakako [podijelite svoja pitanja i povratne informacije](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) kako biste nam pomogli poboljšati ove lekcije za zajednicu.
 
 ---
 

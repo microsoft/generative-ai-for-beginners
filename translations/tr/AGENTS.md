@@ -2,21 +2,21 @@
 
 ## Projeye Genel Bakış
 
-Bu depo, Üretken Yapay Zekâ temellerini ve uygulama geliştirmeyi öğreten kapsamlı, 21 derslik bir müfredat içerir&#46; Yeni başlayanlar için tasarlanan kurs, temel kavramlardan üretime hazır uygulamalar oluşturmaya kadar her şeyi kapsar&#46;
+Bu depo, Üretken Yapay Zekânın temellerini ve uygulama geliştirmeyi öğreten kapsamlı, 21 derslik bir müfredat içerir. Kurs yeni başlayanlar için tasarlanmıştır ve temel kavramlardan üretime hazır uygulamalar oluşturmaya kadar her şeyi kapsar.
 
 **Temel Teknolojiler:**
 - Python 3.12+ (Python 3.14.11 önerilir) şu kütüphanelerle: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/Node.js ve kütüphanelerle JavaScript: `openai` (Azure OpenAI ve Microsoft Foundry Models, her ikisi de `/openai/v1/` uç noktası)
-- Beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK, 2026-08-26 tarihinde kullanımdan kaldırıldı; kullanmayın — bunun yerine `openai` Foundry'ye yönelik SDK `/openai/v1/` uç noktası yerine
+- TypeScript/Node.js ve şu kütüphanelerle JavaScript: `openai` (Azure OpenAI ve Microsoft Foundry Models, her ikisi de `/openai/v1/` uç noktası üzerinden)
+- beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK'si 2026-08-26 tarihinde kullanımdan kaldırıldı; kullanmayın, bunun yerine Foundry `openai` uç noktasıyla `/openai/v1/` SDK's'sini kullanın
 - Azure OpenAI Service, OpenAI API ve Microsoft Foundry Models (GitHub Models, Temmuz 2026'nın sonunda kullanımdan kaldırıldı)
 - Etkileşimli öğrenme için Jupyter Notebooks
 - Tutarlı bir geliştirme ortamı için Dev Containers
 
 **Depo Yapısı:**
-- Numaralandırılmış 21 ders dizini (00-21) README dosyaları, kod örnekleri ve ödevler içerir
-- Birden fazla uygulama&#58; Python, TypeScript ve bazen &#46;NET örnekleri
-- 40&#39;tan fazla dil sürümü içeren çeviriler dizini
-- Merkezi yapılandırma için `.env` dosyası (şunu kullanın&#58; `.env.copy` şablon olarak)
+- Numaralandırılmış 21 ders dizini (00-21) README'ler, kod örnekleri ve ödevler içerir
+- Birden çok uygulama: Python, TypeScript ve bazen .NET örnekleri
+- 40'tan fazla dil sürümünü içeren çeviriler dizini
+- Merkezi yapılandırma: `.env` dosyası üzerinden (şunu kullanın: `.env.copy` şablon olarak)
 
 ## Kurulum Komutları
 
@@ -35,7 +35,7 @@ cp .env.copy .env
 ### Python Ortamı Kurulumu
 
 Yeni ortamlar için Python 3.14.11 kullanın. Desteklenen en düşük sürüm Python 3.12'dir.
-Dersler için kendi requirements dosyaları olan ayrı bir ortam oluşturun.
+Kendi requirements dosyaları olan dersler için ayrı bir ortam oluşturun.
 
 ```bash
 # Create virtual environment
@@ -64,11 +64,11 @@ npm install
 
 ### Dev Container Kurulumu (Önerilen)
 
-Depo, şu yapılandırmayı içerir&#58; `.devcontainer` GitHub Codespaces veya VS Code Dev Container&#39;ları için yapılandırma&#58;
+Depoda bir `.devcontainer` GitHub Codespaces veya VS Code Dev Containers yapılandırması bulunur:
 
-1. Depoyu GitHub Codespaces&#39;te veya Dev Containers uzantısının yüklü olduğu VS Code&#39;da açın
-2. Dev Container otomatik olarak şunları yapacaktır&#58;
-   - Python bağımlılıklarını şu kaynaktan yükler&#58; `requirements.txt`
+1. Depoyu GitHub Codespaces'te veya Dev Containers uzantısı yüklü VS Code'da açın
+2. Dev Container otomatik olarak şunları yapar:
+   - Python bağımlılıklarını şuradan yükler: `requirements.txt`
    - Oluşturma sonrası betiğini çalıştırır (`.devcontainer/post-create.sh`)
    - Jupyter çekirdeğini kurar
 
@@ -76,26 +76,33 @@ Depo, şu yapılandırmayı içerir&#58; `.devcontainer` GitHub Codespaces veya 
 
 ### Ortam Değişkenleri
 
-API erişimi gerektiren tüm dersler, şu dosyada tanımlanan ortam değişkenlerini kullanır&#58; `.env`:
+API erişimi gerektiren tüm dersler, şurada tanımlanan ortam değişkenlerini kullanır: `.env`:
 
 - `OPENAI_API_KEY` - OpenAI API için
-- `AZURE_OPENAI_API_KEY` - Microsoft Foundry'de Azure OpenAI için (Azure OpenAI Service artık Microsoft Foundry'nin bir parçası: https://ai.azure.com)
+- `OPENAI_IMAGE_MODEL` - İsteğe bağlı doğrudan OpenAI görüntü anlık görüntüsü geçersiz kılması (varsayılan: `gpt-image-2.5-flare-2026-09-08`; yaşam döngüsü kapısı açık kalır)
+- `AZURE_OPENAI_API_KEY` - Microsoft Foundry'de Azure OpenAI için (Azure OpenAI Service artık Microsoft Foundry'nin bir parçasıdır: https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - Azure OpenAI uç nokta URL'si (Foundry kaynak uç noktası)
-- `AZURE_OPENAI_DEPLOYMENT` - Sohbet tamamlama modeli dağıtım adı (kursun varsayılanı: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Embedding modeli dağıtım adı (kursun varsayılanı: `text-embedding-3-small`)
+- `AZURE_OPENAI_DEPLOYMENT` - Metin modeli dağıtım adı (kurs adayı: `gpt-6-luna`, Azure sürümü `2026-09-22`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Gömme modeli dağıtım adı (kurs varsayılanı: `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` - 09. ders için ayrı görüntü dağıtımı; metin dağıtımını asla kullanmayın
 - `AZURE_OPENAI_API_VERSION` - API sürümü (varsayılan: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Hugging Face modelleri için
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry kaynak temel URL'si (ör. `https://<resource-name>.services.ai.azure.com`, kullanılmayan `/models` soneki) çok sağlayıcılı model kataloğu için; örnekler ekler `/openai/v1/` ve `openai` SDK'sini kullanır
-- `AZURE_INFERENCE_CREDENTIAL` - Akıl yürütme yapmayan bir model (kullanımdan kaldırılanın yerini alır `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Akıl yürütme yapmayan bir model (ör. `Llama-3.3-70B-Instruct`) tarafından kullanılan `temperature` örneklerde, çünkü akıl yürütme modelleri örnekleme denetimlerini desteklemez
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry kaynak temel URL'si (ör. `https://<resource-name>.services.ai.azure.com`, `/models` son eki olmadan) çok sağlayıcılı model kataloğu için; örnekler şunları ekler: `/openai/v1/` ve `openai` SDK'sini kullanır
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API anahtarı (kullanımdan kaldırılanın yerini alır: `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_AUTH` - Yalnızca bağımsız 06. Ders Python tarif örneği: `key` (varsayılan) veya `entra` Azure CLI kimlik bilgilerini kullanarak. Diğer anahtar tabanlı örnekler bu anahtarı okumaz.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` bağımsız 06. Ders tarifinde kullanılan dağıtım ve `temperature` akıl yürütmesi devre dışı bırakılmış örnekler
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` 20. derste hem belge hem de sorgu gömmeleri için kullanılan dağıtım
 
 ### Model kuralları (önemli)
 
-- **Varsayılan sohbet modeli şudur&#58; `gpt-5-mini`** &#45; güncel, kullanımdan kaldırılmamış bir **akıl yürütme** modeli&#46; 2026 itibarıyla, sıcaklık parametresini destekleyen eski &#34;mini&#34; modeller (`gpt-4o-mini`, `gpt-4.1-mini`) şu durumdadır&#58; *kullanımdan kaldırılıyor*, bu nedenle müfredat GPT&#45;5 ailesini standart olarak kullanır&#46;
-- **Akıl yürütme modelleri şunu kabul etmez&#58; `temperature` ve `top_p`**, ve şunu kullanır&#58; `max_output_tokens` (Responses API) / `max_completion_tokens` (sohbet tamamlamaları) şunun yerine&#58; `max_tokens`&#46; Şunu **eklemeyin** şu örneklere&#58; `temperature`/`top_p`/`max_tokens` şunu çağıran örneklere&#58; `gpt-5-mini`.
-- **Şunu göstermek için&#58; `temperature`**, örnekler şu modeli kullanır&#58; **Llama** modeli (`Llama-3.3-70B-Instruct`) Microsoft Foundry Models uç noktası üzerinden (`AZURE_INFERENCE_CHAT_MODEL`)&#46; Akıl yürütme modellerini örnekleme ayarları yerine istem mühendisliği ve akıl yürütme denetimleriyle yönlendirin&#46;
-- **İnce ayar (18&#46; ders)** şunu korur&#58; `gpt-4.1-mini`&#58; GPT&#45;5 yalnızca pekiştirmeli ince ayarı destekler (RFT), denetimli ince ayarı değil (SFT) burada gösterilen&#46;
-- 20&#46; ders (Mistral) ve 21&#46; ders (Meta) şunları korur&#58; `temperature`/`max_tokens` çünkü bunları destekleyen Mistral/Llama modellerini hedeflerler&#46;
+- **Kullanımdan kaldırılma ve hizmetten çekilme durumlarını ayrı ayrı inceleyin.** Tarihi şu olan inceleme **2026-12-11** şunları hedefler: **2027-06-11**. Sağlayıcıyı, barındırma yolunu, tam sürümü, dağıtım türünü, yaşam döngüsü aşamasını ve tarihleri kaydedin. GA etiketi veya tarihin belirtilmemiş olması destek garantisi değildir. Bkz. [sağlayıcının yaşam döngüsü kontrol listesi](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **Metin geçişi adayı `gpt-6-luna`**, Responses API'sini kullanıyor. Azure için doğrulanmış GA lansman tarihi `2026-09-22` ve olağan on iki aylık politika, politikaya dayalı kullanımdan kaldırma sınırını `2027-09-22`olarak belirler; planlanan hizmetten çekilme tarihi ayrıca `2028-03-11`olarak belirlenmiştir. Bu, inceleme dönemini destekler; canlı laboratuvarın tamamlandığını göstermez. Tarihleri yalnızca sürüm dizelerinden çıkarsamayın. Gömme sürüm 1'in hizmetten çekilme tarihi, bu dönem boyunca yeni abonelikler için kullanılabilir olduğunu kanıtlamaz. Doğrudan OpenAI'nin ayrı bir yaşam döngüsü vardır.
+- **Örnekleme desteği modele özeldir.** 04. Ders/06. ders alıştırmaları şunu kullanır: `gpt-6-luna` Chat Completions üzerinden `reasoning_effort="none"`, `temperature`/`top_p` ile `max_completion_tokens`. Şunu göndermeyin: `max_tokens` veya diğer akıl yürütme modellerinin bu ayarları kabul ettiğini varsaymayın.
+- **Küçük çıktı bütçelerini kullanılabilir tutun.** Sıkı belirteç sınırlarına sahip basit metin alıştırmalarında akıl yürütme devre dışı bırakılır (`reasoning={"effort": "none"}` Responses için). Akıl yürütme gerektiren alıştırmalarda, görünür çıktının yanı sıra akıl yürütme belirteçleri için de bütçe ayırın. İşlev sonuçlarını döndürürken tüm yanıt çıktı öğelerini koruyun.
+- **Engellenen hedefleri koruyun.** 18. dersin SFT alıştırması ve 20./21. derslerin Mistral/Meta üretimi inceleme dönemi boyunca engellenmiş durumdadır. Çıkarım desteği veya RFT, SFT'nin yerini tutmaz; başka bir yayıncı da eşdeğer bir Mistral/Meta laboratuvarı değildir. 20. ders tüm belge/sorgu vektörlerini ve FAISS dizinini aynı gömme dağıtımıyla yeniden oluşturur.
+- **Görüntüler ayrı bir dağıtım ve API kullanır.** 09. ders için aday Python/TypeScript geçişi şunu kullanır: `gpt-image-2.5-flare` v1 Images API'siyle, orta kalite ve PNG/base64 çıktısıyla; tarihli bir API sürümü veya eski `response_format`kullanmadan. Tam yaşam döngüsü ve canlı görüntü doğrulaması hâlâ engellenmiştir; .NET yolu doğrulanmamıştır.
+- **Foundry Local, bulut uç noktasının doğrudan yerine kullanılamaz.** Doğrulanmış CLI 0.14.0 metin tanılaması şunu kullanır: `/v1/chat/completions`, bulut `/openai/v1/responses`değil. Önizleme desteğinin süresi belirsizdir. Önbelleğe alınmış bir Phi metin yanıtı; gömmeleri, görüntüleri, barındırılan aracıları, SFT'yi, Mistral'i veya Meta'yı doğrulamaz. Azure'da barındırılan hizmetin çekilme tarihlerini indirilen ağırlıklara asla uygulamayın.
+- **Yerel tanılamaları sınırlı tutun.** `19-slm/python/foundrylocal-chat.py` sunucu başlatmadan veya model indirmeden, mevcut sunucunun dinamik bağlantı noktasını ve önbelleğe alınmış bir model kimliğini bulur. Codespace'in veya kapsayıcının loopback arayüzü yerine yerel makine ana makinesini kullanın.
 
 ### Python Örneklerini Çalıştırma
 
@@ -120,7 +127,7 @@ npm run build
 npm start
 ```
 
-### Jupyter Notebook&#39;larını Çalıştırma
+### Jupyter Notebooks'ları Çalıştırma
 
 ```bash
 # Start Jupyter in the repository root
@@ -131,62 +138,62 @@ jupyter notebook
 
 ### Farklı Ders Türleriyle Çalışma
 
-- **"Öğren&#34; dersleri**: README&#46;md belgelerine ve kavramlara odaklanır
-- **"Oluştur&#34; dersleri**: Python ve TypeScript ile çalışan kod örnekleri içerir
-- Her derste teori, kod açıklamaları ve video içeriklerine bağlantılar içeren bir README&#46;md bulunur
+- **""Öğren" dersleri**: README.md belgelerine ve kavramlara odaklanır
+- **""Oluştur" dersleri**: Python ve TypeScript'te çalışan kod örnekleri içerir
+- Her derste teori, kod açıklamaları ve video içeriğine bağlantılar içeren bir README.md bulunur
 
 ## Kod Stili Yönergeleri
 
 ### Python
 
-- Şunu kullanın&#58; `python-dotenv` ortam değişkenlerini yönetmek için
-- Şunu içe aktarın&#58; `openai` API etkileşimleri için kitaplık
-- Şunu kullanın&#58; `pylint` kod denetimi için (bazı örnekler şunu içerir&#58; `# pylint: disable=all` basitlik için)
+- Kullanın: `python-dotenv` ortam değişkenlerini yönetmek için
+- İçe aktarın: `openai` API etkileşimleri için kütüphane
+- Kullanın: `pylint` lint işlemi için (bazı örneklerde `# pylint: disable=all` basitlik için kullanılır)
 - PEP 8 adlandırma kurallarına uyun
-- API kimlik bilgilerini şurada saklayın&#58; `.env` dosyası, asla kodda değil
+- API kimlik bilgilerini şurada saklayın: `.env` dosyasında; asla koda koymayın
 
 ### TypeScript
 
-- Kullanın `dotenv` ortam değişkenleri için paketi
-- TypeScript yapılandırması `tsconfig.json` her uygulama için
-- Şunu `openai` hem Azure OpenAI hem de Microsoft Foundry Models için paket olarak kullanın (istemciyi `/openai/v1/` uç noktasına yönlendirin). `client.responses.create` çağrısını OpenAI modellerinde, örneğin `gpt-5-mini`; `client.chat.completions.create` OpenAI dışı modeller için kullanın (örn. Llama, Mistral) ve `temperature` demoları için
-- Geliştirme sırasında `nodemon` otomatik yeniden yüklemeyle kullanın
+- Kullanın: `dotenv` ortam değişkenleri için paketi
+- Her uygulama için TypeScript yapılandırmasını `tsconfig.json` içinde tutun
+- Kullanın: `openai` Azure OpenAI ve Microsoft Foundry Models için paketi (istemciyi `/openai/v1/` uç noktasına yönlendirin). Metin ve işlev çağırma örnekleri için `client.responses.create` kullanan `gpt-6-luna`kullanın; sağlayıcıya özel modeller ve açıkça yapılandırılmış sıcaklık demoları için `client.chat.completions.create` kullanın
+- Kullanın: `nodemon` otomatik yeniden yüklemeyle geliştirme için
 - Çalıştırmadan önce derleyin: `npm run build` ardından `npm start`
 
 ### Genel Kurallar
 
 - Kod örneklerini basit ve öğretici tutun
 - Temel kavramları açıklayan yorumlar ekleyin
-- Her dersin kodu bağımsız ve çalıştırılabilir olmalıdır
-- Tutarlı adlandırma kullanın&#58; `aoai-` Azure OpenAI için ön ek, `oai-` OpenAI API için, `githubmodels-` Microsoft Foundry Models için (GitHub Models döneminden korunan eski ön ek)
+- Her dersin kodu kendi başına yeterli ve çalıştırılabilir olmalıdır
+- Tutarlı adlandırma kullanın: `aoai-` Azure OpenAI için ön ek, `oai-` OpenAI API için, `githubmodels-` Microsoft Foundry Models için (GitHub Models döneminden kalan eski ön ek)
 
 ## Belgelendirme Yönergeleri
 
 ### Markdown Stili
 
-- Açıklayıcı Markdown bağlantıları kullanın; bağlantı metnini köşeli parantezlere, URL'yi parantezlere alın
-- Göreli bağlantılar şu ifadeyle başlamalıdır `./` veya `../`
-- Microsoft etki alanlarına verilen tüm bağlantılar şu izleme kimliğini içermelidir: `?WT.mc_id=academic-105485-koreyst`
-- Oluşturulan `translations/` dizinine yönlendiren bağlantıların izleme kimliği içermesi gerekmez; hedef dosyalarının yine de mevcut olması gerekir
-- URL'lerde ülkeye özgü yerel ayarlar bulunmamalıdır (kaçının `/en-us/`)
-- Şurada depolanan görseller `./images` klasöründe açıklayıcı adlar taşımalıdır
-- Dosya adlarında İngilizce karakterler, rakamlar ve tireler kullanın
+- Açıklayıcı Markdown bağlantıları kullanın; bağlantı metnini köşeli ayraçlara, URL'yi parantezlere yazın
+- Göreli bağlantılar şununla başlamalıdır: `./` veya `../`
+- Microsoft etki alanlarına verilen tüm bağlantılar izleme kimliğini içermelidir: `?WT.mc_id=academic-105485-koreyst`
+- Oluşturulan `translations/` dizinine giden bağlantılar izleme kimliği gerektirmez; ancak hedef dosyalar mevcut olmalıdır
+- URL'lerde ülkeye özgü yerel ayarlar kullanmayın (şunlardan kaçının: `/en-us/`)
+- Görüntüler, açıklayıcı adlarla `./images` klasöründe saklanır
+- Dosya adlarında İngilizce karakterler, sayılar ve tireler kullanın
 
 ### Çeviri Desteği
 
-- Depo, otomatik GitHub Actions aracılığıyla 40&#39;tan fazla dili destekler
-- Çeviriler şurada saklanır&#58; `translations/` dizini
-- Kısmi çeviriler göndermeyin
+- Depo, otomatik GitHub Actions iş akışları aracılığıyla 40'tan fazla dili destekler
+- Çeviriler şurada saklanır: `translations/` dizini
+- Kısmi çeviri göndermeyin
 - Makine çevirileri kabul edilmez
-- Çevrilmiş görseller şurada saklanır&#58; `translated_images/` dizini
+- Çevrilmiş görüntüler şurada saklanır: `translated_images/` dizini
 
 ## Test ve Doğrulama
 
 ### Gönderim Öncesi Kontroller
 
-Bu depo, doğrulama için GitHub Actions kullanır&#46; PR göndermeden önce&#58;
+Bu depo, doğrulama için GitHub Actions kullanır. PR göndermeden önce:
 
-1. **Markdown Bağlantılarını Kontrol Edin**:
+1. **Markdown Bağlantılarını Denetleyin**:
    ```bash
    # The validate-markdown.yml workflow checks:
    # - Broken relative paths
@@ -196,20 +203,20 @@ Bu depo, doğrulama için GitHub Actions kullanır&#46; PR göndermeden önce&#5
    # - Broken external URLs
    ```
 
-2. **Elle Test**:
-   - Python örneklerini test edin&#58; venv&#39;i etkinleştirin ve betikleri çalıştırın
-   - TypeScript örneklerini test edin&#58; `npm install`, `npm run build`, `npm start`
+2. **Elle Test Etme**:
+   - Python örneklerini test edin: venv'yi etkinleştirin ve betikleri çalıştırın
+   - TypeScript örneklerini test edin: `npm install`, `npm run build`, `npm start`
    - Ortam değişkenlerinin doğru yapılandırıldığını doğrulayın
-   - API anahtarlarının kod örnekleriyle çalıştığını kontrol edin
+   - API anahtarlarının kod örnekleriyle çalıştığını denetleyin
 
 3. **Kod Örnekleri**:
-   - Tüm kodun hatasız çalıştığından emin olun
+   - Tüm kodların hatasız çalıştığından emin olun
    - Uygun olduğunda hem Azure OpenAI hem de OpenAI API ile test edin
-   - Desteklenen durumlarda örneklerin Microsoft Foundry Models ile çalıştığını doğrulayın
+   - Desteklenen yerlerde örneklerin Microsoft Foundry Models ile çalıştığını doğrulayın
 
 ### Otomatik Testler
 
-Depo kök dizininden paylaşılan yardımcı program testlerini ve bilimsel örnek regresyon kontrollerini çalıştırın:
+Paylaşılan yardımcı program testlerini ve bilimsel örnek regresyon kontrollerini deponun kök dizininden çalıştırın:
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -217,73 +224,75 @@ python -m pip check
 python -m pytest tests/
 ```
 
-Bilimsel kontroller, not defteri kodunu gerçek sayısal kitaplıklarla ve sentetik
-sağlayıcı yanıtlarıyla çalıştırır. Canlı model kullanılabilirliğini, kimlik bilgilerini veya
-hizmet davranışını doğrulamazlar. Canlı sağlayıcı kontrollerini ayrı tutun ve sırlarını asla commit etmeyin.
+Bilimsel kontroller, gerçek sayısal kütüphaneler ve sentetik
+sağlayıcı yanıtlarıyla not defteri kodunu çalıştırır. Canlı model kullanılabilirliğini, kimlik bilgilerini veya
+hizmet davranışını doğrulamazlar. Canlı sağlayıcı kontrollerini ayrı tutun ve gizli bilgileri asla depoya işlemeyin.
+Model isteği testleri, sahte HTTP aktarımıyla gerçek Python OpenAI SDK'sini kullanır;
+istek serileştirmesini ve yanıt işlemeyi doğrular, barındırılan çıkarımı değil.
 
-## Pull Request Yönergeleri
+## Çekme İsteği Yönergeleri
 
 ### Göndermeden Önce
 
-1. Uygun olduğunda kod değişikliklerini hem Python hem de TypeScript&#39;te test edin
-2. Markdown doğrulamasını çalıştırın (PR&#39;da otomatik olarak tetiklenir)
-3. Tüm Microsoft URL&#39;lerinde izleme kimliklerinin bulunduğundan emin olun
-4. Göreli bağlantıların geçerli olduğunu kontrol edin
-5. Görsellere doğru şekilde başvurulduğunu doğrulayın
+1. Uygun olduğunda kod değişikliklerini hem Python hem de TypeScript'te test edin
+2. Markdown doğrulamasını çalıştırın (PR'de otomatik olarak tetiklenir)
+3. Tüm Microsoft URL'lerinde izleme kimliklerinin bulunduğundan emin olun
+4. Göreli bağlantıların geçerli olduğunu denetleyin
+5. Görüntülerin doğru şekilde referans verildiğini doğrulayın
 
-### PR Başlığı Biçimi
+### PR Başlık Biçimi
 
-- Açıklayıcı başlıklar kullanın&#58; `[Lesson 06] Fix Python example typo` veya `Update README for lesson 08`
-- Uygun olduğunda issue numaralarına başvurun&#58; `Fixes #123`
+- Açıklayıcı başlıklar kullanın: `[Lesson 06] Fix Python example typo` veya `Update README for lesson 08`
+- Uygun olduğunda sorun numaralarına başvurun: `Fixes #123`
 
 ### PR Açıklaması
 
-- Neyin neden değiştirildiğini açıklayın
-- İlgili issue&#39;lara bağlantı verin
+- Nelerin ve neden değiştirildiğini açıklayın
+- İlgili sorunlara bağlantı verin
 - Kod değişikliklerinde hangi örneklerin test edildiğini belirtin
-- Çeviri PR&#39;larında eksiksiz bir çeviri için tüm dosyaları ekleyin
+- Çeviri PR'lerinde eksiksiz bir çeviri için tüm dosyaları ekleyin
 
-### Katkı Gereklilikleri
+### Katkı Gereksinimleri
 
-- Microsoft CLA&#39;yı imzalayın (ilk PR&#39;da otomatik olarak yapılır)
-- Değişiklik yapmadan önce depoyu hesabınıza forklayın
-- Her mantıksal değişiklik için bir PR açın (ilgisiz düzeltmeleri birleştirmeyin)
-- Mümkün olduğunda PR&#39;ları odaklı ve küçük tutun
+- Microsoft CLA'yı imzalayın (ilk PR'de otomatik olarak)
+- Değişiklik yapmadan önce depoyu hesabınıza çatallayın
+- Her mantıksal değişiklik için bir PR (İlgisiz düzeltmeleri birleştirmeyin)
+- Mümkün olduğunda PR'leri odaklı ve küçük tutun
 
 ## Yaygın İş Akışları
 
-### Yeni Kod Örneği Ekleme
+### Yeni Bir Kod Örneği Ekleme
 
-1. İlgili ders dizinine gidin
-2. Örneği şu konumda oluşturun&#58; `python/` veya `typescript/` alt dizini
-3. Adlandırma kuralına uyun&#58; `{provider}-{example-name}.{py|ts|js}`
+1. Uygun ders dizinine gidin
+2. Örneği şurada oluşturun: `python/` veya `typescript/` alt dizininde
+3. Adlandırma kuralına uyun: `{provider}-{example-name}.{py|ts|js}`
 4. Gerçek API kimlik bilgileriyle test edin
-5. Yeni ortam değişkenlerini dersin README dosyasında belgeleyin
+5. Yeni ortam değişkenlerini ders README'sinde belgelendirin
 
 ### Belgeleri Güncelleme
 
-1. Ders dizinindeki README&#46;md dosyasını düzenleyin
+1. Ders dizinindeki README.md dosyasını düzenleyin
 2. Markdown yönergelerine uyun (izleme kimlikleri, göreli bağlantılar)
-3. Çeviri güncellemeleri GitHub Actions tarafından gerçekleştirilir (elle düzenlemeyin)
+3. Çeviri güncellemeleri GitHub Actions tarafından işlenir (elle düzenlemeyin)
 4. Tüm bağlantıların geçerli olduğunu test edin
 
-### Dev Container&#39;larla Çalışma
+### Dev Containers ile Çalışma
 
-1. Depo şunları içerir `.devcontainer/devcontainer.json`
-2. Oluşturma sonrası betik Python bağımlılıklarını otomatik olarak yükler
+1. Depoda şunlar bulunur: `.devcontainer/devcontainer.json`
+2. Oluşturma sonrası betiği Python bağımlılıklarını otomatik olarak yükler
 3. Python ve Jupyter uzantıları önceden yapılandırılmıştır
-4. Ortam ... üzerine kuruludur `mcr.microsoft.com/devcontainers/universal:2.13`, Python özelliği tarafından seçilen Python 3.14.11 sürümüyle
+4. Ortam şunu temel alır: `mcr.microsoft.com/devcontainers/universal:2.13`, Python özelliği tarafından Python 3.14.11 seçilmiştir
 
-## Dağıtım ve Yayımlama
+## Dağıtım ve Yayınlama
 
-Bu bir öğrenme deposudur; dağıtım süreci yoktur&#46; Müfredata şu yollarla erişilir&#58;
+Bu bir öğrenme deposudur; dağıtım süreci yoktur. Müfredat şu yollarla kullanılır:
 
-1. **GitHub Deposu**: Koda ve belgelere doğrudan erişim
-2. **GitHub Codespaces**: Önceden yapılandırılmış, kullanıma hazır geliştirme ortamı
-3. **Microsoft Learn**: İçerik resmi öğrenme platformunda da yayımlanabilir
-4. **docsify**: Markdown&#39;dan oluşturulan belge sitesi (bkz&#46; `docsifytopdf.js` ve `package.json`)
+1. **GitHub Deposu**: Kod ve belgelere doğrudan erişim
+2. **GitHub Codespaces**: Önceden yapılandırılmış kurulumla anında geliştirme ortamı
+3. **Microsoft Learn**: İçerik, resmî öğrenme platformunda yayımlanabilir
+4. **docsify**: Markdown ile oluşturulmuş dokümantasyon sitesi (bkz. `docsifytopdf.js` ve `package.json`)
 
-### Belge Sitesini Oluşturma
+### Dokümantasyon Sitesi Oluşturma
 
 ```bash
 # Generate PDF from documentation (if needed)
@@ -295,24 +304,24 @@ npm run convert
 ### Yaygın Sorunlar
 
 **Python İçe Aktarma Hataları**:
-- Sanal ortamın etkinleştirildiğinden emin olun
-- Çalıştır `pip install -r requirements.txt`
+- Sanal ortamın etkin olduğundan emin olun
+- Çalıştırın `pip install -r requirements.txt`
 - Python sürümünün 3.12 veya üzeri olduğunu kontrol edin (3.14.11 önerilir)
 
 **TypeScript Derleme Hataları**:
-- Şunu çalıştırın&#58; `npm install` ilgili uygulama dizininde
-- Node&#46;js sürümünün uyumlu olduğunu kontrol edin
-- Şunu temizleyin&#58; `node_modules` ve gerekirse yeniden yükleyin
+- Çalıştırın `npm install` ilgili uygulama dizininde
+- Node.js sürümünün uyumlu olduğunu kontrol edin
+- Temizleyin `node_modules` ve gerekirse yeniden yükleyin
 
 **API Kimlik Doğrulama Hataları**:
-- Şunu doğrulayın&#58; `.env` dosyanın var olduğunu ve doğru değerleri içerdiğini
-- API anahtarlarının geçerli olduğunu ve sürelerinin dolmadığını kontrol edin
-- Uç nokta URL&#39;lerinin bölgeniz için doğru olduğundan emin olun
+- Doğrulayın `.env` dosyanın mevcut olduğunu ve doğru değerleri içerdiğini
+- API anahtarlarının geçerli ve süresinin dolmamış olduğunu kontrol edin
+- Uç nokta URL'lerinin bölgeniz için doğru olduğundan emin olun
 
 **Eksik Ortam Değişkenleri**:
-- Şunu kopyalayın&#58; `.env.copy` şu konuma&#58; `.env`
+- Kopyalayın `.env.copy` konumuna `.env`
 - Üzerinde çalıştığınız ders için gerekli tüm değerleri doldurun
-- Güncelledikten sonra uygulamanızı yeniden başlatın `.env`
+- Güncelleme yaptıktan sonra uygulamanızı yeniden başlatın `.env`
 
 ## Ek Kaynaklar
 
@@ -323,15 +332,15 @@ npm run convert
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [Gelişmiş Kod Örnekleri Koleksiyonu](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## Projeye Özgü Notlar
+## Projeye Özel Notlar
 
-- Bu bir **eğitim deposudur** üretim koduna değil, öğrenmeye odaklanır
-- Örnekler bilerek basit tutulmuş ve kavramları öğretmeye odaklanmıştır
-- Kod kalitesi ile eğitim açısından anlaşılırlık arasında denge kurulur
-- Her ders kendi içinde yeterlidir ve bağımsız olarak tamamlanabilir
-- Depo birden fazla API sağlayıcısını destekler&#58; Azure OpenAI, OpenAI, Microsoft Foundry Models ve Foundry Local ile Ollama gibi çevrimdışı sağlayıcılar
-- İçerik çok dillidir ve otomatik çeviri iş akışları kullanır
-- Sorular ve destek için Discord&#39;da aktif bir topluluk vardır
+- Bu, bir **eğitim deposudur** üretim kodundan ziyade öğrenmeye odaklanır
+- Örnekler, kavramları öğretmeye odaklanacak şekilde kasıtlı olarak basit tutulmuştur
+- Kod kalitesi ile öğretici anlatımın açıklığı arasında denge gözetilmiştir
+- Her ders kendi içinde bağımsızdır ve tek başına tamamlanabilir
+- Depo birden çok API sağlayıcısını destekler: Azure OpenAI, OpenAI, Microsoft Foundry Models ve Foundry Local ile Ollama gibi çevrimdışı sağlayıcılar
+- İçerik, otomatik çeviri iş akışlarıyla çok dillidir
+- Sorular ve destek için Discord'da aktif bir topluluk bulunmaktadır
 
 ---
 

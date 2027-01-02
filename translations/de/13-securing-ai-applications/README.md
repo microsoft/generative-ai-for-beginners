@@ -119,7 +119,6 @@ Datensicherheit, Governance und Compliance sind entscheidend für jede Organisat
 
 ### Nachahmung realer Bedrohungen – KI-Red-Teaming
 
-
 Die Nachahmung von Bedrohungen aus der realen Welt gilt heute als bewährte Methode beim Aufbau widerstandsfähiger KI-Systeme, indem ähnliche Werkzeuge, Taktiken und Vorgehensweisen eingesetzt werden, um Risiken für Systeme zu identifizieren und die Reaktion der Verteidiger zu testen.
 
 > Die Praxis des AI-Red-Teamings hat sich zu einer erweiterten Bedeutung entwickelt: Sie umfasst nicht nur die Suche nach Sicherheitslücken, sondern auch die Untersuchung anderer Systemfehler, wie z. B. die Erzeugung potenziell schädlicher Inhalte. KI-Systeme bringen neue Risiken mit sich, und Red Teaming ist zentral, um diese neuartigen Risiken zu verstehen, wie z. B. Prompt Injection und die Erzeugung unbegründeter Inhalte. - [Microsoft AI Red Team building future of safer AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)

@@ -1,48 +1,48 @@
-# Felhő beállítása ☁️ – GitHub Codespaces
+# Felhőalapú beállítás ☁️ – GitHub Codespaces
 
-**Használd ezt az útmutatót, ha nem akarsz semmit helyileg telepíteni.**  
-A Codespaces ingyenes, böngésző-alapú VS Code példányt ad, minden függőséggel előre telepítve.
+**Használd ezt az útmutatót, ha nem szeretnél semmit helyben telepíteni.**  
+A Codespaces egy ingyenes, böngészőalapú VS Code-példányt biztosít, amelyen minden függőség előre telepítve van.
 
 ---
 
-## 1.  Miért Codespaces?
+## 1. Miért a Codespaces?
 
-| Előny | Mit jelent ez neked |
+| Előny | Mit jelent ez számodra |
 |---------|----------------------|
-| ✅ Telepítés nélkül | Chromebookon, iPad-en, iskolai labor PC-ken működik… |
-| ✅ Előre elkészített fejlesztői konténer | Python 3, Node.js, .NET, Java már bent van |
-| ✅ Ingyenes kvóta | Személyes fiókok havi **120 mag-óra / 60 GB-óra** kvótát kapnak |
+| ✅ Nincs szükség telepítésre | Működik Chromebookon, iPaden, iskolai számítógépeken… |
+| ✅ Előre összeállított fejlesztői konténer | A Python 3, a Node.js, a .NET és a Java már telepítve van |
+| ✅ Ingyenes keret | A személyes fiókok havonta **120 magórát / és 60 GB-órát kapnak** |
 
 > 💡 **Tipp**  
-> Tartsd egészségesen a kvótádat azzal, hogy **leállítod** vagy **törlöd** az inaktív codespace-eket  
-> (Nézd meg ▸ Parancs paletta ▸ *Codespaces: Stop Codespace*).
+> Őrizd meg a keretedet azzal, hogy **leállítod** vagy **törlöd** a tétlen Codespace-eket  
+> (Nézet ▸ Parancskatalógus ▸ *Codespaces: Stop Codespace*).
 
 ---
 
-## 2.  Készíts Codespace-et (egy kattintás)
+## 2. Hozz létre egy Codespace-t (egyetlen kattintással)
 
-1. **Forkold** ezt a tárolót (jobb felső **Fork** gomb).  
-2. A forkolt példányodban kattints **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialog showing buttons to create a codespace](../../../translated_images/hu/who-will-pay.4c0609b1c7780f44.webp)
+1. **Forkold** ezt a repót (jobb felső **Fork** gombján).  
+2. A forkodban kattints a **Code ▸ Codespaces ▸ Create codespace on main elemre**.  
+   ![Párbeszédablak a Codespace létrehozására szolgáló gombokkal](../../../translated_images/hu/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Megnyílik egy böngészőbeli VS Code ablak és elindul a fejlesztői konténer építése.
-Ez az első alkalommal **kb. 2 percet** vesz igénybe.
+✅ Megnyílik egy böngészőben futó VS Code-ablak, és megkezdődik a fejlesztői konténer összeállítása.
+Ez első alkalommal körülbelül **~2 percet** vesz igénybe.
 
-## 3. Add meg az API kulcsodat (biztonságos mód)
+## 3. Add hozzá az API-kulcsodat (biztonságosan)
 
-### A lehetőség Codespaces Secrets — Ajánlott
+### A lehetőség: Codespaces Secrets – ajánlott
 
-1. ⚙️ Fogaskerék ikon -> Parancs paletta -> Codespaces : Manage user secret -> Új titok hozzáadása.
+1. ⚙️ Fogaskerék ikon -> Parancskatalógus-> Codespaces: Felhasználói titok kezelése -> Új titok hozzáadása.
 2. Név: OPENAI_API_KEY
-3. Érték: illeszd be a kulcsod → Titok hozzáadása
+3. Érték: illeszd be a kulcsodat → Titok hozzáadása
 
-Ennyi az egész — a kódunk automatikusan megtalálja.
+Ennyi—kódunk automatikusan felismeri.
 
-### B lehetőség .env fájl (ha tényleg szükséged van rá)
+### B lehetőség: .env fájl (ha valóban szükséged van rá)
 
 ```bash
 cp .env.copy .env
-code .env         # töltsd ki OPENAI_API_KEY=your_key_here
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

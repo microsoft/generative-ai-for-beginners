@@ -3,7 +3,7 @@
 * Choose Language
 
     * [English](../../..)
-    * [Simplified Chinese](../../zh-CN)
+    * [Chinese wey dem simplify](../../zh-CN)
     * [Traditional Chinese (Taiwan)](../../zh-TW)
     * [Portuguese (Brazil)](../../pt-BR)
     * [Portuguese (Portugal)](../../pt-PT)

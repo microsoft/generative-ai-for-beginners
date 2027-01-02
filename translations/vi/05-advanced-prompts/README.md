@@ -1,126 +1,126 @@
-# Tạo các prompt nâng cao
+# Tạo lời nhắc nâng cao
 
-[![Tạo các prompt nâng cao](../../../translated_images/vi/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Tạo lời nhắc nâng cao](../../../translated_images/vi/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Hãy cùng ôn lại một số điều đã học ở chương trước:
+Hãy cùng ôn lại một số kiến thức từ chương trước:
 
-> _Kỹ thuật_ viết prompt là quá trình **định hướng mô hình đưa ra những phản hồi phù hợp hơn** bằng cách cung cấp các chỉ dẫn hoặc ngữ cảnh hữu ích hơn.
+> Kỹ thuật _thiết kế lời nhắc_ là quá trình chúng ta **định hướng mô hình đưa ra những phản hồi phù hợp hơn** bằng cách cung cấp hướng dẫn hoặc ngữ cảnh hữu ích hơn.
 
-Ngoài ra, có hai bước để viết prompt: tạo prompt bằng cách cung cấp ngữ cảnh phù hợp, và _tối ưu hóa_ prompt để dần cải thiện nó.
+Ngoài ra, có hai bước để viết lời nhắc: xây dựng lời nhắc bằng cách cung cấp ngữ cảnh phù hợp, và _tối ưu hóa_, để cải thiện lời nhắc dần dần.
 
-Đến đây, chúng ta đã hiểu cơ bản cách viết prompt, nhưng cần tìm hiểu sâu hơn. Trong chương này, bạn sẽ chuyển từ việc thử nhiều prompt khác nhau sang tìm hiểu lý do prompt này tốt hơn prompt khác. Bạn sẽ học cách tạo prompt theo một số kỹ thuật cơ bản có thể áp dụng cho mọi LLM.
+Đến đây, chúng ta đã hiểu một số điều cơ bản về cách viết lời nhắc, nhưng cần tìm hiểu sâu hơn. Trong chương này, bạn sẽ chuyển từ việc thử nhiều lời nhắc khác nhau sang hiểu lý do lời nhắc này tốt hơn lời nhắc kia. Bạn sẽ học cách xây dựng lời nhắc theo một số kỹ thuật cơ bản có thể áp dụng cho mọi LLM.
 
 ## Giới thiệu
 
 Trong chương này, chúng ta sẽ đề cập đến các chủ đề sau:
 
-- Mở rộng kiến thức về kỹ thuật viết prompt bằng cách áp dụng các kỹ thuật khác nhau vào prompt.
-- Cấu hình prompt để thay đổi đầu ra.
+- Mở rộng kiến thức về kỹ thuật thiết kế lời nhắc bằng cách áp dụng các kỹ thuật khác nhau cho lời nhắc của bạn.
+- Cấu hình lời nhắc để thay đổi đầu ra.
 
 ## Mục tiêu học tập
 
 Sau khi hoàn thành bài học này, bạn sẽ có thể:
 
-- Áp dụng các kỹ thuật viết prompt giúp cải thiện kết quả của prompt.
-- Viết prompt tạo ra kết quả đa dạng hoặc có tính xác định.
+- Áp dụng các kỹ thuật thiết kế lời nhắc giúp cải thiện kết quả từ lời nhắc của bạn.
+- Thực hiện cách đặt lời nhắc tạo ra kết quả đa dạng hoặc có tính xác định.
 
-## Kỹ thuật viết prompt
+## Kỹ thuật thiết kế lời nhắc
 
-Kỹ thuật viết prompt là quá trình tạo ra các prompt có thể đem lại kết quả mong muốn. Kỹ thuật viết prompt không chỉ đơn thuần là viết một prompt dạng văn bản. Đây không phải là một ngành kỹ thuật, mà đúng hơn là một tập hợp các kỹ thuật bạn có thể áp dụng để đạt được kết quả mong muốn.
+Kỹ thuật thiết kế lời nhắc là quá trình tạo ra lời nhắc cho kết quả mong muốn. Kỹ thuật thiết kế lời nhắc không chỉ đơn thuần là viết một lời nhắc dạng văn bản. Đây không phải là một lĩnh vực kỹ thuật, mà đúng hơn là một tập hợp các kỹ thuật bạn có thể áp dụng để đạt được kết quả mong muốn.
 
-### Ví dụ về prompt
+### Ví dụ về một lời nhắc
 
-Hãy xem một prompt cơ bản như sau:
+Hãy xem một lời nhắc cơ bản như sau:
 
 > Tạo 10 câu hỏi về địa lý.
 
-Trong prompt này, bạn thực sự đang áp dụng một tập hợp các kỹ thuật viết prompt khác nhau.
+Trong lời nhắc này, thực ra bạn đang áp dụng nhiều kỹ thuật đặt lời nhắc khác nhau.
 
-Hãy cùng phân tích.
+Hãy cùng phân tích nhé.
 
-- **Ngữ cảnh**, bạn chỉ rõ nội dung cần nói về "địa lý".
-- **Giới hạn đầu ra**, bạn muốn có không quá 10 câu hỏi.
+- **Ngữ cảnh**, bạn chỉ rõ chủ đề là “địa lý”.
+- **Giới hạn đầu ra**, bạn muốn có tối đa 10 câu hỏi.
 
-### Hạn chế của prompt đơn giản
+### Hạn chế của cách đặt lời nhắc đơn giản
 
-Bạn có thể đạt hoặc không đạt được kết quả mong muốn. Bạn sẽ nhận được các câu hỏi được tạo ra, nhưng địa lý là một chủ đề lớn và có thể bạn sẽ không nhận được điều mình muốn vì những lý do sau:
+Bạn có thể nhận được hoặc không nhận được kết quả mong muốn. Bạn sẽ nhận được các câu hỏi, nhưng địa lý là một chủ đề rộng và có thể kết quả không như ý vì những lý do sau:
 
-- **Chủ đề rộng**, bạn không biết câu hỏi sẽ xoay quanh các quốc gia, thủ đô, sông ngòi, v.v.
-- **Định dạng**, nếu bạn muốn câu hỏi được trình bày theo một cách nhất định thì sao?
+- **Chủ đề rộng**, bạn không biết các câu hỏi sẽ xoay quanh quốc gia, thủ đô, sông ngòi, v.v.
+- **Định dạng**, nếu bạn muốn các câu hỏi được định dạng theo một cách nhất định thì sao?
 
-Như bạn thấy, có rất nhiều điều cần cân nhắc khi tạo prompt.
+Như bạn thấy, có rất nhiều điều cần cân nhắc khi tạo lời nhắc.
 
-Cho đến nay, chúng ta đã xem một ví dụ prompt đơn giản, nhưng AI tạo sinh có thể làm được nhiều hơn thế để hỗ trợ mọi người trong nhiều vai trò và ngành nghề. Tiếp theo, hãy cùng tìm hiểu một số kỹ thuật cơ bản.
+Đến nay, chúng ta đã xem một ví dụ về lời nhắc đơn giản, nhưng AI tạo sinh có thể làm được nhiều hơn thế để hỗ trợ mọi người trong nhiều vai trò và ngành nghề. Tiếp theo, hãy cùng khám phá một số kỹ thuật cơ bản.
 
-### Các kỹ thuật viết prompt
+### Các kỹ thuật đặt lời nhắc
 
-Trước tiên, chúng ta cần hiểu rằng việc viết prompt là một thuộc tính _phát sinh_ của LLM, nghĩa là đây không phải là tính năng được tích hợp sẵn trong mô hình, mà là điều chúng ta khám phá ra khi sử dụng mô hình.
+Trước tiên, chúng ta cần hiểu rằng việc đặt lời nhắc là một _đặc tính mới nổi_ của LLM, nghĩa là đây không phải là tính năng được tích hợp sẵn trong mô hình mà là điều chúng ta khám phá ra khi sử dụng mô hình.
 
-Có một số kỹ thuật cơ bản mà chúng ta có thể dùng để viết prompt cho LLM. Hãy cùng tìm hiểu.
+Có một số kỹ thuật cơ bản mà chúng ta có thể dùng để đặt lời nhắc cho LLM. Hãy cùng tìm hiểu.
 
-- **Prompt zero-shot**, đây là hình thức viết prompt cơ bản nhất. Đó là một prompt duy nhất yêu cầu LLM phản hồi chỉ dựa trên dữ liệu huấn luyện của nó.
-- **Prompt few-shot**, kiểu viết prompt này định hướng LLM bằng cách cung cấp một hoặc nhiều ví dụ để mô hình dựa vào đó tạo phản hồi.
-- **Chuỗi suy nghĩ**, kiểu viết prompt này hướng dẫn LLM cách chia một vấn đề thành các bước.
-- **Kiến thức được tạo sinh**, để cải thiện phản hồi cho một prompt, bạn có thể bổ sung các sự kiện hoặc kiến thức được tạo sinh vào prompt.
-- **Từ đơn giản đến phức tạp**, giống như chuỗi suy nghĩ, kỹ thuật này chia một vấn đề thành một loạt các bước rồi yêu cầu thực hiện các bước đó theo thứ tự.
-- **Tự tinh chỉnh**, kỹ thuật này yêu cầu LLM phê bình đầu ra của chính nó, sau đó yêu cầu mô hình cải thiện đầu ra.
-- **Prompt gợi mở**. Mục đích ở đây là đảm bảo câu trả lời của LLM chính xác, bằng cách yêu cầu mô hình giải thích các phần khác nhau trong câu trả lời. Đây là một hình thức tự tinh chỉnh.
+- **Đặt lời nhắc zero-shot**, đây là hình thức đặt lời nhắc cơ bản nhất. Đó là một lời nhắc duy nhất yêu cầu LLM phản hồi chỉ dựa trên dữ liệu huấn luyện của nó.
+- **Đặt lời nhắc few-shot**, kiểu đặt lời nhắc này hướng dẫn LLM bằng cách cung cấp một hoặc nhiều ví dụ để mô hình dựa vào đó tạo phản hồi.
+- **Chuỗi suy nghĩ**, kiểu đặt lời nhắc này chỉ cho LLM cách chia một vấn đề thành nhiều bước.
+- **Tri thức được tạo**, để cải thiện phản hồi từ lời nhắc, bạn có thể bổ sung các dữ kiện hoặc tri thức được tạo vào lời nhắc.
+- **Từ ít đến nhiều**, giống như chuỗi suy nghĩ, kỹ thuật này chia một vấn đề thành một chuỗi các bước, rồi yêu cầu thực hiện các bước đó theo thứ tự.
+- **Tự tinh chỉnh**, kỹ thuật này yêu cầu phê bình đầu ra của LLM rồi yêu cầu mô hình cải thiện đầu ra.
+- **Đặt lời nhắc maieutic**. Ở đây, mục tiêu là đảm bảo câu trả lời của LLM chính xác bằng cách yêu cầu mô hình giải thích nhiều phần khác nhau trong câu trả lời. Đây là một hình thức tự tinh chỉnh.
 
-### Prompt zero-shot
+### Đặt lời nhắc zero-shot
 
-Kiểu viết prompt này rất đơn giản, chỉ gồm một prompt duy nhất. Đây có lẽ là kỹ thuật bạn đang dùng khi bắt đầu tìm hiểu về LLM. Sau đây là một ví dụ:
+Kiểu đặt lời nhắc này rất đơn giản, chỉ gồm một lời nhắc. Có lẽ đây là kỹ thuật bạn đang dùng khi bắt đầu tìm hiểu về LLM. Sau đây là một ví dụ:
 
-- Prompt: "Đại số là gì?"
-- Câu trả lời: "Đại số là một nhánh của toán học nghiên cứu các ký hiệu toán học và các quy tắc thao tác với những ký hiệu này."
+- Lời nhắc: “Đại số là gì?”
+- Câu trả lời: “Đại số là một nhánh toán học nghiên cứu các ký hiệu toán học và quy tắc thao tác với những ký hiệu này.”
 
-### Prompt few-shot
+### Đặt lời nhắc few-shot
 
-Kiểu viết prompt này hỗ trợ mô hình bằng cách cung cấp một vài ví dụ cùng với yêu cầu. Nó gồm một prompt duy nhất với dữ liệu bổ sung dành riêng cho tác vụ. Sau đây là một ví dụ:
+Kiểu đặt lời nhắc này hỗ trợ mô hình bằng cách cung cấp một vài ví dụ cùng với yêu cầu. Nó gồm một lời nhắc duy nhất và dữ liệu bổ sung dành riêng cho tác vụ. Sau đây là một ví dụ:
 
-- Prompt: "Hãy viết một bài thơ theo phong cách của Shakespeare. Sau đây là một vài ví dụ về sonnet của Shakespeare:
-  Sonnet 18: 'Ta ví em với một ngày hè nhé? Em đáng yêu hơn, dịu dàng hơn nhiều...'
-  Sonnet 116: 'Đừng ngăn trở cuộc hôn nhân của hai tâm hồn chân chính. Tình yêu chẳng phải tình yêu nếu đổi thay khi thấy sự đổi thay...'
-  Sonnet 132: 'Đôi mắt em, ta yêu, và chúng như thương xót ta, khi biết trái tim em dày vò ta bằng sự khinh miệt,...'
-  Giờ hãy viết một bài sonnet về vẻ đẹp của mặt trăng."
-- Câu trả lời: "Trên nền trời, ánh trăng dịu dàng tỏa sáng, Trong sắc bạc, rải khắp nơi vẻ duyên dáng êm đềm,..."
+- Lời nhắc: “Hãy viết một bài thơ theo phong cách Shakespeare. Sau đây là một vài ví dụ về thơ sonnet của Shakespeare:
+  Sonnet 18: ‘Ta có thể ví em với một ngày hè chăng? Em đáng yêu hơn và dịu dàng hơn…’
+  Sonnet 116: ‘Đừng để những tâm hồn chân thành kết duyên bị ngăn trở. Tình yêu chẳng phải tình yêu nếu đổi thay khi thấy đổi thay…’
+  Sonnet 132: ‘Ta yêu đôi mắt em, và chúng, như thể thương xót ta, hiểu rằng trái tim em làm ta đau khổ bằng sự hờ hững…’
+  Giờ hãy viết một bài sonnet về vẻ đẹp của mặt trăng.”
+- Câu trả lời: “Trên cao, ánh trăng dịu dàng tỏa sáng, Ánh bạc nhẹ nhàng phủ xuống muôn nơi…”
 
-Ví dụ cung cấp cho LLM ngữ cảnh, định dạng hoặc phong cách của đầu ra mong muốn. Chúng giúp mô hình hiểu tác vụ cụ thể và tạo ra các phản hồi chính xác, phù hợp hơn.
+Các ví dụ cung cấp cho LLM ngữ cảnh, định dạng hoặc phong cách của đầu ra mong muốn. Chúng giúp mô hình hiểu tác vụ cụ thể và tạo ra phản hồi chính xác, phù hợp hơn.
 
 ### Chuỗi suy nghĩ
 
-Chuỗi suy nghĩ là một kỹ thuật rất thú vị vì nó dẫn dắt LLM qua một loạt các bước. Ý tưởng là hướng dẫn LLM theo cách giúp mô hình hiểu cách thực hiện một việc nào đó. Hãy xem ví dụ sau, có và không có chuỗi suy nghĩ:
+Chuỗi suy nghĩ là một kỹ thuật rất thú vị vì nó dẫn dắt LLM qua một chuỗi các bước. Ý tưởng là hướng dẫn LLM theo cách giúp nó hiểu cách thực hiện một việc nào đó. Hãy xem ví dụ sau, có và không có chuỗi suy nghĩ:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
-LLM trả lời là 5, nhưng kết quả này không chính xác. Đáp án đúng là 1 quả táo, theo phép tính (5 -3 -2 + 1 = 1).
+LLM trả lời là 5, nhưng kết quả này không chính xác. Theo phép tính, đáp án đúng là 1 quả táo (5 -3 -2 + 1 = 1).
 
 Vậy làm thế nào để dạy LLM thực hiện việc này chính xác?
 
 Hãy thử dùng chuỗi suy nghĩ. Áp dụng chuỗi suy nghĩ nghĩa là:
 
 1. Đưa cho LLM một ví dụ tương tự.
-1. Trình bày phép tính và cách tính đúng.
-1. Cung cấp prompt ban đầu.
+1. Trình bày phép tính và cách tính cho chính xác.
+1. Cung cấp lời nhắc ban đầu.
 
-Cách làm như sau:
+Cách thực hiện như sau:
 
-- Prompt: "Lisa có 7 quả táo, vứt đi 1 quả, cho Bart 4 quả và Bart trả lại một quả:
+- Lời nhắc: “Lisa có 7 quả táo, vứt đi 1 quả, cho Bart 4 quả và Bart trả lại một quả:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice có 5 quả táo, vứt đi 3 quả, cho Bob 2 quả và Bob trả lại một quả, Alice còn bao nhiêu quả táo?"
-  Đáp án: 1
+  Alice có 5 quả táo, vứt đi 3 quả, cho Bob 2 quả và Bob trả lại một quả. Alice còn bao nhiêu quả táo?”
+  Câu trả lời: 1
 
-Hãy lưu ý rằng prompt của chúng ta dài hơn đáng kể vì có thêm một ví dụ, một phép tính, rồi đến prompt ban đầu, và chúng ta đã tìm ra đáp án đúng là 1.
+Hãy lưu ý rằng lời nhắc của chúng ta dài hơn đáng kể vì có thêm một ví dụ, một phép tính, rồi đến lời nhắc ban đầu; nhờ vậy, chúng ta có được đáp án chính xác là 1.
 
 Như bạn thấy, chuỗi suy nghĩ là một kỹ thuật rất mạnh mẽ.
 
-### Kiến thức được tạo sinh
+### Tri thức được tạo
 
-Nhiều khi bạn muốn tạo prompt bằng dữ liệu của chính công ty mình. Bạn muốn một phần của prompt lấy từ công ty, còn phần kia là prompt thực tế mà bạn quan tâm.
+Nhiều khi, khi muốn xây dựng lời nhắc, bạn sẽ muốn sử dụng dữ liệu của chính công ty mình. Bạn muốn một phần của lời nhắc lấy từ công ty, còn phần kia là lời nhắc thực tế mà bạn quan tâm.
 
-Ví dụ, nếu bạn làm trong lĩnh vực bảo hiểm, prompt của bạn có thể trông như sau:
+Ví dụ, nếu hoạt động trong lĩnh vực bảo hiểm, lời nhắc của bạn có thể trông như sau:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Ở trên, bạn có thể thấy prompt được tạo bằng một mẫu. Trong mẫu có một số biến, được biểu thị bằng `{{variable}}`, sẽ được thay thế bằng các giá trị thực tế lấy từ API của công ty.
+Ở trên, bạn thấy lời nhắc được xây dựng bằng cách sử dụng một mẫu. Trong mẫu có một số biến, được ký hiệu bằng `{{variable}}`, sẽ được thay thế bằng các giá trị thực tế lấy từ API của công ty.
 
-Sau đây là ví dụ về prompt sau khi các biến được thay thế bằng nội dung từ công ty của bạn:
+Sau đây là ví dụ về lời nhắc sau khi các biến được thay bằng nội dung từ công ty bạn:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Chạy prompt này qua LLM sẽ tạo ra phản hồi như sau:
+Chạy lời nhắc này qua LLM sẽ tạo ra phản hồi như sau:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Như bạn thấy, phản hồi còn đề xuất cả bảo hiểm nhân thọ, điều không nên có. Kết quả này cho thấy chúng ta cần tối ưu hóa prompt bằng cách diễn đạt rõ hơn những gì được phép. Sau một vài lần _thử và sai_, chúng ta có được prompt sau:
+Như bạn thấy, kết quả cũng đề xuất bảo hiểm nhân thọ, dù không nên như vậy. Kết quả này cho thấy chúng ta cần tối ưu hóa lời nhắc bằng cách diễn đạt rõ hơn những gì được phép. Sau một vài lần _thử và sai_, chúng ta có được lời nhắc sau:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Hãy lưu ý rằng việc thêm _loại_ và _chi phí_, đồng thời sử dụng từ khóa _giới hạn_, giúp LLM hiểu được điều chúng ta muốn.
+Hãy lưu ý rằng việc thêm _loại_ và _chi phí_ cũng như sử dụng từ khóa _hạn chế_ giúp LLM hiểu điều chúng ta muốn.
 
 Giờ đây, chúng ta nhận được phản hồi sau:
 
@@ -182,13 +182,13 @@ Giờ đây, chúng ta nhận được phản hồi sau:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Mục đích của ví dụ này là cho thấy rằng dù chúng ta đang dùng một kỹ thuật cơ bản như _kiến thức được tạo sinh_, trong hầu hết trường hợp, chúng ta vẫn cần tối ưu hóa prompt để đạt được kết quả mong muốn.
+Mục đích của ví dụ này là cho thấy rằng dù đang sử dụng một kỹ thuật cơ bản như _tri thức được tạo_, thì trong hầu hết trường hợp, chúng ta vẫn cần tối ưu hóa lời nhắc để đạt được kết quả mong muốn.
 
-### Từ đơn giản đến phức tạp
+### Từ ít đến nhiều
 
-Ý tưởng của cách viết prompt từ đơn giản đến phức tạp là chia một vấn đề lớn thành các vấn đề nhỏ hơn. Nhờ đó, bạn giúp định hướng LLM cách "chinh phục" vấn đề lớn. Một ví dụ hay có thể là khoa học dữ liệu, nơi bạn có thể yêu cầu LLM chia vấn đề như sau:
+Ý tưởng của cách đặt lời nhắc từ ít đến nhiều là chia một vấn đề lớn thành các vấn đề nhỏ hơn. Nhờ vậy, bạn giúp hướng dẫn LLM cách “chinh phục” vấn đề lớn. Một ví dụ phù hợp có thể là khoa học dữ liệu, trong đó bạn yêu cầu LLM chia một vấn đề thành các phần như sau:
 
-> Prompt: Làm thế nào để thực hiện khoa học dữ liệu trong 5 bước?
+> Lời nhắc: Làm thế nào để thực hiện khoa học dữ liệu trong 5 bước?
 
 Trợ lý AI của bạn sẽ trả lời:
 
@@ -200,20 +200,20 @@ Trợ lý AI của bạn sẽ trả lời:
 
 ### Tự tinh chỉnh, phê bình kết quả
 
-Với AI tạo sinh và LLM, bạn không thể tin tưởng đầu ra mà cần kiểm tra lại. Xét cho cùng, LLM chỉ trình bày điều có khả năng là nội dung tiếp theo, chứ không phải điều chính xác. Vì vậy, một ý tưởng hay là yêu cầu LLM tự phê bình, đưa chúng ta đến kỹ thuật tự tinh chỉnh.
+Với AI tạo sinh và LLM, bạn không thể tin tưởng đầu ra một cách tuyệt đối. Bạn cần kiểm chứng nó. Xét cho cùng, LLM chỉ đưa ra điều có khả năng là câu tiếp theo nhất, chứ không phải điều chính xác. Vì vậy, bạn nên yêu cầu LLM tự phê bình; từ đó dẫn đến kỹ thuật tự tinh chỉnh.
 
-Cách thức hoạt động là thực hiện các bước sau:
+Cách thực hiện là làm theo các bước sau:
 
-1. Prompt ban đầu yêu cầu LLM giải quyết một vấn đề
+1. Đưa ra lời nhắc ban đầu yêu cầu LLM giải quyết vấn đề
 1. LLM trả lời
 1. Bạn phê bình câu trả lời và yêu cầu AI cải thiện
-1. LLM trả lời lần nữa, lần này cân nhắc ý kiến phê bình và đề xuất các giải pháp mà nó nghĩ ra
+1. LLM trả lời lần nữa, lần này cân nhắc phần phê bình và đề xuất các giải pháp mà nó đưa ra
 
-Bạn có thể lặp lại quá trình này bao nhiêu lần tùy thích.
+Bạn có thể lặp lại quy trình này bao nhiêu lần tùy ý.
 
 Sau đây là ví dụ sử dụng kỹ thuật này:
 
-> Prompt: "Tạo một Web API Python với các route products và customers"
+> Lời nhắc: “Tạo một Web API bằng Python với các tuyến products và customers”
 
 Câu trả lời của AI:
 
@@ -230,7 +230,7 @@ def customers():
     return 'Customers'
 ```
 
-> Prompt: đề xuất 3 cải tiến cho đoạn mã trên
+> Lời nhắc: đề xuất 3 cải tiến cho đoạn mã ở trên
 
 Câu trả lời của AI:
 
@@ -261,22 +261,22 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Như bạn thấy, phản hồi AI ở trên đã cải thiện đoạn mã được đề xuất đầu tiên nhờ việc phê bình câu trả lời ban đầu.
+Như bạn thấy, phản hồi AI ở trên đã cải thiện đoạn mã được đề xuất ban đầu nhờ việc phê bình câu trả lời thứ nhất.
 
-### Prompt gợi mở
+### Đặt lời nhắc maieutic
 
-Prompt gợi mở là một kỹ thuật tương tự như tự tinh chỉnh, nhưng tập trung hơn vào việc yêu cầu LLM giải thích chính nó. Mục tiêu là giảm sự thiếu nhất quán trong đầu ra của LLM để đảm bảo mô hình đưa ra đáp án đúng. Quy trình thực hiện như sau:
+Đặt lời nhắc maieutic là kỹ thuật tương tự như tự tinh chỉnh, nhưng tập trung nhiều hơn vào việc yêu cầu LLM tự giải thích. Mục tiêu là giảm sự thiếu nhất quán trong đầu ra của LLM để đảm bảo mô hình đưa ra đáp án chính xác. Quy trình cần thực hiện là:
 
 1. Yêu cầu LLM trả lời một câu hỏi
 1. Với mỗi phần trong câu trả lời, yêu cầu LLM giải thích sâu hơn.
-1. Nếu có điểm không nhất quán, hãy loại bỏ những phần không nhất quán đó.
+1. Nếu có điểm không nhất quán, hãy loại bỏ những phần đó.
 
-Lặp lại bước 2 và 3 cho đến khi bạn xem xét hết tất cả các phần và hài lòng với câu trả lời.
+Lặp lại bước 2 và 3 cho đến khi xem xét hết các phần và bạn hài lòng với câu trả lời.
 
-Sau đây là một prompt ví dụ:
+Sau đây là một lời nhắc ví dụ:
 
-> prompt: Làm thế nào để tạo kế hoạch ứng phó khủng hoảng nhằm giảm thiểu tác động của đại dịch trong 5 bước?
-> Câu trả lời của LLM:
+> lời nhắc: Làm thế nào để tạo kế hoạch ứng phó khủng hoảng nhằm giảm thiểu đại dịch trong 5 bước?
+> câu trả lời của LLM:
 
 ```text
 1. Identify the risks
@@ -286,9 +286,9 @@ Sau đây là một prompt ví dụ:
 1. Identify the communication channels
 ```
 
-Mô hình đã xác định 5 bước, nhưng liệu chúng ta có thể biết điều này có chính xác không? Hãy yêu cầu LLM giải thích từng bước:
+LLM đã xác định 5 bước, nhưng liệu chúng ta có thể xác định xem điều này có chính xác không? Hãy yêu cầu LLM giải thích từng bước:
 
-> prompt: Giải thích chi tiết hơn bước đầu tiên, những rủi ro cụ thể của một đại dịch là gì?
+> lời nhắc: Hãy giải thích chi tiết hơn bước đầu tiên; những rủi ro cụ thể của đại dịch là gì?
 
 ```text
 The risks are the following:
@@ -300,9 +300,9 @@ The risks are the following:
 - Loss of employees
 ```
 
-Đến đây, chúng ta muốn chắc chắn rằng LLM chính xác, vì vậy hãy yêu cầu mô hình giải thích chi tiết hơn rủi ro đầu tiên và hy vọng rằng nội dung nhất quán với câu trả lời ở trên:
+Lúc này, chúng ta cần đảm bảo LLM chính xác, nên yêu cầu mô hình giải thích chi tiết hơn về rủi ro đầu tiên và hy vọng phần này nhất quán với câu trả lời ở trên:
 
-> prompt: Trong một đại dịch, rủi ro lớn nhất là gì và tại sao?
+> lời nhắc: Trong một đại dịch, rủi ro lớn nhất là gì và tại sao?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
@@ -314,13 +314,13 @@ The biggest risk is loss of life because it's the most important thing to protec
 The two biggest risks are loss of life and loss of business.
 ```
 
-Đến đây, câu trả lời của LLM nhất quán và nêu "sinh mạng" và "kinh doanh" là hai rủi ro lớn nhất. Giờ chúng ta có thể tiếp tục bước tiếp theo với sự tự tin tương đối. Tuy nhiên, không nên mù quáng tin tưởng LLM; chúng ta luôn phải kiểm tra đầu ra.
+Lúc này, LLM trả lời nhất quán và nêu “sinh mạng” và “kinh doanh” là hai rủi ro hàng đầu. Giờ đây, chúng ta có thể tiếp tục bước tiếp theo với mức độ tin tưởng khá cao. Tuy nhiên, không nên mù quáng tin vào LLM; chúng ta luôn cần kiểm chứng đầu ra.
 
 ## Thay đổi đầu ra
 
-LLM vốn có tính không xác định, nghĩa là mỗi lần chạy cùng một prompt, bạn sẽ nhận được kết quả khác nhau. Chẳng hạn, hãy thử prompt sau:
+LLM vốn không mang tính xác định, nghĩa là mỗi lần chạy cùng một lời nhắc, bạn sẽ nhận được kết quả khác nhau. Ví dụ, hãy thử lời nhắc sau:
 
-> "Tạo mã cho một Web API Python"
+> “Tạo mã cho một Web API bằng Python”
 
 ```python
 # Import necessary modules
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Chạy lại cùng prompt sẽ tạo ra phản hồi hơi khác:
+Chạy lại cùng lời nhắc sẽ tạo ra một phản hồi hơi khác:
 
 ```python
 #import necessary packages
@@ -424,17 +424,17 @@ def api_id():
 app.run()
 ```
 
-> Vậy đầu ra đa dạng có phải là vấn đề không?
+> Vậy đầu ra thay đổi có phải là vấn đề không?
 
-Còn tùy vào việc bạn đang cố làm gì. Nếu muốn một phản hồi cụ thể thì đó là vấn đề. Nếu bạn chấp nhận đầu ra đa dạng như "Tạo bất kỳ 3 câu hỏi nào về địa lý", thì đó không phải vấn đề.
+Điều đó tùy thuộc vào việc bạn muốn làm. Nếu muốn một phản hồi cụ thể thì đây là vấn đề. Nếu bạn chấp nhận đầu ra đa dạng, chẳng hạn như “Tạo bất kỳ 3 câu hỏi nào về địa lý”, thì đây không phải là vấn đề.
 
-### Sử dụng temperature để thay đổi đầu ra
+### Dùng temperature để thay đổi đầu ra
 
-Được rồi, chúng ta đã quyết định muốn giới hạn đầu ra để kết quả dễ dự đoán hơn, tức là có tính xác định hơn. Vậy làm thế nào?
+Được rồi, chúng ta đã quyết định muốn giới hạn đầu ra để kết quả dễ dự đoán hơn, tức là có tính xác định hơn. Làm thế nào để thực hiện?
 
-Temperature là một giá trị nằm trong khoảng từ 0 đến 1, trong đó 0 có tính xác định cao nhất và 1 cho kết quả đa dạng nhất. Giá trị mặc định là 0.7. Hãy xem điều gì xảy ra khi chạy hai lần cùng một prompt với temperature được đặt thành 0.1:
+Temperature là một giá trị từ 0 đến 1, trong đó 0 có tính xác định cao nhất còn 1 tạo ra kết quả đa dạng nhất. Giá trị mặc định là 0.7. Hãy xem điều gì xảy ra khi chạy cùng một lời nhắc hai lần với temperature được đặt thành 0.1:
 
-> "Tạo mã cho một Web API Python"
+> “Tạo mã cho một Web API bằng Python”
 
 ```python
 #import necessary libraries
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Chạy lại prompt sẽ cho chúng ta kết quả sau:
+Chạy lại lời nhắc sẽ cho chúng ta kết quả này:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Hai đầu ra này chỉ khác nhau một chút. Lần này hãy làm ngược lại, đặt temperature thành 0.9:
+Hai đầu ra này chỉ khác nhau một chút. Lần này, hãy làm ngược lại và đặt temperature thành 0.9:
 
 ```python
 # Import necessary libraries
@@ -568,23 +568,23 @@ def home():
 
 ```
 
-Như bạn thấy, các kết quả đa dạng hơn nhiều.
+Như bạn thấy, kết quả khác nhau rất nhiều.
 
-> Lưu ý, bạn có thể thay đổi thêm nhiều tham số để thay đổi đầu ra, chẳng hạn như top-k, top-p, repetition penalty, length penalty và diversity penalty, nhưng những tham số này nằm ngoài phạm vi của chương trình học này.
+> Lưu ý rằng còn có những tham số khác bạn có thể thay đổi để tạo ra đầu ra đa dạng, chẳng hạn như top-k, top-p, repetition penalty, length penalty và diversity penalty, nhưng những tham số này nằm ngoài phạm vi của chương trình học này.
 
-## Các phương pháp hay
+## Các phương pháp hay nhất
 
-Có nhiều phương pháp bạn có thể áp dụng để thử đạt được điều mình muốn. Bạn sẽ tìm ra phong cách riêng khi ngày càng sử dụng kỹ thuật prompting nhiều hơn.
+Có nhiều cách bạn có thể áp dụng để thử đạt được điều mình muốn. Khi ngày càng quen với việc viết prompt, bạn sẽ tìm ra phong cách riêng của mình.
 
-Ngoài các kỹ thuật chúng ta đã tìm hiểu, có một số phương pháp hay cần cân nhắc khi prompting một LLM.
+Ngoài những kỹ thuật chúng ta đã tìm hiểu, còn có một số cách làm tốt cần lưu ý khi viết prompt cho LLM.
 
-Sau đây là một số phương pháp hay cần cân nhắc:
+Dưới đây là một số cách làm tốt cần lưu ý:
 
-- **Nêu rõ ngữ cảnh**. Ngữ cảnh rất quan trọng; bạn nêu cụ thể càng nhiều thông tin như lĩnh vực, chủ đề, v.v. thì kết quả càng tốt.
-- Giới hạn đầu ra. Nếu muốn có số lượng mục hoặc độ dài cụ thể, hãy nêu rõ.
-- **Nêu rõ cả điều bạn muốn và cách bạn muốn thực hiện**. Hãy nhớ đề cập cả điều bạn muốn lẫn cách bạn muốn thực hiện, ví dụ: "Tạo một Web API bằng Python với các route products và customers, chia thành 3 tệp".
-- **Sử dụng mẫu**. Thông thường, bạn sẽ muốn bổ sung dữ liệu từ công ty vào prompt của mình. Hãy dùng mẫu để làm việc này. Mẫu có thể chứa các biến mà bạn thay thế bằng dữ liệu thực tế.
-- **Viết đúng chính tả**. LLM có thể cung cấp cho bạn câu trả lời đúng, nhưng nếu bạn viết đúng chính tả, bạn sẽ nhận được câu trả lời tốt hơn.
+- **Nêu rõ bối cảnh**. Bối cảnh rất quan trọng. Bạn càng nêu rõ các thông tin như lĩnh vực, chủ đề, v.v. thì càng tốt.
+- Giới hạn đầu ra. Nếu bạn muốn có một số lượng mục hoặc độ dài cụ thể, hãy nêu rõ điều đó.
+- **Nêu rõ cả nội dung lẫn cách thức**. Hãy nhớ đề cập cả điều bạn muốn và cách bạn muốn thực hiện. Ví dụ: "Tạo một Python Web API với các route products và customers, chia thành 3 tệp".
+- **Sử dụng mẫu**. Thông thường, bạn sẽ muốn bổ sung dữ liệu từ công ty vào prompt. Hãy sử dụng mẫu để làm việc này. Mẫu có thể chứa các biến mà bạn thay thế bằng dữ liệu thực tế.
+- **Viết đúng chính tả**. LLM có thể đưa ra câu trả lời chính xác, nhưng nếu bạn viết đúng chính tả, câu trả lời sẽ tốt hơn.
 
 ## Bài tập
 
@@ -594,13 +594,13 @@ Từ thư mục gốc của kho lưu trữ, hãy cài đặt các phần phụ t
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
 ```
 
-Chạy chương trình khởi đầu từ thư mục gốc của kho lưu trữ.
+Chạy ứng dụng khởi đầu từ thư mục gốc của kho lưu trữ.
 
 ```bash
 python 05-advanced-prompts/python/aoai-assignment.py
 ```
 
-Đây là đoạn mã Python minh họa cách xây dựng một API đơn giản bằng Flask:
+Dưới đây là đoạn mã Python minh họa cách tạo một API đơn giản bằng Flask:
 
 ```python
 from flask import Flask, request
@@ -616,18 +616,18 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Sử dụng một trợ lý AI như GitHub Copilot hoặc ChatGPT và áp dụng kỹ thuật "tự tinh chỉnh" (self-refine) để cải thiện mã.
+Sử dụng một trợ lý AI như GitHub Copilot hoặc ChatGPT và áp dụng kỹ thuật "tự tinh chỉnh" để cải thiện mã.
 
 ## Lời giải
 
 Hãy thử giải bài tập bằng cách thêm các prompt phù hợp vào mã.
 
 > [!TIP]
-> Hãy viết prompt yêu cầu cải thiện; nên giới hạn số lượng cải tiến. Bạn cũng có thể yêu cầu cải thiện theo một khía cạnh nhất định, chẳng hạn như kiến trúc, hiệu năng, bảo mật, v.v.
+> Hãy viết prompt yêu cầu cải thiện mã; bạn nên giới hạn số lượng cải tiến. Bạn cũng có thể yêu cầu cải thiện theo một khía cạnh cụ thể, chẳng hạn như kiến trúc, hiệu năng, bảo mật, v.v.
 
 [Lời giải](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-Sau khi dừng máy chủ khởi đầu, hãy chạy lời giải bằng cùng môi trường Python.
+Sau khi dừng máy chủ ứng dụng khởi đầu, hãy chạy lời giải bằng cùng môi trường Python.
 
 ```bash
 python 05-advanced-prompts/python/aoai-solution.py
@@ -635,23 +635,23 @@ python 05-advanced-prompts/python/aoai-solution.py
 
 ## Kiểm tra kiến thức
 
-Tại sao tôi nên sử dụng prompting theo chuỗi suy luận? Hãy đưa ra cho tôi 1 câu trả lời đúng và 2 câu trả lời sai.
+Tại sao tôi nên sử dụng prompting theo chuỗi suy luận? Hãy đưa ra 1 câu trả lời đúng và 2 câu trả lời sai.
 
-1. Để dạy LLM cách giải quyết một vấn đề.
-1. B, Để dạy LLM tìm lỗi trong mã.
-1. C, Để hướng dẫn LLM đưa ra các giải pháp khác nhau.
+1. Để hướng dẫn LLM cách giải quyết một vấn đề.
+1. B, Để hướng dẫn LLM tìm lỗi trong mã.
+1. C, Để yêu cầu LLM đưa ra các giải pháp khác nhau.
 
-A: 1, vì chuỗi suy luận là cách cho LLM thấy cách giải quyết một vấn đề bằng cách cung cấp cho nó một loạt các bước, cùng những vấn đề tương tự và cách giải quyết chúng.
+A: 1, vì chuỗi suy luận là cách cho LLM thấy cách giải quyết một vấn đề bằng cách cung cấp một loạt bước, cùng những vấn đề tương tự và cách giải quyết chúng.
 
 ## 🚀 Thử thách
 
-Bạn vừa sử dụng kỹ thuật tự tinh chỉnh trong bài tập. Hãy chọn bất kỳ chương trình nào bạn đã xây dựng và cân nhắc những cải tiến bạn muốn áp dụng cho chương trình đó. Sau đó, hãy sử dụng kỹ thuật tự tinh chỉnh để áp dụng những thay đổi đã đề xuất. Bạn nghĩ kết quả tốt hơn hay tệ hơn?
+Bạn vừa sử dụng kỹ thuật tự tinh chỉnh trong bài tập. Hãy chọn bất kỳ chương trình nào bạn đã xây dựng và cân nhắc những cải tiến bạn muốn áp dụng. Sau đó, sử dụng kỹ thuật tự tinh chỉnh để thực hiện các thay đổi đã đề xuất. Bạn thấy kết quả tốt hơn hay tệ hơn?
 
-## Làm tốt lắm! Tiếp tục học hỏi
+## Làm tốt lắm! Tiếp tục học tập
 
-Sau khi hoàn thành bài học này, hãy xem [bộ sưu tập học tập về AI tạo sinh](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) của chúng tôi để tiếp tục nâng cao kiến thức về AI tạo sinh!
+Sau khi hoàn thành bài học này, hãy xem [bộ sưu tập học tập về Generative AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) để tiếp tục nâng cao kiến thức về Generative AI của bạn!
 
-Hãy chuyển đến Bài học 6, nơi chúng ta sẽ áp dụng kiến thức về Kỹ thuật Prompt bằng cách [xây dựng các ứng dụng tạo văn bản](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Hãy chuyển đến Bài học 6, nơi chúng ta sẽ áp dụng kiến thức về Kỹ thuật viết prompt bằng cách [xây dựng các ứng dụng tạo văn bản](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

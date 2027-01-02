@@ -1,9 +1,9 @@
-# Provjera neispravnih URL-ova
+# Provjerite neispravne URL-ove
 
 Automatski smo otkrili sljedeće neispravne URL-ove u vašim datotekama. Pregledajte i ispravite putanje kako biste riješili ovaj problem.
 
 Provjerite putanje datoteka i povezane neispravne URL-ove u njima.
- Više pojedinosti potražite u našem Vodiču za doprinos.
+ Za više pojedinosti pogledajte naš Vodič za doprinos.
 
 | Puna putanja datoteke | Problemi |
 |--------|--------|

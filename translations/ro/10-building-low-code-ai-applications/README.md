@@ -1,278 +1,276 @@
-# Construirea Aplicațiilor AI cu Cod Redus
+# Crearea de aplicații AI low-code
 
-[![Construirea Aplicațiilor AI cu Cod Redus](../../../translated_images/ro/10-lesson-banner.a01ac8fe3fd86310.webp)](https://youtu.be/1vzq3Nd8GBA?si=h6LHWJXdmqf6mhDg)
+[![Crearea de aplicații AI low-code](../../../translated_images/ro/10-lesson-banner.a01ac8fe3fd86310.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/1vzq3Nd8GBA?si=h6LHWJXdmqf6mhDg)
 
-> _(Faceți clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
+> _(Dați clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
 
 ## Introducere
 
-Acum că am învățat cum să construim aplicații pentru generarea de imagini, să vorbim despre low code. AI generativ poate fi folosit pentru o varietate de domenii diferite, inclusiv low code, dar ce este low code și cum putem adăuga AI la acesta?
+Acum că am învățat cum să creăm aplicații care generează imagini, să discutăm despre low-code. Inteligența artificială generativă poate fi folosită în diverse domenii, inclusiv în low-code, dar ce înseamnă low-code și cum putem adăuga AI în acest domeniu?
 
-Construirea de aplicații și soluții a devenit mai ușoară pentru dezvoltatorii tradiționali și non-dezvoltatori prin utilizarea Platformelor de Dezvoltare Low Code. Platformele de Dezvoltare Low Code vă permit să construiți aplicații și soluții cu puțin sau fără cod. Acest lucru se realizează prin oferirea unui mediu vizual de dezvoltare care vă permite să trageți și să plasați componente pentru a construi aplicații și soluții. Acest lucru vă permite să construiți aplicații și soluții mai rapid și cu mai puține resurse. În această lecție, vom explora în profunzime cum să folosim Low Code și cum să îmbunătățim dezvoltarea low code cu AI folosind Power Platform.
+Crearea de aplicații și soluții a devenit mai ușoară atât pentru dezvoltatorii tradiționali, cât și pentru persoanele fără experiență în dezvoltare, datorită platformelor de dezvoltare low-code. Aceste platforme vă permit să creați aplicații și soluții cu puțin cod sau chiar fără cod. Acest lucru este posibil prin oferirea unui mediu vizual de dezvoltare, în care puteți să glisați și să fixați componente pentru a crea aplicații și soluții. Astfel, puteți crea aplicații și soluții mai rapid și cu mai puține resurse. În această lecție, vom aprofunda utilizarea low-code și îmbunătățirea dezvoltării low-code cu AI, folosind Power Platform.
 
-Power Platform oferă organizațiilor oportunitatea de a-și împuternici echipele să construiască propriile soluții printr-un mediu intuitiv low-code sau no-code. Acest mediu ajută la simplificarea procesului de creare a soluțiilor. Cu Power Platform, soluțiile pot fi construite în zile sau săptămâni în loc de luni sau ani. Power Platform constă din cinci produse cheie: Power Apps, Power Automate, Power BI, Power Pages și Copilot Studio.
+Power Platform le oferă organizațiilor oportunitatea de a-și ajuta echipele să-și creeze propriile soluții într-un mediu intuitiv low-code sau no-code. Acest mediu simplifică procesul de creare a soluțiilor. Cu Power Platform, soluțiile pot fi create în zile sau săptămâni, în loc de luni sau ani. Power Platform este alcătuită din cinci produse-cheie: Power Apps, Power Automate, Power BI, Power Pages și Copilot Studio.
 
-Această lecție acoperă:
+Această lecție abordează:
 
-- Introducere în AI generativ în Power Platform
-- Introducere în Copilot și cum să îl utilizați
-- Folosirea AI generativ pentru a construi aplicații și fluxuri în Power Platform
-- Înțelegerea modelelor AI în Power Platform cu AI Builder
-- Construirea agenților inteligenți cu Microsoft Copilot Studio
+- Introducere în AI generativă în Power Platform
+- Introducere în Copilot și utilizarea acestuia
+- Utilizarea AI generative pentru a crea aplicații și fluxuri în Power Platform
+- Înțelegerea modelelor AI din Power Platform cu AI Builder
+- Crearea de agenți inteligenți cu Microsoft Copilot Studio
 
-## Obiectivele de învățare
+## Obiective de învățare
 
-La finalul acestei lecții, veți putea:
+La sfârșitul acestei lecții, veți putea să:
 
-- Înțelege cum funcționează Copilot în Power Platform.
+- Înțelegeți cum funcționează Copilot în Power Platform.
 
-- Construi o aplicație Student Assignment Tracker pentru startup-ul nostru educațional.
+- Creați o aplicație de urmărire a temelor elevilor pentru startup-ul nostru din domeniul educației.
 
-- Construi un flux de procesare a facturilor care utilizează AI pentru a extrage informații din facturi.
+- Creați un flux de procesare a facturilor care folosește AI pentru a extrage informații din facturi.
 
-- Aplica cele mai bune practici atunci când folosești modelul AI Create Text with GPT.
+- Aplicați cele mai bune practici atunci când utilizați modelul AI Create Text with GPT.
 
-- Înțelege ce este Microsoft Copilot Studio și cum să construiești agenți inteligenți cu acesta.
+- Înțelegeți ce este Microsoft Copilot Studio și cum să creați agenți inteligenți cu acesta.
 
-Instrumentele și tehnologiile pe care le vei folosi în această lecție sunt:
+Instrumentele și tehnologiile pe care le veți folosi în această lecție sunt:
 
-- **Power Apps**, pentru aplicația Student Assignment Tracker, care oferă un mediu de dezvoltare low-code pentru construirea aplicațiilor de urmărire, gestionare și interacțiune cu datele.
+- **Power Apps**, pentru aplicația de urmărire a temelor elevilor, care oferă un mediu de dezvoltare low-code pentru crearea de aplicații de urmărire, gestionare și interacțiune cu datele.
 
-- **Dataverse**, pentru stocarea datelor aplicației Student Assignment Tracker, unde Dataverse va oferi o platformă low-code pentru stocarea datelor aplicației.
+- **Dataverse**, pentru stocarea datelor aplicației de urmărire a temelor elevilor. Dataverse oferă o platformă de date low-code pentru stocarea datelor aplicației.
 
-- **Power Automate**, pentru fluxul de procesare a facturilor, unde vei avea un mediu de dezvoltare low-code pentru construirea fluxurilor de automatizare a procesului de procesare a facturilor.
+- **Power Automate**, pentru fluxul de procesare a facturilor, oferind un mediu de dezvoltare low-code pentru crearea fluxurilor de lucru care automatizează procesul de procesare a facturilor.
 
-- **AI Builder**, pentru modelul AI de procesare a facturilor, unde vei folosi modele AI preconstruite pentru a procesa facturile pentru startup-ul nostru.
+- **AI Builder**, pentru modelul AI de procesare a facturilor, în care veți folosi modele AI predefinite pentru a procesa facturile startup-ului nostru.
 
-## AI generativ în Power Platform
+## AI generativă în Power Platform
 
-Îmbunătățirea dezvoltării low-code și a aplicațiilor cu AI generativ este o zonă cheie de interes pentru Power Platform. Scopul este să permită tuturor să construiască aplicații, site-uri, tablouri de bord alimentate de AI și să automatizeze procesele cu AI, _fără a necesita expertiză în știința datelor_. Acest scop este atins prin integrarea AI generativ în experiența de dezvoltare low-code în Power Platform sub forma Copilot și AI Builder.
+Îmbunătățirea dezvoltării low-code și a aplicațiilor cu ajutorul AI generative este un domeniu-cheie de interes pentru Power Platform. Scopul este de a permite tuturor să creeze aplicații, site-uri și tablouri de bord bazate pe AI și să automatizeze procese cu ajutorul AI, _fără a necesita cunoștințe de știința datelor_. Acest obiectiv este atins prin integrarea AI generative în experiența de dezvoltare low-code din Power Platform, sub forma Copilot și AI Builder.
 
 ### Cum funcționează?
 
-Copilot este un asistent AI care îți permite să construiești soluții Power Platform descriind cerințele tale într-o serie de pași conversaționali folosind limbaj natural. Poți, de exemplu, să îi spui asistentului tău AI ce câmpuri va folosi aplicația ta și acesta va crea atât aplicația, cât și modelul de date subiacente sau poți specifica cum să configurezi un flux în Power Automate.
+Copilot este un asistent AI care vă permite să creați soluții Power Platform descriind cerințele în mai mulți pași conversaționali, folosind limbaj natural. De exemplu, îi puteți cere asistentului AI să precizeze ce câmpuri va folosi aplicația, iar acesta va crea atât aplicația, cât și modelul de date aferent. Sau puteți specifica modul de configurare a unui flux în Power Automate.
 
-Poți folosi funcționalități bazate pe Copilot ca o caracteristică în ecranele aplicației tale pentru a permite utilizatorilor să descopere insight-uri prin interacțiuni conversaționale.
+Puteți folosi funcționalitățile bazate pe Copilot în ecranele aplicației, pentru a le permite utilizatorilor să descopere informații utile prin conversații interactive.
 
-AI Builder este o capacitate AI low-code disponibilă în Power Platform care îți permite să folosești modele AI pentru a te ajuta să automatizezi procese și să prevezi rezultate. Cu AI Builder poți aduce AI în aplicațiile și fluxurile tale care se conectează la datele din Dataverse sau în diverse surse cloud, cum ar fi SharePoint, OneDrive sau Azure.
+AI Builder este o funcționalitate AI low-code disponibilă în Power Platform, care vă permite să folosiți modele AI pentru automatizarea proceselor și anticiparea rezultatelor. Cu AI Builder, puteți integra AI în aplicațiile și fluxurile care se conectează la datele din Dataverse sau din diverse surse de date cloud, precum SharePoint, OneDrive sau Azure.
 
-Copilot este disponibil în toate produsele Power Platform: Power Apps, Power Automate, Power BI, Power Pages și Copilot Studio (fost Power Virtual Agents). AI Builder este disponibil în Power Apps și Power Automate. În această lecție, ne vom concentra asupra modului de utilizare a Copilot și AI Builder în Power Apps și Power Automate pentru a construi o soluție pentru startup-ul nostru educațional.
+Copilot este disponibil în toate produsele Power Platform: Power Apps, Power Automate, Power BI, Power Pages și Copilot Studio (denumit anterior Power Virtual Agents). AI Builder este disponibil în Power Apps și Power Automate. În această lecție, ne vom concentra asupra utilizării Copilot și AI Builder în Power Apps și Power Automate pentru a crea o soluție pentru startup-ul nostru din domeniul educației.
 
 ### Copilot în Power Apps
 
-Ca parte a Power Platform, Power Apps oferă un mediu low-code de dezvoltare pentru construirea aplicațiilor de urmărire, gestionare și interacțiune cu datele. Este o suită de servicii de dezvoltare aplicații cu o platformă de date scalabilă și abilitatea de a se conecta la servicii cloud și date locale. Power Apps îți permite să construiești aplicații care rulează pe browsere, tablete și telefoane, și pot fi partajate cu colegii de muncă. Power Apps introduce utilizatorii în dezvoltarea de aplicații cu o interfață simplă, astfel încât fiecare utilizator de business sau dezvoltator profesionist să poată construi aplicații personalizate. Experiența de dezvoltare a aplicației este de asemenea îmbunătățită cu AI generativ prin Copilot.
+Ca parte a Power Platform, Power Apps oferă un mediu de dezvoltare low-code pentru crearea de aplicații de urmărire, gestionare și interacțiune cu datele. Este o suită de servicii pentru dezvoltarea aplicațiilor, cu o platformă de date scalabilă și posibilitatea de conectare la servicii cloud și la date locale. Power Apps vă permite să creați aplicații care rulează în browsere, pe tablete și pe telefoane și care pot fi partajate cu colegii. Power Apps le facilitează utilizatorilor dezvoltarea de aplicații printr-o interfață simplă, astfel încât orice utilizator dintr-o companie sau dezvoltator profesionist să poată crea aplicații personalizate. Experiența de dezvoltare a aplicațiilor este, de asemenea, îmbunătățită cu AI generativă prin Copilot.
 
-Caracteristica asistentului AI Copilot în Power Apps îți permite să descrii ce fel de aplicație ai nevoie și ce informații vrei să urmărească, să colecteze sau să afișeze aplicația ta. Copilot generează apoi o aplicație Canvas responsivă bazată pe descrierea ta. Poți apoi personaliza aplicația pentru a corespunde nevoilor tale. AI Copilot generează și sugerează, de asemenea, un tabel Dataverse cu câmpurile de care ai nevoie pentru a stoca datele pe care dorești să le urmărești și câteva date de probă. Vom arunca o privire mai târziu în această lecție asupra a ce este Dataverse și cum îl poți folosi în Power Apps. Poți apoi personaliza tabelul pentru a corespunde nevoilor tale folosind caracteristica asistentului AI Copilot prin pași conversaționali. Această caracteristică este disponibilă direct de pe ecranul principal Power Apps.
+Funcționalitatea de asistent AI Copilot din Power Apps vă permite să descrieți tipul de aplicație de care aveți nevoie și informațiile pe care doriți să le urmărească, colecteze sau afișeze. Apoi, Copilot generează o aplicație Canvas adaptabilă, pe baza descrierii dvs. Ulterior, puteți personaliza aplicația în funcție de nevoile dvs. AI Copilot generează și sugerează, de asemenea, un tabel Dataverse cu câmpurile necesare pentru stocarea datelor pe care doriți să le urmăriți, precum și câteva date eșantion. Mai târziu, în această lecție, vom vedea ce este Dataverse și cum îl puteți folosi în Power Apps. Apoi, puteți personaliza tabelul în funcție de nevoile dvs. folosind funcționalitatea de asistent AI Copilot, prin pași conversaționali. Această funcționalitate este disponibilă direct pe ecranul de pornire Power Apps.
 
 ### Copilot în Power Automate
 
-Ca parte a Power Platform, Power Automate permite utilizatorilor să creeze fluxuri de lucru automate între aplicații și servicii. Ajută la automatizarea proceselor repetitive de business, cum ar fi comunicarea, colectarea de date și aprobările deciziilor. Interfața sa simplă permite utilizatorilor cu orice nivel tehnic (de la începători la dezvoltatori experimentați) să automatizeze sarcinile de lucru. Experiența de dezvoltare a fluxului de lucru este de asemenea îmbunătățită cu AI generativ prin Copilot.
+Ca parte a Power Platform, Power Automate le permite utilizatorilor să creeze fluxuri de lucru automatizate între aplicații și servicii. Acesta ajută la automatizarea proceselor de afaceri repetitive, precum comunicarea, colectarea datelor și aprobarea deciziilor. Interfața simplă le permite utilizatorilor cu orice nivel de competență tehnică, (de la începători la dezvoltatori cu experiență) să automatizeze sarcinile de lucru. Experiența de dezvoltare a fluxurilor de lucru este, de asemenea, îmbunătățită cu AI generativă prin Copilot.
 
-Caracteristica asistentului AI Copilot în Power Automate îți permite să descrii ce fel de flux ai nevoie și ce acțiuni vrei ca fluxul tău să efectueze. Copilot generează apoi un flux pe baza descrierii tale. Poți apoi personaliza fluxul pentru a corespunde nevoilor tale. AI Copilot generează și sugerează acțiunile de care ai nevoie pentru a executa sarcina pe care vrei să o automatizezi. Vom discuta mai târziu în această lecție ce sunt fluxurile și cum le poți folosi în Power Automate. Poți apoi personaliza acțiunile pentru a corespunde nevoilor tale folosind caracteristica asistentului AI Copilot prin pași conversaționali. Această caracteristică este disponibilă direct de pe ecranul principal Power Automate.
+Funcționalitatea de asistent AI Copilot din Power Automate vă permite să descrieți tipul de flux de care aveți nevoie și acțiunile pe care doriți să le efectueze. Apoi, Copilot generează un flux pe baza descrierii dvs. Ulterior, puteți personaliza fluxul în funcție de nevoile dvs. AI Copilot generează și sugerează, de asemenea, acțiunile necesare pentru a efectua sarcina pe care doriți să o automatizați. Mai târziu, în această lecție, vom vedea ce sunt fluxurile și cum le puteți folosi în Power Automate. Apoi, puteți personaliza acțiunile în funcție de nevoile dvs. folosind funcționalitatea de asistent AI Copilot, prin pași conversaționali. Această funcționalitate este disponibilă direct pe ecranul de pornire Power Automate.
 
-## Construirea Agenților Inteligenți cu Microsoft Copilot Studio
+## Crearea de agenți inteligenți cu Microsoft Copilot Studio
 
-[Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=academic-105485-koreyst) (fost Power Virtual Agents) este membrul low-code al Power Platform pentru construirea **agenților AI** — copiloți conversaționali care pot răspunde la întrebări, pot lua acțiuni și pot automatiza sarcini în numele utilizatorilor tăi. La fel ca restul Power Platform, acești agenți se construiesc într-o experiență vizuală, cu prioritate pe limbaj natural: descrii ce vrei să facă agentul, iar Copilot Studio ajută la structurarea instrucțiunilor, cunoștințelor și acțiunilor sale.
+[Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=academic-105485-koreyst) (denumit anterior Power Virtual Agents) este componenta low-code din Power Platform pentru crearea de **agenți AI** — copiloți conversaționali care pot răspunde la întrebări, efectua acțiuni și automatiza sarcini în numele utilizatorilor dvs. La fel ca în restul Power Platform, acești agenți sunt creați într-un mediu vizual, bazat în primul rând pe limbaj natural: descrieți ce doriți să facă agentul, iar Copilot Studio vă ajută să-i configurați instrucțiunile, cunoștințele și acțiunile.
 
-Pentru startup-ul nostru educațional, ai putea construi un agent care să răspundă la întrebările studenților despre cursuri, să verifice termenele limită pentru teme și chiar să trimită e-mailuri unui instructor — toate fără a scrie cod.
+Pentru startup-ul nostru din domeniul educației, ați putea crea un agent care răspunde la întrebările elevilor despre cursuri, verifică termenele-limită pentru teme și chiar îi trimite un e-mail unui instructor — toate acestea fără a scrie cod.
 
-Iată câteva dintre cele mai recente capabilități care fac Copilot Studio puternic:
+Iată câteva dintre cele mai recente funcționalități care fac Copilot Studio puternic:
 
-- **Răspunsuri generative din cunoștințele tale**. În loc să scrii manual fiecare conversație, poți conecta **surse de cunoștințe** — site-uri publice, SharePoint, OneDrive, Dataverse, fișiere încărcate sau date enterprise prin conectori — iar agentul generează răspunsuri fundamentate din acestea.
+- **Răspunsuri generative bazate pe cunoștințele dvs.**. În loc să redactați manual fiecare conversație, puteți conecta **surse de cunoștințe** — site-uri web publice, SharePoint, OneDrive, Dataverse, fișiere încărcate sau date de întreprindere prin conectori — iar agentul generează răspunsuri fundamentate pe acestea.
 
-- **Orchestrare generativă**. În loc să se bazeze pe fraze trigger rigide, agentul folosește AI pentru a înțelege o cerere și decide dinamic ce cunoștințe, subiecte și acțiuni să combine pentru a o îndeplini, inclusiv legând împreună mai mulți pași.
+- **Orchestrare generativă**. În loc să se bazeze pe expresii declanșatoare rigide, agentul folosește AI pentru a înțelege o solicitare și a decide dinamic ce cunoștințe, subiecte și acțiuni să combine pentru a o îndeplini, inclusiv prin înlănțuirea mai multor pași.
 
-- **Acțiuni și conectori**. Agenții pot *face* lucruri, nu doar conversa. Poți oferi unui agent acțiuni susținute de peste 1.500 conectori predefiniți Power Platform, fluxuri Power Automate, API-uri REST custom, prompturi sau servere **Model Context Protocol (MCP)**.
+- **Acțiuni și conectori**. Agenții pot *face* lucruri, nu doar să converseze. Puteți oferi unui agent acțiuni susținute de peste 1.500 de conectori Power Platform predefiniți, fluxuri Power Automate, API-uri REST personalizate, solicitări sau servere **Model Context Protocol (MCP)** .
 
-- **Agenți autonomi**. Agenții nu sunt limitați să răspundă într-o fereastră de chat. Poți construi **agenți autonomi** care sunt declanșați de evenimente — cum ar fi un e-mail nou, un nou record în Dataverse sau un fișier încărcat — și acționează în fundal pentru a finaliza o sarcină.
+- **Agenți autonomi**. Agenții nu se limitează la răspunsuri într-o fereastră de chat. Puteți crea **agenți autonomi** care sunt declanșați de evenimente — cum ar fi primirea unui e-mail nou, crearea unei înregistrări noi în Dataverse sau încărcarea unui fișier — și apoi acționează în fundal pentru a finaliza o sarcină.
 
-- **Orchestrare multi-agent**. Agenții pot apela alți agenți. Un agent Copilot Studio poate preda lucrul altor agenți sau poate fi extins de aceștia, inclusiv agenți publicați în Microsoft 365 Copilot și agenți construiți în Microsoft Foundry.
+- **Orchestrarea mai multor agenți**. Agenții pot apela alți agenți. Un agent Copilot Studio poate transfera o solicitare către alți agenți sau poate fi extins cu ajutorul acestora, inclusiv al agenților publicați în Microsoft 365 Copilot și al celor creați în Microsoft Foundry.
 
-- **Opțiunea modelului**. Dincolo de modelele integrate, poți aduce modele din catalogul Microsoft Foundry pentru a adapta modul în care agentul tău raționează și răspunde.
+- **Alegerea modelului**. Pe lângă modelele încorporate, puteți aduce modele din catalogul de modele Microsoft Foundry pentru a adapta modul în care agentul raționează și răspunde.
 
-- **Publică oriunde**. Odată construit, un agent poate fi publicat pe mai multe canale — Microsoft Teams, Microsoft 365 Copilot, un site web sau aplicație custom și altele — cu securitate, autentificare și analiză gestionate prin experiența de administrare Power Platform.
+- **Publicare oriunde**. După creare, un agent poate fi publicat pe mai multe canale — Microsoft Teams, Microsoft 365 Copilot, un site web sau o aplicație personalizată și altele — securitatea, autentificarea și analiza fiind gestionate prin experiența de administrare Power Platform.
 
-Poți începe să construiești primul agent la [copilotstudio.microsoft.com](https://copilotstudio.microsoft.com?WT.mc_id=academic-105485-koreyst) și să afli mai multe în [documentația Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/?WT.mc_id=academic-105485-koreyst).
+Puteți începe să vă creați primul agent accesând [copilotstudio.microsoft.com](https://copilotstudio.microsoft.com?WT.mc_id=academic-105485-koreyst) și puteți afla mai multe din [documentația Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/?WT.mc_id=academic-105485-koreyst).
 
-## Tema: Gestionează temele studenților și facturile pentru startup-ul nostru, folosind Copilot
+## Temă: Gestionarea temelor elevilor și a facturilor startup-ului nostru cu ajutorul Copilot
 
-Startup-ul nostru oferă cursuri online pentru studenți. Startup-ul a crescut rapid și acum întâmpină dificultăți în a face față cererii pentru cursurile sale. Startup-ul te-a angajat ca dezvoltator Power Platform pentru a-i ajuta să construiască o soluție low code care să-i ajute să gestioneze temele studenților și facturile. Soluția lor ar trebui să îi ajute să urmărească și să gestioneze temele studenților printr-o aplicație și să automatizeze procesul de procesare a facturilor printr-un flux de lucru. Ți s-a cerut să folosești AI generativ pentru a dezvolta soluția.
+Startup-ul nostru oferă cursuri online elevilor. Acesta a crescut rapid și acum întâmpină dificultăți în a face față cererii pentru cursurile sale. Startup-ul v-a angajat în calitate de dezvoltator Power Platform pentru a-l ajuta să creeze o soluție low-code care să-i permită să gestioneze temele elevilor și facturile. Soluția ar trebui să-i ajute să urmărească și să gestioneze temele elevilor prin intermediul unei aplicații și să automatizeze procesarea facturilor printr-un flux de lucru. Vi s-a cerut să folosiți AI generativă pentru a dezvolta soluția.
 
-Când începi să folosești Copilot, poți folosi [Power Platform Copilot Prompt Library](https://github.com/pnp/powerplatform-prompts?WT.mc_id=academic-109639-somelezediko) pentru a începe să folosești prompturile. Această bibliotecă conține o listă de prompturi pe care le poți folosi pentru a construi aplicații și fluxuri cu Copilot. De asemenea, poți folosi prompturile din bibliotecă pentru a-ți face o idee despre cum să descrii cerințele tale către Copilot.
+Când începeți să folosiți Copilot, puteți utiliza [biblioteca de solicitări Copilot pentru Power Platform](https://github.com/pnp/powerplatform-prompts?WT.mc_id=academic-109639-somelezediko) pentru a începe cu solicitările. Această bibliotecă conține o listă de solicitări pe care le puteți folosi pentru a crea aplicații și fluxuri cu Copilot. De asemenea, puteți folosi solicitările din bibliotecă pentru a vedea cum să vă descrieți cerințele către Copilot.
 
-### Construiește o aplicație Student Assignment Tracker pentru startup-ul nostru
+### Creați o aplicație de urmărire a temelor elevilor pentru startup-ul nostru
 
-Profesorii de la startup-ul nostru au avut dificultăți în a ține evidența temelor studenților. Au folosit un tabel Excel pentru a urmări temele, dar acest lucru a devenit dificil de gestionat pe măsură ce numărul studenților a crescut. Ei ți-au cerut să construiești o aplicație care să îi ajute să urmărească și să gestioneze temele studenților. Aplicația ar trebui să le permită să adauge teme noi, să vadă temele, să actualizeze temele și să șteargă temele. Aplicația ar trebui, de asemenea, să le permită profesorilor și studenților să vadă temele care au fost notate și cele care nu au fost notate.
+Cadrele didactice din startup-ul nostru au întâmpinat dificultăți în urmărirea temelor elevilor. Au folosit o foaie de calcul pentru a urmări temele, dar acest lucru a devenit dificil de gestionat odată cu creșterea numărului de elevi. V-au cerut să creați o aplicație care să-i ajute să urmărească și să gestioneze temele elevilor. Aplicația ar trebui să le permită să adauge teme noi, să vizualizeze temele, să le actualizeze și să le șteargă. De asemenea, aplicația ar trebui să le permită cadrelor didactice și elevilor să vadă temele care au fost evaluate și pe cele care nu au fost evaluate.
 
-Vei construi aplicația folosind Copilot în Power Apps urmând pașii de mai jos:
+Veți crea aplicația folosind Copilot în Power Apps, urmând pașii de mai jos:
 
-1. Navighează la ecranul principal [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst).
+1. Accesați [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) ecranul de pornire.
 
-1. Folosește zona de text de pe ecranul principal pentru a descrie aplicația pe care vrei să o construiești. De exemplu, **_Vreau să construiesc o aplicație pentru a urmări și gestiona temele studenților_**. Apasă butonul **Send** pentru a trimite promptul către AI Copilot.
+1. Folosiți zona de text de pe ecranul de pornire pentru a descrie aplicația pe care doriți să o creați. De exemplu, **_Vreau să creez o aplicație pentru urmărirea și gestionarea temelor elevilor_**. Faceți clic pe butonul **Trimiteți** pentru a trimite solicitarea către AI Copilot.
 
-![Descrie aplicația pe care vrei să o construiești](../../../translated_images/ro/copilot-chat-prompt-powerapps.84250f341d060830.webp)
+![Descrieți aplicația pe care doriți să o creați](../../../translated_images/ro/copilot-chat-prompt-powerapps.84250f341d060830.webp?WT.mc_id=academic-105485-koreyst)
 
-1. AI Copilot va sugera un tabel Dataverse cu câmpurile necesare pentru a stoca datele pe care vrei să le urmărești și câteva date de probă. Poți apoi personaliza tabelul pentru a corespunde nevoilor tale folosind caracteristica asistentului AI Copilot prin pași conversaționali.
+1. AI Copilot va sugera un tabel Dataverse cu câmpurile necesare pentru stocarea datelor pe care doriți să le urmăriți, precum și câteva date eșantion. Apoi, puteți personaliza tabelul în funcție de nevoile dvs. folosind funcționalitatea de asistent AI Copilot, prin pași conversaționali.
 
-   > **Important**: Dataverse este platforma de date subiacente pentru Power Platform. Este o platformă de date low-code pentru stocarea datelor aplicației. Este un serviciu complet gestionat care stochează datele securizat în Microsoft Cloud și este provisionat în mediul tău Power Platform. Vine cu capabilități integrate de guvernanță a datelor, cum ar fi clasificarea datelor, trasabilitate date, control granular al accesului și altele. Poți afla mai multe despre Dataverse [aici](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
+   > **Important**: Dataverse este platforma de date care stă la baza Power Platform. Este o platformă de date low-code pentru stocarea datelor aplicației. Este un serviciu complet gestionat, care stochează în siguranță date în Microsoft Cloud și este furnizat în mediul dvs. Power Platform. Include funcționalități integrate de guvernanță a datelor, precum clasificarea datelor, proveniența datelor, controlul granular al accesului și altele. Puteți afla mai multe despre Dataverse [aici](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
 
-   ![Câmpuri sugerate în noul tău tabel](../../../translated_images/ro/copilot-dataverse-table-powerapps.f4cc07b5d5f9327b.webp)
+   ![Câmpuri sugerate pentru noul tabel](../../../translated_images/ro/copilot-dataverse-table-powerapps.f4cc07b5d5f9327b.webp?WT.mc_id=academic-105485-koreyst)
 
-1. Profesorii doresc să trimită e-mailuri studenților care au predat temele pentru a-i ține la curent cu progresul temelor lor. Poți folosi Copilot pentru a adăuga un câmp nou în tabel pentru stocarea email-ului studentului. De exemplu, poți folosi promptul următor pentru a adăuga un câmp nou în tabel: **_Vreau să adaug o coloană pentru stocarea email-ului studentului_**. Apasă butonul **Send** pentru a trimite promptul AI Copilot.
+1. Cadrele didactice doresc să le trimită e-mailuri elevilor care și-au predat temele, pentru a-i ține la curent cu progresul acestora. Puteți folosi Copilot pentru a adăuga un câmp nou în tabel, în care să stocați adresa de e-mail a elevului. De exemplu, puteți folosi următoarea solicitare pentru a adăuga un câmp nou în tabel: **_Vreau să adaug o coloană pentru a stoca adresa de e-mail a elevului_**. Faceți clic pe butonul **Trimiteți** pentru a trimite solicitarea către AI Copilot.
 
-![Adăugarea unui câmp nou](../../../translated_images/ro/copilot-new-column.35e15ff21acaf274.webp)
+![Adăugarea unui câmp nou](../../../translated_images/ro/copilot-new-column.35e15ff21acaf274.webp?WT.mc_id=academic-105485-koreyst)
 
-1. AI Copilot va genera un câmp nou și apoi poți personaliza câmpul pentru a corespunde nevoilor tale.
+1. AI Copilot va genera un câmp nou, pe care îl puteți personaliza apoi în funcție de nevoile dvs.
 
+1. După ce ați terminat cu tabelul, faceți clic pe butonul **Creați aplicația** pentru a crea aplicația.
 
-1. Odată ce ați terminat cu tabelul, faceți clic pe butonul **Create app** pentru a crea aplicația.
+1. AI Copilot va genera o aplicație Canvas adaptabilă, pe baza descrierii dvs. Apoi, puteți personaliza aplicația în funcție de nevoile dvs.
 
-1. AI Copilot va genera o aplicație Canvas responsive bazată pe descrierea dvs. Puteți apoi personaliza aplicația pentru a vă satisface nevoile.
+1. Pentru ca cadrele didactice să le poată trimite e-mailuri elevilor, puteți folosi Copilot pentru a adăuga un ecran nou în aplicație. De exemplu, puteți folosi următoarea solicitare pentru a adăuga un ecran nou în aplicație: **_Vreau să adaug un ecran pentru a trimite e-mailuri elevilor_**. Faceți clic pe butonul **Trimiteți** pentru a trimite solicitarea către AI Copilot.
 
-1. Pentru ca educatorii să trimită e-mailuri către elevi, puteți folosi Copilot pentru a adăuga un ecran nou aplicației. De exemplu, puteți folosi următorul prompt pentru a adăuga un ecran nou aplicației: **_Vreau să adaug un ecran pentru a trimite e-mailuri către elevi_**. Faceți clic pe butonul **Send** pentru a trimite promptul către AI Copilot.
+![Adăugarea unui ecran nou folosind o instrucțiune de tip solicitare](../../../translated_images/ro/copilot-new-screen.2e0bef7132a17392.webp?WT.mc_id=academic-105485-koreyst)
 
-![Adding a new screen via a prompt instruction](../../../translated_images/ro/copilot-new-screen.2e0bef7132a17392.webp)
+1. AI Copilot va genera un ecran nou, pe care îl puteți personaliza apoi în funcție de nevoile dvs.
 
-1. AI Copilot va genera un ecran nou și puteți apoi personaliza ecranul pentru a vă satisface nevoile.
+1. După ce ai terminat de lucrat cu aplicația, fă clic pe **Salvare** pentru a salva aplicația.
 
-1. Odată ce ați terminat cu aplicația, faceți clic pe butonul **Save** pentru a salva aplicația.
+1. Pentru a partaja aplicația cu cadrele didactice, fă clic pe **Partajare** apoi fă clic din nou pe butonul **Partajare** . Apoi poți partaja aplicația cu cadrele didactice introducând adresele lor de e-mail.
 
-1. Pentru a partaja aplicația cu educatorii, faceți clic pe butonul **Share** și apoi faceți clic din nou pe butonul **Share**. Puteți apoi să partajați aplicația cu educatorii introducând adresele lor de e-mail.
+> **Tema ta**: Aplicația pe care tocmai ai creat-o este un început bun, dar poate fi îmbunătățită. Cu funcția de e-mail, cadrele didactice pot trimite e-mailuri elevilor doar manual, fiind nevoite să le introducă adresele de e-mail. Poți folosi Copilot pentru a crea o automatizare care să le permită cadrelor didactice să trimită automat e-mailuri elevilor atunci când aceștia își predau temele? Indiciu: cu solicitarea potrivită, poți folosi Copilot în Power Automate pentru a crea această automatizare.
 
-> **Temă pentru acasă**: Aplicația pe care tocmai ați construit-o este un început bun, dar poate fi îmbunătățită. Cu funcția de e-mail, educatorii pot trimite doar manual e-mailuri către elevi, trebuind să tasteze adresele lor de e-mail. Puteți folosi Copilot pentru a construi o automatizare care să permită educatorilor să trimită e-mailuri elevilor automat atunci când aceștia își predau temele? Indiciul este că, cu promptul potrivit, puteți folosi Copilot în Power Automate pentru a construi acest lucru.
+### Creează un tabel cu informațiile despre facturi pentru startupul nostru
 
-### Construiți un Tabel cu Informații despre Facturi pentru Startup-ul Nostru
+Echipa financiară a startupului nostru întâmpină dificultăți în urmărirea facturilor. A folosit o foaie de calcul pentru a urmări facturile, dar gestionarea acesteia a devenit dificilă pe măsură ce a crescut numărul de facturi. Membrii echipei ți-au cerut să creezi un tabel care să îi ajute să stocheze, să urmărească și să gestioneze informațiile despre facturile primite. Tabelul ar trebui folosit pentru a crea o automatizare care să extragă toate informațiile despre facturi și să le stocheze în tabel. De asemenea, tabelul ar trebui să permită echipei financiare să vadă care facturi au fost plătite și care nu.
 
-Echipa financiară a startup-ului nostru a avut dificultăți în a urmări facturile. Aceștia au folosit un fișier de calcul pentru a urmări facturile, dar acesta a devenit greu de gestionat pe măsură ce numărul facturilor a crescut. V-au cerut să construiți un tabel care să îi ajute să stocheze, urmărească și să gestioneze informațiile facturilor pe care le-au primit. Tabelul trebuie folosit pentru a construi o automatizare care să extragă toate informațiile facturilor și să le stocheze în tabel. Tabelul trebuie, de asemenea, să permită echipei financiare să vadă facturile care au fost plătite și cele care nu au fost plătite.
+Power Platform are o platformă de date subiacentă numită Dataverse, care îți permite să stochezi datele pentru aplicațiile și soluțiile tale. Dataverse oferă o platformă de date cu puțin cod pentru stocarea datelor aplicației. Este un serviciu gestionat integral care stochează în siguranță datele în Microsoft Cloud și este furnizat în mediul tău Power Platform. Include funcții integrate de guvernanță a datelor, precum clasificarea datelor, proveniența datelor, controlul accesului granular și altele. Poți afla mai multe [despre Dataverse aici](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
 
-Power Platform are o platformă de date subiacente numită Dataverse care vă permite să stocați datele pentru aplicațiile și soluțiile dvs. Dataverse oferă o platformă de date low-code pentru stocarea datelor aplicației. Este un serviciu complet gestionat care stochează în siguranță datele în Microsoft Cloud și este provisionat în mediul dvs. Power Platform. Vine cu capacități încorporate de guvernanță a datelor, cum ar fi clasificarea datelor, proveniența datelor, controlul fin al accesului și multe altele. Puteți afla mai multe [despre Dataverse aici](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
+De ce ar trebui să folosim Dataverse pentru startupul nostru? Tabelele standard și personalizate din Dataverse oferă o opțiune de stocare sigură, în cloud, pentru datele tale. Tabelele îți permit să stochezi diferite tipuri de date, la fel cum ai putea folosi mai multe foi de lucru într-un singur registru de lucru Excel. Poți folosi tabelele pentru a stoca date specifice organizației sau nevoilor de afaceri. Printre beneficiile pe care startupul nostru le va obține folosind Dataverse se numără:
 
-De ce ar trebui să folosim Dataverse pentru startup-ul nostru? Tabelele standard și personalizate din Dataverse oferă o opțiune de stocare securizată și bazată pe cloud pentru datele dvs. Tabelele vă permit să stocați diferite tipuri de date, similar cu modul în care ați putea folosi mai multe foi de calcul într-un singur registru Excel. Puteți folosi tabele pentru a stoca date specifice organizației sau nevoilor dvs. de afaceri. Unele dintre beneficiile pe care startup-ul nostru le va obține folosind Dataverse includ, dar nu se limitează la:
+- **Ușor de gestionat**: Atât metadatele, cât și datele sunt stocate în cloud, așa că nu trebuie să îți faci griji cu privire la detaliile modului în care sunt stocate sau gestionate. Te poți concentra pe crearea aplicațiilor și soluțiilor tale.
 
-- **Ușor de gestionat**: Atât metadatele, cât și datele sunt stocate în cloud, deci nu trebuie să vă faceți griji despre detaliile felului în care sunt stocate sau gestionate. Puteți să vă concentrați pe construirea aplicațiilor și soluțiilor.
+- **Sigur**: Dataverse oferă o opțiune de stocare sigură, în cloud, pentru datele tale. Poți controla cine are acces la datele din tabele și cum le poate accesa, folosind securitatea bazată pe roluri.
 
-- **Securizat**: Dataverse oferă o opțiune de stocare securizată și bazată pe cloud pentru datele dvs. Puteți controla cine are acces la datele din tabelele dvs. și cum le pot accesa folosind securitatea bazată pe roluri.
+- **Metadate bogate**: Tipurile de date și relațiile sunt folosite direct în Power Apps
 
-- **Metadate bogate**: Tipurile de date și relațiile sunt utilizate direct în Power Apps
+- **Logică și validare**: Poți folosi reguli de business, câmpuri calculate și reguli de validare pentru a aplica logica de business și a menține acuratețea datelor.
 
-- **Logică și validare**: Puteți folosi reguli de afaceri, câmpuri calculate și reguli de validare pentru a impune logica de afaceri și a menține acuratețea datelor.
+Acum că știi ce este Dataverse și de ce ar trebui să îl folosești, hai să vedem cum poți folosi Copilot pentru a crea un tabel în Dataverse care să răspundă cerințelor echipei noastre financiare.
 
-Acum că știți ce este Dataverse și de ce ar trebui să îl folosiți, să vedem cum puteți folosi Copilot pentru a crea un tabel în Dataverse pentru a satisface cerințele echipei noastre financiare.
+> **Notă** : Vei folosi acest tabel în secțiunea următoare pentru a crea o automatizare care să extragă toate informațiile despre facturi și să le stocheze în tabel.
 
-> **Notă** : Veți folosi acest tabel în secțiunea următoare pentru a construi o automatizare care să extragă toate informațiile facturii și să le stocheze în tabel.
+Pentru a crea un tabel în Dataverse folosind Copilot, urmează pașii de mai jos:
 
-Pentru a crea un tabel în Dataverse folosind Copilot, urmați pașii de mai jos:
+1. Accesează ecranul de pornire [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) .
 
-1. Navigați la ecranul de start [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst).
+2. În bara de navigare din stânga, selectează **Tabele** apoi fă clic pe **Descrie tabelul nou**.
 
-2. Pe bara de navigare din stânga, selectați **Tables** și apoi faceți clic pe **Describe the new Table**.
+![Selectează un tabel nou](../../../translated_images/ro/describe-new-table.0792373eb757281e.webp?WT.mc_id=academic-105485-koreyst)
 
-![Select new table](../../../translated_images/ro/describe-new-table.0792373eb757281e.webp)
+1. În ecranul **Descrie tabelul nou** , folosește zona de text pentru a descrie tabelul pe care vrei să îl creezi. De exemplu, **_Vreau să creez un tabel pentru stocarea informațiilor despre facturi_**. Fă clic pe butonul **Trimite** pentru a trimite solicitarea către Copilot AI.
 
-1. Pe ecranul **Describe the new Table**, folosiți zona de text pentru a descrie tabelul pe care doriți să îl creați. De exemplu, **_Vreau să creez un tabel pentru a stoca informații despre facturi_**. Faceți clic pe butonul **Send** pentru a trimite promptul către AI Copilot.
+![Descrie tabelul](../../../translated_images/ro/copilot-chat-prompt-dataverse.feb2f81e5872b9d2.webp?WT.mc_id=academic-105485-koreyst)
 
-![Describe the table](../../../translated_images/ro/copilot-chat-prompt-dataverse.feb2f81e5872b9d2.webp)
+1. Copilot AI va sugera un tabel Dataverse cu câmpurile necesare pentru stocarea datelor pe care vrei să le urmărești și cu câteva date de exemplu. Apoi poți personaliza tabelul în funcție de nevoile tale, folosind funcția de asistent Copilot AI prin conversație.
 
-1. AI Copilot va sugera un tabel Dataverse cu câmpurile de care aveți nevoie pentru a stoca datele pe care doriți să le urmăriți și câteva date de probă. Puteți apoi personaliza tabelul pentru a îndeplini nevoile dvs. folosind funcția asistent AI Copilot prin pași conversaționali.
+![Tabel Dataverse sugerat](../../../translated_images/ro/copilot-dataverse-table.b3bc936091324d9d.webp?WT.mc_id=academic-105485-koreyst)
 
-![Suggested Dataverse table](../../../translated_images/ro/copilot-dataverse-table.b3bc936091324d9d.webp)
+1. Echipa financiară dorește să trimită un e-mail furnizorului pentru a-l informa despre starea actuală a facturii. Poți folosi Copilot pentru a adăuga un câmp nou în tabel, în care să stochezi adresa de e-mail a furnizorului. De exemplu, poți folosi următoarea solicitare pentru a adăuga un câmp nou în tabel: **_Vreau să adaug o coloană pentru stocarea adresei de e-mail a furnizorului_**. Fă clic pe butonul **Trimite** pentru a trimite solicitarea către Copilot AI.
 
-1. Echipa financiară dorește să trimită un e-mail furnizorului pentru a-l actualiza cu starea curentă a facturii. Puteți folosi Copilot pentru a adăuga un câmp nou în tabel pentru a stoca e-mailul furnizorului. De exemplu, puteți folosi următorul prompt pentru a adăuga un câmp nou în tabel: **_Vreau să adaug o coloană pentru a stoca e-mailul furnizorului_**. Faceți clic pe butonul **Send** pentru a trimite promptul către AI Copilot.
+1. Copilot AI va genera un câmp nou, pe care îl poți personaliza apoi în funcție de nevoile tale.
 
-1. AI Copilot va genera un câmp nou și apoi îl puteți personaliza pentru a satisface nevoile dvs.
-
-1. Odată ce ați terminat cu tabelul, faceți clic pe butonul **Create** pentru a crea tabelul.
+1. După ce ai terminat de lucrat la tabel, fă clic pe butonul **Creează** pentru a crea tabelul.
 
 ## Modele AI în Power Platform cu AI Builder
 
-AI Builder este o capacitate AI low-code disponibilă în Power Platform care vă permite să folosiți Modele AI pentru a vă ajuta să automatizați procesele și să preziceți rezultate. Cu AI Builder puteți aduce AI în aplicațiile și fluxurile dvs. care se conectează la datele dvs. în Dataverse sau în diverse surse de date cloud, cum ar fi SharePoint, OneDrive sau Azure.
+AI Builder este o funcționalitate AI cu puțin cod, disponibilă în Power Platform, care îți permite să folosești modele AI pentru a automatiza procese și a anticipa rezultate. Cu AI Builder poți adăuga funcții AI în aplicațiile și fluxurile tale care se conectează la datele din Dataverse sau la diverse surse de date din cloud, precum SharePoint, OneDrive sau Azure.
 
-## Modele AI preconstruite vs Modele AI personalizate
+## Modele AI predefinite și modele AI personalizate
 
-AI Builder oferă două tipuri de modele AI: Modele AI preconstruite și Modele AI personalizate. Modelele AI preconstruite sunt modele AI gata de utilizat, antrenate de Microsoft și disponibile în Power Platform. Acestea vă ajută să adăugați inteligență aplicațiilor și fluxurilor dvs. fără a fi nevoie să colectați date și să construiți, antrenați și publicați propriile modele. Puteți folosi aceste modele pentru a automatiza procesele și a prezice rezultate.
+AI Builder oferă două tipuri de modele AI: modele AI predefinite și modele AI personalizate. Modelele AI predefinite sunt modele AI gata de utilizare, antrenate de Microsoft și disponibile în Power Platform. Acestea te ajută să adaugi inteligență aplicațiilor și fluxurilor tale fără să fie nevoie să colectezi date și apoi să creezi, să antrenezi și să publici propriile modele. Poți folosi aceste modele pentru a automatiza procese și a anticipa rezultate.
 
-Unele dintre Modelele AI preconstruite disponibile în Power Platform includ:
+Printre modelele AI predefinite disponibile în Power Platform se numără:
 
-- **Extracția frazelor-cheie**: Acest model extrage fraze cheie din text.
-- **Detecția limbajului**: Acest model detectează limba unui text.
+- **Extragerea expresiilor-cheie**: Acest model extrage expresiile-cheie din text.
+- **Detectarea limbii**: Acest model detectează limba unui text.
 - **Analiza sentimentului**: Acest model detectează sentimente pozitive, negative, neutre sau mixte în text.
-- **Cititor de cărți de vizită**: Acest model extrage informații din cărți de vizită.
-- **Recunoașterea textului**: Acest model extrage text din imagini.
-- **Detecția obiectelor**: Acest model detectează și extrage obiecte din imagini.
+- **Cititor de cărți de vizită**: Acest model extrage informații de pe cărțile de vizită.
+- **Recunoașterea textului**: Acest model extrage textul din imagini.
+- **Detectarea obiectelor**: Acest model detectează și extrage obiecte din imagini.
 - **Procesarea documentelor**: Acest model extrage informații din formulare.
 - **Procesarea facturilor**: Acest model extrage informații din facturi.
 
-Cu Modele AI personalizate puteți aduce propriul model în AI Builder astfel încât să funcționeze ca orice model AI personalizat AI Builder, permițându-vă să antrenați modelul folosindu-vă propriile date. Puteți folosi aceste modele pentru a automatiza procese și a prezice rezultate atât în Power Apps, cât și în Power Automate. Când folosiți propriul model există limitări care se aplică. Citiți mai multe despre aceste [limitări](https://learn.microsoft.com/ai-builder/byo-model#limitations?WT.mc_id=academic-105485-koreyst).
+Cu modelele AI personalizate, poți aduce propriul model în AI Builder, astfel încât acesta să funcționeze ca orice model personalizat AI Builder, permițându-ți să îl antrenezi cu propriile date. Poți folosi aceste modele pentru a automatiza procese și a anticipa rezultate atât în Power Apps, cât și în Power Automate. Există limitări atunci când folosești propriul model. Citește mai multe despre aceste [limitări](https://learn.microsoft.com/ai-builder/byo-model#limitations?WT.mc_id=academic-105485-koreyst).
 
-![AI builder models](../../../translated_images/ro/ai-builder-models.8069423b84cfc47f.webp)
+![Modele AI Builder](../../../translated_images/ro/ai-builder-models.8069423b84cfc47f.webp?WT.mc_id=academic-105485-koreyst)
 
-## Tema #2 - Construiți un Flux pentru Procesarea Facturilor pentru Startup-ul Nostru
+## Temă #2 - Creează un flux de procesare a facturilor pentru startupul nostru
 
-Echipa financiară a avut dificultăți în procesarea facturilor. Au folosit un fișier de calcul pentru a urmări facturile, dar acest lucru a devenit greu de gestionat pe măsură ce numărul facturilor a crescut. V-au cerut să construiți un flux de lucru care să îi ajute să proceseze facturile folosind AI. Fluxul de lucru trebuie să le permită să extragă informații din facturi și să stocheze aceste informații într-un tabel Dataverse. Fluxul de lucru trebuie, de asemenea, să le permită să trimită un e-mail echipei financiare cu informațiile extrase.
+Echipa financiară întâmpină dificultăți în procesarea facturilor. A folosit o foaie de calcul pentru a urmări facturile, dar gestionarea acesteia a devenit dificilă pe măsură ce a crescut numărul de facturi. Membrii echipei ți-au cerut să creezi un flux de lucru care să îi ajute să proceseze facturile cu ajutorul inteligenței artificiale. Fluxul de lucru ar trebui să le permită să extragă informații din facturi și să le stocheze într-un tabel Dataverse. De asemenea, fluxul de lucru ar trebui să le permită să trimită echipei financiare un e-mail cu informațiile extrase.
 
-Acum că știți ce este AI Builder și de ce ar trebui să îl folosiți, să vedem cum puteți folosi Modelul AI Procesare Facturi din AI Builder, pe care l-am prezentat mai devreme, pentru a construi un flux de lucru care să ajute echipa financiară să proceseze facturi.
+Acum că știi ce este AI Builder și de ce ar trebui să îl folosești, hai să vedem cum poți utiliza modelul AI de procesare a facturilor din AI Builder, despre care am vorbit mai devreme, pentru a crea un flux de lucru care să ajute echipa financiară să proceseze facturile.
 
-Pentru a construi un flux de lucru care să ajute echipa financiară să proceseze facturile folosind Modelul AI Procesare Facturi din AI Builder, urmați pașii de mai jos:
+Pentru a crea un flux de lucru care să ajute echipa financiară să proceseze facturile folosind modelul AI de procesare a facturilor din AI Builder, urmează pașii de mai jos:
 
-1. Navigați la ecranul de start [Power Automate](https://make.powerautomate.com?WT.mc_id=academic-105485-koreyst).
+1. Accesează ecranul de pornire [Power Automate](https://make.powerautomate.com?WT.mc_id=academic-105485-koreyst) .
 
-2. Folosiți zona de text de pe ecranul de start pentru a descrie fluxul de lucru pe care doriți să îl construiți. De exemplu, **_Procesează o factură când ajunge în căsuța mea poștală_**. Faceți clic pe butonul **Send** pentru a trimite promptul către AI Copilot.
+2. Folosește zona de text de pe ecranul de pornire pentru a descrie fluxul de lucru pe care vrei să îl creezi. De exemplu, **_Procesează o factură când ajunge în căsuța mea poștală_**. Fă clic pe butonul **Trimite** pentru a trimite solicitarea către Copilot AI.
 
-   ![Copilot power automate](../../../translated_images/ro/copilot-chat-prompt-powerautomate.f377e478cc8412de.webp)
+   ![Copilot Power Automate](../../../translated_images/ro/copilot-chat-prompt-powerautomate.f377e478cc8412de.webp?WT.mc_id=academic-105485-koreyst)
 
-3. AI Copilot va sugera acțiunile necesare pentru a îndeplini sarcina pe care doriți să o automatizați. Puteți face clic pe butonul **Next** pentru a parcurge pașii următori.
+3. Copilot AI va sugera acțiunile necesare pentru a efectua sarcina pe care vrei să o automatizezi. Poți face clic pe butonul **Următorul** pentru a parcurge pașii următori.
 
-4. La pasul următor, Power Automate vă va solicita să configurați conexiunile necesare pentru flux. Odată ce ați terminat, faceți clic pe butonul **Create flow** pentru a crea fluxul.
+4. În pasul următor, Power Automate îți va solicita să configurezi conexiunile necesare pentru flux. După ce ai terminat, fă clic pe butonul **Creează fluxul** pentru a crea fluxul.
 
-5. AI Copilot va genera un flux și puteți apoi să-l personalizați pentru a satisface nevoile dvs.
+5. Copilot AI va genera un flux, pe care îl poți personaliza apoi în funcție de nevoile tale.
 
-6. Actualizați déclanșatorul fluxului și setați **Folder-ul** la folderul unde vor fi stocate facturile. De exemplu, puteți seta folderul la **Inbox**. Faceți clic pe **Show advanced options** și setați opțiunea **Only with Attachments** la **Yes**. Aceasta va asigura că fluxul rulează doar când se primește un e-mail cu atașament în folder.
+6. Actualizează declanșatorul fluxului și setează câmpul **Folder** la folderul în care vor fi stocate facturile. De exemplu, poți seta folderul la **Inbox**. Fă clic pe **Afișează opțiunile avansate** și setează câmpul **Numai cu atașamente** la **Da**. Astfel, fluxul va rula numai când primește un e-mail cu atașament în folder.
 
-7. Înlăturați următoarele acțiuni din flux: **HTML to text**, **Compose**, **Compose 2**, **Compose 3** și **Compose 4** pentru că nu le veți folosi.
+7. Elimină din flux următoarele acțiuni: **HTML în text**, **Compunere**, **Compunere 2**, **Compunere 3** și **Compunere 4** deoarece nu le vei folosi.
 
-8. Înlăturați acțiunea **Condition** din flux întrucât nu o veți folosi. Fluxul ar trebui să arate ca în captura de ecran următoare:
+8. Elimină acțiunea **Condiție** din flux, deoarece nu o vei folosi. Ar trebui să arate ca în captura de ecran următoare:
 
-   ![power automate, remove actions](../../../translated_images/ro/powerautomate-remove-actions.7216392fe684ceba.webp)
+   ![Power Automate, eliminarea acțiunilor](../../../translated_images/ro/powerautomate-remove-actions.7216392fe684ceba.webp?WT.mc_id=academic-105485-koreyst)
 
-9. Faceți clic pe butonul **Add an action** și căutați **Dataverse**. Selectați acțiunea **Add a new row**.
+9. Fă clic pe butonul **Adaugă o acțiune** și caută **Dataverse**. Selectează acțiunea **Adaugă un rând nou** .
 
-10. La acțiunea **Extract Information from invoices**, actualizați **Invoice File** pentru a indica către **Attachment Content** din e-mail. Aceasta va asigura că fluxul extrage informații din atașamentul facturii.
+10. În acțiunea **Extrage informații din facturi** , actualizează câmpul **Fișierul facturii** astfel încât să indice către **Conținutul atașamentului** din e-mail. Astfel, fluxul va extrage informații din atașamentul care conține factura.
 
-11. Selectați **Table**-ul pe care l-ați creat anterior. De exemplu, puteți selecta tabelul **Invoice Information**. Alegeți conținutul dinamic din acțiunea anterioară pentru a completa următoarele câmpuri:
+11. Selectează **tabelul** pe care l-ai creat mai devreme. De exemplu, poți selecta tabelul **Informații despre facturi** . Alege conținutul dinamic din acțiunea anterioară pentru a completa următoarele câmpuri:
 
     - ID
-    - Amount
-    - Date
-    - Name
-    - Status - Setați **Status** la **Pending**.
-    - Supplier Email - Folosiți conținutul dinamic **From** de la déclanșatorul **When a new email arrives**.
+    - Sumă
+    - Dată
+    - Nume
+    - Stare – setează câmpul **Stare** la **În așteptare**.
+    - E-mailul furnizorului – folosește conținutul dinamic **De la** din declanșatorul **Când sosește un e-mail nou** .
 
-    ![power automate add row](../../../translated_images/ro/powerautomate-add-row.5edce45e5dd3d51e.webp)
+    ![Power Automate: adăugarea unui rând](../../../translated_images/ro/powerautomate-add-row.5edce45e5dd3d51e.webp?WT.mc_id=academic-105485-koreyst)
 
-12. Odată ce ați terminat cu fluxul, faceți clic pe butonul **Save** pentru a salva fluxul. Puteți apoi testa fluxul trimițând un e-mail cu o factură în folderul pe care l-ați specificat în déclanșator.
+12. După ce ai terminat de lucrat la flux, fă clic pe butonul **Salvare** pentru a salva fluxul. Apoi poți testa fluxul trimițând un e-mail cu o factură în folderul specificat în declanșator.
 
-> **Temă pentru acasă**: Fluxul pe care tocmai l-ați construit este un început bun, acum trebuie să vă gândiți cum puteți construi o automatizare care să permită echipei noastre financiare să trimită un e-mail furnizorului pentru a-l actualiza cu starea curentă a facturii lor. Indiciul dvs.: fluxul trebuie să ruleze atunci când starea facturii se schimbă.
+> **Tema ta**: Fluxul pe care tocmai l-ai creat este un început bun. Acum trebuie să te gândești cum poți crea o automatizare care să permită echipei noastre financiare să trimită furnizorului un e-mail pentru a-l informa despre starea actuală a facturii. Indiciu: fluxul trebuie să ruleze atunci când se schimbă starea facturii.
 
-## Folosiți un Model AI de Generare Text în Power Automate
+## Folosește un model AI de generare a textului în Power Automate
 
-Modelul AI Create Text with GPT în AI Builder vă permite să generați text bazat pe un prompt și este alimentat de serviciul Microsoft Azure OpenAI. Cu această capacitate, puteți introduce tehnologia GPT (Generative Pre-Trained Transformer) în aplicațiile și fluxurile dvs. pentru a construi o varietate de fluxuri automate și aplicații insightful.
+Modelul AI Create Text with GPT din AI Builder îți permite să generezi text pe baza unei solicitări și este bazat pe serviciul Microsoft Azure OpenAI. Cu această funcționalitate, poți integra GPT (Generative Pre-Trained Transformer) în aplicațiile și fluxurile tale pentru a crea o varietate de fluxuri automatizate și aplicații informative.
 
-Modelele GPT trec printr-un antrenament extins pe volume mari de date, permițându-le să producă texte care seamănă foarte mult cu limbajul uman atunci când li se oferă un prompt. Atunci când sunt integrate cu automatizarea fluxurilor de lucru, modelele AI ca GPT pot fi folosite pentru a simplifica și automatiza o gamă largă de sarcini.
+Modelele GPT sunt antrenate pe cantități mari de date, ceea ce le permite să genereze text care seamănă mult cu limbajul uman atunci când primesc o solicitare. Atunci când sunt integrate în automatizarea fluxurilor de lucru, modelele AI precum GPT pot fi folosite pentru a eficientiza și automatiza o gamă largă de sarcini.
 
-De exemplu, puteți construi fluxuri care să genereze automat texte pentru diverse cazuri de utilizare, cum ar fi: schițe de e-mailuri, descrieri de produse și altele. De asemenea, puteți folosi modelul pentru a genera text pentru o varietate de aplicații, cum ar fi chatbot-uri și aplicații de servicii pentru clienți, care permit agenților de suport să răspundă eficient și eficace solicitărilor clienților.
+De exemplu, poți crea fluxuri care generează automat texte pentru diverse cazuri de utilizare, precum ciorne de e-mailuri, descrieri de produse și altele. De asemenea, poți folosi modelul pentru a genera text în diverse aplicații, precum chatboți și aplicații de servicii pentru clienți, care le permit agenților să răspundă eficient solicitărilor clienților.
 
-![create a prompt](../../../translated_images/ro/create-prompt-gpt.69d429300c2e870a.webp)
+![creează o solicitare](../../../translated_images/ro/create-prompt-gpt.69d429300c2e870a.webp?WT.mc_id=academic-105485-koreyst)
 
+Pentru a afla cum să folosești acest model AI în Power Automate, parcurge modulul [Adaugă inteligență cu AI Builder și GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) .
 
-Pentru a învăța cum să folosești acest Model AI în Power Automate, parcurge modulul [Adăugarea inteligenței cu AI Builder și GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko).
+## Felicitări! Continuă să înveți
 
-## Lucru grozav! Continuă să înveți
+După ce termini această lecție, consultă colecția noastră [Colecție de învățare despre inteligența artificială generativă](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a-ți aprofunda în continuare cunoștințele despre inteligența artificială generativă!
 
-După ce ai terminat această lecție, consultă colecția noastră [Învață despre AI Generativ](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a-ți aprofunda cunoștințele despre AI Generativ!
+Vrei să personalizezi Copilot și să profiți mai mult de el? Explorează [Awesome Copilot](https://github.com/github/awesome-copilot?WT.mc_id=academic-105485-koreyst) — o colecție de instrucțiuni, agenți, competențe și configurații contribuite de comunitate, care te ajută să profiți la maximum de GitHub Copilot.
 
-Dorești să personalizezi și să profiți mai mult de Copilot? Explorează [Awesome Copilot](https://github.com/github/awesome-copilot?WT.mc_id=academic-105485-koreyst) — o colecție creată de comunitate cu instrucțiuni, agenți, abilități și configurații care te ajută să profiți la maxim de GitHub Copilot.
-
-Mergi la Lecția 11, unde vom vedea cum să [integrazți AI Generativ cu Funcția de Apelare](../11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst)!
+Accesează lecția 11, unde vom vedea cum să [integrezi inteligența artificială generativă cu Function Calling](../11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

@@ -1,71 +1,84 @@
-# How To Build Image Generation Applications
+# Dɛn Image Generation App
 
-[![Building Image Generation Applications](../../../translated_images/pcm/09-lesson-banner.906e408c741f4411.webp)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
+[![Dɛn Image Generation App](../../../translated_images/pcm/09-lesson-banner.906e408c741f4411.webp?WT.mc_id=academic-105485-koreyst)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
 
-LLMs no dey do only text generation. You fit also generate picture from text description. Picture as one kain format dey useful for MedTech, architecture, tourism, game development, marketing, plus more. For this lesson we go look today **GPT Image** models and how to build image generation app.
+LLM no no be only for text generation. You fit still generate images from text descriptions. Images as one modality dey useful for MedTech, architecture, tourism, game development, marketing, and plenty more. For dis lesson, we go look the **GPT Image** models wey dey available today, and build app wey dey generate images.
 
 ## Introduction
 
-Image generation na how you fit take transform natural-language prompt turn am to picture. For this lesson we dey work with **`gpt-image`** family of models from OpenAI - dis na the current generation models we get for **[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)** and OpenAI platform. These models don replace the old DALL·E models (DALL·E 2/3 na old ones).
+Image generation dey let you turn prompt wey you write for natural language to picture. For dis lesson, we go use the **`gpt-image`** family of models from OpenAI — the latest generation of image models wey dey available for **[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)** and the OpenAI platform. Dis models don replace the old DALL·E models (DALL·E 2/3 na old models).
 
-For the whole lesson we go use one pretend startup, **Edu4All**, wey dey build tools to help people learn. Di team wan generate illustrations for their assignments and study materials.
+For dis lesson, we go use one imaginary startup wey dem call **Edu4All**, wey dey build learning tools. The team wan generate illustrations for assignments and study materials.
 
 ## Wetin you go learn
 
-By the time you finish this lesson, you go fit:
+By the time you finish dis lesson, you go fit:
 
-- Talk wetin image generation mean and where e good to use am.
-- Understand the `gpt-image` model family plus how e different from old DALL·E models.
-- Build image generation app for Python (plus TypeScript / .NET).
-- Edit images and put safety guardrails with metaprompts.
+- Explain wetin image generation be and where e dey useful.
+- Understand the `gpt-image` model family and how e different from the old DALL·E models.
+- Build app wey dey generate images with Python (and TypeScript / .NET).
+- Edit images and use metaprompts set safety guardrails.
 
 ## Wetin be image generation?
 
-Image generation models dey create picture from text prompt. Modern models like `gpt-image` dey use transformer + diffusion method: the model dey learn how text and picture relate during training, then when you give am prompt, e go dey "denoise" random noise step by step into picture wey match the description.
+Image generation models dey create images from text prompt. Modern models like `gpt-image` dem dey use transformer + diffusion techniques: during training, the model dey learn how text and images dey relate to each other. Then, when e get prompt, e dey gradually "denoise" random noise make am turn to image wey match the description.
 
-Two well-known types of image models be:
+Two popular families of image models na:
 
-- **`gpt-image` (OpenAI)** - na the current generation model, we dey use for this lesson. E fit do text-to-image generation and fit edit image (inpainting with mask).
-- **Midjourney** - na popular model wey people outside build, e get im own service and Discord workflow.
+- **`gpt-image` (OpenAI)** — the latest generation, wey we dey use for dis lesson. E fit generate image from text and edit images (inpainting with mask).
+- **Midjourney** — one popular model from another provider, with its own service and Discord-based workflow.
 
-> Old OpenAI image models - **DALL·E 2** plus **DALL·E 3** - na old ones. DALL·E 3 no dey for new deployment again, and things like `create_variation` only dey DALL·E 2. Make you use `gpt-image` models for your new apps.
+> The old OpenAI image models — **DALL·E 2** and **DALL·E 3** — na old models. DALL·E 3 no dey available again for new deployments, and features like `create_variation` na only DALL·E 2 get am. Use the `gpt-image` models for new applications.
 
 ### Which `gpt-image` model make I use?
 
-For Microsoft Foundry, the ones wey dem don launch for everybody na:
+**Lifecycle review, 11 December 2026:** The Python and TypeScript samples don dey use **`gpt-image-2.5-flare`**, with the generation and editing request formats we describe below. Flare na the fast, everyday image option; we dey use medium quality instead of the more expensive maximum setting. Dis migration remove the direct OpenAI `gpt-image-2` shutdown, but e no **guarantee say dem no go deprecate am before 11 June 2027**. Azure and direct OpenAI get different schedules.
 
 | Model | Notes |
 | --- | --- |
-| **`gpt-image-2`** | Na the latest and strongest image model - this one good for general use. |
-| `gpt-image-1.5` | Dey available; better quality and cheaper. |
-| `gpt-image-1-mini` | Dey available; fastest and cheapest. |
-| `gpt-image-1` | For preview only. |
+| **`gpt-image-2.5-flare`** | New sample choice. Azure general schedule list version `2026-09-09`, GA, retirement na 9 September 2027; the Images API reference list snapshot `2026-09-08`. Check the exact deployment version and SKU; no assume say the dates mean the same thing. Direct OpenAI dey use snapshot `gpt-image-2.5-flare-2026-09-08`, and the schedule we check no announce shutdown; but dat one no be six-month guarantee. |
+| `gpt-image-2` | The previous sample choice. Azure version `2026-04-21` go retire on 21 October 2027. Direct OpenAI don deprecate am and go shut am down on 10 February 2027. |
+| `gpt-image-2.5-sunburst` | Another Azure GA option for the schedule. You no need am for dis exercise; check the cost and quality before you switch. |
+| `gpt-image-1.5` | Azure retirement on 16 June 2027 na only five days after the cutoff, so e no guarantee say dem no go deprecate am. Direct OpenAI shut am down on 1 December 2026. |
+| `gpt-image-1-mini` | Azure go retire am on 7 April 2027; direct OpenAI shut am down on 1 December 2026. E no be replacement for dis time window. |
+| `gpt-image-1` | Azure preview offer retire on 28 October 2026. No deploy am. |
 
-Always check the current [Foundry image models list](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) make sure the model dey, and for which regions.
+Azure documentation show say Flare dey use the v1 [generation endpoint](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) and [editing endpoint](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). The two endpoints accept `1024x1024`, `quality="medium"` and `output_format="png"` return image data as base64. No send the old `response_format` parameter. The [OpenAI model card](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) confirm say the direct OpenAI snapshot fit generate images, edit images and do inpainting.
 
-> **Important:** `gpt-image` models dey return generated image as **base64** (`b64_json`), no be URL. Your code go decode base64 string to bytes then save am - no URL to download image.
+Before you provision am, complete the [provider lifecycle review](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), including dates wey new customers go face deprecation, regional availability and cost. We check the API formats against documentation and offline tests, no be live image deployment.
+
+**The live lab still dey blocked for dis review window.** The regional catalog we check no return Flare entry for the test resource, and we no
+deploy any image model. Direct OpenAI image policy provide minimum retirement
+notice of three months, no be six months. The instructions below preserve the image generation and
+editing exercise for deployment wey get separate approval; mock PNG bytes
+and Foundry Local text generation no dey verify dis image lab.
+Important
+
+> **Important:** `gpt-image` models dey return the generated image as **base64** (`b64_json`), no be URL. Your code dey decode the base64 string to bytes and save am — no image URL dey for you to download.
 
 ## Setup
 
-You fit run the samples for **Azure OpenAI Microsoft Foundry** (the `aoai-*` samples) or **OpenAI platform** (the `oai-*` samples).
+You fit run the samples with **Azure OpenAI for Microsoft Foundry** (the `aoai-*` samples) or the **OpenAI platform** (the `oai-*` samples).
 
 ### 1. Create and deploy model
 
-Follow the [create a resource](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) guide make you create Microsoft Foundry resource, then deploy one image model - **`gpt-image-2`** na the one dem recommend.
+For Azure, choose `gpt-image-2.5-flare` deployment after you don check the exact version, region and lifecycle wey we talk about above. Use the [create a resource guide](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) if you never get compatible resource. For direct OpenAI, confirm say you fit access `gpt-image-2.5-flare-2026-09-08`. Image requests dey cost money; the direct OpenAI script dey make one generation request and one editing request.
 
-### 2. Setup your `.env`
+### 2. Configure your `.env`
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-Find those values for **Deployments** page for your resource for the [Foundry portal](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+Find these values for the **Deployments** page of your resource for the [Foundry portal](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Keep the image deployment separate from `AZURE_OPENAI_DEPLOYMENT`, wey other lessons dey use for text. The standalone Azure scripts and TypeScript app still dey accept the old variable as fallback for existing image-only setups.
 
-### 3. Install libraries
+For direct OpenAI, set `OPENAI_API_KEY`. The script dey use the Flare snapshot wey get date by default; set `OPENAI_IMAGE_MODEL` only if you intentionally choose another compatible image model wey don pass lifecycle review.
 
-Make one `requirements.txt`:
+### 3. Install the libraries
+
+Create one `requirements.txt`:
 
 ```text
 python-dotenv
@@ -73,7 +86,7 @@ openai
 pillow
 ```
 
-Then you create and activate virtual environment then install am:
+Then create and activate virtual environment, and install:
 
 ```bash
 python3 -m venv venv
@@ -83,35 +96,36 @@ pip install -r requirements.txt
 
 ## Build the app
 
-Create `app.py` with this code. The code go generate one image and save am as PNG.
+Create `app.py` with the code below. E dey generate image and save am as PNG.
 
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# Make di client sabi your Azure OpenAI (Microsoft Foundry) resource.
-# Image models need di recent API version - check di Foundry docs for di one wey your model need.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # e.g. "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
     size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# gpt-image models dey return base64 (b64_json), no be URL - you go decode am to bytes.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -122,21 +136,28 @@ with open(image_path, "wb") as f:
 Image.open(image_path).show()
 ```
 
-Run am with `python app.py`. You go see PNG don save for `images/`.
+Run am with `python app.py`. You go get PNG wey dem save inside `images/`.
 
-> Every time you call `images.generate` e fit generate different image even if the prompt na the same - image models no get `temperature` parameter (dat one na text-generation control). To get difference, just call API again; if you want less difference, make your prompt more specific.
+> Each time you call `images.generate` e dey produce different image for the same prompt — image models no get `temperature` parameter (wey control text generation). To get variety, just call the API again; to reduce variety, make your prompt more specific.
 
-## Edit images
+## Editing images
 
-`gpt-image` models fit **edit** existing image: you go give image, optional **mask** (to mark which part you want change), plus prompt wey talk wetin you want change. Like generation, edits still dey return as base64.
+`gpt-image` models fit **edit** image wey don already exist: provide the image, optional **mask** (wey mark the area to change), and prompt wey describe the change. Like generation, edits dey come back as base64. Mask must be PNG wey smaller than 4 MB, get the same dimensions as the input image, and use transparent pixels for the area wey you wan change.
+
+Run dis example from the lesson directory to use the lounge image and matching mask wey dey inside `images/`. E dey use the same client and deployment as the image generation example. Use `images.edit`, no be the DALL-E `images.create_variation` operation wey don retire.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -148,9 +169,9 @@ with open("images/edited-image.png", "wb") as f:
   <img src="../../../translated_images/pcm/sunlit_lounge_result.76ae02957c0bbeb8.webp" style="width: 30%; max-width: 200px; height: auto;">
 </div>
 
-## Set boundaries wit metaprompts
+## Set boundaries with metaprompts
 
-After you fit generate images, you need guardrails to make sure your app no go produce unsafe or off-brand content. Metaprompt na text you add front for user's prompt make the model's output dey controlled.
+Once you fit generate images, you need guardrails so your app no go produce unsafe content or content wey no match your brand. A **metaprompt** na text wey you add before the user's prompt to limit the model output.
 
 ```python
 disallow_list = "swords, violence, blood, gore, nudity, sexual content, adult content, adult themes, adult language"
@@ -168,27 +189,27 @@ prompt = f"{meta_prompt}\nCreate an image of a bunny on a horse, holding a lolli
 # pass `prompt` to client.images.generate(...)
 ```
 
-Now every image go generate inside the boundaries wey metaprompt set. Combine dis with content filters wey Microsoft Foundry put for defense in depth.
+Now every image dey generated inside the boundaries wey the metaprompt set. Join am with the content filters wey Microsoft Foundry get built-in for deeper protection.
 
-## Assignment - make we help students
+## Assignment — make we enable students
 
-Edu4All students need images for their assessments. Build app wey go generate images of **monuments** (which monuments na your choice) inside different, creative context - example be like famous landmark for sunset with pikin wey dey watch.
+Edu4All students need images for their assessments. Build app wey dey generate images of **monuments** (na you go choose the monuments) wey dey different creative settings — for example, famous landmark for sunset as one child dey look am.
 
-Try am yourself, then check the reference solutions:
+Try am by yourself, then compare your work with the reference solutions:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) full generation app: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) solution:** Compare your work with [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) app:** See the full generation example inside [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) app:** See the direct OpenAI example inside [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) app:** Explore [the image-generation project](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) notebook:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) still dey use the old SDK path. The Flare request contract and runtime still need validation; use the Python or TypeScript v1 example for dis migration.
 
-Also work through the notebooks inside [python/](../../../09-building-image-applications/python) (`aoai-assignment.ipynb` for Azure, `oai-assignment.ipynb` for OpenAI).
+For guided practice, work through the notebooks inside [the Python folder](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` for Azure or `oai-assignment.ipynb` for OpenAI.
 
-## Well done! Continue to learn
+## Good work! Continue your learning
 
-After you finish this lesson, check our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to keep improving your Generative AI knowledge!
+After you finish dis lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to keep improving your Generative AI knowledge!
 
-Go to lesson 10 make you continue learning.
+Go to lesson 10 to continue learning.
 
 ---
 

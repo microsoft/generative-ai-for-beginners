@@ -1,10 +1,10 @@
 # Förberedelse av transkriptionsdata
 
-Skripten för förberedelse av transkriptionsdata hämtar videotranskriptioner från YouTube och förbereder dem för användning med exemplet Semantic Search with OpenAI Embeddings and Functions.
+Skripten för förberedelse av transkriptionsdata hämtar transkript från YouTube-videor och förbereder dem för användning med exemplet Semantisk sökning med OpenAI-inbäddningar och funktioner.
 
 Skripten för förberedelse av transkriptionsdata har testats med de senaste versionerna av Windows 11, macOS Ventura och Ubuntu 22.04 (och senare).
 
-## Skapa nödvändiga Azure OpenAI Service-resurser
+## Skapa de Azure OpenAI Service-resurser som krävs
 
 > [!IMPORTANT]
 > Vi rekommenderar att du uppdaterar Azure CLI till den senaste versionen för att säkerställa kompatibilitet med OpenAI
@@ -14,8 +14,8 @@ Skripten för förberedelse av transkriptionsdata har testats med de senaste ver
 
 > [!NOTE]
 > I de här instruktionerna använder vi resursgruppen med namnet "semantic-video-search" i East US.
-> Du kan ändra resursgruppens namn, men om du ändrar resursens plats 
-> kontrollerar du [tabellen över modellernas tillgänglighet](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Du kan ändra namnet på resursgruppen, men om du ändrar resursens plats, 
+> kontrollera [tabellen över modelltillgänglighet](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Hämta slutpunkten och nycklarna som ska användas i det här programmet
+1. Hämta slutpunkten och nycklarna för användning i det här programmet
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -39,7 +39,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 
 1. Distribuera följande modeller:
    - `text-embedding-3-small` version `1`, med namnet `text-embedding-3-small`
-   - `gpt-5-mini` med namnet `gpt-5-mini`
+   - `gpt-6-luna` version `2026-09-22`, med namnet `gpt-6-luna`; kontrollera först [granskningen av leverantörens livscykel](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) och regional tillgänglighet
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,22 +53,23 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
-## Nödvändig programvara
+## Programvara som krävs
 
 - [Python 3.12 eller senare](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 rekommenderas för en ny miljö.
 
 ## Miljövariabler
 
-Följande miljövariabler krävs för att köra skripten för förberedelse av transkriptionsdata från YouTube.
+Följande miljövariabler krävs för att köra skripten för förberedelse av YouTube-transkriptionsdata.
 
-### I Windows
+### På Windows
 
 Vi rekommenderar att du lägger till variablerna i dina `user` miljövariabler.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` för [USER] > `New`.
@@ -76,14 +77,14 @@ Vi rekommenderar att du lägger till variablerna i dina `user` miljövariabler.
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-### I Linux och macOS
+### På Linux och macOS
 
-Vi rekommenderar att du lägger till följande exportkommandon i din `~/.bashrc` eller `~/.zshrc` fil.
+Vi rekommenderar att du lägger till följande exporter i din `~/.bashrc` eller `~/.zshrc` fil.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,9 +96,9 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Installera de Python-bibliotek som krävs
 
-Skripten för dataförberedelse ingår i det här kodarkivet; du behöver inte klona ett separat exempelarkiv. Gå till mappen scripts från kodarkivets rot och skapa en virtuell miljö.
+Skripten för dataförberedelse ingår i det här arkivet; du behöver inte klona ett separat exempelarkiv. Gå till skriptmappen från arkivets rot och skapa en virtuell miljö.
 
-I Windows:
+På Windows:
 
 ```powershell
 cd .\08-building-search-applications\scripts
@@ -106,7 +107,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-I macOS och Linux:
+På macOS och Linux:
 
 ```bash
 cd 08-building-search-applications/scripts
@@ -115,17 +116,17 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Kör skripten för förberedelse av transkriptionsdata från YouTube
+## Kör skripten för förberedelse av YouTube-transkriptionsdata
 
-Kör kommandot för ditt operativsystem från mappen `08-building-search-applications/scripts` . Skripten anropar YouTube Data API och Azure OpenAI, vilket kan medföra kostnader.
+Kör kommandot för ditt operativsystem från `08-building-search-applications/scripts` mappen. Skripten anropar YouTube Data API och Azure OpenAI, vilket kan medföra kostnader.
 
-### I Windows
+### På Windows
 
 ```powershell
 .\prepare_transcripts_ai_show.ps1
 ```
 
-### I macOS och Linux
+### På macOS och Linux
 
 ```bash
 ./prepare_transcripts_ai_show.sh

@@ -133,7 +133,6 @@ _(इस पाठ का वीडियो देखने के लिए �
 
 इस पाठ को पूरा करने के बाद, हमारे [जनरेटिव AI सीखने का संग्रह](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) को देखें ताकि आप अपनी जनरेटिव AI ज्ञान को अगले स्तर पर ले जा सकें!
 
-
 लेसन 2 पर जाएं जहाँ हम देखेंगे कि कैसे [विभिन्न LLM प्रकारों का अन्वेषण और तुलना करें](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---

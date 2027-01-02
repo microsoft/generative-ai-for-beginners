@@ -1,116 +1,122 @@
-# Neural Network Frameworks
+# Mifumo ya Mfumo wa Mitandao ya Neva
 
-Kama tulivyoshajifunza, ili kuweza kufundisha mitandao ya neva kwa ufanisi tunahitaji kufanya mambo mawili:
+Kama tulivyojifunza tayari, ili kuweza kufundisha mitandao ya neva kwa ufanisi tunahitaji kufanya mambo mawili:
 
-* Kufanya kazi na tensors, mfano kuzidisha, kuongeza, na kuhesabu baadhi ya kazi kama sigmoid au softmax
-* Kuongeza gradients za maelezo yote, ili kufanya uboreshaji wa gradient descent
+* Kufanya kazi na tenzori, kwa mfano kuzidisha, kujumlisha na kukokotoa baadhi ya vitendaji kama sigmoid au softmax
+* Kukokotoa gradienti za misemo yote, ili kutekeleza uboreshaji kwa kushuka kwa gradienti
 
-Wakati maktaba ya `numpy` inaweza kufanya sehemu ya kwanza, tunahitaji njia ya kuhesabu gradients. Katika mfumo wetu tuliouunda katika sehemu iliyopita tulilazimika kuandika programu kwa mikono kazi zote za derivative ndani ya njia ya `backward`, ambayo hufanya backpropagation. Kwa kawaida, mfumo unapaswa kutupa fursa ya kuhesabu gradients za *maelezo yoyote* tunayoweza kufafanua.
 
-Jambo lingine muhimu ni uwezo wa kufanya mahesabu kwenye GPU, au vyombo vingine maalum vya kompyuta, kama TPU. Mafunzo ya mitandao ya neva ya kina yanahitaji *mahesabu mengi*, na uwezo wa kuendesha mahesabu hayo kwa usawa kwenye GPUs ni muhimu sana.
 
-> ✅ Neno 'parallelize' linamaanisha kugawanya mahesabu kwenye vifaa vingi.
+Ingawa `numpy` inaweza kufanya sehemu ya kwanza, tunahitaji utaratibu fulani wa kukokotoa gradienti. Katika mfumo wetu tuliouunda katika sehemu iliyotangulia, tulilazimika kupanga kwa mikono vitendaji vyote vya viingilio ndani ya `backward` mbinu, inayotekeleza uenezaji wa nyuma. Kwa hakika, mfumo unapaswa kutupa uwezo wa kukokotoa gradienti za *usemi wowote* tunaoweza kufafanua.
 
-Hivi sasa, mifumo miwili maarufu zaidi ya mitandao ya neva ni: TensorFlow na PyTorch. Zote hutoa API ya kiwango cha chini ya kufanya kazi na tensors kwenye CPU na GPU. Juu ya API ya kiwango cha chini, kuna pia API ya kiwango cha juu, inayoitwa Keras na PyTorch Lightning mtawalia.
+Jambo jingine muhimu ni kuweza kufanya ukokotoaji kwenye GPU, au vitengo vingine maalumu vya ukokotoaji kama TPU. Kufundisha mitandao ya neva ya kina kunahitaji ukokotoaji *mwingi* , na kuweza kusambaza ukokotoaji huo sambamba kwenye GPU ni muhimu sana.
 
-Low-Level API | TensorFlow| PyTorch
+> ✅ Neno 'kusambaza sambamba' linamaanisha kugawa ukokotoaji kwenye vifaa vingi.
+
+Kwa sasa, mifumo miwili maarufu zaidi ya mitandao ya neva ni TensorFlow na PyTorch. Yote hutoa API ya kiwango cha chini ya kufanya kazi na tenzori kwenye CPU na GPU. Juu ya API ya kiwango cha chini, pia kuna API ya kiwango cha juu, zinazoitwa Keras na PyTorch Lightning mtawalia.
+
+API ya Kiwango cha Chini | TensorFlow| PyTorch
 --------------|-------------------------------------|--------------------------------
-High-level API| Keras| Pytorch
+API ya Kiwango cha Juu| Keras| PyTorch
 
-**API za kiwango cha chini** katika mifumo yote hutoa uwezo wa kujenga kinachoitwa **michoro ya mahesabu**. Mchoro huu unaeleza jinsi ya kuhesabu matokeo (kawaida ni kazi ya hasara) kwa kutumia vigezo vilivyotolewa, na unaweza kusukumwa kwa mahesabu kwenye GPU, ikiwa ipo. Kuna kazi za kutofautisha mchoro huu wa mahesabu na kuhesabu gradients, ambazo zinaweza kutumika baadaye kuboresha vigezo vya modeli.
+**API za kiwango cha chini** katika mifumo yote miwili hukuruhusu kuunda kinachoitwa **grafu za ukokotoaji**. Grafu hii hufafanua jinsi ya kukokotoa matokeo (kwa kawaida chaguo za kukokotoa za hasara) kwa kutumia vigezo vya ingizo vilivyotolewa, na inaweza kutumwa kukokotolewa kwenye GPU, ikiwa inapatikana. Kuna vitendaji vya kutofautisha grafu hii ya ukokotoaji na kukokotoa gradienti, ambazo zinaweza kutumiwa kuboresha vigezo vya modeli.
 
-**API za kiwango cha juu** kwa kiasi kikubwa huchukulia mitandao ya neva kama **mlolongo wa tabaka**, na hufanya ujenzi wa mitandao mingi ya neva kuwa rahisi zaidi. Mafunzo ya modeli kawaida yanahitaji kuandaa data kisha kuita kazi ya `fit` kufanya kazi hiyo.
+**API za kiwango cha juu** kimsingi huchukulia mitandao ya neva kama **mfuatano wa tabaka**, na hurahisisha sana ujenzi wa mitandao mingi ya neva. Kufundisha modeli kwa kawaida kunahitaji kuandaa data kisha kuita `fit` kitendaji ili kufanya kazi hiyo.
 
-API ya kiwango cha juu inakuwezesha kujenga mitandao ya kawaida ya neva haraka bila wasiwasi wa maelezo mengi. Wakati huo huo, API ya kiwango cha chini hutoa udhibiti zaidi juu ya mchakato wa mafunzo, na kwa hivyo hutumika sana katika utafiti, hasa unaposhughulika na miundo mipya ya mitandao ya neva.
+API ya kiwango cha juu hukuwezesha kuunda mitandao ya kawaida ya neva haraka sana bila kuhangaikia maelezo mengi. Wakati huohuo, API ya kiwango cha chini hutoa udhibiti mkubwa zaidi wa mchakato wa mafunzo, na kwa hiyo hutumiwa sana katika utafiti, unaposhughulikia usanifu mpya wa mitandao ya neva.
 
-Ni muhimu pia kuelewa kwamba unaweza kutumia API zote mbili pamoja, mfano unaweza kuunda usanifu wa tabaka la mtandao wako kwa kutumia API ya kiwango cha chini, kisha kuitumia ndani ya mtandao mkubwa uliotengenezwa na kufunzwa kwa API ya kiwango cha juu. Au unaweza kufafanua mtandao kwa kutumia API ya kiwango cha juu kama mlolongo wa tabaka, kisha kutumia mzunguko wako wa mafunzo wa kiwango cha chini kufanya uboreshaji. API zote mbili zinatumia dhana za msingi zinazofanana, na zimetengenezwa kufanya kazi pamoja vizuri.
+Ni muhimu pia kuelewa kwamba unaweza kutumia API zote mbili pamoja; kwa mfano, unaweza kutengeneza usanifu wako wa tabaka la mtandao kwa kutumia API ya kiwango cha chini, kisha ukautumia ndani ya mtandao mkubwa zaidi uliojengwa na kufundishwa kwa API ya kiwango cha juu. Au unaweza kufafanua mtandao kwa kutumia API ya kiwango cha juu kama mfuatano wa tabaka, kisha utumie kitanzi chako cha mafunzo cha kiwango cha chini kutekeleza uboreshaji. API zote mbili hutumia dhana zilezile za msingi, na zimeundwa kufanya kazi vizuri pamoja.
 
 ## Kujifunza
 
-Katika kozi hii, tunatoa maudhui mengi kwa PyTorch na TensorFlow. Unaweza kuchagua mfumo unaopendelea na kupitia tu daftari zinazohusiana. Ikiwa huna uhakika ni mfumo gani kuchagua, soma mijadala kwenye mtandao kuhusu **PyTorch vs. TensorFlow**. Pia unaweza kuangalia mifumo yote miwili kupata uelewa bora.
+Katika kozi hii, tunatoa maudhui mengi kwa PyTorch na TensorFlow. Unaweza kuchagua mfumo unaoupendelea na kupitia daftari zinazohusika tu. Ikiwa huna uhakika ni mfumo upi wa kuchagua, soma mijadala kadhaa kwenye intaneti kuhusu **PyTorch dhidi ya TensorFlow**. Unaweza pia kuangalia mifumo yote miwili ili kuielewa vyema zaidi.
 
-Pale panapowezekana, tutatumia API za Kiwango cha Juu kwa urahisi. Hata hivyo, tunaamini ni muhimu kuelewa jinsi mitandao ya neva inavyofanya kazi kutoka mwanzo, hivyo mwanzoni tunaanza kwa kufanya kazi na API ya kiwango cha chini na tensors. Lakini, ikiwa unataka kuanza haraka na hutaki kutumia muda mwingi kujifunza maelezo haya, unaweza kuruka na kuingia moja kwa moja kwenye daftari za API ya kiwango cha juu.
+Inapowezekana, tutatumia API za Kiwango cha Juu kwa ajili ya urahisi. Hata hivyo, tunaamini ni muhimu kuelewa jinsi mitandao ya neva inavyofanya kazi kuanzia misingi yake, kwa hiyo mwanzoni tunaanza kwa kutumia API ya kiwango cha chini na tenzori. Lakini, ikiwa unataka kuanza haraka na hutaki kutumia muda mwingi kujifunza maelezo haya, unaweza kuruka sehemu hizo na kwenda moja kwa moja kwenye daftari za API ya kiwango cha juu.
 
-## ✍️ Mazoezi: Frameworks
+## ✍️ Mazoezi: Mifumo
 
-Endelea kujifunza katika daftari zifuatazo:
+Endelea kujifunza kupitia daftari zifuatazo:
 
-Low-Level API | TensorFlow+Keras Notebook | PyTorch
+API ya Kiwango cha Chini | Daftari la TensorFlow+Keras | PyTorch
 --------------|-------------------------------------|--------------------------------
-High-level API| Keras | *PyTorch Lightning*
+API ya Kiwango cha Juu| Keras | *PyTorch Lightning*
 
-Baada ya kumudu mifumo, tuchambue tena dhana ya overfitting.
+Baada ya kuifahamu mifumo hii, hebu tukumbuke dhana ya ufitishaji kupita kiasi.
 
-# Overfitting
+# Ufitishaji kupita kiasi
 
-Overfitting ni dhana muhimu sana katika kujifunza mashine, na ni muhimu sana kuelewa vizuri!
+Ufitishaji kupita kiasi ni dhana muhimu sana katika ujifunzaji wa mashine, na ni muhimu sana kuielewa kwa usahihi!
 
-Tazama tatizo lifuatalo la kukisia nukta 5 (zinazoonyeshwa na `x` kwenye michoro hapa chini):
+Fikiria tatizo lifuatalo la kukadiria nukta 5 (zinazowakilishwa na `x` kwenye grafu zilizo hapa chini):
 
-!linear | overfit
+!mstari | ufitishaji kupita kiasi
 -------------------------|--------------------------
-**Mfano wa mstari, vigezo 2** | **Mfano usio wa mstari, vigezo 7**
-Kosa la mafunzo = 5.3 | Kosa la mafunzo = 0
-Kosa la uhakiki = 5.1 | Kosa la uhakiki = 20
+**Modeli ya mstari, vigezo 2** | **Modeli isiyo ya mstari, vigezo 7**
+Hitilafu ya mafunzo = 5.3 | Hitilafu ya mafunzo = 0
+Hitilafu ya uthibitishaji = 5.1 | Hitilafu ya uthibitishaji = 20
 
-* Kushoto, tunaona makisio mazuri ya mstari wa moja kwa moja. Kwa sababu idadi ya vigezo ni ya kutosha, modeli inapata wazo sahihi kuhusu usambazaji wa nukta.
-* Kulia, modeli ni yenye nguvu sana. Kwa sababu tuna nukta 5 tu na modeli ina vigezo 7, inaweza kubadilika kwa njia ya kupita kwenye nukta zote, na kufanya kosa la mafunzo kuwa 0. Hata hivyo, hii inazuia modeli kuelewa muundo sahihi wa data, hivyo kosa la uhakiki ni kubwa sana.
+* Upande wa kushoto, tunaona makadirio mazuri ya mstari ulionyooka. Kwa kuwa idadi ya vigezo inafaa, modeli inaelewa vizuri mgawanyo wa nukta.
+* Upande wa kulia, modeli ina uwezo mkubwa kupita kiasi. Kwa kuwa tuna nukta 5 tu na modeli ina vigezo 7, inaweza kujirekebisha ili ipitie kwenye nukta zote, na hivyo kufanya hitilafu ya mafunzo iwe 0. Hata hivyo, hili linaizuia modeli kuelewa muundo sahihi ulio katika data, kwa hiyo hitilafu ya uthibitishaji ni kubwa sana.
 
-Ni muhimu sana kupata usawa sahihi kati ya utajiri wa modeli (idadi ya vigezo) na idadi ya sampuli za mafunzo.
+Ni muhimu sana kuweka uwiano sahihi kati ya utajiri wa modeli (idadi ya vigezo) na idadi ya sampuli za mafunzo.
 
-## Kwa nini overfitting hutokea
+## Kwa nini ufitishaji kupita kiasi hutokea
 
   * Data ya mafunzo haitoshi
-  * Modeli yenye nguvu sana
-  * Sauti nyingi sana katika data ya ingizo
+  * Modeli yenye uwezo mkubwa kupita kiasi
+  * Kelele nyingi mno katika data ya ingizo
 
-## Jinsi ya kugundua overfitting
+## Jinsi ya kutambua ufitishaji kupita kiasi
 
-Kama unavyoona kwenye mchoro hapo juu, overfitting inaweza kugunduliwa kwa kosa la mafunzo kuwa chini sana, na kosa la uhakiki kuwa juu. Kawaida wakati wa mafunzo tutaona makosa ya mafunzo na uhakiki yakiendelea kupungua, kisha mahali fulani kosa la uhakiki linaweza kuacha kupungua na kuanza kuongezeka. Hii itakuwa ishara ya overfitting, na dalili kwamba tunapaswa kuacha mafunzo hapo (au angalau kuchukua picha ya modeli).
+Kama unavyoona kwenye grafu iliyo hapo juu, ufitishaji kupita kiasi unaweza kutambuliwa kwa hitilafu ndogo sana ya mafunzo na hitilafu kubwa ya uthibitishaji. Kwa kawaida wakati wa mafunzo tutaona hitilafu za mafunzo na uthibitishaji zikianza kupungua, kisha wakati fulani hitilafu ya uthibitishaji inaweza kuacha kupungua na kuanza kuongezeka. Hii itakuwa ishara ya ufitishaji kupita kiasi, na kiashiria kwamba huenda tunapaswa kusimamisha mafunzo wakati huo (au angalau kuhifadhi nakala ya modeli).
 
-overfitting
+ufitishaji kupita kiasi
 
-## Jinsi ya kuzuia overfitting
+## Jinsi ya kuzuia ufitishaji kupita kiasi
 
-Ikiwa unaona overfitting inatokea, unaweza kufanya mojawapo ya yafuatayo:
+Ukiona kwamba ufitishaji kupita kiasi unatokea, unaweza kufanya mojawapo ya yafuatayo:
 
  * Ongeza kiasi cha data ya mafunzo
  * Punguza ugumu wa modeli
- * Tumia mbinu za kuzuia overfitting, kama Dropout, ambayo tutazungumzia baadaye.
+ * Tumia mbinu fulani ya uratibishaji, kama vile Dropout, ambayo tutaijadili baadaye.
 
-## Overfitting na Mkataba wa Bias-Variance
+## Ufitishaji Kupita Kiasi na Uwiano wa Upendeleo na Tofauti
 
-Overfitting ni mfano wa tatizo pana zaidi katika takwimu linaloitwa Bias-Variance Tradeoff. Tukichunguza chanzo cha makosa katika modeli yetu, tunaweza kuona makosa mawili:
+Ufitishaji kupita kiasi kwa hakika ni mfano wa tatizo pana zaidi katika takwimu linaloitwa Uwiano wa Upendeleo na Tofauti. Tukizingatia vyanzo vinavyowezekana vya hitilafu katika modeli yetu, tunaweza kuona aina mbili za hitilafu:
 
-* **Makosa ya Bias** husababishwa na algorithm yetu kushindwa kushikilia uhusiano kati ya data ya mafunzo kwa usahihi. Hii inaweza kutokana na modeli kuwa dhaifu sana (**underfitting**).
-* **Makosa ya Variance**, ambayo husababishwa na modeli kukisia kelele katika data badala ya uhusiano halisi (**overfitting**).
+* **Hitilafu za upendeleo** husababishwa na algoriti yetu kushindwa kunasa kwa usahihi uhusiano uliopo kwenye data ya mafunzo. Hili linaweza kutokana na modeli yetu kutokuwa na uwezo wa kutosha (**ufitishaji pungufu**).
+* **Hitilafu za tofauti**, ambazo husababishwa na modeli kukadiria kelele katika data ya ingizo badala ya uhusiano wenye maana (**ufitishaji kupita kiasi**).
 
-Wakati wa mafunzo, kosa la bias hupungua (kama modeli inajifunza kukisia data), na kosa la variance huongezeka. Ni muhimu kuacha mafunzo - ama kwa mikono (tunapogundua overfitting) au kwa njia ya moja kwa moja (kwa kuanzisha mbinu za kuzuia) - ili kuzuia overfitting.
+Wakati wa mafunzo, hitilafu ya upendeleo hupungua (kadiri modeli yetu inavyojifunza kukadiria data), na hitilafu ya tofauti huongezeka. Ni muhimu kusimamisha mafunzo—kwa mikono (tunapotambua ufitishaji kupita kiasi) au kiotomatiki (kwa kuanzisha uratibishaji) —ili kuzuia ufitishaji kupita kiasi.
 
 ## Hitimisho
 
-Katika somo hili, umejifunza tofauti kati ya API mbalimbali za mifumo miwili maarufu ya AI, TensorFlow na PyTorch. Zaidi ya hayo, umejifunza kuhusu mada muhimu sana, overfitting.
+Katika somo hili, umejifunza kuhusu tofauti kati ya API mbalimbali za mifumo miwili maarufu zaidi ya AI, TensorFlow na PyTorch. Zaidi ya hayo, umejifunza kuhusu mada muhimu sana ya ufitishaji kupita kiasi.
 
 ## 🚀 Changamoto
 
-Katika daftari zinazohusiana, utapata 'kazi' chini; fanya kazi kupitia daftari na ukamilishe kazi hizo.
+Katika daftari zinazoambatana na somo hili, utapata 'kazi' mwishoni; pitia daftari hizo na ukamilishe kazi hizo.
 
-## Mapitio & Kujifunza Binafsi
+## Mapitio na Kujisomea
 
 Fanya utafiti kuhusu mada zifuatazo:
 
 - TensorFlow
 - PyTorch
-- Overfitting
+- Ufitishaji kupita kiasi
 
-Jiulize maswali haya:
+Jiulize maswali yafuatayo:
 
-- Tofauti gani kati ya TensorFlow na PyTorch?
-- Tofauti gani kati ya overfitting na underfitting?
+- Kuna tofauti gani kati ya TensorFlow na PyTorch?
+- Kuna tofauti gani kati ya ufitishaji kupita kiasi na ufitishaji pungufu?
 
 ## Kazi ya Nyumbani
 
-Katika maabara hii, unahitajika kutatua matatizo mawili ya uainishaji kwa kutumia mitandao ya fully-connected yenye tabaka moja au zaidi kwa kutumia PyTorch au TensorFlow.
+Katika maabara hii, unatakiwa kutatua matatizo mawili ya uainishaji kwa kutumia mitandao iliyounganishwa kikamilifu yenye tabaka moja na tabaka nyingi, kwa kutumia PyTorch au TensorFlow.
 
-**Kiarifu cha Kutotegemea**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatubebei dhamana kwa kutoelewana au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

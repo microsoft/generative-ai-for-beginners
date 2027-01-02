@@ -1,12 +1,12 @@
 ![Generatywna AI dla początkujących](../../translated_images/pl/repo-thumbnailv4-fixed.11f1ce6a85d01461.webp?WT.mc_id=academic-105485-koreyst)
 
-### 21 lekcji, które nauczą Cię wszystkiego, co musisz wiedzieć, aby zacząć tworzyć aplikacje oparte na generatywnej AI
+### 21 lekcji, które nauczą Cię wszystkiego, co trzeba wiedzieć, aby zacząć tworzyć aplikacje wykorzystujące generatywną AI
 
 [![Licencja GitHub](https://img.shields.io/github/license/microsoft/Generative-AI-For-Beginners.svg)](https://github.com/microsoft/Generative-AI-For-Beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst)
 [![Współtwórcy GitHub](https://img.shields.io/github/contributors/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
 [![Zgłoszenia GitHub](https://img.shields.io/github/issues/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/issues/?WT.mc_id=academic-105485-koreyst)
-[![Żądania ściągnięcia GitHub](https://img.shields.io/github/issues-pr/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/pulls/?WT.mc_id=academic-105485-koreyst)
-[![Zapraszamy do przesyłania żądań ściągnięcia](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
+[![Pull requesty GitHub](https://img.shields.io/github/issues-pr/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/pulls/?WT.mc_id=academic-105485-koreyst)
+[![Zapraszamy do przesyłania pull requestów](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
 
 [![Obserwujący GitHub](https://img.shields.io/github/watchers/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Watch)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Forki GitHub](https://img.shields.io/github/forks/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/network/?WT.mc_id=academic-105485-koreyst)
@@ -23,7 +23,7 @@
 
 > **Wolisz sklonować repozytorium lokalnie??**
 >
-> To repozytorium zawiera tłumaczenia na ponad 50 języków, co znacznie zwiększa rozmiar pobieranych danych. Aby sklonować repozytorium bez tłumaczeń, użyj selektywnego pobierania:
+> To repozytorium zawiera tłumaczenia na ponad 50 języków, co znacznie zwiększa rozmiar pobieranych danych. Aby sklonować repozytorium bez tłumaczeń, użyj rzadkiego pobierania:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -39,46 +39,46 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Dzięki temu pobierzesz wszystko, czego potrzebujesz do ukończenia kursu, znacznie szybciej.
+> Dzięki temu pobierzesz wszystko, czego potrzebujesz, aby ukończyć kurs, znacznie szybciej.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-# Generatywna AI dla początkujących (Wersja 3) - Kurs
+# Generatywna AI dla początkujących (Wersja 3) — kurs
 
-Poznaj podstawy tworzenia aplikacji opartych na generatywnej AI dzięki naszemu kompleksowemu kursowi składającemu się z 21 lekcji, przygotowanemu przez Microsoft Cloud Advocates.
+Poznaj podstawy tworzenia aplikacji wykorzystujących generatywną AI dzięki naszemu kompleksowemu kursowi składającemu się z 21 lekcji, przygotowanemu przez Microsoft Cloud Advocates.
 
 ## 🌱 Pierwsze kroki
 
-Ten kurs składa się z 21 lekcji. Każda omawia osobny temat, więc możesz zacząć od dowolnej!
+Kurs składa się z 21 lekcji. Każda dotyczy osobnego tematu, więc możesz zacząć od dowolnej z nich!
 
-Lekcje są oznaczone jako „Nauka” — wyjaśniające koncepcje generatywnej AI — lub „Tworzenie” — objaśniające koncepcje na przykładach kodu w **Pythonie** i **TypeScripcie** tam, gdzie ma to zastosowanie. Lekcja 17 zawiera przykłady w **Pythonie** i **.NET** dotyczące agentów.
+Lekcje oznaczono jako „Nauka” — wyjaśniające pojęcia związane z generatywną AI — albo „Tworzenie”, które objaśniają dane zagadnienie za pomocą przykładów kodu w **Pythonie** i **TypeScripcie** tam, gdzie ma to zastosowanie. Lekcja 17 zawiera przykłady w **Pythonie** i **..NET** dotyczące agentów.
 
-Dla programistów .NET przygotowaliśmy [Generatywna AI dla początkujących (— edycja .NET)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)!
+Deweloperzy .NET mogą zapoznać się z kursem [Generatywna AI dla początkujących (— edycja .NET)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)!
 
-Każda lekcja zawiera również sekcję „Ucz się dalej” z dodatkowymi materiałami do nauki.
+Każda lekcja zawiera również sekcję „Ucz się dalej” z dodatkowymi materiałami edukacyjnymi.
 
 ## Czego potrzebujesz
-### Aby uruchamiać kod z tego kursu, możesz skorzystać z jednej z poniższych usług: 
+### Aby uruchomić kod z tego kursu, możesz skorzystać z jednej z tych opcji: 
  - [Azure OpenAI Service](https://aka.ms/genai-beginners/azure-open-ai?WT.mc_id=academic-105485-koreyst) - **Lekcje:** „aoai-assignment”
- - [Modele Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) — zawiera przykłady ze starszym `githubmodels` prefiksem nazwy pliku
+ - [Modele Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) — Zawiera przykłady ze starszym `githubmodels` prefiksem nazwy pliku
  - [OpenAI API](https://aka.ms/genai-beginners/open-ai?WT.mc_id=academic-105485-koreyst) - **Lekcje:** „oai-assignment” 
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) — uruchamiaj modele całkowicie offline na własnym urządzeniu, bez konieczności posiadania subskrypcji w chmurze
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) — Uruchamiaj modele całkowicie offline na własnym urządzeniu, bez konieczności posiadania subskrypcji w chmurze
    
-- Przyda się podstawowa znajomość języka Python lub TypeScript — \*osobom początkującym polecamy te kursy: [Python](https://aka.ms/genai-beginners/python?WT.mc_id=academic-105485-koreyst) i [TypeScript](https://aka.ms/genai-beginners/typescript?WT.mc_id=academic-105485-koreyst) kursy
-- Konto GitHub, aby [utworzyć fork całego repozytorium](https://aka.ms/genai-beginners/github?WT.mc_id=academic-105485-koreyst) na własnym koncie GitHub
+- Przyda się podstawowa znajomość Pythona lub TypeScriptu — \*osobom zupełnie początkującym polecamy te kursy: [Python](https://aka.ms/genai-beginners/python?WT.mc_id=academic-105485-koreyst) i [TypeScript](https://aka.ms/genai-beginners/typescript?WT.mc_id=academic-105485-koreyst) kursy
+- Konto GitHub, aby [sforkować całe repozytorium](https://aka.ms/genai-beginners/github?WT.mc_id=academic-105485-koreyst) na własne konto GitHub
 
 Przygotowaliśmy lekcję **[Konfiguracja kursu](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)** która pomoże Ci skonfigurować środowisko programistyczne.
 
-W kursie zalecamy **Python 3.14.11**, oraz **Python 3.12** jako wersję minimalną. [Lekcja 17](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) wymaga również własnych zależności, projektu Microsoft Foundry i logowania do Microsoft Entra ID; alternatywnie można użyć **.zestawu SDK .NET 8 lub nowszego**. Postępuj zgodnie z instrukcjami dotyczącymi zależności i środowiska zawartymi w samej lekcji — nie wystarczy konfiguracja główna.
+W kursie zalecamy używanie **Pythona 3.14.11**, a minimalna obsługiwana wersja to **Python 3.12** . [Lekcja 17](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) wymaga również własnych zależności, projektu Microsoft Foundry i logowania za pomocą Microsoft Entra ID; alternatywą jest **.zestaw SDK .NET 8 lub nowszy**. Postępuj zgodnie z instrukcjami dotyczącymi zależności i środowiska w tej lekcji, zamiast polegać wyłącznie na konfiguracji głównej.
 
-Nie zapomnij [dodać gwiazdki (🌟) temu repozytorium](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) aby łatwiej znaleźć je później.
+Nie zapomnij [dodać gwiazdki (🌟) temu repozytorium](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) — później łatwiej je znajdziesz.
 
-## 🧠 Gotowi do wdrożenia?
+## 🧠 Gotowy do wdrożenia?
 
-Jeśli szukasz bardziej zaawansowanych przykładów kodu, sprawdź nasz [zbiór przykładów kodu dotyczących generatywnej AI](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst) w językach **Python** i **TypeScript**.
+Jeśli szukasz bardziej zaawansowanych przykładów kodu, sprawdź naszą [kolekcję przykładów kodu dotyczących generatywnej AI](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst) w językach **Python** i **TypeScript**.
 
-## 🗣️ Poznaj innych kursantów i uzyskaj pomoc
+## 🗣️ Poznaj innych uczestników i uzyskaj pomoc
 
-Dołącz do naszego [oficjalnego serwera Discord Microsoft Foundry](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) aby poznać innych uczestników tego kursu, nawiązać z nimi kontakt i uzyskać pomoc.
+Dołącz do naszego [oficjalnego serwera Discord Microsoft Foundry](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) aby poznać innych uczestników kursu, nawiązać kontakty i uzyskać pomoc.
 
 Zadawaj pytania lub podziel się opinią o produkcie na naszym [forum deweloperów Microsoft Foundry](https://aka.ms/azureaifoundry/forum?WT.mc_id=academic-105485-koreyst) w serwisie GitHub.
 
@@ -88,51 +88,51 @@ Odwiedź stronę [Microsoft for Startups](https://www.microsoft.com/startups?WT.
 
 ## 🙏 Chcesz pomóc?
 
-Masz sugestie albo znalazłeś błędy ortograficzne lub w kodzie? [Zgłoś problem](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) lub [utwórz żądanie ściągnięcia](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
+Masz sugestie albo zauważyłeś błędy ortograficzne lub w kodzie? [Zgłoś problem](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) lub [utwórz pull request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
 
 ## 📂 Każda lekcja zawiera:
 
 - Krótkie wprowadzenie wideo do tematu
 - Lekcję w formie tekstowej w pliku README
-- Przykłady kodu, jeśli mają zastosowanie: Python i TypeScript z użyciem dostawcy modelu właściwego dla lekcji albo Python i .NET w lekcji 17
+- Przykłady kodu tam, gdzie ma to zastosowanie: Python i TypeScript z użyciem dostawcy modeli danej lekcji albo Python i .NET w lekcji 17
 - Linki do dodatkowych materiałów, które pomogą Ci kontynuować naukę
 
 ## 🗃️ Lekcje
 
 | #   | **Link do lekcji**                                                                                                                              | **Opis**                                                                                 | **Wideo**                                                                   | **Dodatkowa nauka**                                                             |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| 00  | [Konfiguracja kursu](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)                                                                 | **Nauka:** Jak skonfigurować środowisko programistyczne                                            | Wideo wkrótce                                                                 | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 01  | [Wprowadzenie do generatywnej AI i LLM-ów](./01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)                              | **Nauka:** Zrozumienie, czym jest generatywna AI i jak działają duże modele (językowe (LLM-y)) w praktyce.       | [Wideo](https://aka.ms/gen-ai-lesson-1-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 02  | [Poznawanie i porównywanie różnych LLM-ów](./02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)             | **Nauka:** Jak wybrać odpowiedni model do danego zastosowania                                      | [Wideo](https://aka.ms/gen-ai-lesson2-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 03  | [Odpowiedzialne korzystanie z generatywnej AI](./03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)                           | **Nauka:** Jak odpowiedzialnie tworzyć aplikacje oparte na generatywnej AI                                  | [Wideo](https://aka.ms/gen-ai-lesson3-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 04  | [Podstawy inżynierii promptów](./04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)             | **Nauka:** Najlepsze praktyki inżynierii promptów w praktyce                                           | [Wideo](https://aka.ms/gen-ai-lesson4-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 05  | [Tworzenie zaawansowanych promptów](./05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)                                                | **Nauka:** Jak stosować techniki inżynierii promptów, które poprawiają uzyskiwane wyniki. | [Wideo](https://aka.ms/gen-ai-lesson5-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 00  | [Konfiguracja kursu](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)                                                                 | **Nauka:** Konfiguracja środowiska programistycznego                                            | Wideo wkrótce                                                                 | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 01  | [Wprowadzenie do generatywnej AI i dużych modeli językowych](./01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)                              | **Nauka:** Zrozumienie, czym jest generatywna AI i jak działają duże modele językowe (LLM) .       | [Wideo](https://aka.ms/gen-ai-lesson-1-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 02  | [Poznawanie i porównywanie różnych LLM](./02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)             | **Nauka:** Jak wybrać model odpowiedni do danego zastosowania                                      | [Wideo](https://aka.ms/gen-ai-lesson2-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 03  | [Odpowiedzialne korzystanie z generatywnej AI](./03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)                           | **Nauka:** Jak odpowiedzialnie tworzyć aplikacje wykorzystujące generatywną AI                                  | [Wideo](https://aka.ms/gen-ai-lesson3-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 04  | [Poznaj podstawy inżynierii promptów](./04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)             | **Nauka:** Najlepsze praktyki inżynierii promptów w praktyce                                           | [Wideo](https://aka.ms/gen-ai-lesson4-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 05  | [Tworzenie zaawansowanych promptów](./05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)                                                | **Nauka:** Jak stosować techniki inżynierii promptów, które poprawiają ich skuteczność. | [Wideo](https://aka.ms/gen-ai-lesson5-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 06  | [Tworzenie aplikacji do generowania tekstu](./06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)                                | **Tworzenie:** Aplikacja do generowania tekstu z użyciem Azure OpenAI / OpenAI API                                | [Wideo](https://aka.ms/gen-ai-lesson6-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 07  | [Tworzenie aplikacji czatowych](./07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)                                     | **Tworzenie:** Techniki wydajnego tworzenia i integrowania aplikacji czatowych.               | [Wideo](https://aka.ms/gen-ai-lessons7-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 08  | [Tworzenie aplikacji wyszukiwania i baz danych wektorowych](./08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **Tworzenie:** Aplikacja wyszukiwania wykorzystująca embeddingi do wyszukiwania danych.                        | [Wideo](https://aka.ms/gen-ai-lesson8-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 07  | [Tworzenie aplikacji czatowych](./07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)                                     | **Tworzenie:** Techniki efektywnego tworzenia i integrowania aplikacji czatowych.               | [Wideo](https://aka.ms/gen-ai-lessons7-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 08  | [Tworzenie aplikacji wyszukujących z bazami danych wektorowych](./08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **Tworzenie:** Aplikacja wyszukująca, która wykorzystuje embeddingi do przeszukiwania danych.                        | [Wideo](https://aka.ms/gen-ai-lesson8-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 09  | [Tworzenie aplikacji do generowania obrazów](./09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **Tworzenie:** Aplikacja do generowania obrazów                                                       | [Wideo](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)  | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 10  | [Tworzenie aplikacji AI bez kodu](./10-building-low-code-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                       | **Tworzenie:** Aplikacja generatywnej AI wykorzystująca narzędzia low-code                                     | [Wideo](https://aka.ms/gen-ai-lesson10-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 10  | [Tworzenie aplikacji AI bez kodu](./10-building-low-code-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                       | **Tworzenie:** Aplikacja wykorzystująca generatywną AI, zbudowana za pomocą narzędzi low-code                                     | [Wideo](https://aka.ms/gen-ai-lesson10-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 11  | [Integrowanie aplikacji zewnętrznych za pomocą wywoływania funkcji](./11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst) | **Tworzenie:** Czym jest wywoływanie funkcji i jakie ma zastosowania w aplikacjach                          | [Wideo](https://aka.ms/gen-ai-lesson11-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 12  | [Projektowanie UX dla aplikacji AI](./12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **Poznaj:** Jak stosować zasady projektowania UX podczas tworzenia aplikacji generatywnej AI         | [Wideo](https://aka.ms/gen-ai-lesson12-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 13  | [Zabezpieczanie aplikacji generatywnej AI](./13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **Poznaj:** Zagrożenia i ryzyka dotyczące systemów AI oraz metody ich zabezpieczania.             | [Wideo](https://aka.ms/gen-ai-lesson13-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 14  | [Cykl życia aplikacji generatywnej AI](./14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)           | **Poznaj:** Narzędzia i metryki do zarządzania cyklem życia LLM oraz LLMOps                         | [Wideo](https://aka.ms/gen-ai-lesson14-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 15  | [Generowanie wspomagane wyszukiwaniem (RAG) i wektorowe bazy danych](./15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst)        | **Zbuduj:** Aplikację wykorzystującą strukturę RAG do pobierania osadzeń z wektorowej bazy danych  | [Wideo](https://aka.ms/gen-ai-lesson15-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 16  | [Modele open source i Hugging Face](./16-open-source-models/README.md?WT.mc_id=academic-105485-koreyst)                                    | **Zbuduj:** Aplikację wykorzystującą modele open source dostępne na Hugging Face                    | [Wideo](https://aka.ms/gen-ai-lesson16-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 17  | [Tworzenie agentów AI](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Zbuduj:** Agentów za pomocą Microsoft Agent Framework i Foundry Agent Service                      | [Wideo (wcześniejsze struktury)](https://aka.ms/gen-ai-lesson17-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 18  | [Dostrajanie LLM](./18-fine-tuning/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Poznaj:** Czym jest dostrajanie LLM, dlaczego się je wykonuje i jak to robić                                            | [Wideo](https://aka.ms/gen-ai-lesson18-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 19  | [Tworzenie z użyciem SLM](./19-slm/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Poznaj:** Korzyści płynące z tworzenia rozwiązań z użyciem małych modeli językowych                                            | Wideo już wkrótce | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 20  | [Tworzenie z użyciem modeli Mistral](./20-mistral/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Poznaj:** Funkcje i różnice między modelami z rodziny Mistral                                           | Wideo już wkrótce | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 21  | [Tworzenie z użyciem modeli Meta](./21-meta/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Poznaj:** Funkcje i różnice między modelami z rodziny Meta                                           | Wideo już wkrótce | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 12  | [Projektowanie UX dla aplikacji AI](./12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **Ucz się:** Jak stosować zasady projektowania UX podczas tworzenia aplikacji generatywnej AI         | [Wideo](https://aka.ms/gen-ai-lesson12-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 13  | [Zabezpieczanie aplikacji generatywnej AI](./13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **Ucz się:** Zagrożenia i ryzyka dotyczące systemów AI oraz metody ich zabezpieczania.             | [Wideo](https://aka.ms/gen-ai-lesson13-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 14  | [Cykl życia aplikacji generatywnej AI](./14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)           | **Ucz się:** Narzędzia i metryki do zarządzania cyklem życia LLM oraz LLMOps                         | [Wideo](https://aka.ms/gen-ai-lesson14-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 15  | [Generowanie wspomagane wyszukiwaniem (RAG) i wektorowe bazy danych](./15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst)        | **Twórz:** Aplikacja korzystająca z platformy RAG do pobierania wektorów osadzeń z wektorowych baz danych  | [Wideo](https://aka.ms/gen-ai-lesson15-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 16  | [Modele open source i Hugging Face](./16-open-source-models/README.md?WT.mc_id=academic-105485-koreyst)                                    | **Twórz:** Aplikacja korzystająca z modeli open source dostępnych w Hugging Face                    | [Wideo](https://aka.ms/gen-ai-lesson16-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 17  | [Tworzenie agentów AI](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Twórz:** Agentów za pomocą Microsoft Agent Framework i Foundry Agent Service                      | [Wideo (wcześniejsze platformy)](https://aka.ms/gen-ai-lesson17-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 18  | [Dostrajanie LLM-ów](./18-fine-tuning/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Ucz się:** Co, dlaczego i jak w kwestii dostrajania LLM-ów                                            | [Wideo](https://aka.ms/gen-ai-lesson18-gh?WT.mc_id=academic-105485-koreyst) | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 19  | [Tworzenie z użyciem SLM-ów](./19-slm/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Ucz się:** Zalety tworzenia z użyciem małych modeli językowych                                            | Wideo wkrótce | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 20  | [Tworzenie z użyciem modeli Mistral](./20-mistral/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Ucz się:** Cechy i różnice między modelami z rodziny Mistral                                           | Wideo wkrótce | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 21  | [Tworzenie z użyciem modeli Meta](./21-meta/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Ucz się:** Cechy i różnice między modelami z rodziny Meta                                           | Wideo wkrótce | [Dowiedz się więcej](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 
 ### 🌟 Szczególne podziękowania
 
-Szczególne podziękowania dla [**Johna Aziza**](https://github.com/john0isaac?WT.mc_id=academic-105485-koreyst) za stworzenie wszystkich akcji i przepływów pracy GitHub
+Szczególne podziękowania dla [**Johna Aziza**](https://github.com/john0isaac?WT.mc_id=academic-105485-koreyst) za utworzenie wszystkich GitHub Actions i przepływów pracy
 
-[**Bernharda Merkle’a**](https://github.com/bmerkle?WT.mc_id=academic-105485-koreyst) za wniesienie kluczowego wkładu w każdą lekcję, który poprawił komfort nauki i korzystania z kodu.
+[**Bernharda Merkle**](https://github.com/bmerkle?WT.mc_id=academic-105485-koreyst) za kluczowy wkład w każdą lekcję, który poprawił komfort nauki i pracy z kodem.
 
 ## 🎒 Inne kursy
 
-Nasz zespół tworzy także inne kursy! Sprawdź:
+Nasz zespół tworzy również inne kursy! Zobacz:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -164,25 +164,25 @@ Nasz zespół tworzy także inne kursy! Sprawdź:
 [![Cyberbezpieczeństwo dla początkujących](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
 [![Tworzenie stron internetowych dla początkujących](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
 [![Internet rzeczy dla początkujących](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![Tworzenie aplikacji XR dla początkujących](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Tworzenie XR dla początkujących](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Seria o Copilocie
-[![Copilot do programowania w parach z AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot do programowania w parze z AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot dla C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
 [![Przygoda z Copilotem](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ## Uzyskaj pomoc
 
-Jeśli utkniesz lub masz pytania dotyczące tworzenia aplikacji AI, dołącz do innych uczących się i doświadczonych programistów, aby porozmawiać o MCP. To wspierająca społeczność, w której mile widziane są pytania, a wiedzą dzielimy się otwarcie.
+Jeśli utkniesz lub masz pytania dotyczące tworzenia aplikacji AI, dołącz do innych uczących się i doświadczonych programistów, aby porozmawiać o MCP. To przyjazna społeczność, w której można swobodnie zadawać pytania i dzielić się wiedzą.
 
 [![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 Jeśli chcesz przekazać opinię o produkcie lub zgłosić błędy napotkane podczas tworzenia, odwiedź:
 
-[![Forum programistów Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum?WT.mc_id=academic-105485-koreyst)
+[![Forum deweloperów Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum?WT.mc_id=academic-105485-koreyst)
 
 ---
 

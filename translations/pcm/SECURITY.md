@@ -1,44 +1,48 @@
-## Security
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.8 BLOCK -->
 
-Microsoft dey take di security of dia software products and services serious, e include all di source code repositories wey dem dey manage through dia GitHub organizations, wey include [Microsoft](https://github.com/microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), and [our GitHub organizations](https://opensource.microsoft.com/).
+## Sekuriti
 
-If you feel say you don find security wahala for any Microsoft-owned repository wey match [Microsoft's definition of a security vulnerability](https://aka.ms/opensource/security/definition), abeg report am to us as we describe below.
+Microsoft dey take sekuriti of our software products and services seriously. Dis one include all source code repositories wey dey under our GitHub organizations, including [Microsoft](https://github.com/microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), and [our GitHub organizations](https://opensource.microsoft.com/).
 
-## How to Report Security Wahala
+If you believe say you don find security vulnerability for any repository wey Microsoft own, and e meet [Microsoft definition of security vulnerability](https://aka.ms/opensource/security/definition), abeg report am to us as we explain below.
 
-**Abeg no report security wahala through public GitHub issues.**
+## How to Report Security Issues
 
-Instead, abeg report am to di Microsoft Security Response Center (MSRC) for [https://msrc.microsoft.com/create-report](https://aka.ms/opensource/security/create-report).
+**Abeg no report security vulnerabilities through public GitHub issues.**
 
-If you wan submit am without logging in, send email go [secure@microsoft.com](mailto:secure@microsoft.com). If e possible, encrypt your message with our PGP key; abeg download am from di [Microsoft Security Response Center PGP Key page](https://aka.ms/opensource/security/pgpkey).
+Instead, abeg report dem to Microsoft Security Response Center (MSRC) for [https://msrc.microsoft.com/create-report](https://aka.ms/opensource/security/create-report).
 
-You suppose get response within 24 hours. If for any reason you no get response, abeg follow up with email to make sure say we receive your original message. You fit find more information for [microsoft.com/msrc](https://aka.ms/opensource/security/msrc).
+If you prefer to send am without logging in, email [secure@microsoft.com](mailto:secure@microsoft.com). If e possible, encrypt your message with our PGP key; abeg download am from [Microsoft Security Response Center PGP Key page](https://aka.ms/opensource/security/pgpkey).
 
-Abeg include di information wey we request below (as much as you fit provide) to help us understand di nature and scope of di possible wahala:
+You suppose receive response within 24 hours. If you no receive am for any reason, abeg follow up by email to make sure say we receive your first message. You fit find more information for [microsoft.com/msrc](https://aka.ms/opensource/security/msrc). 
 
-  * Di type of wahala (e.g. buffer overflow, SQL injection, cross-site scripting, etc.)
-  * Full paths of source file(s) wey relate to di wahala
-  * Di location of di affected source code (tag/branch/commit or direct URL)
-  * Any special configuration wey you need to reproduce di wahala
-  * Step-by-step instructions to reproduce di wahala
+Abeg include the information we request wey dey listed below (as much as you fit provide) to help us understand the kind and scope of the possible issue better:
+
+  * Kind of issue (for example, buffer overflow, SQL injection, cross-site scripting, and so on)
+  * Full paths for source file(s) wey relate to how the issue happen
+  * The location of the affected source code (tag/branch/commit or direct URL)
+  * Any special configuration wey person need to reproduce the issue
+  * Instructions, step by step, to reproduce the issue
   * Proof-of-concept or exploit code (if e possible)
-  * Di impact of di wahala, including how attacker fit use am
+  * Impact of the issue, including how attacker fit exploit am
 
-Dis information go help us triage your report quick.
+Dis information go help us triage your report faster.
 
-If you dey report for bug bounty, di more complete your report be, di higher di bounty award fit be. Abeg visit our [Microsoft Bug Bounty Program](https://aka.ms/opensource/security/bounty) page for more details about di active programs wey we get.
+If you dey report am for bug bounty, more complete reports fit lead to higher bounty award. Abeg visit our [Microsoft Bug Bounty Program](https://aka.ms/opensource/security/bounty) page to get more details about our active programs.
 
-## Preferred Languages
+## Languages We Prefer
 
-We dey prefer make all communication dey for English.
+We prefer make all communication dey for English.
 
 ## Policy
 
-Microsoft dey follow di principle of [Coordinated Vulnerability Disclosure](https://aka.ms/opensource/security/cvd).
+Microsoft dey follow the principle of [Coordinated Vulnerability Disclosure](https://aka.ms/opensource/security/cvd).
+
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am correct, abeg sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument wey dey im native language na di main source wey you go trust. For important information, e better make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

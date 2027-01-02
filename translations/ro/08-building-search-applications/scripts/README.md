@@ -1,6 +1,6 @@
 # Pregătirea datelor de transcriere
 
-Scripturile de pregătire a datelor de transcriere descarcă transcrierile videoclipurilor de pe YouTube și le pregătesc pentru a fi utilizate cu exemplul Semantic Search with OpenAI Embeddings and Functions.
+Scripturile de pregătire a datelor de transcriere descarcă transcrierile videoclipurilor YouTube și le pregătesc pentru a fi utilizate cu exemplul Semantic Search with OpenAI Embeddings and Functions.
 
 Scripturile de pregătire a datelor de transcriere au fost testate pe cele mai recente versiuni de Windows 11, macOS Ventura și Ubuntu 22.04 (și versiunile ulterioare).
 
@@ -14,8 +14,8 @@ Scripturile de pregătire a datelor de transcriere au fost testate pe cele mai r
 
 > [!NOTE]
 > Pentru aceste instrucțiuni, folosim grupul de resurse numit „semantic-video-search” din East US.
-> Puteți schimba numele grupului de resurse, dar, când schimbați locația resurselor, 
-> consultați [tabelul disponibilității modelelor](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Puteți schimba numele grupului de resurse, dar dacă schimbați locația resurselor, 
+> verificați [tabelul de disponibilitate a modelelor](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Obțineți punctul final și cheile pentru a le utiliza în această aplicație
+1. Obțineți punctul final și cheile necesare pentru utilizarea în această aplicație
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Implementați următoarele modele:
-   - `text-embedding-3-small` versiunea `1`, cu numele `text-embedding-3-small`
-   - `gpt-5-mini` numit `gpt-5-mini`
+   - `text-embedding-3-small` versiunea `1`, numită `text-embedding-3-small`
+   - `gpt-6-luna` versiunea `2026-09-22`, numită `gpt-6-luna`; verificați mai întâi [evaluarea ciclului de viață al furnizorului](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) și disponibilitatea regională
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,11 +53,12 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## Software necesar
@@ -66,7 +67,7 @@ az cognitiveservices account deployment create \
 
 ## Variabile de mediu
 
-Următoarele variabile de mediu sunt necesare pentru a rula scripturile de pregătire a datelor pentru transcrierile de pe YouTube.
+Următoarele variabile de mediu sunt necesare pentru a rula scripturile de pregătire a datelor de transcriere YouTube.
 
 ### Pe Windows
 
@@ -76,14 +77,14 @@ Se recomandă să adăugați variabilele la `user` variabilele de mediu.
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### Pe Linux și macOS
 
-Se recomandă să adăugați următoarele comenzi export la `~/.bashrc` sau `~/.zshrc` fișier.
+Se recomandă să adăugați următoarele comenzi export la fișierul `~/.bashrc` sau `~/.zshrc` .
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Instalați bibliotecile Python necesare
 
-Scripturile de pregătire a datelor sunt incluse în acest depozit; nu este nevoie să clonați un depozit separat pentru exemplu. Din directorul rădăcină al depozitului, accesați folderul scripts și creați un mediu virtual.
+Scripturile de pregătire a datelor sunt incluse în acest depozit; nu este necesar să clonați un depozit separat pentru exemplu. Din rădăcina depozitului, accesați folderul scripts și creați un mediu virtual.
 
 Pe Windows:
 
@@ -115,9 +116,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Rulați scripturile de pregătire a datelor pentru transcrierile de pe YouTube
+## Rulați scripturile de pregătire a datelor de transcriere YouTube
 
-Rulați comanda pentru sistemul dvs. de operare din `08-building-search-applications/scripts` folder. Scripturile apelează API-ul YouTube Data și Azure OpenAI, ceea ce poate genera costuri.
+Rulați comanda corespunzătoare sistemului dvs. de operare din folderul `08-building-search-applications/scripts` . Scripturile apelează YouTube Data API și Azure OpenAI, ceea ce poate genera costuri.
 
 ### Pe Windows
 

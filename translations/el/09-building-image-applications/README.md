@@ -32,16 +32,27 @@
 
 ### Ποιο μοντέλο `gpt-image` να χρησιμοποιήσω;
 
-Στο Microsoft Foundry τα παρακάτω είναι **Γενικά Διαθέσιμα**:
+**Ανασκόπηση κύκλου ζωής, 11 Δεκεμβρίου 2026:** Τα δείγματα Python και TypeScript χρησιμοποιούν πλέον **`gpt-image-2.5-flare`**, με τις μορφές αιτημάτων δημιουργίας και επεξεργασίας που περιγράφονται παρακάτω. Το Flare είναι η γρήγορη, καθημερινή επιλογή εικόνας· χρησιμοποιούμε μεσαία ποιότητα αντί για την ακριβότερη μέγιστη ρύθμιση. Αυτή η μετεγκατάσταση καταργεί τη διακοπή λειτουργίας του απευθείας OpenAI `gpt-image-2` διακοπή λειτουργίας, αλλά αυτό δεν **εγγυάται ότι δεν θα υπάρξει απόσυρση έως τις 11 Ιουνίου 2027**. Το Azure και το απευθείας OpenAI έχουν διαφορετικά χρονοδιαγράμματα.
 
 | Μοντέλο | Σημειώσεις |
 | --- | --- |
-| **`gpt-image-2`** | Το πιο πρόσφατο και ικανό μοντέλο εικόνας - συνιστώμενο προεπιλεγμένο. |
-| `gpt-image-1.5` | Γενικά διαθέσιμο; καλή ποιότητα με χαμηλότερο κόστος. |
-| `gpt-image-1-mini` | Γενικά διαθέσιμο; ταχύτερο / χαμηλότερο κόστος. |
-| `gpt-image-1` | Μόνο για δοκιμή. |
+| **`gpt-image-2.5-flare`** | Νέα επιλογή δείγματος. Το γενικό χρονοδιάγραμμα της Azure αναφέρει την έκδοση `2026-09-09`, GA, απόσυρση στις 9 Σεπτεμβρίου 2027· η αναφορά Images API της παραθέτει το snapshot `2026-09-08`. Ελέγξτε την ακριβή έκδοση ανάπτυξης και το SKU αντί να θεωρείτε αυτές τις ημερομηνίες εναλλάξιμες. Το Direct OpenAI χρησιμοποιεί snapshot `gpt-image-2.5-flare-2026-09-08`, χωρίς ανακοινωμένο τερματισμό στο χρονοδιάγραμμα που ελέγχθηκε· αυτό δεν αποτελεί εγγύηση έξι μηνών. |
+| `gpt-image-2` | Προηγούμενη επιλογή δείγματος. Η έκδοση Azure `2026-04-21` αποσύρεται στις 21 Οκτωβρίου 2027. Το Direct OpenAI την έχει καταργήσει και θα διακόψει τη λειτουργία της στις 10 Φεβρουαρίου 2027. |
+| `gpt-image-2.5-sunburst` | Άλλη επιλογή Azure με GA στο χρονοδιάγραμμα. Δεν είναι απαραίτητη για αυτή την άσκηση· αξιολογήστε το κόστος και την ποιότητά της πριν από την αλλαγή. |
+| `gpt-image-1.5` | Η απόσυρση από την Azure στις 16 Ιουνίου 2027 αφήνει μόνο πέντε ημέρες μετά το όριο, χωρίς να εγγυάται ότι δεν θα καταργηθεί. Το Direct OpenAI διέκοψε τη λειτουργία της την 1η Δεκεμβρίου 2026. |
+| `gpt-image-1-mini` | Η Azure την αποσύρει στις 7 Απριλίου 2027· το Direct OpenAI διέκοψε τη λειτουργία της την 1η Δεκεμβρίου 2026. Δεν αποτελεί αντικατάσταση για αυτό το χρονικό διάστημα. |
+| `gpt-image-1` | Η προσφορά προεπισκόπησης της Azure αποσύρθηκε στις 28 Οκτωβρίου 2026. Μην την αναπτύξετε. |
 
-Ελέγχετε πάντα την τρέχουσα [λίστα μοντέλων εικόνας Foundry](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) για διαθεσιμότητα και περιοχές.
+Η Azure τεκμηριώνει το Flare στο v1 [τελικό σημείο δημιουργίας](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) και [τελικό σημείο επεξεργασίας](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). Και τα δύο δέχονται `1024x1024`, `quality="medium"` και `output_format="png"` και επιστρέφουν δεδομένα εικόνας base64. Μην στέλνετε την παρωχημένη `response_format` παράμετρο. [Κάρτα μοντέλου OpenAI](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) επιβεβαιώνει τη δημιουργία, την επεξεργασία και το inpainting για το άμεσο στιγμιότυπο OpenAI.
+
+Πριν από την παροχή, ολοκληρώστε την [επισκόπηση του κύκλου ζωής του παρόχου](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), συμπεριλαμβανομένων των ημερομηνιών απόσυρσης για νέους πελάτες, της περιφερειακής διαθεσιμότητας και του κόστους. Οι μορφές API ελέγχθηκαν με βάση την τεκμηρίωση και δοκιμές εκτός σύνδεσης, όχι μέσω ζωντανής ανάπτυξης εικόνας.
+
+**Το ζωντανό εργαστήριο παραμένει αποκλεισμένο για αυτό το χρονικό διάστημα αξιολόγησης.** Δεν επιστράφηκε καταχώριση Flare
+στον περιφερειακό κατάλογο του ελεγμένου δοκιμαστικού πόρου, και κανένα μοντέλο εικόνας δεν
+αναπτύχθηκε. Η πολιτική εικόνων της OpenAI προβλέπει ελάχιστη προειδοποίηση απόσυρσης τριών μηνών,
+όχι έξι μηνών. Οι παρακάτω οδηγίες διατηρούν την άσκηση δημιουργίας και
+επεξεργασίας για μια ξεχωριστά εγκεκριμένη ανάπτυξη· ούτε τα εικονικά byte PNG
+ούτε η δημιουργία κειμένου μέσω Foundry Local επαληθεύει αυτό το εργαστήριο εικόνων.
 
 > **Σημαντικό:** Τα μοντέλα `gpt-image` επιστρέφουν την παραγόμενη εικόνα ως **base64** (`b64_json`), όχι ως URL. Ο κώδικάς σας αποκωδικοποιεί τη συμβολοσειρά base64 σε bytes και τη σώζει - δεν υπάρχει URL εικόνας για λήψη.
 
@@ -51,17 +62,19 @@
 
 ### 1. Δημιουργία και ανάπτυξη μοντέλου
 
-Ακολουθήστε τον οδηγό [δημιουργίας πόρου](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) για να δημιουργήσετε έναν πόρο Microsoft Foundry, και στη συνέχεια αναπτύξτε ένα μοντέλο εικόνας - συνιστάται το **`gpt-image-2`**.
+Για το Azure, επιλέξτε μια `gpt-image-2.5-flare` ανάπτυξη αφού ελέγξετε την ακριβή έκδοση, περιοχή και διάρκεια υποστήριξης παραπάνω. Χρησιμοποιήστε τον [οδηγό δημιουργίας πόρου](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) αν δεν διαθέτετε ήδη έναν συμβατό πόρο. Για απευθείας χρήση του OpenAI, επιβεβαιώστε ότι έχετε πρόσβαση σε `gpt-image-2.5-flare-2026-09-08`. Οι αιτήσεις δημιουργίας εικόνων χρεώνονται· το απευθείας σενάριο OpenAI πραγματοποιεί ένα αίτημα δημιουργίας και ένα αίτημα επεξεργασίας.
 
 ### 2. Ρυθμίστε το `.env` σας
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-Βρείτε αυτές τις τιμές στη σελίδα **Deployments** του πόρου σας στο [Foundry portal](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+Βρείτε αυτές τις τιμές στη σελίδα **Αναπτύξεις** του πόρου σας στην [πύλη Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Διατηρήστε την ανάπτυξη εικόνας ξεχωριστή από `AZURE_OPENAI_DEPLOYMENT`, την οποία χρησιμοποιούν άλλα μαθήματα για κείμενο. Τα αυτόνομα σκριπτ Azure και η εφαρμογή TypeScript εξακολουθούν να δέχονται την παλιά μεταβλητή ως εφεδρική επιλογή για υπάρχουσες ρυθμίσεις μόνο για εικόνες.
+
+Για απευθείας χρήση του OpenAI, ορίστε `OPENAI_API_KEY`. Το σενάριο χρησιμοποιεί από προεπιλογή το στιγμιότυπο Flare με ημερομηνία· ορίστε `OPENAI_IMAGE_MODEL` μόνο όταν επιλέγετε σκόπιμα κάποιο άλλο συμβατό μοντέλο εικόνας με ελεγμένο κύκλο ζωής.
 
 ### 3. Εγκαταστήστε τις βιβλιοθήκες
 
@@ -88,30 +101,31 @@ pip install -r requirements.txt
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# Κατευθύνετε τον πελάτη στην πηγή Azure OpenAI (Microsoft Foundry) σας.
-# Τα μοντέλα εικόνων απαιτούν πρόσφατη έκδοση API - ελέγξτε τα έγγραφα Foundry για την έκδοση που απαιτεί το μοντέλο σας.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # π.χ. "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # επίσης 1536x1024 (οριζόντιο), 1024x1536 (κατακόρυφο), ή "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# τα μοντέλα gpt-image επιστρέφουν base64 (b64_json), όχι URL - αποκωδικοποιήστε το σε bytes.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -128,15 +142,22 @@ Image.open(image_path).show()
 
 ## Επεξεργασία εικόνων
 
-Τα μοντέλα `gpt-image` μπορούν να **επεξεργαστούν** μια υπάρχουσα εικόνα: δώστε την εικόνα, μια προαιρετική **μάσκα** (που σηματοδοτεί την περιοχή προς αλλαγή), και ένα αίτημα που περιγράφει την αλλαγή. Όπως στη δημιουργία, οι επεξεργασίες επιστρέφονται ως base64.
+`gpt-image` τα μοντέλα μπορούν να **επεξεργαστούν** μια υπάρχουσα εικόνα: δώστε την εικόνα, ένα προαιρετικό **μάσκα** (που υποδεικνύει την περιοχή προς αλλαγή), και μια προτροπή που περιγράφει την αλλαγή. Όπως και στη δημιουργία, οι επεξεργασίες επιστρέφονται ως base64. Η μάσκα πρέπει να είναι αρχείο PNG μικρότερο από 4 MB, να έχει τις ίδιες διαστάσεις με την εικόνα εισόδου και να χρησιμοποιεί διαφανή pixel για την περιοχή προς αλλαγή.
+
+Εκτελέστε αυτό το παράδειγμα από τον κατάλογο του μαθήματος για να χρησιμοποιήσετε την εικόνα του lounge και την αντίστοιχη μάσκα στο `images/`. Χρησιμοποιεί το ίδιο πρόγραμμα-πελάτη και την ίδια ανάπτυξη με το παράδειγμα δημιουργίας. Χρησιμοποιήστε `images.edit`, όχι το καταργημένο DALL-E `images.create_variation` λειτουργία.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -176,13 +197,13 @@ prompt = f"{meta_prompt}\nCreate an image of a bunny on a horse, holding a lolli
 
 Δοκιμάστε το μόνοι σας και μετά συγκρίνετε με τις λύσεις αναφοράς:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) πλήρης εφαρμογή δημιουργίας: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) λύση:** Συγκρίνετε την εργασία σας με [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) εφαρμογή:** Εξερευνήστε το πλήρες παράδειγμα δημιουργίας στο [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) εφαρμογή:** Δείτε το άμεσο παράδειγμα OpenAI στο [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) εφαρμογή:** Εξερευνήστε [το έργο δημιουργίας εικόνων](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **..NET (Azure) σημειωματάριο:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) εξακολουθεί να χρησιμοποιεί την παλαιότερη διαδρομή SDK. Το συμβόλαιο αιτημάτων Flare και το runtime του εξακολουθούν να χρειάζονται επικύρωση· για αυτήν τη μετάβαση, χρησιμοποιήστε το παράδειγμα v1 σε Python ή TypeScript.
 
-Επίσης επεξεργαστείτε τα σημειωματάρια στο [python/](../../../09-building-image-applications/python) (`aoai-assignment.ipynb` για Azure, `oai-assignment.ipynb` για OpenAI).
+Για καθοδηγούμενη εξάσκηση, εργαστείτε με τα σημειωματάρια στον [φάκελο Python](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` για το Azure ή `oai-assignment.ipynb` για το OpenAI.
 
 ## Υπέροχη δουλειά! Συνεχίστε τη μάθησή σας
 

@@ -68,7 +68,7 @@ Each lesson also includes a "Keep Learning" section with additional learning too
 
 We have created a **[Course Setup](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)** lesson to help you with setting up your development environment.
 
-[Lesson 17](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) has its own setup: **Python 3.11+** or the **.NET 8 SDK or later**, a Microsoft Foundry project and Microsoft Entra ID sign-in. Follow its lesson-local dependency and environment instructions rather than the root setup alone.
+The course recommends **Python 3.14.11**, with **Python 3.12** as the minimum. [Lesson 17](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) also needs its own dependencies, a Microsoft Foundry project and Microsoft Entra ID sign-in; its alternative is the **.NET 8 SDK or later**. Follow its lesson-local dependency and environment instructions rather than the root setup alone.
 
 Don't forget to [star (🌟) this repo](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) to find it easier later.
 

@@ -73,11 +73,11 @@ LLM種類繁多，所選模型取決於你的用途、數據、支付意願等�
 
 LLM亦可依輸出類型分類。
 
-嵌入模型是一組可將文字轉換成數值形式的模型，這種形式稱為嵌入，是輸入文字的數值表示法。嵌入可讓機器更容易理解詞語或句子之間的關係，亦可作為其他模型的輸入，例如分類模型，或在數值資料上表現更佳的分群模型。嵌入模型常用於遷移學習：先為一項替代任務建立模型（該任務有大量資料），然後模型權重 (嵌入) 會重新用於其他下游任務。此類別的一個例子是 [OpenAI 嵌入](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
+嵌入向量是一組可將文字轉換成數值形式（稱為嵌入向量）的模型，而嵌入向量就是輸入文字的數值表示。嵌入向量讓機器更容易理解詞語或句子之間的關係，並可作為其他模型的輸入，例如分類模型，或在數值資料上表現較佳的分群模型。嵌入模型通常用於遷移學習：先為一項數據豐富的代理任務建立模型，再將模型權重 (嵌入向量) 重新用於其他下游任務。此類別的一個例子是 [OpenAI 嵌入向量](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
 ![向量嵌入](../../../translated_images/zh-HK/Embedding.c3708fe988ccf760.webp)
 
-圖像生成模型是用來生成圖像的模型。這些模型常用於圖像編輯、圖像合成和圖像轉換。圖像生成模型通常以大型圖像資料集進行訓練，例如 [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)，並可用來生成新圖像，或透過圖像修補、超解像和色彩化技術編輯現有圖像。例子包括 [GPT Image 模型](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst)、[Stable Diffusion 模型](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)和 Imagen 模型。
+影像生成模型是用來生成影像的模型。這些模型常用於影像編輯、影像合成及影像轉換。影像生成模型通常以大型影像資料集訓練，例如 [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)，並可用修補、超解像及著色技術生成新影像或編輯現有影像。例子包括 [GPT Image 模型](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion 模型](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)，以及 Imagen 模型。
 
 ![圖像生成](../../../translated_images/zh-HK/Image.349c080266a763fd.webp)
 
@@ -106,7 +106,6 @@ LLM亦可依輸出類型分類。
 模型為神經網路的產物，包括參數、權重、架構、分詞器及配置。要在本地或私有環境運行模型，需合適硬件、服務基礎設施、監控，以及兼容的開源/開權授權或商用授權。開權模型如Llama 4或Mistral可自託管，惟仍需計算能力與運營專業知識。
 
 ## 如何在Azure上測試及迭代不同模型以理解性能
-
 
 當我們團隊探索現有的大語言模型（LLM）現況並為其場景挑選出合適的候選模型後，下一步是用他們的數據和工作負載對模型進行測試。這是一個通過實驗和測量進行的反覆過程。
 我們之前提及的大多數模型（OpenAI 模型、類似 Llama 4 和 Mistral 的開放權重模型，以及 Hugging Face 模型）都可以在 [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst) 中找到。

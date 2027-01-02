@@ -1,46 +1,62 @@
-# Construindo com Modelos Mistral
+# Desenvolvimento com modelos Mistral 
 
-## Introdução
+## Introdução 
 
-Esta lição abordará:
-- Explorando os diferentes Modelos Mistral
-- Entendendo os casos de uso e cenários para cada modelo
-- Explorando exemplos de código que mostram as características únicas de cada modelo.
+Esta lição abordará: 
+- Exploração dos diferentes modelos Mistral 
+- Compreensão dos casos de uso e cenários de cada modelo 
+- Exploração de exemplos de código que mostram os recursos exclusivos de cada modelo. 
 
-## Os Modelos Mistral
+## Os modelos Mistral 
 
-Nesta lição, exploraremos 3 modelos diferentes da Mistral:
-**Mistral Large**, **Mistral Small** e **Mistral Nemo**.
+Nesta lição, exploraremos 3 modelos Mistral diferentes: 
+**Mistral Large**, **Mistral Small** e **Mistral Nemo**. 
 
-Mistral Large e Mistral Small estão disponíveis em [Modelos do Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) e são cobrados conforme o uso na sua assinatura do Azure. Mistral NeMo não é mais oferecido no Foundry, então esta lição usa apenas seu tokenizador, que é executado localmente sem uma chamada de API.
+Os exercícios hospedados do Mistral abaixo precisam de uma atualização do ciclo de vida antes de poderem ser usados durante o período de revisão de seis meses. Conforme verificado em **11 de dezembro de 2026**, `Mistral-Large-3` está em versão prévia, sem data de descontinuação publicada, e `mistral-small-2503` já foi descontinuado e será retirado em **15 de fevereiro de 2027**. Consulte a [revisão do ciclo de vida do provedor](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) antes da implantação.
 
-> **Observação:** O GitHub Models foi descontinuado no final de julho de 2026, então esta lição usa o Microsoft Foundry Models. Saiba mais sobre como usar [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) para criar protótipos com modelos de IA. 
+As opções de modelo de geração permanecem inalteradas até que uma substituição Mistral compatível seja verificada. A substituição Small sugerida, `mistralai-mistral-small-4-119b-2603`, usa computação gerenciada. O [guia de computação gerenciada](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed?WT.mc_id=academic-105485-koreyst) documenta o mesmo `/openai/v1/` formato de solicitação, mas as solicitações devem usar um **nome de implantação**, em vez do ID do modelo no catálogo. Esse formato de API compartilhado não comprova o comportamento de amostragem nem o suporte deste modelo específico até **11 de junho de 2027**.
+
+Para viabilizar o exercício hospedado, um mantenedor precisa de uma versão de modelo Mistral aprovada/e de um modelo de runtime, cota de aceleradores para computação gerenciada, um orçamento de inferência e evidências do ciclo de vida para esse caminho de hospedagem. A computação gerenciada cobra pelos aceleradores alocados e tem responsabilidades de filtragem de conteúdo diferentes das da oferta hospedada atual; não a provisione apenas para fazer funcionar o nome de modelo antigo. `mistral-large-4-latest` também está em versão prévia no cronograma verificado, portanto não é uma alternativa documentada para seis meses. Os exercícios de tokenizador NeMo/Large são separados: a retirada de uma oferta hospedada não implica a retirada dos arquivos de tokenizador baixados.
+
+O catálogo do Foundry Local inclui `mistral-nemo-12b-instruct`. Em 11 de dezembro de 2026,
+baixamos sua variante de CPU, `mistral-nemo-12b-instruct-generic-cpu:1` (com cerca de
+7 GB), e a testamos com o Foundry Local CLI 0.14.0 e o pacote de runtime 2.4.1. Ele
+respondeu a uma solicitação curta e traduziu uma frase para o espanhol. Uma solicitação que
+oferecia ao modelo uma ferramenta de função falhou com um erro do servidor; portanto, não confie
+na chamada de ferramentas local com esta variante nessa versão. Essas verificações breves não
+validam a comparação entre Large/e Small nem o exercício completo de recuperação. A
+[matriz de compatibilidade local](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers)
+mantém separados esses limites de capacidade e ciclo de vida.
+
+> **Observação:** O GitHub Models foi retirado no fim de julho de 2026, então esta lição usa o Microsoft Foundry Models. Veja mais detalhes sobre como usar [o Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) para prototipar com modelos de IA. 
 
 
 ## Mistral Large 3
-O Mistral Large 3 é atualmente o principal modelo da Mistral e foi projetado para uso empresarial. No Microsoft Foundry, ele está disponível com o ID do modelo `Mistral-Large-3`.
+Atualmente, o Mistral Large 3 é o modelo principal da Mistral e foi projetado para uso empresarial. No Microsoft Foundry, ele está disponível com o ID de modelo `Mistral-Large-3`.
 
-> **Observação:** As versões anteriores desta lição usavam o Mistral Large 2 (`Mistral-large-2407`). Esse modelo e seu sucessor `Mistral-large-2411` foram descontinuados no Microsoft Foundry, então os exemplos agora usam o Mistral Large 3.
+> **Observação:** As versões anteriores desta lição usavam o Mistral Large 2 (`Mistral-large-2407`). Esse modelo e seu sucessor `Mistral-large-2411` foram retirados do Microsoft Foundry, então os exemplos agora usam o Mistral Large 3.
 
-Em comparação com versões anteriores do Mistral Large, o modelo oferece
--  Janela de contexto maior - até 256 mil tokens
--  Pesos abertos sob a Licença Apache 2.0, usando uma arquitetura esparsa de Mistura de Especialistas (MoE)
--  Alto desempenho multilíngue - os idiomas incluem: inglês, francês, alemão, espanhol, italiano, português, neerlandês, russo, chinês, japonês, coreano, árabe e hindi.
+Em comparação com as versões anteriores do Mistral Large, o modelo oferece
+-  Janela de contexto maior — até 256 mil tokens
+-  Pesos abertos sob a licença Apache 2.0, usando uma arquitetura esparsa de mistura de especialistas (MoE) arquitetura
+-  Forte desempenho multilíngue — os idiomas incluem: inglês, francês, alemão, espanhol, italiano, português, holandês, russo, chinês, japonês, coreano, árabe e hindi.
 
-Com essas características, o Mistral Large se destaca em
-- *Generação Aumentada por Recuperação (RAG)* - devido à janela de contexto maior
-- *Chamada de Função* - este modelo possui chamada nativa de função, permitindo integração com ferramentas e APIs externas. Essas chamadas podem ser feitas em paralelo ou uma após a outra em ordem sequencial.
-- *Geração de Código* - este modelo se destaca na geração de Python, Java, TypeScript e C++.
+Com esses recursos, o Mistral Large se destaca em 
+- *Geração aumentada por recuperação (RAG)* — graças à janela de contexto maior
+- *Chamada de funções* — este modelo tem chamada de funções nativa, que permite a integração com ferramentas e APIs externas. Essas chamadas podem ser feitas em paralelo ou uma após a outra, em sequência. 
+- *Geração de código* — este modelo se destaca na geração de código Python, Java, TypeScript e C++. 
 
-### Exemplo de RAG usando Mistral Large 3 
+### Exemplo de RAG com Mistral Large 3 
 
-Neste exemplo, estamos usando Mistral Large 3 para executar um padrão RAG em um documento de texto. A pergunta está escrita em coreano e pergunta sobre as atividades do autor antes da faculdade. 
+Neste exemplo, usamos o Mistral Large 3 para executar um padrão RAG em um documento de texto. A pergunta está escrita em coreano e questiona sobre as atividades do autor antes da faculdade. 
 
-Ele usa o modelo Cohere Embed v4 (`embed-v-4-0`) para criar embeddings do documento de texto, bem como da pergunta. Para esta amostra, usa o pacote Python faiss como armazenamento vetorial. 
+Ele usa a `text-embedding-3-small` (versão do Azure `1`) para criar embeddings tanto do documento quanto da pergunta. Um **embedding** é uma lista de números que representa o significado do texto; o FAISS pesquisa nessas listas passagens semelhantes. Isso substitui a `embed-v-4-0` oferta hospedada do Cohere, que será retirada em **1º de junho de 2027**, sem alterar o exercício de geração do Mistral.
 
-Os exemplos chamam os Microsoft Foundry Models com o pacote Python `openai` (`pip install openai`) por meio do endpoint `/openai/v1/` compatível com OpenAI do recurso Foundry. 
+Implante o modelo de embedding no mesmo recurso do Foundry e defina `AZURE_INFERENCE_EMBEDDINGS_MODEL` como seu nome de implantação. Execute novamente toda a célula de recuperação para regenerar **todos os** vetores do documento e da consulta e recriar o índice. Mesmo quando dois modelos produzem a mesma quantidade de valores, seus vetores não são intercambiáveis. Essa alteração de embedding não resolve o bloqueio do ciclo de vida da geração do Mistral.
 
-O prompt enviado ao modelo Mistral inclui tanto as perguntas quanto os trechos recuperados que são semelhantes à pergunta. O modelo então fornece uma resposta em linguagem natural.
+Os exemplos chamam o Microsoft Foundry Models usando o `openai` pacote Python (`pip install openai`) por meio do endpoint compatível com OpenAI do recurso do Foundry `/openai/v1/` . 
+
+O prompt enviado ao modelo Mistral inclui tanto as perguntas quanto os trechos recuperados que são semelhantes à pergunta. Em seguida, o modelo fornece uma resposta em linguagem natural. 
 
 ```python 
 pip install faiss-cpu
@@ -80,7 +96,8 @@ chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "embed-v-4-0" # Cohere Embed v4
+# Deploy text-embedding-3-small version 1; use it for both documents and queries.
+embed_model_name = os.environ.get("AZURE_INFERENCE_EMBEDDINGS_MODEL", "text-embedding-3-small")
 
 # The same client is used to create embeddings
 embed_response = client.embeddings.create(
@@ -94,10 +111,11 @@ text_embeddings = []
 for item in embed_response.data:
     length = len(item.embedding)
     text_embeddings.append(item.embedding)
-text_embeddings = np.array(text_embeddings)
+text_embeddings = np.array(text_embeddings, dtype=np.float32)
 
 
 d = text_embeddings.shape[1]
+# Rebuild from these new document vectors; do not reuse an index from another model.
 index = faiss.IndexFlatL2(d)
 index.add(text_embeddings)
 
@@ -108,7 +126,7 @@ question_embedding = client.embeddings.create(
     model=embed_model_name
 )
 
-question_embeddings = np.array(question_embedding.data[0].embedding)
+question_embeddings = np.array(question_embedding.data[0].embedding, dtype=np.float32)
 
 
 D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
@@ -139,25 +157,25 @@ chat_response = client.chat.completions.create(
 print(chat_response.choices[0].message.content)
 ```
 
-## Mistral Small
-Mistral Small é outro modelo da família Mistral dentro da categoria premier/enterprise. Como o nome sugere, este modelo é um Modelo de Linguagem Pequeno (SLM). As vantagens de usar Mistral Small são que ele é:
-- Econômico em comparação com LLMs Mistral como Mistral Large e NeMo - redução de preço de 80%
-- Baixa latência - resposta mais rápida comparada aos LLMs da Mistral
-- Flexível - pode ser implantado em diferentes ambientes com menos restrições quanto aos recursos necessários.
+## Mistral Small 
+O Mistral Small é outro modelo da família Mistral, da categoria premium/empresarial. Como o nome sugere, este é um modelo de linguagem pequeno (SLM). As vantagens de usar o Mistral Small são: 
+- Economia de custos em comparação com LLMs Mistral como Mistral Large e NeMo — redução de preço de 80%
+- Baixa latência — respostas mais rápidas em comparação com os LLMs da Mistral
+- Flexível — pode ser implantado em diferentes ambientes com menos restrições quanto aos recursos necessários. 
 
 
-Mistral Small é ótimo para:
-- Tarefas baseadas em texto, como sumarização, análise de sentimento e tradução.
-- Aplicações onde são feitas solicitações frequentes devido à sua relação custo-benefício
-- Tarefas de código com baixa latência, como revisão e sugestões de código
+O Mistral Small é ideal para: 
+- Tarefas baseadas em texto, como sumarização, análise de sentimento e tradução. 
+- Aplicações com solicitações frequentes, graças à sua eficiência de custos 
+- Tarefas de código com baixa latência, como revisão e sugestões de código 
 
-> **Observação:** O modelo `Mistral-small` original foi descontinuado no Microsoft Foundry. Os exemplos usam `mistral-small-2503` (Mistral Small 3.1). Os modelos são descontinuados ao longo do tempo, então consulte o [cronograma de descontinuação dos modelos do Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst) e use o Mistral Small mais recente disponível no seu catálogo do Foundry caso este tenha sido descontinuado.
+> **Bloqueio do ciclo de vida:** `mistral-small-2503` foi descontinuado em **9 de outubro de 2026** e será retirado em **15 de fevereiro de 2027**. Não inicie uma nova implantação para este exercício. Consulte o [cronograma de retirada de modelos do Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst); uma substituição precisa preservar o objetivo Mistral desta comparação e ter um contrato de API verificado.
 
-## Comparando Mistral Small e Mistral Large
+## Comparação entre Mistral Small e Mistral Large 
 
-Para mostrar as diferenças de latência entre Mistral Small e Large, execute as células abaixo.
+Para mostrar as diferenças de latência entre Mistral Small e Large, execute as células abaixo. 
 
-Você deverá ver uma diferença nos tempos de resposta entre 3-5 segundos. Observe também os comprimentos e estilos de resposta para o mesmo prompt.
+Você deverá notar uma diferença nos tempos de resposta de 3 a 5 segundos. Observe também o tamanho e o estilo das respostas para o mesmo prompt.  
 
 ```python 
 
@@ -233,26 +251,26 @@ print(response.choices[0].message.content)
 
 ## Mistral NeMo
 
-Mistral NeMo é um modelo aberto lançado sob a Licença Apache 2.0. 
+O Mistral NeMo é um modelo aberto lançado sob a licença Apache 2.0. 
 
-É visto como uma atualização do LLM open source anterior da Mistral, Mistral 7B.
+Ele é considerado uma atualização do LLM de código aberto anterior da Mistral, o Mistral 7B. 
 
-Algumas outras características do modelo NeMo são:
+Outros recursos do modelo NeMo incluem: 
 
-- *Tokenização mais eficiente:* Este modelo usa o tokenizador Tekken em vez do mais comumente usado tiktoken. Isso permite melhor desempenho em mais idiomas e códigos.
+- *Tokenização mais eficiente:* Este modelo usa o tokenizador Tekken em vez do tiktoken, mais usado. Isso proporciona melhor desempenho com mais idiomas e código. 
 
-- *Ajuste fino (Finetuning):* O modelo base está disponível para ajuste fino. Isso permite mais flexibilidade para casos de uso onde ajuste fino pode ser necessário.
+- *Ajuste fino:* O modelo base está disponível para ajuste fino. Isso proporciona mais flexibilidade para casos de uso que possam exigir ajuste fino. 
 
-- *Chamada Nativa de Função* - Assim como o Mistral Large, este modelo foi treinado para chamadas de função. Isso o torna único como um dos primeiros modelos open source a fazê-lo.
+- *Chamada de funções:* A Mistral treinou o NeMo para chamada de funções, o que significa que o modelo pode solicitar que seu código execute uma ferramenta. Seu runtime também precisa oferecer suporte a chamadas de ferramentas. Nesta revisão, o Foundry Local rejeitou uma solicitação de ferramenta de função para a variante de CPU do NeMo; portanto, teste sua própria configuração primeiro.
 
 
-### Comparando Tokenizadores
+### Comparação de tokenizadores 
 
-Neste exemplo, veremos como o Mistral NeMo lida com a tokenização em comparação com o Mistral Large.
+Neste exemplo, veremos como o Mistral NeMo lida com a tokenização em comparação com o Mistral Large. 
 
-Ambas as amostras usam o mesmo prompt. O Mistral NeMo introduziu o tokenizador Tekken, que precisa de menos tokens do que o tokenizador SentencePiece mais antigo, usado nas versões anteriores do Mistral Large. O Mistral Large 3 agora também usa o Tekken, então você deve ver as duas amostras retornarem o mesmo número de tokens. 
+Os dois exemplos usam o mesmo prompt. O Mistral NeMo introduziu o tokenizador Tekken, que precisa de menos tokens do que o antigo tokenizador SentencePiece usado pelas versões anteriores do Mistral Large. O Mistral Large 3 também usa o Tekken agora, então os dois exemplos devem retornar a mesma quantidade de tokens. 
 
-> **Observação:** O Mistral NeMo não é mais oferecido no catálogo de modelos do Microsoft Foundry. Os exemplos de tokenizador abaixo são executados localmente com o pacote `mistral-common`, que baixa o arquivo de tokenizador de cada modelo do Hugging Face, então não precisam de uma implantação de modelo nem de uma chave de API.
+> **Observação:** O Mistral NeMo não está mais disponível no catálogo de modelos do Microsoft Foundry. Os exemplos de tokenizador abaixo são executados localmente com o `mistral-common` pacote, que baixa o arquivo do tokenizador de cada modelo do Hugging Face, portanto não precisam de uma implantação de modelo nem de uma chave de API.
 
 ```bash
 pip install "mistral-common[hf-hub]"
@@ -370,9 +388,9 @@ tokens, text = tokenized.tokens, tokenized.text
 print(len(tokens))
 ```
 
-## O aprendizado não para aqui, continue a jornada
+## O aprendizado não termina aqui; continue sua jornada
 
-Após completar esta lição, confira nossa [coleção de Aprendizado de IA Generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para continuar aprimorando seu conhecimento em IA Generativa!
+Depois de concluir esta lição, confira nossa [coleção de aprendizado de IA generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para continuar aprimorando seus conhecimentos sobre IA generativa!
 
 ---
 

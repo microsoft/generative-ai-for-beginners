@@ -1,89 +1,91 @@
 # Įvadas į neuroninius tinklus. Daugiasluoksnis perceptronas
 
-Ankstesniame skyriuje susipažinote su pačiu paprasčiausiu neuroninio tinklo modeliu – vieno sluoksnio perceptronu, kuris yra linijinis dviejų klasių klasifikatorius.
+Ankstesniame skyriuje susipažinote su paprasčiausiu neuroninio tinklo modeliu – vienasluoksniu perceptronu, tiesiniu dvejetainės klasifikacijos modeliu.
 
-Šiame skyriuje išplėsime šį modelį į lankstesnę sistemą, kuri leis mums:
+Šiame skyriuje išplėsime šį modelį ir sukursime lankstesnę sistemą, kuri leis mums:
 
-* atlikti **daugiaklasę klasifikaciją** be dviejų klasių atskyrimo
-* spręsti **regresijos uždavinius** be klasifikacijos
-* atskirti klases, kurios nėra linijiškai atskiriamos
+* atlikti **daugiaklasę klasifikaciją** papildomai prie dviejų klasių klasifikavimo
+* spręsti **regresijos uždavinius** papildomai prie klasifikavimo
+* atskirti klases, kurios nėra tiesiškai atskiriamos
 
 Taip pat sukursime savo modulinę sistemą Python kalba, kuri leis konstruoti įvairias neuroninių tinklų architektūras.
 
 ## Mašininio mokymosi formalizavimas
 
-Pradėkime nuo mašininio mokymosi uždavinio formalizavimo. Tarkime, turime mokymo duomenų rinkinį **X** su žymėmis **Y**, ir turime sukurti modelį *f*, kuris darytų kuo tikslesnes prognozes. Prognozių kokybė matuojama **nuostolių funkcija** ℒ. Dažniausiai naudojamos šios nuostolių funkcijos:
+Pradėkime nuo mašininio mokymosi uždavinio formalizavimo. Tarkime, turime mokymo duomenų rinkinį **X** su žymomis **Y**, ir turime sukurti modelį *f* kuris pateiktų kuo tikslesnes prognozes. Prognozių kokybė matuojama pagal **nuostolio funkciją** &lagran;. Dažnai naudojamos šios nuostolio funkcijos:
 
-* Regresijos uždaviniui, kai reikia prognozuoti skaičių, galime naudoti **absoliutinę paklaidą** ∑<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>| arba **kvadratinę paklaidą** ∑<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Klasifikacijai naudojame **0-1 nuostolį** (kuris iš esmės atitinka modelio **tikslumą**), arba **logistinį nuostolį**.
+* Regresijos uždaviniui, kai reikia nuspėti skaičių, galime naudoti **absoliutinę paklaidą** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, arba **kvadratinę paklaidą** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Klasifikavimo uždaviniams naudojame **0–1 nuostolį** (kuris iš esmės yra toks pat kaip **tikslumas** modelio), arba **logistinį nuostolį**.
 
-Vieno sluoksnio perceptronui funkcija *f* buvo apibrėžta kaip linijinė funkcija *f(x)=wx+b* (čia *w* – svorių matrica, *x* – įvesties požymių vektorius, o *b* – poslinkio vektorius). Skirtingoms neuroninių tinklų architektūroms ši funkcija gali būti sudėtingesnė.
+Vienasluoksnio perceptrono atveju funkcija *f* buvo apibrėžta kaip tiesinė funkcija *f(x)=wx+b* (čia *w* yra svorių matrica, *x* yra įvesties požymių vektorius, o *b* yra poslinkių vektorius). Skirtingose neuroninių tinklų architektūrose ši funkcija gali būti sudėtingesnės formos.
 
-> Klasifikacijos atveju dažnai norime, kad tinklo išvestis būtų atitinkamų klasių tikimybės. Norint paversti bet kokius skaičius į tikimybes (pvz., normalizuoti išvestį), dažnai naudojama **softmax** funkcija σ, ir tada funkcija *f* tampa *f(x)=σ(wx+b)*
+> Klasifikavimo atveju dažnai pageidaujama, kad tinklo išvestis būtų atitinkamų klasių tikimybės. Norėdami bet kokius skaičius paversti tikimybėmis (pavyzdžiui, normalizuoti išvestį), dažnai naudojame **softmax** funkciją &sigma;, o funkcija *f* tampa *f(x)=&sigma;(wx+b)*
 
-Aukščiau pateiktoje *f* apibrėžtyje *w* ir *b* vadinami **parametrais** θ=⟨*w,b*⟩. Turėdami duomenų rinkinį ⟨**X**,**Y**⟩, galime apskaičiuoti bendrą klaidą visame rinkinyje kaip parametrų θ funkciją.
+Apibrėžtyje *f* aukščiau *w* ir *b* vadinami **parametrais** &theta;=⟨*w,b*⟩. Turėdami duomenų rinkinį ⟨**X**,**Y**⟩, galime apskaičiuoti bendrą viso duomenų rinkinio paklaidą kaip parametrų funkciją &theta;.
 
-> ✅ **Neuroninio tinklo mokymo tikslas – sumažinti klaidą keičiant parametrus θ**
+> ✅ **Neuroninio tinklo mokymo tikslas – keičiant parametrus sumažinti paklaidą &theta;**
 
-## Gradientinis nuolydžio mažinimas
+## Gradiento nusileidimo optimizavimas
 
-Yra gerai žinomas funkcijų optimizavimo metodas, vadinamas **gradientiniu nuolydžio mažinimu**. Jo esmė – galime apskaičiuoti nuostolių funkcijos išvestinę (daugiamatėje erdvėje vadinamą **gradientu**) pagal parametrus ir keisti parametrus taip, kad klaida mažėtų. Tai galima formalizuoti taip:
+Gerai žinomas funkcijų optimizavimo metodas vadinamas **gradiento nusileidimu**. Jo idėja – apskaičiuoti išvestinę (daugiamatėje situacijoje vadinamą **gradientu**) nuostolio funkcijos parametrų atžvilgiu ir keisti parametrus taip, kad paklaida mažėtų. Tai galima užrašyti taip:
 
-* Inicializuojame parametrus atsitiktinėmis reikšmėmis w<sup>(0)</sup>, b<sup>(0)</sup>
-* Kartojame šį žingsnį daug kartų:
-    - w<sup>(i+1)</sup> = w<sup>(i)</sup>-η∂ℒ/∂w
-    - b<sup>(i+1)</sup> = b<sup>(i)</sup>-η∂ℒ/∂b
+* Inicializuokite parametrus atsitiktinėmis reikšmėmis w<sup>(0)</sup>, b<sup>(0)</sup>
+* Daug kartų kartokite šį veiksmą:
+    - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
+    - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Mokymo metu optimizavimo žingsniai turėtų būti skaičiuojami pagal visą duomenų rinkinį (prisiminkite, kad nuostolis skaičiuojamas kaip suma per visus mokymo pavyzdžius). Tačiau realybėje imame mažas duomenų dalis, vadinamas **minipartijomis** (minibatches), ir gradientus skaičiuojame pagal duomenų pogrupį. Kadangi kiekvieną kartą pogrupis parenkamas atsitiktinai, šis metodas vadinamas **stochastiniu gradientiniu nuolydžio mažinimu** (SGD).
+Mokymo metu optimizavimo žingsniai turėtų būti apskaičiuojami atsižvelgiant į visą duomenų rinkinį (atminkite, kad nuostolis apskaičiuojamas kaip visų mokymo pavyzdžių suma). Tačiau praktikoje imame nedideles duomenų rinkinio dalis, vadinamas **minipartijomis**, ir apskaičiuojame gradientus pagal duomenų poaibį. Kadangi poaibis kiekvieną kartą parenkamas atsitiktinai, šis metodas vadinamas **stochastiniu gradiento nusileidimu** (SGD).
 
 ## Daugiasluoksniai perceptronai ir atgalinis sklidimas
 
-Vieno sluoksnio tinklas, kaip matėme, gali klasifikuoti tik linijiškai atskiriamas klases. Norėdami sukurti sudėtingesnį modelį, galime sujungti kelis tinklo sluoksnius. Matematiškai tai reiškia, kad funkcija *f* bus sudėtingesnės formos ir bus skaičiuojama keliais žingsniais:
+Kaip matėme aukščiau, vienasluoksnis tinklas gali klasifikuoti tiesiškai atskiriamas klases. Norėdami sukurti turtingesnį modelį, galime sujungti kelis tinklo sluoksnius. Matematiškai tai reikštų, kad funkcija *f* būtų sudėtingesnės formos ir būtų apskaičiuojama keliais žingsniais:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
-* z<sub>2</sub>=w<sub>2</sub>α(z<sub>1</sub>)+b<sub>2</sub>
-* f = σ(z<sub>2</sub>)
+* z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
+* f = &sigma;(z<sub>2</sub>)
 
-Čia α yra **nelinijinė aktyvacijos funkcija**, σ – softmax funkcija, o parametrai θ=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Čia &alpha; yra **netiesinė aktyvavimo funkcija**, &sigma; yra softmax funkcija, o parametrai &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Gradientinio nuolydžio mažinimo algoritmas išlieka toks pats, tačiau gradientus apskaičiuoti tampa sudėtingiau. Pagal grandinės išvestinės taisyklę galime išvestines apskaičiuoti taip:
+Gradiento nusileidimo algoritmas išliktų toks pat, tačiau apskaičiuoti gradientus būtų sudėtingiau. Taikydami grandinės išvestinės skaičiavimo taisyklę, galime apskaičiuoti išvestines taip:
 
-* ∂ℒ/∂w<sub>2</sub> = (∂ℒ/∂σ)(∂σ/∂z<sub>2</sub>)(∂z<sub>2</sub>/∂w<sub>2</sub>)
-* ∂ℒ/∂w<sub>1</sub> = (∂ℒ/∂σ)(∂σ/∂z<sub>2</sub>)(∂z<sub>2</sub>/∂α)(∂α/∂z<sub>1</sub>)(∂z<sub>1</sub>/∂w<sub>1</sub>)
+* &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
+* &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Grandinės išvestinės taisyklė naudojama nuostolių funkcijos išvestinėms pagal parametrus apskaičiuoti.
+> ✅ Grandinės išvestinės skaičiavimo taisyklė naudojama nuostolio funkcijos išvestinėms parametrų atžvilgiu apskaičiuoti.
 
-Atkreipkite dėmesį, kad visų šių išraiškų kairiausioji dalis yra ta pati, todėl galime efektyviai skaičiuoti išvestines pradedant nuo nuostolių funkcijos ir einant „atgal“ per skaičiavimų grafą. Todėl daugiasluoksnio perceptrono mokymo metodas vadinamas **atgaliniu sklidimu** (angl. backpropagation) arba 'backprop'.
+Atkreipkite dėmesį, kad visų šių išraiškų kairioji dalis yra vienoda, todėl galime veiksmingai skaičiuoti išvestines pradėdami nuo nuostolio funkcijos ir „judėdami atgal“ skaičiavimo grafu. Todėl daugiasluoksnio perceptrono mokymo metodas vadinamas **atgaliniu sklidimu**, arba „atgaliniu sklidimu“ (angl. backprop).
 
 
 
-> TODO: paveikslėlio šaltinis
+> TODO: paveikslėlio nuoroda
 
-> ✅ Atgalinį sklidimą detaliau nagrinėsime mūsų užrašinėje (notebook) pateiktame pavyzdyje.  
+> ✅ Atgalinį sklidimą daug išsamiau aptarsime užrašinės pavyzdyje.  
 
-## Išvada
+## Išvados
 
-Šioje pamokoje sukūrėme savo neuroninių tinklų biblioteką ir panaudojome ją paprastai dvimatės klasifikacijos užduočiai.
+Šioje pamokoje sukūrėme savo neuroninių tinklų biblioteką ir panaudojome ją paprastam dvimačiam klasifikavimo uždaviniui spręsti.
 
 ## 🚀 Iššūkis
 
-Pridedamoje užrašinėje įgyvendinsite savo sistemą daugiasluoksnių perceptronų kūrimui ir mokymui. Galėsite detaliai pamatyti, kaip veikia šiuolaikiniai neuroniniai tinklai.
+Pridedamoje užrašinėje įgyvendinsite savo sistemą, skirtą daugiasluoksniams perceptronams kurti ir mokyti. Galėsite išsamiai pamatyti, kaip veikia šiuolaikiniai neuroniniai tinklai.
 
-Pereikite prie OwnFramework užrašinės ir ją išspręskite.
+Atverkite OwnFramework užrašinę ir atlikite joje pateiktas užduotis.
 
 
 
-## Kartojimas ir savarankiškas mokymasis
+## Apžvalga ir savarankiškas mokymasis
 
-Atgalinis sklidimas yra dažnai naudojamas algoritmas dirbtiniame intelekte ir mašininio mokymosi srityje, todėl verta jį išsamiau išstudijuoti
+Atgalinis sklidimas yra dažnai dirbtiniame intelekte ir mašininiame mokymesi naudojamas algoritmas, kurį verta išsamiau išstudijuoti
 
 ## Užduotis
 
-Šioje laboratorijoje turite panaudoti šioje pamokoje sukurtą sistemą MNIST ranka rašytų skaitmenų klasifikavimo uždaviniui išspręsti.
+Šiame praktiniame darbe turėsite panaudoti šioje pamokoje sukurtą sistemą MNIST ranka rašytų skaitmenų klasifikavimo uždaviniui spręsti.
 
 * Instrukcijos
 * Užrašinė
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Svarbios informacijos atveju rekomenduojame profesionalų žmogaus vertimą. Mes neatsakome už nesusipratimus ar neteisingą interpretavimą, kilusį dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

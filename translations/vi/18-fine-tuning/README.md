@@ -1,142 +1,148 @@
-[![Các Mô Hình Mã Nguồn Mở](../../../translated_images/vi/18-lesson-banner.f30176815b1a5074.webp)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
+[![Mô hình mã nguồn mở](../../../translated_images/vi/18-lesson-banner.f30176815b1a5074.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
 
-# Tinh Chỉnh Mô Hình Ngôn Ngữ Lớn Của Bạn
+# Tinh chỉnh LLM
 
-Việc sử dụng các mô hình ngôn ngữ lớn để xây dựng các ứng dụng AI sinh tạo gặp phải những thách thức mới. Một vấn đề then chốt là đảm bảo chất lượng phản hồi (độ chính xác và sự phù hợp) trong nội dung do mô hình tạo ra cho một yêu cầu người dùng nhất định. Trong các bài học trước, chúng ta đã thảo luận về các kỹ thuật như kỹ thuật tạo prompt và tạo sinh hỗ trợ truy xuất dữ liệu nhằm giải quyết vấn đề bằng cách _chỉnh sửa đầu vào prompt_ cho mô hình hiện có.
+Việc sử dụng các mô hình ngôn ngữ lớn để xây dựng ứng dụng AI tạo sinh đi kèm những thách thức mới. Một vấn đề then chốt là đảm bảo chất lượng phản hồi (độ chính xác và mức độ liên quan) của nội dung do mô hình tạo ra cho một yêu cầu cụ thể của người dùng. Trong các bài học trước, chúng ta đã thảo luận về những kỹ thuật như thiết kế prompt và tạo sinh tăng cường truy xuất nhằm giải quyết vấn đề bằng cách _điều chỉnh đầu vào prompt_ cho mô hình hiện có.
 
-Trong bài học hôm nay, chúng ta sẽ bàn về kỹ thuật thứ ba, **tinh chỉnh**, nhằm giải quyết thách thức bằng cách _đào tạo lại mô hình_ với dữ liệu bổ sung. Hãy cùng tìm hiểu chi tiết.
+Trong bài học hôm nay, chúng ta sẽ tìm hiểu kỹ thuật thứ ba, đó là **tinh chỉnh**, nhằm giải quyết thách thức bằng cách _huấn luyện lại chính mô hình_ với dữ liệu bổ sung. Hãy cùng tìm hiểu chi tiết.
 
-## Mục Tiêu Học Tập
+## Mục tiêu học tập
 
-Bài học này giới thiệu khái niệm tinh chỉnh cho các mô hình ngôn ngữ đã được huấn luyện trước, khám phá lợi ích và thách thức của phương pháp này, và cung cấp hướng dẫn về khi nào và cách sử dụng tinh chỉnh để nâng cao hiệu suất các mô hình AI sinh tạo của bạn.
+Bài học này giới thiệu khái niệm tinh chỉnh các mô hình ngôn ngữ đã được huấn luyện trước, tìm hiểu lợi ích và thách thức của phương pháp này, đồng thời hướng dẫn thời điểm và cách sử dụng tinh chỉnh để cải thiện hiệu suất của các mô hình AI tạo sinh.
 
 Kết thúc bài học này, bạn sẽ có thể trả lời các câu hỏi sau:
 
 - Tinh chỉnh mô hình ngôn ngữ là gì?
-- Khi nào và tại sao việc tinh chỉnh lại hữu ích?
-- Làm thế nào để tôi tinh chỉnh một mô hình đã được huấn luyện trước?
+- Khi nào và vì sao tinh chỉnh hữu ích?
+- Tôi có thể tinh chỉnh mô hình đã được huấn luyện trước như thế nào?
 - Những hạn chế của việc tinh chỉnh là gì?
 
 Sẵn sàng chưa? Bắt đầu thôi.
 
-## Hướng Dẫn Minh Họa
+## Hướng dẫn minh họa
 
-Muốn có cái nhìn tổng quan về những gì sẽ học trước khi đi sâu? Hãy xem hướng dẫn minh họa này mô tả hành trình học tập cho bài học này - từ việc học các khái niệm cốt lõi và động lực tinh chỉnh, đến hiểu quy trình và các thực hành tốt nhất để thực hiện nhiệm vụ tinh chỉnh. Đây là chủ đề hấp dẫn để khám phá, đừng quên xem trang [Tài nguyên](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) để có thêm các liên kết hỗ trợ cho hành trình học tự hướng dẫn của bạn!
+Bạn muốn có cái nhìn tổng quan về nội dung sẽ học trước khi đi sâu vào chi tiết? Hãy xem hướng dẫn minh họa này, mô tả hành trình học tập của bài học — từ việc nắm các khái niệm cốt lõi và lý do cần tinh chỉnh, đến tìm hiểu quy trình và các phương pháp tốt nhất để thực hiện tác vụ tinh chỉnh. Đây là một chủ đề rất thú vị để khám phá, vì vậy đừng quên xem trang [Tài nguyên](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) để tìm thêm liên kết hỗ trợ hành trình tự học của bạn!
 
-![Hướng Dẫn Minh Họa Tinh Chỉnh Mô Hình Ngôn Ngữ](../../../translated_images/vi/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp)
+![Hướng dẫn minh họa về tinh chỉnh mô hình ngôn ngữ](../../../translated_images/vi/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp?WT.mc_id=academic-105485-koreyst)
 
-## Tinh Chỉnh Mô Hình Ngôn Ngữ Là Gì?
+## Tinh chỉnh mô hình ngôn ngữ là gì?
 
-Theo định nghĩa, các mô hình ngôn ngữ lớn được _huấn luyện trước_ trên một lượng lớn văn bản đa dạng có nguồn từ internet và các nguồn khác. Như chúng ta đã học trong các bài trước, cần các kỹ thuật như _kỹ thuật tạo prompt_ và _tạo sinh hỗ trợ truy xuất dữ liệu_ để cải thiện chất lượng phản hồi của mô hình cho các câu hỏi ("prompt") của người dùng.
+Theo định nghĩa, các mô hình ngôn ngữ lớn được _huấn luyện trước_ trên lượng lớn văn bản lấy từ nhiều nguồn đa dạng, bao gồm cả Internet. Như đã tìm hiểu trong các bài học trước, chúng ta cần những kỹ thuật như _thiết kế prompt_ và _tạo sinh tăng cường truy xuất_ để cải thiện chất lượng phản hồi của mô hình trước câu hỏi của người dùng (“prompt”).
 
-Một kỹ thuật tạo prompt phổ biến là cung cấp cho mô hình thêm hướng dẫn về những gì mong đợi trong phản hồi, thông qua _hướng dẫn_ (chỉ dẫn rõ ràng) hoặc _cung cấp một vài ví dụ_ (hướng dẫn ngụ ý). Đây gọi là _học theo mẫu ít_ nhưng có hai hạn chế:
+Một kỹ thuật thiết kế prompt phổ biến là hướng dẫn thêm cho mô hình về phản hồi mong đợi bằng cách cung cấp _chỉ dẫn_ (hướng dẫn rõ ràng) hoặc _đưa ra một vài ví dụ_ (hướng dẫn ngầm). Kỹ thuật này được gọi là _học với ít ví dụ_ nhưng có hai hạn chế:
 
-- Giới hạn số token của mô hình có thể hạn chế số lượng ví dụ bạn có thể cung cấp và hiệu quả.
-- Chi phí token của mô hình làm cho việc thêm ví dụ vào mỗi prompt trở nên đắt đỏ và hạn chế tính linh hoạt.
+- Giới hạn token của mô hình có thể hạn chế số lượng ví dụ bạn có thể đưa vào, làm giảm hiệu quả.
+- Chi phí token của mô hình có thể khiến việc thêm ví dụ vào mọi prompt trở nên tốn kém và giảm tính linh hoạt.
 
-Tinh chỉnh là thực hành phổ biến trong hệ thống học máy, nơi chúng ta lấy mô hình đã được huấn luyện trước và đào tạo lại với dữ liệu mới để cải thiện hiệu suất trên một nhiệm vụ cụ thể. Trong bối cảnh mô hình ngôn ngữ, ta có thể tinh chỉnh mô hình huấn luyện trước _với một bộ ví dụ được chọn lọc cho một tác vụ hoặc miền ứng dụng_ để tạo ra một **mô hình tùy chỉnh** chính xác và phù hợp hơn với tác vụ hay miền đó. Một lợi ích phụ của tinh chỉnh là nó có thể giảm số lượng ví dụ cần thiết cho học theo mẫu ít - giảm sử dụng token và chi phí liên quan.
+Tinh chỉnh là một thực hành phổ biến trong các hệ thống học máy, trong đó chúng ta lấy một mô hình đã được huấn luyện trước và huấn luyện lại bằng dữ liệu mới để cải thiện hiệu suất của mô hình trong một tác vụ cụ thể. Trong bối cảnh mô hình ngôn ngữ, chúng ta có thể tinh chỉnh mô hình đã được huấn luyện trước _bằng một tập hợp ví dụ được tuyển chọn cho một tác vụ hoặc lĩnh vực ứng dụng cụ thể_ để tạo ra một **mô hình tùy chỉnh** có thể chính xác và phù hợp hơn với tác vụ hoặc lĩnh vực cụ thể đó. Một lợi ích phụ của việc tinh chỉnh là nó cũng có thể giảm số lượng ví dụ cần dùng khi học với ít ví dụ — qua đó giảm mức sử dụng token và các chi phí liên quan.
 
-## Khi nào và tại sao nên tinh chỉnh mô hình?
+## Khi nào và vì sao nên tinh chỉnh mô hình?
 
-Trong _trường hợp này_, nói về tinh chỉnh là ám chỉ **tinh chỉnh có giám sát**, tức đào tạo lại bằng cách **thêm dữ liệu mới** không có trong tập dữ liệu huấn luyện gốc. Điều này khác với tinh chỉnh không giám sát, khi mô hình được đào tạo lại trên dữ liệu gốc nhưng với các siêu tham số khác nhau.
+Trong _bối cảnh_ này, khi nói về tinh chỉnh, chúng ta đang đề cập đến phương pháp tinh chỉnh có **giám sát** trong đó việc huấn luyện lại được thực hiện bằng cách **bổ sung dữ liệu mới** không có trong tập dữ liệu huấn luyện ban đầu. Phương pháp này khác với tinh chỉnh không giám sát, trong đó mô hình được huấn luyện lại trên dữ liệu ban đầu nhưng với các siêu tham số khác.
 
-Điều quan trọng cần nhớ là tinh chỉnh là một kỹ thuật nâng cao đòi hỏi một mức độ chuyên môn nhất định để đạt kết quả mong muốn. Nếu làm sai, nó có thể không mang lại cải tiến như mong đợi và thậm chí làm giảm hiệu suất mô hình cho miền bạn nhắm đến.
+Điều quan trọng cần nhớ là tinh chỉnh là một kỹ thuật nâng cao, đòi hỏi trình độ chuyên môn nhất định để đạt được kết quả mong muốn. Nếu thực hiện không đúng cách, phương pháp này có thể không mang lại cải thiện như kỳ vọng, thậm chí còn làm giảm hiệu suất của mô hình trong lĩnh vực mục tiêu.
 
-Vì vậy, trước khi học "cách" tinh chỉnh mô hình ngôn ngữ, bạn cần biết "tại sao" nên đi theo con đường này, và "khi nào" bắt đầu quy trình tinh chỉnh. Hãy bắt đầu bằng việc tự hỏi các câu hỏi sau:
+Vì vậy, trước khi tìm hiểu “cách” tinh chỉnh mô hình ngôn ngữ, bạn cần biết “vì sao” nên chọn hướng đi này và “khi nào” nên bắt đầu tinh chỉnh. Hãy bắt đầu bằng cách tự hỏi những câu sau:
 
-- **Trường hợp sử dụng**: Trường hợp _sử dụng_ của bạn cho tinh chỉnh là gì? Bạn muốn cải thiện khía cạnh nào của mô hình huấn luyện trước hiện tại?
-- **Các lựa chọn thay thế**: Bạn đã thử _các kỹ thuật khác_ để đạt kết quả mong muốn chưa? Sử dụng chúng để tạo nền so sánh.
-  - Kỹ thuật tạo prompt: Thử các phương pháp như few-shot với các ví dụ prompt phù hợp. Đánh giá chất lượng phản hồi.
-  - Tạo sinh hỗ trợ truy xuất: Thử bổ sung prompt với kết quả truy vấn dựa trên dữ liệu của bạn. Đánh giá chất lượng phản hồi.
-- **Chi phí**: Bạn đã xác định được chi phí của việc tinh chỉnh chưa?
-  - Tính khả thi - mô hình huấn luyện trước có cho phép tinh chỉnh không?
-  - Công sức - chuẩn bị dữ liệu huấn luyện, đánh giá & tinh chỉnh mô hình.
-  - Tính toán - cho việc chạy các job tinh chỉnh và triển khai mô hình tinh chỉnh.
-  - Dữ liệu - truy cập đủ ví dụ chất lượng cho tác động tinh chỉnh.
-- **Lợi ích**: Bạn đã xác nhận lợi ích của tinh chỉnh chưa?
-  - Chất lượng - mô hình tinh chỉnh có vượt trội so với nền tảng không?
-  - Chi phí - có giúp giảm sử dụng token bằng cách đơn giản hóa prompt không?
-  - Khả năng mở rộng - có thể tái sử dụng mô hình cơ sở cho các lĩnh vực mới không?
+- **Trường hợp sử dụng**: Trường hợp _sử dụng_ của bạn khi tinh chỉnh là gì? Bạn muốn cải thiện khía cạnh nào của mô hình đã được huấn luyện trước hiện tại?
+- **Phương án thay thế**: Bạn đã thử _các kỹ thuật khác_ để đạt được kết quả mong muốn chưa? Hãy dùng chúng để tạo cơ sở so sánh.
+  - Thiết kế prompt: Thử các kỹ thuật như prompting với ít ví dụ, sử dụng những ví dụ về phản hồi phù hợp với prompt. Đánh giá chất lượng phản hồi.
+  - Tạo sinh tăng cường truy xuất: Thử bổ sung vào prompt kết quả truy xuất từ dữ liệu của bạn bằng cách tìm kiếm. Đánh giá chất lượng phản hồi.
+- **Chi phí**: Bạn đã xác định chi phí tinh chỉnh chưa?
+  - Khả năng tinh chỉnh — mô hình đã được huấn luyện trước có sẵn để tinh chỉnh không?
+  - Công sức — cần để chuẩn bị dữ liệu huấn luyện, đánh giá và tinh chỉnh mô hình.
+  - Tính toán — cần để chạy các tác vụ tinh chỉnh và triển khai mô hình đã tinh chỉnh.
+  - Dữ liệu — có đủ ví dụ chất lượng để tạo tác động thông qua tinh chỉnh không?
+- **Lợi ích**: Bạn đã xác nhận lợi ích của việc tinh chỉnh chưa?
+  - Chất lượng — mô hình đã tinh chỉnh có vượt trội hơn mô hình cơ sở không?
+  - Chi phí — việc này có giảm mức sử dụng token nhờ đơn giản hóa prompt không?
+  - Khả năng mở rộng — bạn có thể sử dụng lại mô hình cơ sở cho các lĩnh vực mới không?
 
-Bằng cách trả lời các câu hỏi này, bạn sẽ quyết định được tinh chỉnh có phải là phương án phù hợp cho trường hợp của bạn không. Tốt nhất, phương án chỉ hợp lý nếu lợi ích vượt chi phí. Khi bạn quyết định tiến hành, hãy suy nghĩ về _cách_ để tinh chỉnh mô hình đã huấn luyện trước.
+Trả lời những câu hỏi này sẽ giúp bạn quyết định liệu tinh chỉnh có phải là phương pháp phù hợp cho trường hợp sử dụng của mình hay không. Lý tưởng nhất, chỉ nên chọn phương pháp này nếu lợi ích lớn hơn chi phí. Khi đã quyết định tiếp tục, đã đến lúc suy nghĩ về _cách_ tinh chỉnh mô hình đã được huấn luyện trước.
 
-Muốn có thêm cái nhìn sâu sắc về quá trình ra quyết định? Xem [Tinh chỉnh hay không tinh chỉnh](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
+Bạn muốn hiểu thêm về quy trình ra quyết định? Hãy xem [Có nên tinh chỉnh hay không](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
 
-## Làm thế nào để tinh chỉnh một mô hình huấn luyện trước?
+## Làm thế nào để tinh chỉnh mô hình đã được huấn luyện trước?
 
-Để tinh chỉnh một mô hình đã huấn luyện trước, bạn cần có:
+Để tinh chỉnh một mô hình đã được huấn luyện trước, bạn cần có:
 
-- một mô hình đã huấn luyện trước để tinh chỉnh
-- một bộ dữ liệu để dùng cho tinh chỉnh
-- môi trường đào tạo để chạy công việc tinh chỉnh
-- môi trường lưu trữ để triển khai mô hình tinh chỉnh
+- một mô hình đã được huấn luyện trước để tinh chỉnh
+- một tập dữ liệu để dùng cho việc tinh chỉnh
+- một môi trường huấn luyện để chạy tác vụ tinh chỉnh
+- một môi trường lưu trữ để triển khai mô hình đã tinh chỉnh
 
-## Tinh Chỉnh trên Microsoft Foundry
+## Tinh chỉnh trên Microsoft Foundry
 
-[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) là nơi bạn tinh chỉnh, triển khai và quản lý các mô hình tùy chỉnh trên Azure hiện nay (nơi này kết hợp Azure OpenAI Studio và Azure AI Studio trước đây). Trước khi bắt đầu công việc, bạn nên hiểu các lựa chọn Foundry cung cấp - cùng các thực hành tốt nhất được nền tảng khuyến nghị. Foundry sử dụng **LoRA (adaptation bậc thấp)** để tinh chỉnh mô hình hiệu quả, giúp việc đào tạo nhanh và tiết kiệm hơn việc đào tạo lại toàn bộ trọng số.
+[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) là nơi bạn tinh chỉnh, triển khai và quản lý các mô hình tùy chỉnh trên Azure hiện nay (nền tảng này hợp nhất những chức năng trước đây thuộc Azure OpenAI Studio và Azure AI Studio). Trước khi bắt đầu một tác vụ, bạn nên hiểu những lựa chọn Foundry cung cấp và các phương pháp tốt nhất mà nền tảng khuyến nghị. Bên dưới, Foundry sử dụng **LoRA (điều chỉnh hạng thấp)** để tinh chỉnh mô hình hiệu quả, giúp quá trình huấn luyện nhanh và tiết kiệm hơn so với huấn luyện lại mọi trọng số.
 
-### Bước 1: Chọn kỹ thuật đào tạo
+### Bước 1: Chọn kỹ thuật huấn luyện
 
-Foundry hỗ trợ ba kỹ thuật tinh chỉnh. **Bắt đầu với SFT** - nó bao quát phạm vi tình huống rộng nhất.
+Foundry hỗ trợ ba kỹ thuật tinh chỉnh. **Hãy bắt đầu với SFT** — kỹ thuật này đáp ứng nhiều tình huống nhất.
 
-| Kỹ thuật | Công dụng | Khi nào sử dụng |
+| Kỹ thuật | Cách thức hoạt động | Khi nào nên dùng |
 | --- | --- | --- |
-| **Tinh Chỉnh Có Giám Sát (SFT)** | Đào tạo trên cặp ví dụ đầu vào/đầu ra để mô hình học cách tạo phản hồi bạn muốn. | Mặc định cho hầu hết nhiệm vụ: chuyên môn hóa miền, hiệu suất tác vụ, phong cách và giọng điệu, tuân theo hướng dẫn, và thích ứng ngôn ngữ. |
-| **Tối Ưu Ưu Tiên Trực Tiếp (DPO)** | Học từ các cặp phản hồi _ưa thích và không ưa thích_ để điều chỉnh đầu ra phù hợp với sở thích con người. | Cải thiện chất lượng phản hồi, an toàn và sự phù hợp khi bạn có phản hồi so sánh. |
-| **Tinh Chỉnh Tăng Cường (RFT)** | Sử dụng tín hiệu thưởng từ _người đánh giá_ để tối ưu hành vi phức tạp với học tăng cường. | Miền mục tiêu, đòi hỏi suy luận cao (toán, hóa học, vật lý) với câu trả lời đúng/sai rõ ràng. Yêu cầu chuyên môn ML nhiều hơn. |
+| **Tinh chỉnh có giám sát (SFT)** | Huấn luyện trên các cặp ví dụ đầu vào/và đầu ra để mô hình học cách tạo ra phản hồi bạn mong muốn. | Lựa chọn mặc định cho hầu hết tác vụ: chuyên biệt hóa theo lĩnh vực, hiệu suất tác vụ, phong cách và giọng điệu, làm theo chỉ dẫn, và thích ứng ngôn ngữ. |
+| **Tối ưu hóa sở thích trực tiếp (DPO)** | Học từ các cặp phản hồi _được ưu tiên và không được ưu tiên_ để điều chỉnh đầu ra theo sở thích của con người. | Cải thiện chất lượng, độ an toàn và mức độ phù hợp của phản hồi khi bạn có phản hồi so sánh. |
+| **Tinh chỉnh tăng cường (RFT)** | Sử dụng tín hiệu phần thưởng từ _bộ đánh giá_ để tối ưu hóa các hành vi phức tạp bằng học tăng cường. | Các lĩnh vực có mục tiêu rõ ràng và đòi hỏi suy luận cao (toán học, hóa học, vật lý) với đáp án đúng và/sai rõ ràng. Đòi hỏi chuyên môn ML cao hơn. |
 
-### Bước 2: Chọn cấp độ đào tạo
+### Bước 2: Chọn cấp huấn luyện
 
-Foundry cho phép chọn cách và nơi chạy đào tạo:
+Foundry cho phép bạn chọn cách thức và nơi chạy quá trình huấn luyện:
 
-- **Chuẩn** - đào tạo ở vùng tài nguyên của bạn và đảm bảo dữ liệu nằm trong vùng đó. Dùng khi dữ liệu phải ở vị trí cụ thể.
-- **Toàn cầu** - rẻ hơn và nhanh hơn khi xếp hàng nhờ dùng năng lực ngoài vùng vùng của bạn (dữ liệu và trọng số được sao chép vào vùng đào tạo). Mặc định tốt khi không yêu cầu vị trí dữ liệu.
-- **Phát triển** - chi phí thấp nhất, dùng năng lực nhàn rỗi không đảm bảo độ trễ/SLA (các job có thể bị tạm dừng và tiếp tục). Lý tưởng cho thử nghiệm.
+- **Tiêu chuẩn** — huấn luyện trong khu vực của tài nguyên và đảm bảo dữ liệu được lưu trú tại đó. Dùng khi dữ liệu phải ở lại một khu vực cụ thể.
+- **Toàn cầu** — xếp hàng chờ rẻ và nhanh hơn nhờ sử dụng dung lượng bên ngoài khu vực của bạn (dữ liệu và trọng số được sao chép đến khu vực huấn luyện). Đây là lựa chọn mặc định phù hợp khi không bắt buộc lưu trú dữ liệu tại một khu vực.
+- **Nhà phát triển** — chi phí thấp nhất, sử dụng dung lượng nhàn rỗi và không có cam kết/SLA về độ trễ (các tác vụ có thể bị tạm dừng và tiếp tục lại). Lý tưởng cho việc thử nghiệm.
 
 ### Bước 3: Chọn mô hình cơ sở
 
-Các mô hình có thể tinh chỉnh gồm OpenAI `gpt-4o-mini`, `gpt-4o`, `gpt-4.1`, `gpt-4.1-mini`, và `gpt-4.1-nano` (SFT; dòng 4o/4.1 cũng hỗ trợ DPO), các mô hình suy luận `o4-mini` và `gpt-5` (RFT), cùng các mô hình mã nguồn mở như `Ministral-3B`, `Qwen-32B`, `Llama-3.3-70B-Instruct`, và `gpt-oss-20b` (SFT trên tài nguyên Foundry). Luôn kiểm tra [Danh sách mô hình tinh chỉnh hiện tại](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?WT.mc_id=academic-105485-koreyst#fine-tuning-models) để biết các phương pháp, vùng, và khả dụng được hỗ trợ.
+> **Trở ngại về vòng đời (đã kiểm tra ngày 11 tháng 12 năm 2026):** Bài tập `gpt-4.1-mini` SFT chưa được chứng nhận sau ngày **11 tháng 6 năm 2027**. Azure tách riêng thời điểm ngừng huấn luyện (không sớm hơn **ngày 14 tháng 4 năm 2027** đối với khách hàng hiện tại) với thời điểm ngừng triển khai mô hình đã tinh chỉnh (**ngày 14 tháng 10 năm 2027**). Dịch vụ tự phục vụ tinh chỉnh trực tiếp của OpenAI sẽ ngừng hoạt động vào ngày **15 tháng 12 năm 2026**. Hãy giữ nguyên mục tiêu học tập SFT: mô hình hỗ trợ suy luận hoặc tinh chỉnh tăng cường không tự động thay thế được SFT. Hãy kiểm tra [đánh giá vòng đời của nhà cung cấp](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) trước khi bắt đầu tác vụ.
 
-> Foundry cung cấp hai hình thức: **không máy chủ** (giá dựa trên mức tiêu thụ, không quản lý hạn ngạch GPU, OpenAI và các mô hình chọn lọc) và **tính toán có quản lý** (mang theo VM của bạn qua Azure Machine Learning để có dải mô hình rộng nhất). Phần lớn nên bắt đầu với không máy chủ.
+Bảng [hỗ trợ huấn luyện hiện tại](https://learn.microsoft.com/azure/foundry/fine-tuning/overview?WT.mc_id=academic-105485-koreyst#supported-models) liệt kê hỗ trợ SFT, DPO và RFT theo từng mô hình. Hỗ trợ huấn luyện khác với hỗ trợ phục vụ kết quả: ngày ngừng hoạt động của mô hình suy luận không phải là cam kết về huấn luyện.
 
-### Các thực hành tốt của Foundry
+Mô hình `gpt-oss-20b` của OpenAI là một hướng chuyển đổi SFT khả thi, nhưng chưa được xác nhận là phương án thay thế. Foundry mô tả Managed Training với Data zone hoặc Global training và triển khai phi máy chủ Global Standard **duy nhất**; ; bạn không cần cấp phát GPU huấn luyện. Tuy nhiên, lịch trình ngừng hoạt động đã kiểm tra không xác nhận thời hạn huấn luyện và phục vụ mô hình đã tinh chỉnh này đến ngày **11 tháng 6 năm 2027**. Ngày của dịch vụ `gpt-oss-120b` suy luận không áp dụng cho `gpt-oss-20b`.
 
-- **Đầu tiên thiết lập nền tảng.** Đo mô hình cơ sở với kỹ thuật tạo prompt và RAG _trước_ khi tinh chỉnh để chứng minh sự cải tiến.
-- **Bắt đầu nhỏ rồi mở rộng.** Bắt đầu với 50-100 ví dụ chất lượng để xác minh phương pháp, sau đó mở rộng lên 500+ cho sản xuất. Chất lượng hơn số lượng - loại bỏ ví dụ kém chất lượng.
-- **Định dạng dữ liệu chính xác.** Tệp huấn luyện và đánh giá phải là JSONL, UTF-8 **có BOM**, dưới 512 MB, dùng định dạng tin nhắn chat-completions. Luôn bao gồm tệp đánh giá để theo dõi hiện tượng overfitting.
-- **Giữ prompt hệ thống trong suy luận.** Dùng cùng tin nhắn hệ thống gọi mô hình mà bạn đã dùng trong huấn luyện.
-- **Đánh giá điểm dừng - đừng chỉ triển khai điểm cuối cùng.** Foundry giữ ba epoch cuối làm điểm dừng triển khai; chọn điểm tổng quát tốt nhất bằng cách theo dõi `train_loss` / `valid_loss` và độ chính xác token.
-- **Đo chi phí token cùng chất lượng** khi so sánh mô hình tinh chỉnh với nền tảng.
-- **Lặp lại với tinh chỉnh liên tục.** Bạn có thể tinh chỉnh mô hình đã tinh chỉnh trên dữ liệu mới (hỗ trợ cho mô hình OpenAI).
-- **Chú ý chi phí lưu trữ.** Mô hình tùy chỉnh triển khai tính phí theo giờ, và triển khai không hoạt động sẽ bị xoá sau 15 ngày - hãy dọn dẹp những gì không cần.
+Trước khi chuyển đổi sổ tay, người bảo trì cần xác nhận thời hạn vòng đời đó, tài nguyên và khu vực huấn luyện đủ điều kiện, quyền truy cập vào mô hình đã chọn, cùng ngân sách cho huấn luyện và phục vụ. Hướng dẫn [Python về SFT](https://learn.microsoft.com/azure/foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst) mô tả API tải lên và tạo tác vụ v1 của Azure. Việc chuyển đổi cũng cần có bước triển khai riêng trước khi suy luận; ID mô hình đã tinh chỉnh trực tiếp của OpenAI không phải tên triển khai Azure. Hãy giữ trạng thái bài tập hiện tại là bị chặn cho đến khi hoàn tất các bước kiểm tra này, thay vì âm thầm đổi SFT thành RFT.
 
-Làm theo hướng dẫn toàn diện trong [Tùy chỉnh mô hình với tinh chỉnh](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst), và xem các hướng dẫn cho [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) và [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) khi bạn sẵn sàng với các kỹ thuật khác.
+> Foundry cung cấp hai phương thức: **phi máy chủ** (tính phí theo mức sử dụng, không cần quản lý hạn ngạch GPU, hỗ trợ OpenAI và một số mô hình được chọn) và **tính toán được quản lý** (máy ảo do bạn cung cấp thông qua Azure Machine Learning, hỗ trợ dải mô hình rộng nhất). Hầu hết mọi người nên bắt đầu với phương thức phi máy chủ.
 
-## Tinh Chỉnh Trong Thực Tế
+### Các phương pháp tốt nhất của Foundry
 
-Các tài nguyên sau cung cấp hướng dẫn từng bước cùng ví dụ thực tế trên các mô hình hiện đang được hỗ trợ với bộ dữ liệu được chọn lọc. Để thực hành theo, bạn cần có tài khoản trên nhà cung cấp cụ thể, cùng quyền truy cập mô hình và bộ dữ liệu tương ứng.
+- **Trước tiên, lập đường cơ sở.** Đo lường mô hình cơ sở bằng thiết kế prompt và RAG _trước khi_ tinh chỉnh, để bạn có thể chứng minh mức cải thiện.
+- **Bắt đầu nhỏ rồi mở rộng.** Bắt đầu với 50–100 ví dụ chất lượng cao để xác thực phương pháp, sau đó tăng lên hơn 500 ví dụ cho môi trường sản xuất. Chất lượng quan trọng hơn số lượng — hãy loại bỏ các ví dụ chất lượng thấp.
+- **Định dạng dữ liệu chính xác.** Các tệp huấn luyện và xác thực phải ở định dạng JSONL, mã hóa UTF-8 **có BOM**, và nhỏ hơn 512 MB, sử dụng định dạng thông điệp chat-completions. Luôn thêm tệp xác thực để theo dõi hiện tượng quá khớp.
+- **Giữ nguyên system prompt của hệ thống huấn luyện khi suy luận.** Sử dụng cùng thông điệp system khi gọi mô hình như thông điệp đã dùng trong quá trình huấn luyện.
+- **Đánh giá các checkpoint — đừng triển khai mù quáng checkpoint cuối cùng.** Foundry giữ lại ba epoch cuối làm checkpoint có thể triển khai; hãy chọn checkpoint có khả năng khái quát hóa tốt nhất bằng cách theo dõi `train_loss` / `valid_loss` và độ chính xác token.
+- **Đo lường chi phí token cùng với chất lượng** khi so sánh mô hình đã tinh chỉnh với mô hình cơ sở.
+- **Lặp lại bằng cách tinh chỉnh liên tục.** Bạn có thể tinh chỉnh mô hình đã được tinh chỉnh bằng dữ liệu mới (được hỗ trợ cho các mô hình OpenAI).
+- **Lưu ý chi phí lưu trữ.** Mô hình tùy chỉnh đã triển khai được tính phí theo giờ, và bản triển khai không hoạt động sẽ bị xóa sau 15 ngày — hãy dọn dẹp những gì bạn không cần.
 
-| Nhà cung cấp | Hướng dẫn                                                                                                                                                                      | Mô tả                                                                                                                                                                                                                                                                                                                                                                                                                           |
+Thực hiện hướng dẫn từ đầu đến cuối trong [Tùy chỉnh mô hình bằng tinh chỉnh](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst)và xem hướng dẫn về [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) và [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) khi bạn sẵn sàng tìm hiểu các kỹ thuật khác.
+
+## Tinh chỉnh trong thực tế
+
+Các tài nguyên sau minh họa quy trình tinh chỉnh bằng những tập dữ liệu được tuyển chọn. Trước khi bắt đầu tác vụ có tính phí, hãy đối chiếu mô hình và dịch vụ lưu trữ trong từng hướng dẫn với đánh giá vòng đời ở trên. Bạn cần có tài khoản của nhà cung cấp cụ thể, cùng quyền truy cập vào mô hình và tập dữ liệu liên quan.
+
+| Nhà cung cấp     | Hướng dẫn                                                                                                                                                                       | Mô tả                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OpenAI       | [Cách tinh chỉnh mô hình chat](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Học cách tinh chỉnh một mô hình chat OpenAI gần đây cho một miền cụ thể ("trợ lý nấu ăn") bằng cách chuẩn bị dữ liệu huấn luyện, chạy công việc tinh chỉnh, và dùng mô hình tinh chỉnh để suy luận.                                                                                                                                                                                                                                      |
-| Microsoft Foundry | [Tùy chỉnh mô hình với tinh chỉnh](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | Học cách tinh chỉnh một mô hình hiện được hỗ trợ như `gpt-4.1-mini` **trên Azure** với Microsoft Foundry: chuẩn bị và tải lên dữ liệu huấn luyện và đánh giá, chạy công việc tinh chỉnh, sau đó triển khai và sử dụng mô hình mới.                                                                                                                                                                                                        |
-| Hugging Face | [Điều chỉnh tinh chỉnh LLMs với Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Bài đăng blog này hướng dẫn bạn điều chỉnh tinh chỉnh một _LLM mở_ (ví dụ: `CodeLlama 7B`) sử dụng thư viện [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) & [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) với các [datasets](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) mở trên Hugging Face. |
+| OpenAI       | [Cách tinh chỉnh mô hình chat](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Tìm hiểu cách tinh chỉnh một mô hình chat OpenAI gần đây cho một lĩnh vực cụ thể, chẳng hạn như (“trợ lý công thức nấu ăn”) bằng cách chuẩn bị dữ liệu huấn luyện, chạy tác vụ tinh chỉnh và sử dụng mô hình đã tinh chỉnh để suy luận.                                                                                                                                                                                                                                              |
+| Microsoft Foundry | [Tùy chỉnh mô hình bằng tinh chỉnh](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | Tìm hiểu cách tinh chỉnh một mô hình hiện được hỗ trợ, chẳng hạn như `gpt-4.1-mini` **trên Azure** với Microsoft Foundry: chuẩn bị và tải dữ liệu huấn luyện cùng dữ liệu xác thực lên, chạy tác vụ tinh chỉnh, sau đó triển khai và sử dụng mô hình mới.                                                                                                                                                                                                                                                                 |
+| Hugging Face | [Tinh chỉnh LLM bằng Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Bài đăng blog này hướng dẫn bạn cách tinh chỉnh một _LLM mã nguồn mở_ (ví dụ: `CodeLlama 7B`) bằng cách sử dụng thư viện [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) và [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) cùng các [tập dữ liệu](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) trên Hugging Face. |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🤗 AutoTrain | [Điều chỉnh tinh chỉnh LLMs với AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (hoặc AutoTrain Advanced) là một thư viện python do Hugging Face phát triển cho phép tinh chỉnh cho nhiều tác vụ khác nhau bao gồm cả tinh chỉnh LLM. AutoTrain là giải pháp không cần mã hóa và việc tinh chỉnh có thể được thực hiện trên đám mây riêng của bạn, trên Hugging Face Spaces hoặc cục bộ. Nó hỗ trợ cả giao diện web, CLI và đào tạo thông qua các tệp cấu hình yaml.                                                                               |
+| 🤗 AutoTrain | [Tinh chỉnh LLM bằng AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (hoặc AutoTrain Advanced) là thư viện python do Hugging Face phát triển, cho phép tinh chỉnh nhiều tác vụ khác nhau, bao gồm cả tinh chỉnh LLM. AutoTrain là giải pháp không cần viết mã; bạn có thể thực hiện tinh chỉnh trên đám mây của riêng mình, trên Hugging Face Spaces hoặc cục bộ. Công cụ này hỗ trợ giao diện GUI trên web, CLI và huấn luyện thông qua các tệp cấu hình yaml.                                                                               |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🦥 Unsloth | [Điều chỉnh tinh chỉnh LLMs với Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth là một framework mã nguồn mở hỗ trợ tinh chỉnh LLM và học tăng cường (RL). Unsloth đơn giản hóa việc đào tạo cục bộ, đánh giá và triển khai với các [notebooks](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst) sẵn sàng sử dụng. Nó cũng hỗ trợ chuyển văn bản thành giọng nói (TTS), các mô hình BERT và mô hình đa phương tiện. Để bắt đầu, hãy đọc [Hướng dẫn Tinh chỉnh LLMs](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide) từng bước của họ.                                                                          |
+| 🦥 Unsloth | [Tinh chỉnh LLM bằng Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth là framework mã nguồn mở hỗ trợ tinh chỉnh LLM và học tăng cường ((RL)). Unsloth đơn giản hóa việc huấn luyện, đánh giá và triển khai cục bộ với các [notebook](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). Công cụ này cũng hỗ trợ chuyển văn bản thành giọng nói ((TTS)), các mô hình BERT và đa phương thức. Để bắt đầu, hãy đọc hướng dẫn từng bước [Hướng dẫn tinh chỉnh LLM](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 ## Bài tập
 
-Chọn một trong các hướng dẫn ở trên và làm theo. _Chúng tôi có thể sao chép một phiên bản của các hướng dẫn này trong các Jupyter Notebooks trong kho này chỉ để tham khảo. Vui lòng sử dụng nguồn gốc ban đầu trực tiếp để có phiên bản mới nhất_.
+Hãy chọn một trong các hướng dẫn ở trên và thực hiện theo. _Chúng tôi có thể tạo lại một phiên bản của các hướng dẫn này trong Jupyter Notebooks thuộc repo này chỉ để tham khảo. Vui lòng truy cập trực tiếp các nguồn ban đầu để xem phiên bản mới nhất_.
 
-## Làm tốt lắm! Tiếp tục học tập của bạn.
+## Làm tốt lắm! Tiếp tục học tập.
 
-Sau khi hoàn thành bài học này, hãy xem bộ sưu tập [Generative AI Learning](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) của chúng tôi để tiếp tục nâng cao kiến thức về AI tạo sinh!
+Sau khi hoàn thành bài học này, hãy xem [bộ sưu tập học tập về AI tạo sinh](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) để tiếp tục nâng cao kiến thức về AI tạo sinh của bạn!
 
-Chúc mừng!! Bạn đã hoàn thành bài học cuối cùng trong loạt bài v2 cho khóa học này! Đừng ngừng học và xây dựng. \*\*Hãy xem trang [RESOURCES](RESOURCES.md?WT.mc_id=academic-105485-koreyst) để có danh sách các đề xuất bổ sung chỉ cho chủ đề này.
+Xin chúc mừng!! Bạn đã hoàn thành bài học cuối cùng trong chuỗi v2 của khóa học này! Đừng ngừng học hỏi và xây dựng. \*\*Hãy xem [TÀI NGUYÊN](RESOURCES.md?WT.mc_id=academic-105485-koreyst) để xem danh sách các đề xuất bổ sung dành riêng cho chủ đề này.
 
-Loạt bài v1 của chúng tôi cũng đã được cập nhật với nhiều bài tập và khái niệm hơn. Vì vậy, hãy dành một phút để làm mới kiến thức của bạn - và vui lòng [chia sẻ câu hỏi và phản hồi của bạn](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) để giúp chúng tôi cải thiện các bài học này cho cộng đồng.
+Chuỗi bài học v1 của chúng tôi cũng đã được cập nhật với nhiều bài tập và khái niệm hơn. Vì vậy, hãy dành chút thời gian ôn lại kiến thức — và vui lòng [chia sẻ câu hỏi và phản hồi của bạn](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) để giúp chúng tôi cải thiện những bài học này cho cộng đồng.
 
 ---
 

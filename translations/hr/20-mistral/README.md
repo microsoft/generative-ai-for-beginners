@@ -1,46 +1,62 @@
-# Razvoj uz Mistral modele 
+# Izrada aplikacija s modelima Mistral 
 
 ## Uvod 
 
-U ovoj ćete lekciji naučiti: 
-- Istražiti različite modele Mistral 
-- Razumjeti slučajeve upotrebe i scenarije za svaki model 
-- Istražiti primjere koda koji prikazuju jedinstvene značajke svakog modela. 
+U ovoj lekciji obradit ćemo: 
+- Istraživanje različitih modela Mistral 
+- Razumijevanje slučajeva uporabe i scenarija za svaki model 
+- Istraživanje primjera koda koji prikazuju jedinstvene značajke svakog modela. 
 
 ## Modeli Mistral 
 
-U ovoj ćemo lekciji istražiti 3 različita modela Mistral: 
+U ovoj ćemo lekciji istražiti tri različita modela Mistral: 
 **Mistral Large**, **Mistral Small** i **Mistral Nemo**. 
 
-Mistral Large i Mistral Small dostupni su na platformi [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) i naplaćuju se prema potrošnji na vašu pretplatu na Azure. Mistral NeMo više nije dostupan na Foundryju, stoga se u ovoj lekciji koristi samo njegov tokenizer, koji se pokreće lokalno bez API poziva.
+Vježbe u nastavku koje koriste modele Mistral u usluzi hostinga zahtijevaju ažuriranje životnog ciklusa kako bi se mogle upotrebljavati tijekom šestomjesečnog razdoblja provjere. Prema provjeri od **11. prosinca 2026.**, `Mistral-Large-3` je u pretpregledu bez objavljenog datuma povlačenja, a `mistral-small-2503` već je označen kao zastario i povlači se **15. veljače 2027.**. Prije implementacije pogledajte [pregled životnog ciklusa pružatelja usluge](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) .
 
-> **Napomena:** GitHub Models povučen je iz upotrebe krajem srpnja 2026., stoga se u ovoj lekciji koristi Microsoft Foundry Models. Ovdje možete pronaći više pojedinosti o korištenju platforme [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) za izradu prototipova s modelima umjetne inteligencije. 
+Odabir modela za generiranje ostaje nepromijenjen dok se ne potvrdi kompatibilna zamjena za model Mistral. Predložena zamjena za Small, `mistralai-mistral-small-4-119b-2603`, koristi upravljane računalne resurse. U [vodiču za upravljane računalne resurse](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed?WT.mc_id=academic-105485-koreyst) dokumentiran je isti oblik zahtjeva za `/openai/v1/` , ali zahtjevi moraju koristiti **naziv implementacije**, a ne ID modela iz kataloga. Taj zajednički oblik API-ja ne potvrđuje ponašanje uzorkovanja ni podršku za ovaj model do **11. lipnja 2027.**.
+
+Kako bi se omogućila vježba u usluzi hostinga, održavatelju je potreban odobreni model Mistral/verzija i predložak izvođenja, kvota akceleratora za upravljane računalne resurse, proračun za inferenciju i dokaz o životnom ciklusu za taj način hostinga. Upravljani računalni resursi naplaćuju se prema dodijeljenim akceleratorima i podrazumijevaju drukčije odgovornosti za filtriranje sadržaja od trenutačne ponude hostinga; nemojte ih dodjeljivati samo kako bi stari naziv modela radio. `mistral-large-4-latest` također je u pretpregledu prema provjerenom rasporedu, pa nije dokumentirana alternativa za razdoblje od šest mjeseci. Lokalne vježbe s tokenizatorima NeMo/Large zasebne su: povlačenje ponude hostinga ne povlači preuzete datoteke tokenizatora.
+
+Katalog alata Foundry Local sadrži `mistral-nemo-12b-instruct`. Dana 11. prosinca 2026.
+preuzeli smo njegovu varijantu za CPU, `mistral-nemo-12b-instruct-generic-cpu:1` (oko
+7 GB), i testirali je pomoću Foundry Local CLI 0.14.0 i paketa za izvođenje 2.4.1. Model je
+odgovorio na kratki upit i preveo izraz na španjolski. Zahtjev koji je
+modelu ponudio funkcijski alat nije uspio zbog pogreške poslužitelja, stoga se nemojte oslanjati na
+lokalno pozivanje alata s tom varijantom u tom izdanju. Ove kratke provjere ne
+potvrđuju usporedbu modela Large/Small ni cjelovitu vježbu dohvaćanja. U
+[matrici lokalne kompatibilnosti](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers)
+ta su ograničenja mogućnosti i životnog ciklusa navedena odvojeno.
+
+> **Napomena:** GitHub Models povučen je krajem srpnja 2026., pa se u ovoj lekciji koristi Microsoft Foundry Models. Više pojedinosti o uporabi usluge [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) za izradu prototipova s modelima umjetne inteligencije. 
 
 
 ## Mistral Large 3
-Mistral Large 3 trenutačno je vodeći model tvrtke Mistral i namijenjen je za upotrebu u poduzećima. Na platformi Microsoft Foundry dostupan je s ID-jem modela `Mistral-Large-3`.
+Mistral Large 3 trenutačno je vodeći model tvrtke Mistral i namijenjen je poslovnoj uporabi. U usluzi Microsoft Foundry dostupan je s ID-jem modela `Mistral-Large-3`.
 
-> **Napomena:** U ranijim verzijama ove lekcije koristio se Mistral Large 2 (`Mistral-large-2407`). Taj model i njegov nasljednik `Mistral-large-2411` povučeni su s platforme Microsoft Foundry, stoga se u primjerima sada koristi Mistral Large 3.
+> **Napomena:** Ranije verzije ove lekcije koristile su Mistral Large 2 (`Mistral-large-2407`). Taj model i njegov nasljednik `Mistral-large-2411` povučeni su iz usluge Microsoft Foundry, pa se u primjerima sada koristi Mistral Large 3.
 
 U usporedbi s ranijim verzijama modela Mistral Large, ovaj model nudi
--  Veći kontekstni prozor – do 256k tokena
--  Otvorene težine pod licencom Apache 2.0, uz arhitekturu rijetke mješavine stručnjaka (MoE)
--  Snažne višejezične performanse – podržani jezici uključuju: engleski, francuski, njemački, španjolski, talijanski, portugalski, nizozemski, ruski, kineski, japanski, korejski, arapski i hindi.
+-  Veći kontekstni prozor – do 256 tisuća tokena
+-  Otvorene težine pod licencom Apache 2.0, uz rijetku arhitekturu mješavine stručnjaka (MoE) .
+-  Visoku učinkovitost na više jezika – uključujući engleski, francuski, njemački, španjolski, talijanski, portugalski, nizozemski, ruski, kineski, japanski, korejski, arapski i hindski.
 
-Zahvaljujući tim značajkama, Mistral Large izvrstan je za 
+Zahvaljujući tim značajkama, Mistral Large posebno je dobar u sljedećem: 
 - *Generiranje potpomognuto dohvaćanjem (RAG)* – zahvaljujući većem kontekstnom prozoru
-- *Pozivanje funkcija* – ovaj model ima izvorno ugrađenu mogućnost pozivanja funkcija, što omogućuje integraciju s vanjskim alatima i API-jima. Ti se pozivi mogu izvršavati paralelno ili jedan za drugim, sekvencijalno. 
-- *Generiranje koda* – ovaj je model izvrstan u generiranju koda u jezicima Python, Java, TypeScript i C++. 
+- *Pozivanje funkcija* – ovaj model izvorno podržava pozivanje funkcija, što omogućuje integraciju s vanjskim alatima i API-jima. Ti se pozivi mogu izvršavati paralelno ili jedan za drugim. 
+- *Generiranje koda* – ovaj se model ističe u generiranju koda na jezicima Python, Java, TypeScript i C++. 
 
-### Primjer RAG-a pomoću modela Mistral Large 3 
+### Primjer RAG-a s modelom Mistral Large 3 
 
-U ovom primjeru koristimo Mistral Large 3 za izvođenje obrasca RAG nad tekstualnim dokumentom. Pitanje je napisano na korejskom i odnosi se na aktivnosti autora prije fakulteta. 
+U ovom primjeru koristimo Mistral Large 3 za izvođenje RAG obrasca nad tekstnim dokumentom. Pitanje je napisano na korejskom i odnosi se na autorove aktivnosti prije fakulteta. 
 
-Model Cohere Embed v4 (`embed-v-4-0`) upotrebljava se za stvaranje ugradnji tekstualnog dokumenta i pitanja. U ovom se primjeru kao spremište vektora koristi Pythonov paket faiss. 
+Koristi `text-embedding-3-small` (verzija za Azure `1`) za izradu ugradnji dokumenta i pitanja. Pojam **ugradnja** označava popis brojeva koji predstavljaju značenje teksta; FAISS pretražuje te popise kako bi pronašao slične odlomke. Time se zamjenjuje ponuda hostinga za Cohere `embed-v-4-0` , koja se povlači **1. lipnja 2027.**, bez promjene vježbe generiranja s modelom Mistral.
 
-Primjeri pozivaju Microsoft Foundry Models pomoću paketa za Python `openai` (`pip install openai`) putem krajnje točke `/openai/v1/` resursa Foundryja, kompatibilne s OpenAI-jem. 
+Implementirajte model za ugradnje u istom resursu Foundry i postavite `AZURE_INFERENCE_EMBEDDINGS_MODEL` na naziv njegove implementacije. Ponovno pokrenite cijelu ćeliju za dohvaćanje kako biste ponovno generirali **sve** vektore dokumenata i upita te ponovno izgradili indeks. Čak i kada dva modela proizvode jednak broj vrijednosti, njihovi vektori nisu međusobno zamjenjivi. Ova promjena modela za ugradnje ne uklanja prepreku povezanu sa životnim ciklusom modela Mistral za generiranje.
 
-Uputa poslana modelu Mistral sadrži pitanja i dohvaćene odsječke slične pitanju. Model zatim generira odgovor na prirodnom jeziku. 
+Primjeri pozivaju Microsoft Foundry Models pomoću `openai` paketa za Python (`pip install openai`) putem krajnje točke `/openai/v1/` resursa Foundry, koja je kompatibilna s API-jem OpenAI. 
+
+Upit poslan modelu Mistral uključuje pitanja i dohvaćene dijelove teksta koji su slični pitanju. Model zatim daje odgovor na prirodnom jeziku. 
 
 ```python 
 pip install faiss-cpu
@@ -80,7 +96,8 @@ chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "embed-v-4-0" # Cohere Embed v4
+# Deploy text-embedding-3-small version 1; use it for both documents and queries.
+embed_model_name = os.environ.get("AZURE_INFERENCE_EMBEDDINGS_MODEL", "text-embedding-3-small")
 
 # The same client is used to create embeddings
 embed_response = client.embeddings.create(
@@ -94,10 +111,11 @@ text_embeddings = []
 for item in embed_response.data:
     length = len(item.embedding)
     text_embeddings.append(item.embedding)
-text_embeddings = np.array(text_embeddings)
+text_embeddings = np.array(text_embeddings, dtype=np.float32)
 
 
 d = text_embeddings.shape[1]
+# Rebuild from these new document vectors; do not reuse an index from another model.
 index = faiss.IndexFlatL2(d)
 index.add(text_embeddings)
 
@@ -108,7 +126,7 @@ question_embedding = client.embeddings.create(
     model=embed_model_name
 )
 
-question_embeddings = np.array(question_embedding.data[0].embedding)
+question_embeddings = np.array(question_embedding.data[0].embedding, dtype=np.float32)
 
 
 D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
@@ -140,24 +158,24 @@ print(chat_response.choices[0].message.content)
 ```
 
 ## Mistral Small 
-Mistral Small još je jedan model iz obitelji modela Mistral u kategoriji premium/enterprise. Kao što mu ime govori, riječ je o malom jezičnom modelu (SLM). Prednosti upotrebe modela Mistral Small su sljedeće: 
-- Ušteda troškova u usporedbi s modelima Mistral LLM kao što su Mistral Large i NeMo – 80 % niža cijena
-- Malo kašnjenje – brži odgovor u usporedbi s Mistralovim modelima LLM
+Mistral Small još je jedan model iz obitelji modela Mistral u vrhunskoj/poslovnoj kategoriji. Kao što naziv sugerira, riječ je o malom jezičnom modelu (SLM). Prednosti modela Mistral Small su sljedeće: 
+- Ušteda troškova u usporedbi s velikim jezičnim modelima Mistral, kao što su Mistral Large i NeMo – cijena je 80 % niža
+- Niska latencija – brži odgovor u usporedbi s velikim jezičnim modelima tvrtke Mistral
 - Fleksibilnost – može se implementirati u različitim okruženjima uz manje ograničenja u pogledu potrebnih resursa. 
 
 
 Mistral Small izvrstan je za: 
-- Tekstualne zadatke kao što su sažimanje, analiza sentimenta i prevođenje. 
-- Aplikacije u kojima se često šalju zahtjevi, zahvaljujući isplativosti 
-- Zadatke kodiranja s malim kašnjenjem, kao što su pregled koda i prijedlozi koda 
+- Tekstne zadatke kao što su sažimanje, analiza sentimenta i prevođenje. 
+- Aplikacije koje šalju česte zahtjeve, zbog njegove isplativosti 
+- Zadatke povezane s kodom koji zahtijevaju nisku latenciju, kao što su pregled koda i prijedlozi za kod 
 
-> **Napomena:** Izvorni model `Mistral-small` povučen je s platforme Microsoft Foundry. U primjerima se koristi `mistral-small-2503` (Mistral Small 3.1). Modeli se s vremenom povlače iz upotrebe, stoga provjerite [raspored povlačenja modela Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst) i upotrijebite najnoviji model Mistral Small dostupan u katalogu Foundry ako je ovaj model povučen.
+> **Prepreka povezana sa životnim ciklusom:** `mistral-small-2503` označen je kao zastario **9. listopada 2026.** i povlači se **15. veljače 2027.**. Nemojte pokretati novu implementaciju za ovu vježbu. Provjerite [raspored povlačenja modela u usluzi Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst); zamjena mora očuvati cilj ove usporedbe koji se odnosi na modele Mistral i imati provjeren ugovor API-ja.
 
 ## Usporedba modela Mistral Small i Mistral Large 
 
-Da biste vidjeli razlike u kašnjenju između modela Mistral Small i Large, pokrenite ćelije u nastavku. 
+Kako biste vidjeli razlike u latenciji između modela Mistral Small i Large, pokrenite ćelije u nastavku. 
 
-Trebali biste primijetiti razliku u vremenu odgovora od 3 do 5 sekundi. Obratite pozornost i na duljinu i stil odgovora za isti upit.  
+Trebali biste vidjeti razliku u vremenu odgovora od 3 do 5 sekundi. Obratite pozornost i na duljinu i stil odgovora na isti upit.  
 
 ```python 
 
@@ -235,24 +253,24 @@ print(response.choices[0].message.content)
 
 Mistral NeMo otvoreni je model objavljen pod licencom Apache 2.0. 
 
-Smatra se nadogradnjom ranijeg Mistralova otvorenog modela LLM, Mistral 7B. 
+Smatra se nadogradnjom ranijeg velikog jezičnog modela otvorenog koda tvrtke Mistral, Mistral 7B. 
 
 Neke su od ostalih značajki modela NeMo: 
 
-- *Učinkovitija tokenizacija:* Ovaj model koristi tokenizer Tekken umjesto češće korištenog tokenizatora tiktoken. Time se postižu bolje performanse za više jezika i koda. 
+- *Učinkovitija tokenizacija:* Ovaj model koristi tokenizator Tekken umjesto češće korištenog tokenizatora tiktoken. To omogućuje bolju učinkovitost na većem broju jezika i pri obradi koda. 
 
-- *Fino podešavanje:* Osnovni model dostupan je za fino podešavanje. To omogućuje veću fleksibilnost u slučajevima upotrebe u kojima je potrebno fino podešavanje. 
+- *Fino podešavanje:* Osnovni model dostupan je za fino podešavanje. To omogućuje veću fleksibilnost u slučajevima uporabe u kojima bi ono moglo biti potrebno. 
 
-- *Izvorno pozivanje funkcija* – Poput modela Mistral Large, ovaj je model treniran za pozivanje funkcija. To ga čini jedinstvenim jer je jedan od prvih otvorenih modela koji to mogu. 
+- *Pozivanje funkcija:* Mistral je trenirao NeMo za pozivanje funkcija, što znači da model može zatražiti od vašeg koda da pokrene alat. Vaše okruženje za izvođenje također mora podržavati pozive alata. U ovoj je provjeri Foundry Local odbio zahtjev za pozivanje funkcijskog alata za CPU varijantu modela NeMo, stoga najprije testirajte vlastito okruženje.
 
 
 ### Usporedba tokenizatora 
 
-U ovom ćemo primjeru pogledati kako Mistral NeMo obrađuje tokenizaciju u usporedbi s modelom Mistral Large. 
+U ovom ćemo primjeru pogledati kako Mistral NeMo provodi tokenizaciju u usporedbi s modelom Mistral Large. 
 
-U oba se primjera koristi isti upit. Mistral NeMo uveo je tokenizer Tekken, kojemu je potrebno manje tokena nego starijem tokenizatoru SentencePiece koji su koristile ranije verzije modela Mistral Large. Mistral Large 3 sada također koristi Tekken, pa bi oba primjera trebala vratiti isti broj tokena. 
+Oba primjera koriste isti upit. Mistral NeMo uveo je tokenizator Tekken, koji zahtijeva manje tokena od starijeg tokenizatora SentencePiece koji su koristile ranije verzije modela Mistral Large. Mistral Large 3 sada također koristi Tekken, pa bi oba primjera trebala vratiti jednak broj tokena. 
 
-> **Napomena:** Mistral NeMo više nije dostupan u katalogu modela Microsoft Foundry. Primjeri tokenizatora u nastavku pokreću se lokalno pomoću paketa `mistral-common`, koji preuzima datoteku tokenizatora svakog modela s platforme Hugging Face, pa nije potrebno implementirati model ni koristiti API ključ.
+> **Napomena:** Mistral NeMo više se ne nudi u katalogu modela usluge Microsoft Foundry. Primjeri tokenizatora u nastavku izvode se lokalno pomoću paketa `mistral-common` , koji preuzima datoteku tokenizatora svakog modela s platforme Hugging Face, pa im nije potrebna implementacija modela ni API ključ.
 
 ```bash
 pip install "mistral-common[hf-hub]"
@@ -370,9 +388,9 @@ tokens, text = tokenized.tokens, tokenized.text
 print(len(tokens))
 ```
 
-## Učenje ne staje ovdje, nastavite svoje putovanje
+## Učenje ovdje ne prestaje, nastavite svoje putovanje
 
-Nakon što završite ovu lekciju, posjetite našu [zbirku za učenje generativne umjetne inteligencije](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) i nastavite produbljivati svoje znanje o generativnoj umjetnoj inteligenciji!
+Nakon dovršetka ove lekcije pogledajte našu [zbirku za učenje o generativnoj umjetnoj inteligenciji](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) i nastavite unapređivati svoje znanje o generativnoj umjetnoj inteligenciji!
 
 ---
 

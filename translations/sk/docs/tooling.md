@@ -1,6 +1,6 @@
 # Nástroje repozitára
 
-## Export učebných materiálov do PDF
+## Exportovanie učebných osnov do PDF
 
 Použite Node.js 22 alebo novší. V koreňovom adresári repozitára spustite:
 
@@ -13,23 +13,23 @@ npm run convert
 V systéme Linux môže Playwright vyžadovať aj systémové závislosti prehliadača. Nainštalujte ich
 pomocou `npx playwright install --with-deps chromium`.
 
-Konvertor číta odkazy na kapitoly v Markdown formáte v súbore `docs/_sidebar.md`, v poradí,
-a zapisuje výsledok do súboru `pdf/readme.pdf`. Upravte `docsifytopdf.js` ak chcete zmeniť súbory s obsahom,
-výstupnú cestu, okraje pri tlači alebo režim médií. Relatívne obrázky kapitol sa načítavajú z
-ich pôvodných adresárov. Dočasný súbor HTML sa vždy odstráni, aj v prípade zlyhania.
+Prevodník číta odkazy na kapitoly v Markdown súbore `docs/_sidebar.md`, v poradí,
+a zapisuje `pdf/readme.pdf`. Upravte `docsifytopdf.js` na zmenu súborov obsahu,
+cestu výstupu, okraje tlače alebo režim médií. Relatívne obrázky kapitol sa načítavajú z
+ich pôvodných adresárov. Dočasné HTML sa vždy odstráni, aj pri zlyhaní.
 
-Export používa Markdown-it a prehliadač Chromium z Playwrightu namiesto zastaraného nástroja
-docsify-to-pdf. JavaScript vo vykreslenom dokumente je vypnutý.
+Export používa Markdown-it a Chromium z Playwrightu namiesto zastaraného
+nástrojového reťazca. JavaScript vo vykreslenom dokumente je vypnutý.
 
 ## Závislosti lekcií TypeScriptu
 
 Aplikácie lekcií TypeScriptu vyžadujú Node.js 20 alebo 22 a novší. Dočasne
-prepisujú iba závislosť minimatch nástroja nodemon na verziu 11, pretože nodemon 3.1.14
-stále požaduje verziu 10. Každú uzamknutú kópiu minimatch udržujte vo verzii 11.0.10 alebo
-novšej vrátane tranzitívnej závislosti balíka glob, na ktorú sa prepis v nodemone
-nevzťahuje. Verzie 11.0.6 až 11.0.9 sú postihnuté chybou
+prepisujú verziu iba závislosti minimatch nástroja nodemon na verziu 11, pretože nodemon 3.1.14
+stále požaduje verziu 10. Všetky uzamknuté kópie minimatch ponechajte na verzii 11.0.10 alebo
+novšej vrátane tranzitívnej závislosti glob, na ktorú sa prepis pre nodemon nevzťahuje.
+Verzie 11.0.6 až 11.0.9 sú zraniteľné voči
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
-Prepis odstráňte, keď bude nodemon podporovať opravenú verziu minimatch v upstream projekte.
+Odstráňte toto prepisovanie, keď nodemon začne v upstream verzii podporovať opravenú verziu minimatchu.
 
 ---
 

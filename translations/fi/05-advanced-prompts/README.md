@@ -1,126 +1,126 @@
-# Edistyneiden kehotteiden luominen
+# Kehittyneiden kehotteiden luominen
 
-[![Edistyneiden kehotteiden luominen](../../../translated_images/fi/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Kehittyneiden kehotteiden luominen](../../../translated_images/fi/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Kerrataan joitakin edellisen luvun oppeja:
+Kerrataan muutamia edellisen luvun oppeja:
 
-> Kehotteiden _suunnittelu_ on prosessi, jossa **ohjaamme mallia kohti osuvampia vastauksia** antamalla hyödyllisempiä ohjeita tai kontekstia.
+> Kehote _suunnittelu_ on prosessi, jossa **ohjaamme mallia antamaan osuvampia vastauksia** tarjoamalla hyödyllisempiä ohjeita tai kontekstia.
 
-Kehotteiden kirjoittamisessa on myös kaksi vaihetta: kehotteen muodostaminen antamalla olennaista kontekstia ja _optimointi_ eli kehotteen asteittainen parantaminen.
+Kehotteiden kirjoittamisessa on myös kaksi vaihetta: kehotteen muodostaminen antamalla olennaista kontekstia sekä _optimointi_, eli kehotteen asteittainen parantaminen.
 
-Tässä vaiheessa ymmärrämme jo perusteet siitä, miten kehotteita kirjoitetaan, mutta meidän on syvennettävä osaamistamme. Tässä luvussa siirryt erilaisten kehotteiden kokeilemisesta siihen, että ymmärrät, miksi jokin kehote on toista parempi. Opit muodostamaan kehotteita joidenkin perustekniikoiden avulla, joita voidaan soveltaa mihin tahansa LLM:ään.
+Tässä vaiheessa ymmärrämme kehotteiden kirjoittamisen perusteet, mutta meidän on syvennettävä osaamistamme. Tässä luvussa siirryt erilaisten kehotteiden kokeilusta ymmärtämään, miksi yksi kehote on toista parempi. Opit muodostamaan kehotteita perustekniikoilla, joita voi soveltaa mihin tahansa suureen kielimalliin eli LLM:ään.
 
 ## Johdanto
 
-Tässä luvussa käsittelemme seuraavia aiheita:
+Tässä luvussa käsitellään seuraavia aiheita:
 
-- Syvennät kehotteiden suunnittelun osaamistasi soveltamalla kehotteisiisi erilaisia tekniikoita.
-- Kehotteiden määrittäminen tulosteen muuntelemiseksi.
+- Syvennä kehotteiden suunnittelun osaamistasi soveltamalla niihin erilaisia tekniikoita.
+- Muokkaa kehotteita tuotoksen vaihtelemiseksi.
 
 ## Oppimistavoitteet
 
-Tämän oppitunnin suoritettuasi osaat:
+Tämän oppitunnin jälkeen osaat:
 
-- Soveltaa kehotteiden suunnittelutekniikoita, jotka parantavat kehotteidesi tuloksia.
-- Muodostaa kehotteita, joiden tuloste on joko vaihteleva tai deterministinen.
+- Soveltaa kehotteiden suunnittelun tekniikoita, jotka parantavat niiden tuloksia.
+- Luoda kehotteita, jotka tuottavat joko vaihtelevia tai deterministisiä tuloksia.
 
 ## Kehotteiden suunnittelu
 
-Kehotteiden suunnittelu on prosessi, jossa luodaan halutun tuloksen tuottavia kehotteita. Kehotteiden suunnittelussa on kyse muustakin kuin pelkän tekstikehotteen kirjoittamisesta. Kehotteiden suunnittelu ei ole insinööritieteen ala, vaan pikemminkin joukko tekniikoita, joita voit soveltaa halutun tuloksen saavuttamiseksi.
+Kehotteiden suunnittelu on prosessi, jossa luodaan halutun tuloksen tuottavia kehotteita. Siihen kuuluu muutakin kuin tekstikehotteen kirjoittaminen. Kehotteiden suunnittelu ei ole varsinainen insinööritiede, vaan pikemminkin joukko tekniikoita, joita voi soveltaa halutun tuloksen saavuttamiseksi.
 
 ### Esimerkki kehotteesta
 
 Otetaan esimerkiksi tällainen yksinkertainen kehote:
 
-> Luo 10 maantietoon liittyvää kysymystä.
+> Luo 10 maantieteen kysymystä.
 
 Tässä kehotteessa sovellat itse asiassa useita erilaisia kehotetekniikoita.
 
-Jaetaan tämä osiin.
+Tarkastellaan sitä osissa.
 
-- **Konteksti**: määrität, että aiheena on ”maantieto”.
-- **Tulosteen rajaaminen**: haluat enintään 10 kysymystä.
+- **Konteksti**, määrität aiheeksi maantieteen.
+- **Tuotoksen rajaaminen**, haluat enintään 10 kysymystä.
 
 ### Yksinkertaisten kehotteiden rajoitukset
 
-Saatat saada halutun tuloksen tai sitten et. Kysymykset kyllä luodaan, mutta maantieto on laaja aihe, joten et välttämättä saa sitä, mitä haluat, seuraavista syistä:
+Saatat saada haluamasi tuloksen tai sitten et. Kysymykset kyllä luodaan, mutta maantiede on laaja aihe, etkä välttämättä saa haluamaasi tulosta seuraavista syistä:
 
-- **Laaja aihe**: et tiedä, käsitelläänkö maita, pääkaupunkeja, jokia ja niin edelleen.
-- **Muoto**: entä jos haluat kysymykset tietyssä muodossa?
+- **Laaja aihe**, et tiedä, käsittelevätkö kysymykset maita, pääkaupunkeja, jokia vai jotain muuta.
+- **Muoto**, entä jos halusit kysymykset tietyssä muodossa?
 
-Kuten huomaat, kehotteita luotaessa on otettava huomioon monia asioita.
+Kuten näet, kehotteiden luomisessa on paljon huomioitavaa.
 
-Olemme tähän mennessä nähneet esimerkin yksinkertaisesta kehotteesta, mutta generatiivinen tekoäly voi auttaa huomattavasti monenlaisissa tehtävissä ja eri toimialoilla. Tutustutaan seuraavaksi joihinkin perustekniikoihin.
+Olemme tähän mennessä nähneet yksinkertaisen esimerkin kehotteesta, mutta generatiivinen tekoäly pystyy paljon enempään ja voi auttaa ihmisiä erilaisissa tehtävissä ja eri aloilla. Tutustutaan seuraavaksi muutamiin perustekniikoihin.
 
 ### Kehotetekniikat
 
-Ensiksi on ymmärrettävä, että kehottaminen on LLM:n _emergentti_ ominaisuus. Se ei siis ole malliin sisäänrakennettu ominaisuus, vaan jotain, jonka havaitsemme mallia käyttäessämme.
+Ensin on ymmärrettävä, että kehotteiden käyttö on LLM:n _emergentti_ ominaisuus. Se ei siis ole malliin rakennettu ominaisuus, vaan jotain, jonka havaitsemme mallia käyttäessämme.
 
-LLM:n kehottamiseen voidaan käyttää joitakin perustekniikoita. Tutustutaan niihin.
+LLM:lle voi antaa kehotteita muutamilla perustekniikoilla. Tutustutaan niihin.
 
-- **Nollanäytekehotus**: tämä on kehottamisen yksinkertaisin muoto. Se on yksi kehotus, jossa LLM:ltä pyydetään vastausta pelkästään sen koulutusdatan perusteella.
-- **Muutaman esimerkin kehotus**: tällaisessa kehotuksessa LLM:ää ohjataan antamalla sille vähintään yksi esimerkki, jonka avulla se voi muodostaa vastauksensa.
-- **Ajatusketju**: tällaisessa kehotuksessa LLM:lle kerrotaan, miten ongelma jaetaan vaiheisiin.
-- **Luotu tieto**: kehotteen vastausta voi parantaa lisäämällä kehotteeseen luotuja faktoja tai tietoa.
-- **Yksinkertaisimmasta monimutkaisimpaan**: ajatusketjun tavoin tässä tekniikassa ongelma jaetaan useisiin vaiheisiin, jotka pyydetään sitten suorittamaan järjestyksessä.
-- **Itsearviointi**: tässä tekniikassa LLM:n tulosta arvioidaan kriittisesti ja sitä pyydetään sitten parantamaan vastaustaan.
-- **Maieuttinen kehottaminen**. Tässä tavoitteena on varmistaa, että LLM:n vastaus on oikein, ja pyytää sitä selittämään vastauksen eri osia. Tämä on itsearvioinnin muoto.
+- **Kehottaminen ilman esimerkkejä (zero-shot)**, tämä on yksinkertaisin kehotustapa. Siinä pyydetään yhdellä kehotteella vastausta LLM:ltä pelkästään sen koulutusdatan perusteella.
+- **Kehottaminen muutaman esimerkin avulla (few-shot)**, tässä tavassa LLM:ää ohjataan antamalla yksi tai useampi esimerkki, joihin se voi tukeutua vastausta luodessaan.
+- **Ajatusketju (chain-of-thought)**, tässä tavassa LLM:lle kerrotaan, miten ongelma jaetaan vaiheisiin.
+- **Luotu tieto (generated knowledge)**, voit parantaa kehotteeseen saatavaa vastausta antamalla kehotteen lisäksi luotuja faktoja tai tietoa.
+- **Helpommasta vaikeampaan (least-to-most)**, ajatusketjun tavoin tässä tekniikassa ongelma jaetaan vaiheisiin, jotka sitten pyydetään suorittamaan järjestyksessä.
+- **Itsekorjaus (self-refine)**, tässä tekniikassa LLM:n tuotosta arvioidaan kriittisesti ja sitä pyydetään sitten parantamaan vastaustaan.
+- **Maieuttinen kehottaminen**. Tässä tavoitteena on varmistaa, että LLM:n vastaus on oikea, pyytämällä sitä selittämään vastauksen eri osia. Tämä on eräs itsekorjauksen muoto.
 
-### Nollanäytekehotus
+### Kehottaminen ilman esimerkkejä
 
-Tämä kehottamistapa on hyvin yksinkertainen: se koostuu yhdestä kehotteesta. Käytät luultavasti juuri tätä tekniikkaa, kun alat tutustua LLM:iin. Tässä on esimerkki:
+Tämä kehotustapa on hyvin yksinkertainen: se koostuu yhdestä kehotteesta. Käytät luultavasti tätä tekniikkaa aloittaessasi LLM:ien käytön opettelun. Tässä on esimerkki:
 
 - Kehote: ”Mitä algebra on?”
-- Vastaus: ”Algebra on matematiikan osa-alue, jossa tutkitaan matemaattisia symboleja ja niiden käsittelysääntöjä.”
+- Vastaus: ”Algebra on matematiikan osa-alue, joka tutkii matemaattisia symboleja ja niiden käsittelysääntöjä.”
 
-### Muutaman esimerkin kehotus
+### Kehottaminen muutaman esimerkin avulla
 
-Tämä kehottamistapa auttaa mallia antamalla sille pyynnön yhteydessä muutaman esimerkin. Se koostuu yhdestä kehotteesta, johon lisätään tehtäväkohtaista tietoa. Tässä on esimerkki:
+Tässä kehotustavassa mallia autetaan antamalla pyynnön mukana muutama esimerkki. Se koostuu yhdestä kehotteesta, joka sisältää tehtävään liittyvää lisätietoa. Tässä on esimerkki:
 
-- Kehote: ”Kirjoita runo Shakespearen tyyliin. Tässä on muutama esimerkki Shakespearen soneteista:
-  Sonetti 18: ’Vertaisinko sua kesäpäivään? Oot ihanampi ja lempeämpi...’
-  Sonetti 116: ’Älköön tosi mielten liittoon tulko estettä. Rakkaus ei ole rakkautta, jos se muuttuu muutoksen myötä...’
-  Sonetti 132: ’Silmiäsi rakastan, ne sääliään osoittaen, tietäen, että sydämesi minua halveksuen piinaa,...’
+- Kehote: ”Kirjoita runo Shakespearen tyyliin. Tässä on muutamia esimerkkejä Shakespearen soneteista:
+  Sonetti 18: ’Sua kesäpäiväänkö mä vertaisin? Oot ihanampi, yhtä lempeä...’
+  Sonetti 116: ’En esteitä mä salli liittohon, mi tosi mielten kesken solmitaan. Ei rakkaus oo rakkautta, kun se muuttuu, muutoksen jos kohtaa...’
+  Sonetti 132: ’Sun silmiäs mä rakastan, ne säälien, kun tietävät sun sydämes mua halveksien piinaavan,...’
   Kirjoita nyt sonetti kuun kauneudesta.”
-- Vastaus: ”Taivaalla kuu lempeästi loistaa, hopeanhohteellaan suloutta luo,...”
+- Vastaus: ”Kuu taivaalla niin hiljaa kimmeltää, ja hopeavalo lempeyttänsä luo,...”
 
-Esimerkit antavat LLM:lle kontekstin ja ohjaavat halutun tulosteen muotoa tai tyyliä. Ne auttavat mallia ymmärtämään tietyn tehtävän ja tuottamaan täsmällisempiä ja osuvampia vastauksia.
+Esimerkit antavat LLM:lle kontekstin sekä osoittavat halutun tuotoksen muodon tai tyylin. Ne auttavat mallia ymmärtämään kyseisen tehtävän ja luomaan tarkempia ja osuvampia vastauksia.
 
 ### Ajatusketju
 
-Ajatusketju on erittäin mielenkiintoinen tekniikka, sillä siinä LLM ohjataan etenemään useiden vaiheiden kautta. Tarkoituksena on antaa LLM:lle sellaiset ohjeet, että se ymmärtää, miten jokin asia tehdään. Tarkastellaan seuraavaa esimerkkiä ajatusketjun kanssa ja ilman sitä:
+Ajatusketju on kiinnostava tekniikka, jossa LLM ohjataan vaiheiden sarjan läpi. Ajatuksena on ohjeistaa LLM:ää niin, että se ymmärtää, miten tehtävä suoritetaan. Tarkastellaan seuraavaa esimerkkiä ajatusketjun kanssa ja ilman sitä:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
 LLM vastaa 5, mikä on väärin. Oikea vastaus on 1 omena laskutoimituksen perusteella (5 -3 -2 + 1 = 1).
 
-Miten voimme siis opettaa LLM:n tekemään tämän oikein?
+Miten siis voimme opettaa LLM:n tekemään tämän oikein?
 
-Kokeillaan ajatusketjua. Ajatusketjun soveltaminen tarkoittaa, että:
+Kokeillaan ajatusketjua. Sen soveltaminen tarkoittaa seuraavaa:
 
-1. Annetaan LLM:lle samankaltainen esimerkki.
-1. Näytetään laskutoimitus ja kerrotaan, miten se lasketaan oikein.
-1. Annetaan alkuperäinen kehote.
+1. Anna LLM:lle vastaava esimerkki.
+1. Näytä laskutoimitus ja miten se lasketaan oikein.
+1. Anna alkuperäinen kehote.
 
 Näin se tehdään:
 
-- Kehote: ”Lisalla on 7 omenaa. Hän heittää yhden omenan pois, antaa 4 omenaa Bartille, ja Bart antaa yhden takaisin:
+- Kehote: ”Lisalla on 7 omenaa. Hän heittää pois yhden omenan ja antaa 4 omenaa Bartille, joka antaa yhden takaisin:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alicella on 5 omenaa. Hän heittää 3 omenaa pois, antaa 2 Bobille, ja Bob antaa yhden takaisin. Kuinka monta omenaa Alicella on?”
+  Alicella on 5 omenaa. Hän heittää pois 3 omenaa ja antaa 2 Bobille, joka antaa yhden takaisin. Kuinka monta omenaa Alicella on?”
   Vastaus: 1
 
-Huomaa, että kirjoitamme huomattavasti pidemmän kehotteen, jossa on toinen esimerkki ja laskutoimitus, ja annamme vasta sen jälkeen alkuperäisen kehotteen. Näin saamme oikean vastauksen 1.
+Huomaa, että kirjoitamme huomattavasti pidemmän kehotteen, jossa on toinen esimerkki, laskutoimitus ja sitten alkuperäinen kehote, ja päädymme oikeaan vastaukseen 1.
 
-Kuten huomaat, ajatusketju on erittäin tehokas tekniikka.
+Kuten näet, ajatusketju on erittäin tehokas tekniikka.
 
 ### Luotu tieto
 
-Usein kehotetta muodostettaessa halutaan käyttää oman yrityksen tietoja. Osa kehotteesta halutaan muodostaa yrityksen tiedoista ja toisen osan pitäisi olla varsinainen kehote, josta ollaan kiinnostuneita.
+Usein kehotetta muodostettaessa halutaan käyttää oman yrityksen tietoja. Osa kehotteesta perustuu yrityksen tietoihin ja toinen osa on varsinainen kehote, johon halutaan vastaus.
 
-Esimerkiksi vakuutusalalla kehotteesi voisi näyttää tältä:
+Esimerkiksi vakuutusalalla kehote voisi näyttää tältä:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Yllä näet, miten kehote muodostetaan mallin avulla. Mallissa on useita muuttujia, jotka merkitään muodossa `{{variable}}` ja korvataan yrityksen API:sta saaduilla todellisilla arvoilla.
+Yllä näet, miten kehote muodostetaan mallipohjan avulla. Mallipohjassa on useita muuttujia, jotka on merkitty tunnuksella `{{variable}}`ja jotka korvataan yrityksen API-rajapinnasta saatavilla todellisilla arvoilla.
 
-Tässä on esimerkki siitä, miltä kehote voisi näyttää, kun muuttujat on korvattu yrityksesi sisällöllä:
+Tässä on esimerkki siitä, miltä kehote voisi näyttää, kun muuttujat on korvattu yrityksesi tiedoilla:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Kun tämä kehote annetaan LLM:lle, se tuottaa esimerkiksi seuraavanlaisen vastauksen:
+Tämän kehotteen suorittaminen LLM:llä tuottaa seuraavanlaisen vastauksen:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Kuten huomaat, se ehdottaa myös henkivakuutusta, vaikka sen ei pitäisi. Tämä tulos osoittaa, että kehotetta on optimoitava ja muutettava selkeämmäksi sen suhteen, mitä se saa ehdottaa. Muutaman _kokeilun ja erehdyksen_ jälkeen päädymme seuraavaan kehotteeseen:
+Kuten näet, se ehdottaa myös henkivakuutusta, vaikka sen ei pitäisi. Tulos osoittaa, että kehotetta on optimoitava selventämällä, mitä se saa sallia. Jonkinlaisen _yrityksen ja erehdyksen_, jälkeen päädymme seuraavaan kehotteeseen:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Huomaa, että sanojen _tyyppi_ ja _hinta_ lisääminen sekä avainsanan _rajoita_ käyttäminen auttavat LLM:ää ymmärtämään, mitä haluamme.
+Huomaa, miten sanojen _type_ ja _cost_ lisääminen sekä avainsanan _restrict_ käyttö auttavat LLM:ää ymmärtämään, mitä haluamme.
 
 Nyt saamme seuraavan vastauksen:
 
@@ -182,38 +182,38 @@ Nyt saamme seuraavan vastauksen:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Tämän esimerkin tarkoituksena oli osoittaa, että vaikka käytämme perustekniikkaa, kuten _luotua tietoa_, kehotetta on useimmiten silti optimoitava, jotta saavutetaan haluttu tulos.
+Tämän esimerkin tarkoitus oli osoittaa, että vaikka käytämme yksinkertaista tekniikkaa kuten _luotua tietoa_, meidän on useimmiten silti optimoitava kehote halutun tuloksen saamiseksi.
 
-### Yksinkertaisimmasta monimutkaisimpaan
+### Helpommasta vaikeampaan
 
-Yksinkertaisimmasta monimutkaisimpaan etenevän kehottamisen ideana on jakaa suurempi ongelma osaongelmiin. Näin autat ohjaamaan LLM:ää siinä, miten se voi ”valloittaa” suuremman ongelman. Hyvä esimerkki voisi liittyä datatieteeseen: voit pyytää LLM:ää jakamaan ongelman esimerkiksi näin:
+Helpommasta vaikeampaan etenevän kehottamisen ajatuksena on jakaa suurempi ongelma osaongelmiin. Näin autat ohjaamaan LLM:ää suuremman ongelman ratkaisemisessa. Hyvä esimerkki voisi olla datatiede, jossa voit pyytää LLM:ää jakamaan ongelman seuraavasti:
 
 > Kehote: Miten datatiedettä tehdään viidessä vaiheessa?
 
-Tekoälyavustajasi voi vastata näin:
+Tekoälyavustajasi vastaa seuraavasti:
 
-1. Kerää dataa
-1. Siivoa dataa
-1. Analysoi dataa
-1. Esitä data kaavioina
+1. Kerää data
+1. Puhdista data
+1. Analysoi data
+1. Visualisoi data
 1. Esittele data
 
-### Itsearviointi: tulosten kriittinen arviointi
+### Itsekorjaus: arvioi tuloksia kriittisesti
 
-Generatiivisen tekoälyn ja LLM:ien tuottamiin tuloksiin ei voi luottaa sokeasti. Ne täytyy tarkistaa. LLM nimittäin vain esittää todennäköisimmän seuraavan asian, jota voisi sanoa, ei välttämättä oikeaa vastausta. Siksi on hyvä pyytää LLM:ää arvioimaan omaa vastaustaan kriittisesti. Tämä johtaa itsearviointitekniikkaan.
+Generatiivisten tekoälyjen ja LLM:ien tuotoksiin ei voi luottaa sellaisinaan. Ne on tarkistettava. LLM esittää vain sen, mikä on todennäköisimmin seuraava asia sanottavaksi, ei sitä, mikä on oikein. Siksi LLM:ää kannattaa pyytää arvioimaan itseään kriittisesti. Tästä pääsemmekin itsekorjaustekniikkaan.
 
-Se toimii seuraavasti:
+Tekniikka toimii seuraavasti:
 
-1. Alkuperäinen kehote, jossa LLM:ää pyydetään ratkaisemaan ongelma
+1. Pyydä LLM:ää ratkaisemaan ongelma ensimmäisellä kehotteella
 1. LLM vastaa
-1. Arvioit vastausta kriittisesti ja pyydät tekoälyä parantamaan sitä
-1. LLM vastaa uudelleen, tällä kertaa ottaen huomioon kritiikin ja ehdottaen keksimiään ratkaisuja
+1. Arvioi vastausta kriittisesti ja pyydä tekoälyä parantamaan sitä
+1. LLM vastaa uudelleen, tällä kertaa kritiikin huomioiden ja keksimiään ratkaisuja ehdottaen
 
-Voit toistaa tätä prosessia niin monta kertaa kuin haluat.
+Voit toistaa tämän prosessin niin monta kertaa kuin haluat.
 
 Tässä on esimerkki tämän tekniikan käytöstä:
 
-> Kehote: ”Luo Pythonin Web API, jossa on tuotteiden ja asiakkaiden reitit”
+> Kehote: ”Luo Python Web API, jossa on reitit products ja customers”
 
 Tekoälyn vastaus:
 
@@ -261,21 +261,21 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Kuten huomaat, tekoälyn yllä oleva vastaus parantaa ensimmäistä ehdotettua koodia, koska ensimmäistä vastausta arvioitiin kriittisesti.
+Kuten näet, yllä oleva tekoälyn vastaus parantaa ensin ehdotettua koodia ensimmäisen vastauksen kriittisen arvioinnin ansiosta.
 
 ### Maieuttinen kehottaminen
 
-Maieuttinen kehottaminen muistuttaa itsearviointia, mutta siinä pyydetään LLM:ää selittämään itseään. Tavoitteena on vähentää ristiriitaisuuksia LLM:n tulosteessa ja varmistaa, että se päätyy oikeaan vastaukseen. Työskentely etenee näin:
+Maieuttinen kehottaminen muistuttaa itsekorjausta, mutta siinä keskitytään enemmän pyytämään LLM:ää selittämään vastauksiaan. Tavoitteena on vähentää LLM:n tuotoksen epäjohdonmukaisuuksia ja siten varmistaa, että se päätyy oikeaan vastaukseen. Työvaiheet ovat seuraavat:
 
 1. Pyydä LLM:ää vastaamaan kysymykseen.
-1. Pyydä LLM:ää selittämään vastauksen jokaista osaa tarkemmin.
-1. Jos osissa on ristiriitaisuuksia, hylkää ristiriitaiset osat.
+1. Pyydä LLM:ää selittämään jokainen vastauksen osa perusteellisemmin.
+1. Jos vastauksessa on epäjohdonmukaisuuksia, hylkää epäjohdonmukaiset osat.
 
-Toista vaiheet 2 ja 3, kunnes olet käynyt läpi kaikki osat ja olet tyytyväinen vastaukseen.
+Toista vaiheet 2 ja 3, kunnes olet käynyt kaikki osat läpi ja olet tyytyväinen vastaukseen.
 
 Tässä on esimerkkikehote:
 
-> kehote: Miten voin luoda viisi vaihetta sisältävän kriisisuunnitelman pandemian vaikutusten lieventämiseksi?
+> kehote: Miten voin laatia viisivaiheisen kriisisuunnitelman pandemian vaikutusten lieventämiseksi?
 > LLM:n vastaus:
 
 ```text
@@ -286,9 +286,9 @@ Tässä on esimerkkikehote:
 1. Identify the communication channels
 ```
 
-Se tunnisti viisi vaihetta, mutta voimmeko varmistaa, että ne ovat oikein? Pyydetään LLM:ää selittämään jokainen vaihe:
+Se on tunnistanut viisi vaihetta, mutta voimmeko päätellä, onko vastaus oikea? Pyydetään LLM:ää selittämään jokainen vaihe:
 
-> kehote: Selitä ensimmäinen vaihe tarkemmin. Mitä riskejä pandemiaan liittyy?
+> kehote: Selitä ensimmäinen vaihe tarkemmin. Mitä riskejä pandemiaan tarkalleen liittyy?
 
 ```text
 The risks are the following:
@@ -314,13 +314,13 @@ The biggest risk is loss of life because it's the most important thing to protec
 The two biggest risks are loss of life and loss of business.
 ```
 
-Tässä vaiheessa LLM:n vastaukset ovat johdonmukaisia, ja se mainitsee ”elämän” ja ”liiketoiminnan” kahtena suurimpana riskinä. Voimme nyt siirtyä seuraavaan vaiheeseen melko luottavaisin mielin. Emme kuitenkaan saa luottaa LLM:ään sokeasti, vaan tulosteet on aina tarkistettava.
+Tässä vaiheessa LLM on johdonmukainen ja mainitsee kaksi suurinta riskiä: ihmishenget ja liiketoiminnan. Voimme nyt jatkaa seuraavaan vaiheeseen melko luottavaisin mielin. LLM:ään ei kuitenkaan pidä luottaa sokeasti, vaan sen tuotos on aina tarkistettava.
 
-## Tulosteen muunteleminen
+## Tuotoksen vaihteleminen
 
-LLM:t ovat luonteeltaan epädeterministisiä, joten saat erilaisen tuloksen joka kerta, kun suoritat saman kehotteen. Kokeile esimerkiksi seuraavaa kehotetta:
+LLM:t ovat luonteeltaan epädeterministisiä, eli saat eri tuloksia joka kerta, kun suoritat saman kehotteen. Kokeile esimerkiksi seuraavaa kehotetta:
 
-> ”Luo koodia Pythonin Web API:a varten”
+> ”Luo koodi Python Web API -rajapinnalle”
 
 ```python
 # Import necessary modules
@@ -424,17 +424,17 @@ def api_id():
 app.run()
 ```
 
-> Onko tulosteen vaihtelu siis ongelma?
+> Onko tuotoksen vaihtelu siis ongelma?
 
-Se riippuu siitä, mitä yrität tehdä. Jos haluat tietynlaisen vastauksen, se on ongelma. Jos sinulle käy, että tuloste vaihtelee, kuten kehotteessa ”Luo mitkä tahansa kolme maantietoon liittyvää kysymystä”, se ei ole ongelma.
+Se riippuu siitä, mitä yrität tehdä. Jos haluat tietyn vastauksen, se on ongelma. Jos vaihteleva tuotos sopii sinulle, kuten kehotteessa ”Luo mitkä tahansa kolme maantieteen kysymystä”, se ei ole ongelma.
 
-### Lämpötilan käyttäminen tulosteen muuntelemiseen
+### Tuotoksen vaihteleminen lämpötilan avulla
 
-Selvä, olemme siis päättäneet rajata tulosteen ennustettavammaksi eli deterministisemmäksi. Miten teemme sen?
+Olemme siis päättäneet, että haluamme rajata tuotosta ennakoitavammaksi eli deterministisemmäksi. Miten se tehdään?
 
-Lämpötila on arvo väliltä 0–1, jossa 0 tarkoittaa suurinta deterministisyyttä ja 1 suurinta vaihtelua. Oletusarvo on 0.7. Katsotaan, mitä tapahtuu, kun sama kehote suoritetaan kahdesti lämpötila-arvolla 0.1:
+Lämpötila on arvo väliltä 0–1. Arvolla 0 tuotos on deterministisimmillään ja arvolla 1 vaihtelevimmillaan. Oletusarvo on 0,7. Katsotaan, mitä tapahtuu, kun sama kehote suoritetaan kahdesti lämpötilan arvolla 0,1:
 
-> ”Luo koodia Pythonin Web API:a varten”
+> ”Luo koodi Python Web API -rajapinnalle”
 
 ```python
 #import necessary libraries
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Kun suoritat kehotteen uudelleen, saat tämän tuloksen:
+Kehotteen suorittaminen uudelleen antaa tämän tuloksen:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Näiden kahden tulosteen välillä on vain pieni ero. Tehdään tällä kertaa päinvastoin ja asetetaan lämpötilaksi 0.9:
+Näiden kahden tuotoksen välillä on vain pieni ero. Tehdään tällä kertaa päinvastoin ja asetetaan lämpötilaksi 0,9:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-ja toinen yritys lämpötila-arvolla 0.9:
+ja toinen yritys lämpötilan arvolla 0,9:
 
 ```python
 import flask
@@ -568,23 +568,23 @@ def home():
 
 ```
 
-Kuten huomaat, tulokset ovat mahdollisimman erilaisia.
+Kuten näet, tulokset ovat hyvin erilaisia.
 
-> Huomaa, että tulosteen muuntelemiseen voi vaihtaa muitakin parametreja, kuten top-k, top-p, repetition penalty, length penalty ja diversity penalty, mutta ne eivät kuulu tämän oppimateriaalin aihepiiriin.
+> Huomaa, että tuotosta voi vaihdella myös muilla parametreilla, kuten top-k, top-p, repetition penalty, length penalty ja diversity penalty, mutta ne eivät kuulu tämän opetussuunnitelman piiriin.
 
 ## Hyvät käytännöt
 
-Voit soveltaa monia käytäntöjä saadaksesi haluamasi tuloksen. Löydät oman tyylisi, kun käytät kehotteita yhä enemmän.
+Voit soveltaa monia käytäntöjä saadaksesi haluamasi tuloksen. Löydät oman tyylisi, kun laadit yhä enemmän kehotteita.
 
-Esittelemiemme tekniikoiden lisäksi on hyviä käytäntöjä, jotka kannattaa ottaa huomioon, kun laadit kehotteita kielimallille.
+Käsittelemiemme tekniikoiden lisäksi kehotteita laatiessa kannattaa ottaa huomioon muutamia hyviä käytäntöjä.
 
-Tässä on joitakin hyviä käytäntöjä, jotka kannattaa ottaa huomioon:
+Tässä on muutamia hyviä käytäntöjä:
 
-- **Määrittele konteksti**. Konteksti on tärkeä: mitä tarkemmin määrittelet esimerkiksi toimialan ja aiheen, sitä parempi.
-- Rajaa tulostetta. Jos haluat tietyn määrän kohteita tai tietyn pituisen vastauksen, määrittele se.
-- **Määrittele sekä mitä että miten**. Muista mainita sekä mitä haluat että miten haluat sen toteutettavan. Esimerkiksi: "Luo Pythonilla verkkosovellusrajapinta, jossa on tuotteiden ja asiakkaiden reitit, ja jaa se kolmeen tiedostoon".
-- **Käytä malleja**. Usein haluat rikastaa kehotteitasi yrityksesi tiedoilla. Käytä malleja tähän. Malleissa voi olla muuttujia, jotka korvaat varsinaisilla tiedoilla.
-- **Kirjoita oikein**. Kielimallit saattavat antaa sinulle oikean vastauksen, mutta jos kirjoitat oikein, saat paremman vastauksen.
+- **Määritä konteksti**. Kontekstilla on merkitystä. Mitä tarkemmin määrität esimerkiksi toimialan ja aiheen, sitä parempi.
+- Rajaa tulostetta. Jos haluat tietyn määrän kohteita tai tietyn pituisen vastauksen, määritä se.
+- **Määritä sekä mitä että miten**. Muista kertoa sekä mitä haluat että miten haluat sen toteutettavan. Esimerkiksi: "Luo Pythonilla verkkorajapinta, jossa on products- ja customers-reitit, ja jaa se kolmeen tiedostoon."
+- **Käytä malleja**. Usein haluat rikastaa kehotteitasi yrityksesi tiedoilla. Käytä siihen malleja. Malleissa voi olla muuttujia, jotka korvaat varsinaisilla tiedoilla.
+- **Kirjoita oikein**. LLM:t saattavat antaa oikean vastauksen, mutta kirjoittamalla sanat oikein saat paremman vastauksen.
 
 ## Tehtävä
 
@@ -594,13 +594,13 @@ Asenna Flask-tehtävän ja malliratkaisun riippuvuudet repositorion juuresta kä
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
 ```
 
-Suorita aloitusversio repositorion juuresta käsin.
+Käynnistä aloitusprojekti repositorion juuresta käsin.
 
 ```bash
 python 05-advanced-prompts/python/aoai-assignment.py
 ```
 
-Tässä on Python-koodia, joka näyttää, miten Flaskilla luodaan yksinkertainen rajapinta:
+Tässä on Python-koodia, joka näyttää, miten Flaskilla rakennetaan yksinkertainen rajapinta:
 
 ```python
 from flask import Flask, request
@@ -616,14 +616,14 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Käytä tekoälyavustajaa, kuten GitHub Copilotia tai ChatGPT:tä, ja sovella koodin parantamiseen "self-refine"-tekniikkaa.
+Käytä GitHub Copilotin tai ChatGPT:n kaltaista tekoälyavustajaa ja paranna koodia "self-refine"-tekniikalla.
 
 ## Ratkaisu
 
 Yritä ratkaista tehtävä lisäämällä koodiin sopivia kehotteita.
 
 > [!TIP]
-> Muotoile kehote niin, että pyydät sitä parantamaan koodia. Parannusten määrää kannattaa rajata. Voit myös pyytää parantamaan sitä tietyllä tavalla, esimerkiksi arkkitehtuurin, suorituskyvyn tai tietoturvan osalta.
+> Muotoile kehote, jossa pyydät sitä tekemään parannuksia. Parannusten määrää kannattaa rajata. Voit myös pyytää parannuksia tietyllä tavalla esimerkiksi arkkitehtuuriin, suorituskykyyn tai tietoturvaan.
 
 [Ratkaisu](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
@@ -635,23 +635,23 @@ python 05-advanced-prompts/python/aoai-solution.py
 
 ## Tietotesti
 
-Miksi käyttäisin ajatusketjukehotetta? Näytä minulle 1 oikea vastaus ja 2 väärää vastausta.
+Miksi käyttäisin ketjuajattelukehotteita? Näytä yksi oikea ja kaksi väärää vastausta.
 
-1. Opettaakseni kielimallille, miten ongelma ratkaistaan.
-1. B, Opettaakseni kielimallin löytämään virheitä koodista.
-1. C, Ohjatakseni kielimallia keksimään erilaisia ratkaisuja.
+1. Opettaakseni LLM:lle, miten ongelma ratkaistaan.
+1. B: Opettaakseni LLM:ää löytämään koodista virheitä.
+1. C: Ohjatakseni LLM:ää keksimään erilaisia ratkaisuja.
 
-A: 1, koska ajatusketjussa on kyse siitä, että kielimallille näytetään, miten ongelma ratkaistaan antamalla sille useita vaiheita sekä vastaavia ongelmia ja esimerkkejä niiden ratkaisemisesta.
+A: 1, koska ketjuajattelussa näytetään LLM:lle, miten ongelma ratkaistaan, antamalla sille vaiheittainen ratkaisu sekä samankaltaisia ongelmia ja niiden ratkaisuja.
 
 ## 🚀 Haaste
 
-Käytit juuri tehtävässä self-refine-tekniikkaa. Valitse jokin rakentamasi ohjelma ja pohdi, mitä parannuksia haluaisit tehdä siihen. Sovella sitten ehdottamiasi muutoksia self-refine-tekniikalla. Mitä mieltä olit tuloksesta: oliko se parempi vai huonompi?
+Käytit juuri tehtävässä self-refine-tekniikkaa. Valitse jokin rakentamasi ohjelma ja mieti, mitä parannuksia haluaisit tehdä siihen. Käytä sitten self-refine-tekniikkaa ehdottamiesi muutosten toteuttamiseen. Mitä mieltä olet tuloksesta: oliko se parempi vai huonompi?
 
-## Hienoa työtä! Jatka oppimistasi
+## Hienoa työtä! Jatka oppimista
 
-Suoritettuasi tämän oppitunnin tutustu [Generatiivisen tekoälyn oppimiskokoelmaamme](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ja jatka generatiivista tekoälyä koskevan osaamisesi kehittämistä!
+Kun olet suorittanut tämän oppitunnin, tutustu [Generatiivisen tekoälyn oppimiskokoelmaan](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ja kehitä edelleen generatiiviseen tekoälyyn liittyvää osaamistasi!
 
-Siirry oppitunnille 6, jossa sovellamme kehotesuunnittelun osaamistamme [rakentamalla tekstintuotantosovelluksia](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Siirry oppituntiin 6, jossa sovellamme kehotesuunnittelun osaamistamme [rakentamalla tekstinluontisovelluksia](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

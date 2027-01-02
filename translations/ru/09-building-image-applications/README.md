@@ -32,16 +32,27 @@
 
 ### Какую модель `gpt-image` выбрать?
 
-В Microsoft Foundry следующие модели доступны **в общем доступе**:
+**Обзор жизненного цикла, 11 декабря 2026 года:** В примерах на Python и TypeScript теперь используются **`gpt-image-2.5-flare`**, с описанными ниже форматами запросов на генерацию и редактирование. Flare — быстрый вариант для повседневной работы с изображениями; мы используем среднее качество, а не более дорогой максимальный уровень. Эта миграция устраняет прямое использование OpenAI `gpt-image-2` и отключение, но это **не гарантирует, что до 11 июня 2027 года не будет объявлено об устаревании**. У Azure и OpenAI напрямую разные графики.
 
 | Модель | Примечания |
 | --- | --- |
-| **`gpt-image-2`** | Последняя и самая мощная модель для изображений — рекомендуется по умолчанию. |
-| `gpt-image-1.5` | В общем доступе; высокое качество при меньших затратах. |
-| `gpt-image-1-mini` | В общем доступе; самая быстрая и с минимальными затратами. |
-| `gpt-image-1` | Только для предварительного просмотра. |
+| **`gpt-image-2.5-flare`** | Новый вариант для примера. В общем графике Azure для версии `2026-09-09`, GA, дата вывода из эксплуатации — 9 сентября 2027 года; в справочнике Images API указано, что снимок `2026-09-08`. Проверьте точную версию развертывания и SKU, не считая эти даты взаимозаменяемыми. В Direct OpenAI используется снимок `gpt-image-2.5-flare-2026-09-08`, и в проверенном графике не объявлено о его отключении; это не гарантия на шесть месяцев. |
+| `gpt-image-2` | Предыдущий вариант для примера. Версия Azure `2026-04-21` выводится из эксплуатации 21 октября 2027 года. Direct OpenAI объявила об устаревании этой версии и отключит её 10 февраля 2027 года. |
+| `gpt-image-2.5-sunburst` | Ещё один вариант Azure со статусом GA в графике. Для этого упражнения он не нужен; прежде чем переходить на него, оцените стоимость и качество. |
+| `gpt-image-1.5` | Дата вывода из эксплуатации в Azure — 16 июня 2027 года, то есть всего на пять дней позже предельной даты; это не гарантия, что версию не объявят устаревшей. Direct OpenAI отключила её 1 декабря 2026 года. |
+| `gpt-image-1-mini` | Azure выведет её из эксплуатации 7 апреля 2027 года; Direct OpenAI отключила её 1 декабря 2026 года. Она не подходит на замену на этот период. |
+| `gpt-image-1` | Предварительное предложение Azure выведено из эксплуатации 28 октября 2026 года. Не развёртывайте его. |
 
-Всегда проверяйте актуальный [список моделей изображений Foundry](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) по доступности и регионам.
+В документации Azure Flare указан для v1 [конечной точки генерации](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) и [конечной точки редактирования](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). Обе принимают `1024x1024`, `quality="medium"` и `output_format="png"` и возвращают данные изображения в формате base64. Не передавайте устаревший `response_format` параметр. Карточка модели [OpenAI](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) подтверждает генерацию, редактирование и инпейтинг для прямого снимка OpenAI.
+
+Перед развертыванием проведите [проверку жизненного цикла провайдера](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), включая даты прекращения поддержки для новых клиентов, региональную доступность и стоимость. Форматы API проверялись по документации и в автономных тестах, а не при развертывании образа в реальной среде.
+
+**Проведение практической лабораторной работы по-прежнему заблокировано на период этой проверки.** Запись Flare не была
+найдена в региональном каталоге проверяемого тестового ресурса, и никакая модель изображений не была
+развернута. В правилах OpenAI для генерации изображений прямо установлен минимальный срок уведомления о выводе из эксплуатации — три месяца
+а не шесть месяцев. Инструкции ниже сохраняют упражнение по генерации и
+редактированию для отдельно одобренного развертывания; ни тестовые байты PNG
+ни генерация текста в Foundry Local не подтверждают работоспособность этой лабораторной работы по созданию изображений.
 
 > **Важно:** модели `gpt-image` возвращают сгенерированное изображение в формате **base64** (`b64_json`), а не как URL. Ваш код декодирует строку base64 в байты и сохраняет — URL для загрузки изображения отсутствует.
 
@@ -51,17 +62,19 @@
 
 ### 1. Создайте и разверните модель
 
-Следуйте руководству [создать ресурс](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst), чтобы создать ресурс в Microsoft Foundry, затем разверните модель для изображений — рекомендуется **`gpt-image-2`**.
+Для Azure выберите `gpt-image-2.5-flare` развертывание после проверки указанной выше точной версии, региона и жизненного цикла. Используйте [руководство по созданию ресурса](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) если у вас еще нет совместимого ресурса. Для прямого доступа к OpenAI убедитесь, что у вас есть доступ к `gpt-image-2.5-flare-2026-09-08`. Запросы на создание изображений оплачиваются; скрипт для прямого доступа к OpenAI выполняет один запрос на генерацию и один запрос на редактирование.
 
 ### 2. Настройте ваш `.env`
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-Найдите эти значения на странице **Deployments** вашего ресурса в [портале Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+Найдите эти значения на странице **Развертывания** вашего ресурса на [портале Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Храните развертывание образа отдельно от `AZURE_OPENAI_DEPLOYMENT`, которую в других уроках используют для работы с текстом. Автономные сценарии Azure и приложение TypeScript по-прежнему принимают старую переменную в качестве резервного варианта для существующих конфигураций, использующих только изображения.
+
+Для прямого использования OpenAI задайте `OPENAI_API_KEY`. По умолчанию скрипт использует датированный снимок Flare; задайте `OPENAI_IMAGE_MODEL` только если намеренно выбираете другую совместимую модель изображений, прошедшую проверку жизненного цикла.
 
 ### 3. Установите библиотеки
 
@@ -88,30 +101,31 @@ pip install -r requirements.txt
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# Укажите клиенту ваш ресурс Azure OpenAI (Microsoft Foundry).
-# Для моделей изображений требуется последняя версия API - проверьте документацию Foundry для модели, которую вы используете.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # например, "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # также 1536x1024 (горизонтальная ориентация), 1024x1536 (портретная ориентация) или "авто"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# модели gpt-image возвращают base64 (b64_json), а не URL - декодируйте это в байты.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -128,15 +142,22 @@ Image.open(image_path).show()
 
 ## Редактирование изображений
 
-Модели `gpt-image` могут **редактировать** существующее изображение: предоставьте изображение, необязательную **маску** (обозначающую область для изменения) и подсказку, описывающую изменение. Результаты, как и генерация, возвращаются в base64.
+`gpt-image` модели могут **редактировать** существующее изображение: укажите изображение, необязательную **маску** (которая отмечает область для изменения), а также запрос с описанием изменений. Как и при генерации, результаты редактирования возвращаются в формате base64. Маска должна быть файлом PNG размером менее 4 МБ, иметь те же размеры, что и входное изображение, и использовать прозрачные пиксели для области, которую нужно изменить.
+
+Запустите этот пример из каталога урока, чтобы использовать изображение гостиной и соответствующую маску в `images/`. В нем используются тот же клиент и развертывание, что и в примере генерации. Используйте `images.edit`, а не устаревший вариант DALL-E `images.create_variation` операции.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -176,13 +197,13 @@ prompt = f"{meta_prompt}\nCreate an image of a bunny on a horse, holding a lolli
 
 Попробуйте сами, затем сравните с эталонными решениями:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Полное приложение генерации на Python (Azure): [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) решение:** Сравните свою работу с [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) приложение:** Изучите полный пример генерации в [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) приложение:** См. прямой пример OpenAI в [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) приложение:** Изучите [проект генерации изображений](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) блокноте:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) сохраняет более старый путь использования SDK. Контракт запроса Flare и среду выполнения ещё нужно проверить; для этой миграции используйте пример v1 на Python или TypeScript.
 
-Также поработайте с блокнотами в папке [python/](../../../09-building-image-applications/python) (`aoai-assignment.ipynb` для Azure, `oai-assignment.ipynb` для OpenAI).
+Для практических занятий с пошаговыми инструкциями изучите ноутбуки в [папке Python](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` для Azure или `oai-assignment.ipynb` для OpenAI.
 
 ## Отличная работа! Продолжайте обучение
 

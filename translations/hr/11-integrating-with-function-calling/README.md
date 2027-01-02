@@ -2,56 +2,56 @@
 
 [![Integracija s pozivanjem funkcija](../../../translated_images/hr/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-U prethodnim ste lekcijama dosad naučili dosta toga. No, možemo dodatno unaprijediti rješenje. Neke od stvari koje možemo poboljšati jesu dobivanje dosljednijeg formata odgovora kako bi se s njim lakše radilo u daljnjoj obradi. Također, možda ćemo u aplikaciju htjeti dodati podatke iz drugih izvora kako bismo je dodatno obogatili.
+U prethodnim ste lekcijama dosad mnogo toga naučili. No, možemo to dodatno poboljšati. Možemo, primjerice, osigurati dosljedniji format odgovora kako bi se njime lakše dalje koristiti. Možda ćemo htjeti dodati i podatke iz drugih izvora kako bismo dodatno obogatili svoju aplikaciju.
 
-Ovaj se odjeljak bavi prethodno spomenutim problemima.
+Ovo su problemi kojima se bavi ovo poglavlje.
 
 ## Uvod
 
-U ovoj ćete lekciji naučiti:
+U ovoj lekciji obradit ćemo:
 
-- Objasniti što je pozivanje funkcija i koje su njegove primjene.
-- Izraditi poziv funkcije pomoću servisa Azure OpenAI.
+- Objasniti što je pozivanje funkcija i koji su njegovi slučajevi upotrebe.
+- Stvoriti poziv funkcije pomoću servisa Azure OpenAI.
 - Integrirati poziv funkcije u aplikaciju.
 
 ## Ciljevi učenja
 
 Na kraju ove lekcije moći ćete:
 
-- Objasniti svrhu upotrebe pozivanja funkcija.
+- Objasniti svrhu pozivanja funkcija.
 - Postaviti poziv funkcije pomoću servisa Azure OpenAI.
-- Osmisliti učinkovite pozive funkcija za slučaj upotrebe svoje aplikacije.
+- Oblikovati učinkovite pozive funkcija za slučaj upotrebe svoje aplikacije.
 
-## Scenarij: Unaprjeđenje našeg chatbota pomoću funkcija
+## Scenarij: poboljšanje našeg chatbota funkcijama
 
-U ovoj lekciji želimo izraditi značajku za naš obrazovni startup koja korisnicima omogućuje pronalaženje tehničkih tečajeva pomoću chatbota. Preporučivat ćemo tečajeve koji odgovaraju njihovoj razini vještina, trenutačnoj ulozi i tehnologiji koja ih zanima.
+Za ovu lekciju želimo izraditi značajku za svoj obrazovni startup koja korisnicima omogućuje da pomoću chatbota pronađu tehničke tečajeve. Preporučivat ćemo tečajeve koji odgovaraju njihovoj razini znanja, trenutačnoj ulozi i tehnologiji koja ih zanima.
 
-Kako bismo ostvarili ovaj scenarij, upotrijebit ćemo kombinaciju sljedećeg:
+Da bismo ostvarili ovaj scenarij, upotrijebit ćemo kombinaciju sljedećeg:
 
 - `Azure OpenAI` za stvaranje iskustva razgovora za korisnika.
-- `Microsoft Learn Catalog API` kako bismo korisnicima pomogli pronaći tečajeve na temelju njihova zahtjeva.
-- `Function Calling` za preuzimanje korisnikova upita i njegovo slanje funkciji koja će poslati API zahtjev.
+- `Microsoft Learn Catalog API` za pomoć korisnicima pri pronalaženju tečajeva na temelju njihova zahtjeva.
+- `Function Calling` za prosljeđivanje korisnikova upita funkciji koja će poslati zahtjev API-ju.
 
-Za početak pogledajmo zašto bismo uopće htjeli upotrebljavati pozivanje funkcija:
+Za početak pogledajmo zašto bismo uopće željeli upotrebljavati pozivanje funkcija:
 
 ## Zašto pozivati funkcije
 
-Prije pozivanja funkcija odgovori velikih jezičnih modela (LLM-ova) bili su nestrukturirani i nedosljedni. Razvojni inženjeri morali su pisati složen kod za provjeru valjanosti kako bi bili sigurni da mogu obraditi svaku varijantu odgovora. Korisnici nisu mogli dobiti odgovore na pitanja poput „Kakvo je trenutačno vrijeme u Stockholmu?”. Razlog je to što su modeli bili ograničeni na razdoblje u kojem su podaci za njihovo treniranje bili dostupni.
+Prije uvođenja pozivanja funkcija odgovori LLM-a bili su nestrukturirani i nedosljedni. Razvojni inženjeri morali su napisati složen kôd za provjeru valjanosti kako bi mogli obraditi svaku varijantu odgovora. Korisnici nisu mogli dobiti odgovore na pitanja poput „Kakvo je trenutačno vrijeme u Stockholmu?”. Razlog je to što su modeli bili ograničeni na razdoblje u kojem su trenirani na podacima.
 
-Pozivanje funkcija značajka je servisa Azure OpenAI koja uklanja sljedeća ograničenja:
+Pozivanje funkcija značajka je servisa Azure OpenAI koja rješava sljedeća ograničenja:
 
-- **Dosljedan format odgovora**. Ako možemo bolje kontrolirati format odgovora, lakše ćemo ga integrirati u druge sustave u daljnjoj obradi.
+- **Dosljedan format odgovora**. Ako možemo bolje kontrolirati format odgovora, lakše ćemo ga integrirati u daljnje sustave.
 - **Vanjski podaci**. Mogućnost upotrebe podataka iz drugih izvora aplikacije u kontekstu razgovora.
 
-## Prikaz problema na primjeru scenarija
+## Prikaz problema kroz scenarij
 
-> Preporučujemo da upotrijebite [priloženu bilježnicu](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) ako želite pokrenuti scenarij u nastavku. Možete i samo pratiti tekst jer ćemo prikazati problem koji funkcije mogu pomoći riješiti.
+> Preporučujemo da upotrijebite [priloženu bilježnicu](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) ako želite pokrenuti scenarij u nastavku. Možete samo pratiti i tekst dok prikazujemo problem koji funkcije mogu pomoći riješiti.
 
 Pogledajmo primjer koji prikazuje problem s formatom odgovora:
 
-Recimo da želimo izraditi bazu podataka s podacima o studentima kako bismo im mogli predložiti odgovarajući tečaj. U nastavku imamo dva opisa studenata koji sadrže vrlo slične podatke.
+Pretpostavimo da želimo izraditi bazu podataka o studentima kako bismo im mogli preporučiti odgovarajući tečaj. U nastavku su opisi dvaju studenata koji su vrlo slični po sadržanim podacima.
 
-1. Uspostavite vezu s našim resursom Azure OpenAI:
+1. Uspostavite vezu s resursom Azure OpenAI:
 
    ```python
    import os
@@ -71,9 +71,9 @@ Recimo da želimo izraditi bazu podataka s podacima o studentima kako bismo im m
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   U nastavku je Python kod za konfiguraciju naše veze s Azure OpenAI. Budući da upotrebljavamo krajnju točku v1, trebamo postaviti samo `api_key` i `base_url` (`api_version` nije potrebno).
+   U nastavku je Python kôd za konfiguriranje veze sa servisom Azure OpenAI. Budući da upotrebljavamo krajnju točku v1, potrebno je postaviti samo `api_key` i `base_url` (nije `api_version` potrebno).
 
-1. Izradite dva opisa studenata pomoću varijabli `student_1_description` i `student_2_description`.
+1. Stvaranje dvaju opisa studenata pomoću varijabli `student_1_description` i `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@ Recimo da želimo izraditi bazu podataka s podacima o studentima kako bismo im m
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Želimo poslati gornje opise studenata LLM-u kako bi analizirao podatke. Te podatke kasnije možemo upotrijebiti u aplikaciji te ih poslati API-ju ili pohraniti u bazu podataka.
+   Želimo poslati gornje opise studenata LLM-u kako bi izdvojio podatke. Te se podatke poslije možemo upotrijebiti u svojoj aplikaciji, poslati ih API-ju ili pohraniti u bazu podataka.
 
-1. Izradimo dva jednaka upita u kojima ćemo LLM-u navesti koje nas informacije zanimaju:
+1. Izradimo dva jednaka upita u kojima ćemo LLM-u zadati koje nas informacije zanimaju:
 
    ```python
    prompt1 = f'''
@@ -113,9 +113,9 @@ Recimo da želimo izraditi bazu podataka s podacima o studentima kako bismo im m
    '''
    ```
 
-   Gornji upiti upućuju LLM da izdvoji informacije i vrati odgovor u JSON formatu.
+   Gornjim upitima zadajemo LLM-u da izdvoji informacije i vrati odgovor u JSON formatu.
 
-1. Nakon postavljanja upita i uspostave veze s Azure OpenAI, poslat ćemo upite LLM-u pomoću `client.responses.create`. Upit pohranjujemo u varijablu `input` i dodjeljujemo mu ulogu `user`. Time oponašamo poruku koju korisnik upisuje u chatbot.
+1. Nakon postavljanja upita i veze sa servisom Azure OpenAI, upite ćemo poslati LLM-u pomoću `client.responses.create`. Upit pohranjujemo u varijablu `input` i dodjeljujemo ulogu `user`. Time oponašamo poruku koju korisnik upisuje u chatbot.
 
    ```python
    # response from prompt one
@@ -135,9 +135,9 @@ Recimo da želimo izraditi bazu podataka s podacima o studentima kako bismo im m
    openai_response2.output_text
    ```
 
-Sada možemo poslati oba zahtjeva LLM-u i pregledati primljeni odgovor tako da ga pronađemo ovako: `openai_response1.output_text`.
+Sada možemo poslati oba zahtjeva LLM-u i pregledati odgovore koje primimo tako da ih dohvatimo ovako `openai_response1.output_text`.
 
-1. Naposljetku možemo pretvoriti odgovor u JSON format pozivom funkcije `json.loads`:
+1. Naposljetku, odgovor možemo pretvoriti u JSON format pozivom `json.loads`:
 
    ```python
    # Loading the response as a JSON object
@@ -169,55 +169,55 @@ Sada možemo poslati oba zahtjeva LLM-u i pregledati primljeni odgovor tako da g
    }
    ```
 
-   Iako su upiti jednaki, a opisi slični, vidimo da su vrijednosti svojstva `Grades` različito oblikovane; primjerice, ponekad možemo dobiti format `3.7` ili `3.7 GPA`.
+   Iako su upiti jednaki, a opisi slični, vrijednosti svojstva `Grades` imaju različito oblikovanje jer ponekad možemo dobiti format `3.7` ili `3.7 GPA` na primjer.
 
-   Rezultat je takav zato što LLM prima nestrukturirane podatke u obliku pisanog upita, a zatim vraća nestrukturirane podatke. Potreban nam je strukturirani format kako bismo znali što očekivati prilikom pohrane ili upotrebe tih podataka.
+   Taj je rezultat posljedica toga što LLM prima nestrukturirane podatke u obliku napisanog upita te također vraća nestrukturirane podatke. Potreban nam je strukturirani format kako bismo znali što očekivati prilikom pohrane ili upotrebe tih podataka
 
-Kako onda riješiti problem oblikovanja? Pozivanjem funkcija možemo osigurati da ćemo dobiti strukturirane podatke. Pri pozivanju funkcija LLM zapravo ne poziva niti izvršava funkcije. Umjesto toga stvaramo strukturu koju LLM treba slijediti u svojim odgovorima. Zatim te strukturirane odgovore upotrebljavamo kako bismo odredili koju funkciju treba pokrenuti u našim aplikacijama.
+Kako onda riješiti problem oblikovanja? Pozivanjem funkcija možemo osigurati da dobijemo strukturirane podatke. Pri pozivanju funkcija LLM zapravo ne poziva niti pokreće funkcije. Umjesto toga stvaramo strukturu koju LLM treba slijediti u svojim odgovorima. Zatim te strukturirane odgovore upotrebljavamo kako bismo odredili koju funkciju treba pokrenuti u svojim aplikacijama.
 
-![tijek funkcije](../../../translated_images/hr/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
+![tijek funkcija](../../../translated_images/hr/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Zatim možemo preuzeti rezultat funkcije i poslati ga LLM-u. LLM će odgovoriti prirodnim jezikom kako bi odgovorio na korisnikov upit.
+Zatim možemo uzeti ono što funkcija vrati i poslati to natrag LLM-u. LLM će potom odgovoriti prirodnim jezikom na korisnikov upit.
 
-## Slučajevi upotrebe pozivanja funkcija
+## Slučajevi upotrebe poziva funkcija
 
-Postoji mnogo različitih slučajeva u kojima pozivanje funkcija može unaprijediti vašu aplikaciju, primjerice:
+Postoji mnogo različitih slučajeva upotrebe u kojima pozivi funkcija mogu poboljšati vašu aplikaciju, primjerice:
 
-- **Pozivanje vanjskih alata**. Chatbotovi odlično odgovaraju na korisnička pitanja. Pozivanjem funkcija chatbotovi mogu upotrijebiti korisničke poruke za izvršavanje određenih zadataka. Na primjer, student može zatražiti od chatbota: „Pošalji e-poruku mojem predavaču i reci mu da mi treba dodatna pomoć s ovom temom.” Time se može pozvati funkcija `send_email(to: string, body: string)`
+- **Pozivanje vanjskih alata**. Chatbotovi odlično odgovaraju na pitanja korisnika. Pozivanjem funkcija chatbotovi mogu upotrijebiti korisničke poruke za izvršavanje određenih zadataka. Primjerice, student može zatražiti od chatbota: „Pošalji e-poštu mojem predavaču i reci mu da mi treba dodatna pomoć s ovim predmetom.” Time se može pozvati funkcija `send_email(to: string, body: string)`
 
-- **Izrada API upita ili upita bazi podataka**. Korisnici mogu pronaći informacije pomoću prirodnog jezika koji se pretvara u oblikovani upit ili API zahtjev. Primjerice, nastavnik može pitati: „Tko su studenti koji su dovršili posljednji zadatak?”, čime se može pozvati funkcija naziva `get_completed(student_name: string, assignment: int, current_status: string)`
+- **Stvaranje upita API-ju ili bazi podataka**. Korisnici mogu pronaći informacije prirodnim jezikom koji se pretvara u oblikovani upit ili zahtjev API-ju. Primjerice, nastavnik može pitati: „Tko su studenti koji su predali posljednji zadatak?”, čime se može pozvati funkcija naziva `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Izrada strukturiranih podataka**. Korisnici mogu uzeti blok teksta ili CSV datoteku i upotrijebiti LLM za izdvajanje važnih informacija. Na primjer, student može pretvoriti članak s Wikipedije o mirovnim sporazumima u kartice za učenje izrađene pomoću umjetne inteligencije. To se može učiniti funkcijom naziva `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Stvaranje strukturiranih podataka**. Korisnici mogu LLM-u dati blok teksta ili CSV datoteku kako bi iz njega izdvojili važne informacije. Primjerice, student može pretvoriti članak s Wikipedije o mirovnim sporazumima u kartice za učenje s pomoću umjetne inteligencije. To se može učiniti funkcijom naziva `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
-## Izrada prvog poziva funkcije
+## Stvaranje prvog poziva funkcije
 
-Postupak izrade poziva funkcije sastoji se od tri glavna koraka:
+Stvaranje poziva funkcije obuhvaća tri glavna koraka:
 
-1. **Pozivanje** Responses API-ja s popisom vaših funkcija (alata) i korisničkom porukom.
-2. **Čitanje** odgovora modela radi izvršavanja radnje, npr. izvršavanja funkcije ili API poziva.
-3. **Upućivanje** novog poziva Responses API-ju s odgovorom funkcije kako bi se te informacije upotrijebile za sastavljanje odgovora korisniku.
+1. **Pozivanje** sučelja Responses API s popisom svojih funkcija (tools) i korisničkom porukom.
+2. **Čitanje** odgovora modela radi izvršavanja radnje, odnosno funkcije ili poziva API-ja.
+3. **Slanje** novog poziva sučelju Responses API s odgovorom funkcije kako bi se te informacije upotrijebile za sastavljanje odgovora korisniku.
 
 ![Tijek rada LLM-a](../../../translated_images/hr/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
-### 1. korak – izrada poruka
+### 1. korak – stvaranje poruka
 
-Prvi je korak izrada korisničke poruke. Možete je dinamički dodijeliti tako da preuzmete vrijednost iz tekstnog polja za unos ili ovdje dodijeliti vrijednost. Ako prvi put radite s Responses API-jem, trebamo definirati `role` i `content` poruke.
+Prvi je korak stvaranje korisničke poruke. Možete je dodijeliti dinamički, preuzimanjem vrijednosti iz tekstnog unosa, ili joj ovdje dodijeliti vrijednost. Ako vam je ovo prvi put da radite sa sučeljem Responses API, trebamo definirati `role` i `content` poruke.
 
-`role` može biti `system` (za izradu pravila), `assistant` (model) ili `user` (krajnji korisnik). Za pozivanje funkcija dodijelit ćemo joj vrijednost `user` i primjer pitanja.
+Može biti `role` ili `system` (stvaranje pravila), `assistant` (modela) ili `user` (krajnjeg korisnika). Za pozivanje funkcija postavit ćemo ovo na `user` i primjer pitanja.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Dodjeljivanjem različitih uloga LLM-u jasno dajemo do znanja govori li sustav ili korisnik, što pomaže u stvaranju povijesti razgovora na kojoj LLM može temeljiti svoje odgovore.
+Dodjeljivanjem različitih uloga LLM-u jasno dajemo do znanja govori li sustav ili korisnik, što pomaže u stvaranju povijesti razgovora na kojoj LLM može temeljiti daljnje odgovore.
 
-### 2. korak – izrada funkcija
+### 2. korak – stvaranje funkcija
 
-Zatim ćemo definirati funkciju i njezine parametre. Ovdje ćemo upotrijebiti samo jednu funkciju naziva `search_courses`, no možete ih izraditi više.
+Zatim ćemo definirati funkciju i njezine parametre. Ovdje ćemo upotrijebiti samo jednu funkciju naziva `search_courses` no možete stvoriti više funkcija.
 
-> **Važno** : Funkcije su uključene u sistemsku poruku LLM-u i uračunavaju se u ukupan broj dostupnih tokena.
+> **Važno** : Funkcije su uključene u sistemsku poruku LLM-u i ubrajaju se u broj dostupnih tokena.
 
-U nastavku izrađujemo funkcije kao polje stavki. Svaka je stavka alat u ravnom formatu Responses API-ja sa svojstvima `type`, `name`, `description` i `parameters`:
+U nastavku stvaramo funkcije kao polje elemenata. Svaki je element alat u plošnom formatu sučelja Responses API, sa svojstvima `type`, `name`, `description` i `parameters`:
 
 ```python
 functions = [
@@ -252,23 +252,23 @@ functions = [
 U nastavku ćemo detaljnije opisati svaku instancu funkcije:
 
 - `name` - Naziv funkcije koju želimo pozvati.
-- `description` - Opis načina rada funkcije. Važno je da bude konkretan i jasan.
-- `parameters` - Popis vrijednosti i formata koje želimo da model proizvede u odgovoru. Polje parametara sastoji se od stavki sa sljedećim svojstvima:
-  1.  `type` - Vrsta podataka u kojoj će se pohraniti vrijednosti svojstava.
-  1.  `properties` - Popis konkretnih vrijednosti koje će model upotrijebiti u odgovoru.
-      1. `name` - Ključ je naziv svojstva koje će model upotrijebiti u oblikovanom odgovoru, primjerice `product`.
-      1. `type` - Vrsta podataka ovog svojstva, primjerice `string`.
+- `description` - Opis načina rada funkcije. Važno je da bude precizan i jasan.
+- `parameters` - Popis vrijednosti i formata koje želimo da model proizvede u odgovoru. Polje parameters sastoji se od elemenata sa sljedećim svojstvima:
+  1.  `type` - Vrsta podataka u kojoj će se pohraniti svojstva.
+  1.  `properties` - Popis konkretnih vrijednosti koje će model upotrijebiti u odgovoru
+      1. `name` - Ključ je naziv svojstva koje će model upotrijebiti u oblikovanom odgovoru, na primjer, `product`.
+      1. `type` - Vrsta podataka tog svojstva, na primjer, `string`.
       1. `description` - Opis konkretnog svojstva.
 
-Postoji i neobavezno svojstvo `required` — svojstvo koje je obavezno za dovršetak poziva funkcije.
+Postoji i neobavezno svojstvo `required` - svojstvo required, koje je potrebno za dovršetak poziva funkcije.
 
-### 3. korak – upućivanje poziva funkcije
+### 3. korak – pozivanje funkcije
 
-Nakon definiranja funkcije trebamo je uključiti u poziv Responses API-ju. To činimo dodavanjem `tools` zahtjevu. U ovom slučaju to je `tools=functions`.
+Nakon definiranja funkcije trebamo je uključiti u poziv sučelju Responses API. To činimo dodavanjem `tools` u zahtjev. U ovom slučaju `tools=functions`.
 
-Možemo i postaviti `tool_choice` na `auto`. To znači da ćemo LLM-u prepustiti odluku o tome koju funkciju treba pozvati na temelju korisničke poruke, umjesto da je sami odredimo.
+Možemo postaviti i `tool_choice` na `auto`. To znači da ćemo prepustiti LLM-u da na temelju korisničke poruke odluči koju funkciju treba pozvati, umjesto da je odaberemo sami.
 
-U nastavku je primjer koda u kojem pozivamo `client.responses.create`. Obratite pozornost na to da postavljamo `tools=functions` i `tool_choice="auto"`, čime LLM-u dajemo mogućnost da odluči kada će pozvati funkcije koje mu nudimo:
+U nastavku je kôd kojim pozivamo `client.responses.create`. Obratite pozornost na to da postavljamo `tools=functions` i `tool_choice="auto"` čime LLM-u omogućujemo da odabere kada će pozvati funkcije koje mu ponudimo:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Vraćeni odgovor sada uključuje stavku `function_call` u `response.output` koja izgleda ovako:
+Odgovor koji sada primamo sadrži element `function_call` u `response.output` koji izgleda ovako:
 
 ```json
 {
@@ -291,34 +291,34 @@ Vraćeni odgovor sada uključuje stavku `function_call` u `response.output` koja
 }
 ```
 
-Ovdje možemo vidjeti da je pozvana funkcija `search_courses` i s kojim argumentima, navedenima u svojstvu `arguments` JSON odgovora.
+Ovdje možemo vidjeti kako je pozvana funkcija `search_courses` i s kojim argumentima, navedenima u svojstvu `arguments` u JSON odgovoru.
 
-LLM je pronašao podatke koji odgovaraju argumentima funkcije tako što ih je izdvojio iz vrijednosti navedene za parametar `input` u pozivu Responses API-ju. U nastavku je podsjetnik na vrijednost `messages`:
+LLM je pronašao podatke koji odgovaraju argumentima funkcije tako što ih je izdvojio iz vrijednosti proslijeđene parametru `input` u pozivu sučelju Responses API. U nastavku je podsjetnik na vrijednost `messages` :
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Kao što vidite, vrijednosti `student`, `Azure` i `beginner` izdvojene su iz `messages` i postavljene kao ulazni podaci funkcije. Upotreba funkcija na ovaj način odličan je način za izdvajanje informacija iz upita, ali i za pružanje strukture LLM-u te omogućavanje ponovne upotrebe funkcionalnosti.
+Kao što vidite, `student`, `Azure` i `beginner` izdvojeno je iz `messages` i postavljeno kao ulazni podatak funkcije. Upotreba funkcija na ovaj način odličan je način za izdvajanje informacija iz upita, ali i za strukturiranje LLM-a te stvaranje funkcionalnosti koju je moguće ponovno upotrijebiti.
 
 Zatim trebamo vidjeti kako to možemo upotrijebiti u svojoj aplikaciji.
 
 ## Integracija poziva funkcija u aplikaciju
 
-Nakon što testiramo oblikovani odgovor LLM-a, možemo ga integrirati u aplikaciju.
+Nakon što smo testirali oblikovani odgovor LLM-a, možemo ga integrirati u aplikaciju.
 
 ### Upravljanje tijekom rada
 
-Da bismo to integrirali u aplikaciju, poduzmimo sljedeće korake:
+Da bismo to integrirali u svoju aplikaciju, poduzmimo sljedeće korake:
 
-1. Najprije uputimo poziv servisima OpenAI i izdvojimo stavke poziva funkcija iz odgovora `output`.
+1. Najprije pozovimo servise OpenAI i izdvojimo elemente poziva funkcije iz odgovora `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Sada ćemo definirati funkciju koja poziva Microsoft Learn API kako bi dohvatila popis tečajeva:
+1. Sada ćemo definirati funkciju koja će pozvati API Microsoft Learn i dohvatiti popis tečajeva:
 
    ```python
    import requests
@@ -340,11 +340,11 @@ Da bismo to integrirali u aplikaciju, poduzmimo sljedeće korake:
      return str(results)
    ```
 
-   Obratite pozornost na to da sada izrađujemo stvarnu Python funkciju koja odgovara nazivima funkcija uvedenima u varijabli `functions`. Ujedno upućujemo stvarne pozive vanjskom API-ju kako bismo dohvatili potrebne podatke. U ovom slučaju upotrebljavamo Microsoft Learn API za pretraživanje modula za učenje.
+   Obratite pozornost na to da sada stvaramo stvarnu Python funkciju koja odgovara nazivima funkcija uvedenima u varijablu `functions` . Također šaljemo stvarne vanjske pozive API-ju kako bismo dohvatili potrebne podatke. U ovom slučaju pretražujemo module za obuku pomoću API-ja Microsoft Learn.
 
-Dobro, izradili smo varijable `functions` i odgovarajuću Python funkciju. Kako LLM-u možemo reći da ih poveže kako bi se pozvala naša Python funkcija?
+U redu, stvorili smo `functions` varijable i odgovarajuću Python funkciju. Kako LLM-u kažemo da ih poveže kako bi se pozvala naša Python funkcija?
 
-1. Da bismo provjerili trebamo li pozvati Python funkciju, moramo pregledati odgovor LLM-a, utvrditi sadrži li stavku `function_call` i pozvati navedenu funkciju. U nastavku je prikazano kako izvršiti tu provjeru:
+1. Da bismo utvrdili trebamo li pozvati Python funkciju, moramo pregledati odgovor LLM-a i provjeriti sadrži li element `function_call` te pozvati navedenu funkciju. U nastavku je prikaz te provjere:
 
    ```python
    # Check if the model wants to call a function
@@ -381,7 +381,7 @@ Dobro, izradili smo varijable `functions` i odgovarajuću Python funkciju. Kako 
      )
    ```
 
-   U ove tri linije izdvajamo naziv funkcije i argumente te je pozivamo:
+   Ova tri retka omogućuju izdvajanje naziva funkcije i argumenata te njezino pozivanje:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,7 +390,7 @@ Dobro, izradili smo varijable `functions` i odgovarajuću Python funkciju. Kako 
    function_response = function_to_call(**function_args)
    ```
 
-   U nastavku je izlaz dobiven pokretanjem našeg koda:
+   U nastavku je izlaz dobiven pokretanjem našeg kôda:
 
    **Izlaz**
 
@@ -411,7 +411,7 @@ Dobro, izradili smo varijable `functions` i odgovarajuću Python funkciju. Kako 
    <class 'str'>
    ```
 
-1. Sada ćemo poslati ažuriranu poruku `messages` LLM-u kako bismo primili odgovor na prirodnom jeziku umjesto odgovora oblikovanog kao JSON API-ja.
+1. Sada ćemo poslati ažuriranu poruku, `messages` LLM-u kako bismo primili odgovor na prirodnom jeziku umjesto odgovora u JSON formatu s podacima API-ja.
 
    ```python
    print("Messages in next request:")
@@ -446,19 +446,19 @@ Dobro, izradili smo varijable `functions` i odgovarajuću Python funkciju. Kako 
 
 ## Zadatak
 
-Kako biste nastavili učiti o pozivanju funkcija u Azure OpenAIu, možete izraditi:
+Kako biste nastavili učiti o pozivanju funkcija u Azure OpenAIju, možete izraditi:
 
-- Više parametara funkcije koji bi polaznicima mogli pomoći da pronađu više tečajeva.
-- Izradite još jedan poziv funkcije koji prikuplja više informacija od polaznika, kao što je njihov materinski jezik
-- Izradite rukovanje pogreškama za slučaj da poziv funkcije i/ili API-ja ne vrati odgovarajuće tečajeve
+- Dodatne parametre funkcije koji bi polaznicima mogli pomoći pronaći više tečajeva.
+- Izradite još jedan poziv funkcije koji prikuplja više informacija od polaznika, primjerice njegov materinski jezik
+- Izradite obradu pogrešaka kada poziv funkcije i/ili API poziv ne vrate odgovarajuće tečajeve
 
-Savjet: slijedite stranicu [referentne dokumentacije za Learn API](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) kako biste vidjeli koji su podaci dostupni i gdje se nalaze.
+Savjet: slijedite [dokumentaciju referentnog API-ja za učenje](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) kako biste vidjeli jesu li i gdje ti podaci dostupni.
 
-## Odlično! Nastavite svoje putovanje
+## Sjajan posao! Nastavite putovanje
 
-Nakon što završite ovu lekciju, pogledajte našu [kolekciju za učenje o generativnoj umjetnoj inteligenciji](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste nastavili širiti svoje znanje o generativnoj umjetnoj inteligenciji!
+Nakon što završite ovu lekciju, pogledajte našu [zbirku sadržaja za učenje o generativnoj umjetnoj inteligenciji](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste nastavili produbljivati svoje znanje o generativnoj umjetnoj inteligenciji!
 
-Prijeđite na 12. lekciju, u kojoj ćemo pogledati kako [dizajnirati korisničko iskustvo za aplikacije umjetne inteligencije](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Prijeđite na 12. lekciju, u kojoj ćemo pogledati kako [osmisliti UX za aplikacije umjetne inteligencije](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

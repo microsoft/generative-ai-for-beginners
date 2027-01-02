@@ -1,90 +1,90 @@
 # Hakuavusteinen generointi (RAG) ja vektoritietokannat
 
-[![Hakuavusteinen generointi (RAG) ja vektoritietokannat](../../../translated_images/fi/15-lesson-banner.ac49e59506175d4f.webp)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
+[![Hakuavusteinen generointi (RAG) ja vektoritietokannat](../../../translated_images/fi/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-Hakusovellusten oppitunnissa opimme lyhyesti, kuinka omat tietosi integroidaan suurten kielimallien (LLM) kanssa. Tässä oppitunnissa syvennymme enemmän konseptiin siitä, miten tieto perustetaan LLM-sovellukseen, prosessin mekaniikkaan sekä tallennusmenetelmiin, jotka sisältävät sekä upotukset että tekstin.
+Hakusovelluksia käsittelevässä oppitunnissa opimme lyhyesti, miten omat tiedot voidaan integroida suuriin kielimalleihin (LLM-malleihin). Tällä oppitunnilla perehdymme syvemmin siihen, miten tiedot ankkuroidaan LLM-sovellukseen, prosessin toimintaperiaatteisiin sekä tietojen tallennusmenetelmiin, joihin kuuluvat sekä upotukset että teksti.
 
 > **Video tulossa pian**
 
 ## Johdanto
 
-Tässä oppitunnissa käsittelemme seuraavaa:
+Tällä oppitunnilla käsitellään seuraavia aiheita:
 
-- Johdanto RAG:iin, mitä se on ja miksi sitä käytetään tekoälyssä (artificial intelligence).
+- RAG:n johdanto: mitä se on ja miksi sitä käytetään tekoälyssä (tekoäly).
 
-- Ymmärrystä siitä, mitä vektoritietokannat ovat ja miten luoda sellainen sovellukseemme.
+- Vektoritietokantojen ymmärtäminen ja sellaisen luominen sovellustamme varten.
 
-- Käytännön esimerkki siitä, kuinka RAG integroidaan sovellukseen.
+- Käytännön esimerkki siitä, miten RAG integroidaan sovellukseen.
 
 ## Oppimistavoitteet
 
-Oppitunnin suorittamisen jälkeen osaat:
+Oppitunnin suoritettuasi osaat:
 
-- Selitä RAG:n merkitys tietojen haussa ja käsittelyssä.
+- Selittää RAG:n merkityksen tietojen haussa ja käsittelyssä.
 
-- Määritä RAG-sovellus ja ankkuroi LLM tietojesi avulla
+- Ottaa käyttöön RAG-sovelluksen ja ankkuroida LLM-mallin omiin tietoihisi
 
-- Integroi RAG ja vektoritietokannat tehokkaasti LLM-sovelluksiin.
+- Integroida RAG:n ja vektoritietokannat tehokkaasti LLM-sovelluksiin.
 
-## Tilanteemme: LLM-malliemme parantaminen omilla tiedoillamme
+## Tilanteemme: LLM-malliemme täydentäminen omilla tiedoillamme
 
-Tässä oppitunnissa haluamme lisätä omat muistiinpanomme koulutuksesta startupissa, mikä mahdollistaa chatbotin saavan lisää tietoa eri aiheista. Muistiinpanojen avulla oppijat voivat opiskella paremmin ja ymmärtää eri aiheita, mikä helpottaa kokeisiin valmistautumista. Luoamme tilanteen seuraavasti:
+Tällä oppitunnilla haluamme lisätä omia muistiinpanojamme koulutuksen startup-yrityksen sovellukseen, jotta chatbot saa lisää tietoa eri aiheista. Muistiinpanojemme avulla oppijat voivat opiskella paremmin ja ymmärtää eri aiheita, mikä helpottaa kokeisiin valmistautumista. Tilanteemme toteutuksessa käytämme seuraavia:
 
-- `Azure OpenAI:` LLM, jota käytämme chatbotin luomiseen
+- `Azure OpenAI:` LLM-mallia, jolla luomme chatbotin
 
-- `AI for beginners' neural networks -opetus:` tieto, johon fundamenttaamme LLM:ämme
+- `AI for beginners' lesson on Neural Networks`: nämä ovat tietoja, joihin ankkuroimme LLM-mallimme
 
-- `Azure AI Search` ja `Azure Cosmos DB:` vektoritietokanta tietojen tallentamiseen ja hakemisto hakemiseen
+- `Azure AI Search` ja `Azure Cosmos DB:` vektoritietokantaa tietojemme tallentamiseen ja hakuindeksin luomiseen
 
-Käyttäjät voivat luoda muistiinpanoistaan harjoitusvisoja ja kertausmuistikortteja sekä tiivistää muistiinpanonsa ytimekkäiksi yleiskatsauksiksi. Aloitetaan tarkastelemalla, mitä RAG on ja miten se toimii:
+Käyttäjät voivat luoda muistiinpanoistaan harjoituskokeita ja kertausmuistikortteja sekä tiivistää muistiinpanot ytimekkäiksi yhteenvedoiksi. Aloitetaan tarkastelemalla, mitä RAG on ja miten se toimii:
 
 ## Hakuavusteinen generointi (RAG)
 
-LLM-pohjainen chatbot käsittelee käyttäjän kehotteita luodakseen vastauksia. Se on suunniteltu olemaan vuorovaikutteinen ja keskustelee käyttäjän kanssa monista aiheista. Sen vastaukset kuitenkin rajoittuvat annettuun kontekstiin ja perustietokoulutusdataan. Esimerkiksi GPT-4 tietopäivitys päättyy syyskuuhun 2021, eli se ei tiedä tapahtumista tämän ajankohdan jälkeen. Lisäksi LLM:ien koulutuksessa ei käytetä luottamuksellisia tietoja kuten henkilökohtaisia muistiinpanoja tai yrityksen käyttöohjeita.
+LLM-pohjainen chatbot käsittelee käyttäjän kehotteita ja luo vastauksia. Se on suunniteltu vuorovaikutteiseksi, ja se keskustelee käyttäjien kanssa monenlaisista aiheista. Sen vastaukset rajoittuvat kuitenkin annettuun kontekstiin ja mallin alkuperäisiin koulutustietoihin. Esimerkiksi GPT-4:n tietojen katkaisupäivä on syyskuu 2021, joten se ei tunne sen jälkeen tapahtuneita asioita. Lisäksi LLM-mallien koulutuksessa käytetyistä tiedoista puuttuvat luottamukselliset tiedot, kuten henkilökohtaiset muistiinpanot tai yrityksen tuoteopas.
 
-### Kuinka RAG (Hakuavusteinen generointi) toimii
+### Miten RAG-järjestelmät (hakuavusteinen generointi) toimivat
 
-![kuvaus siitä, miten RAG toimii](../../../translated_images/fi/how-rag-works.f5d0ff63942bd3a6.webp)
+![Piirros, joka havainnollistaa RAG-järjestelmien toimintaa](../../../translated_images/fi/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Oletetaan, että haluat ottaa käyttöön chatbotin, joka luo kyselyitä muistiinpanoistasi, tarvitset yhteyden tietopohjaan. Tässä RAG tulee avuksi. RAG toimii seuraavasti:
+Jos haluat ottaa käyttöön muistiinpanoistasi kokeita luovan chatbotin, se tarvitsee yhteyden tietämyskantaan. Tässä RAG tulee avuksi. RAG toimii seuraavasti:
 
-- **Tietopohja:** Ennen hakua nämä asiakirjat täytyy syöttää ja esikäsitellä, tyypillisesti jakamalla suuret asiakirjat pienempiin osiin, muuntamalla ne tekstimuotoisiksi upotuksiksi ja tallentamalla tietokantaan.
+- **Tietämyskanta:** Ennen hakua nämä asiakirjat on syötettävä järjestelmään ja esikäsiteltävä. Yleensä suuret asiakirjat jaetaan pienempiin osiin, muunnetaan tekstin upotuksiksi ja tallennetaan tietokantaan.
 
 - **Käyttäjän kysely:** käyttäjä esittää kysymyksen
 
-- **Hakeminen:** Kun käyttäjä esittää kysymyksen, upotusmalli hakee asiaankuuluvat tiedot tietopohjastamme antaakseen lisää kontekstia, joka sisällytetään kehotteeseen.
+- **Haku:** Kun käyttäjä esittää kysymyksen, upotusmalli hakee tietämyskannastamme asiaankuuluvat tiedot, jotka tarjoavat kehotteeseen sisällytettävää lisäkontekstia.
 
-- **Laajennettu generointi:** LLM parantaa vastaustaan haettujen tietojen perusteella. Tämä mahdollistaa sen, että vastaus ei perustu vain esikoulutettuun dataan, vaan myös lisättyyn kontekstiin. Haettua dataa käytetään LLM:n vastausten rikastamiseen. LLM palauttaa vastauksen käyttäjän kysymykseen.
+- **Täydennetty generointi:** LLM-malli parantaa vastaustaan haettujen tietojen perusteella. Näin luotu vastaus ei perustu ainoastaan esikoulutettuihin tietoihin, vaan myös lisätyn kontekstin olennaisiin tietoihin. Haettuja tietoja käytetään LLM-mallin vastausten täydentämiseen. Tämän jälkeen LLM-malli vastaa käyttäjän kysymykseen.
 
-![Kaavio, joka esittää RAG-arkkitehtuuria](../../../translated_images/fi/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
+![Kaavio RAG-arkkitehtuurista](../../../translated_images/fi/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-RAG yhdistää noutajan generaattoriin: kysely muunnetaan vektoriksi, sitä verrataan dokumentti-indeksiin relevanttien tekstikatkelmien löytämiseksi, ja nämä katkelmat annetaan kontekstiksi LLM:lle, joka tuottaa vastauksen. Noutaja ja generaattori voivat käyttää eri malleja; RAG ei edellytä encoder-decoder-transformeria.
+RAG yhdistää hakijan ja generaattorin: kysely muunnetaan vektoriksi, sitä verrataan asiakirjahakemistoon asiaankuuluvien tekstiosien löytämiseksi, ja nämä osat annetaan kontekstina LLM-mallille, joka luo vastauksen. Hakija ja generaattori voivat käyttää eri malleja; RAG ei edellytä enkooderi-dekooderi-muuntajaa.
 
-Kaksi lähestymistapaa RAG:n toteuttamiseen ehdotetun tutkimuspaperin mukaan: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) ovat:
+Ehdotetun tutkimusartikkelin mukaan RAG:n toteutukseen on kaksi lähestymistapaa: [Hakuavusteinen generointi tietointensiivisissä (luonnollisen kielen käsittelyn ohjelmistojen) tehtävissä](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) ovat:
 
-- **_RAG-Sequence_** käyttää haettuja dokumentteja ennustaakseen parhaan mahdollisen vastauksen käyttäjän kyselyyn
+- **_RAG-Sequence_** haettuja asiakirjoja käytetään käyttäjän kyselyyn parhaan mahdollisen vastauksen ennustamiseen
 
-- **RAG-Token** käyttää dokumentteja seuraavan tokenin generointiin, sitten hakee ne uudelleen vastatakseen käyttäjän kyselyyn
+- **RAG-Token** asiakirjoja käytetään seuraavan tokenin luomiseen, minkä jälkeen niitä haetaan käyttäjän kysymykseen vastaamiseksi
 
-### Miksi käyttää RAG-menetelmää?
+### Miksi RAG-järjestelmiä kannattaa käyttää? 
 
-- **Tietorikkaus:** varmistaa, että tekstivastaukset ovat ajan tasalla ja nykyisiä. Parantaa siten suorituskykyä domain-spesifeillä tehtävillä hyödyntämällä sisäistä tietopohjaa.
+- **Tietojen ajantasaisuus:** varmistaa, että tekstivastaukset ovat ajan tasalla. Näin se parantaa suorituskykyä toimialakohtaisissa tehtävissä hyödyntämällä sisäistä tietämyskantaa.
 
-- Vähentää keksittyjen tietojen määrää käyttämällä **varmistettavaa dataa** tietopohjassa kontekstina käyttäjän kyselyihin.
+- Vähentää keksittyjä tietoja hyödyntämällä **tarkistettavissa olevia tietoja** tietämyskannassa käyttäjän kyselyjen kontekstina.
 
-- On **kustannustehokas**, koska se on edullisempaa kuin LLM:n hienosäätö.
+- Se on **kustannustehokas** sillä se on taloudellisempi vaihtoehto kuin LLM-mallin hienosäätö
 
-## Tietopohjan luominen
+## Tietämyskannan luominen
 
-Sovelluksemme perustuu henkilötietoihimme eli AI for Beginners -opetussuunnitelman Neuroverkko-oppituntiin.
+Sovelluksemme perustuu omiin tietoihimme eli AI for Beginners -opetussuunnitelman Neuroverkot-oppituntiin.
 
 ### Vektoritietokannat
 
-Vektoritietokanta on erikoistunut tietokanta, joka on suunniteltu tallentamaan, hallitsemaan ja hakemaan upotettuja vektoreita. Se tallentaa asiakirjojen numeeriset esitykset. Datan pilkkominen numeerisiksi upotuksiksi helpottaa tekoälyjärjestelmää ymmärtämään ja käsittelemään dataa.
+Vektoritietokanta on erikoistunut tietokanta, joka on perinteisistä tietokannoista poiketen suunniteltu upotusvektorien tallentamiseen, hallintaan ja hakuun. Se tallentaa asiakirjojen numeerisia esityksiä. Tietojen muuntaminen numeerisiksi upotuksiksi helpottaa tekoälyjärjestelmämme kykyä ymmärtää ja käsitellä niitä.
 
-Koska LLM-malleilla on syötetokenien määrää koskeva rajoitus, jaamme asiakirjat osiin ennen niiden upottamista. Kun käyttäjä esittää kysymyksen, kyselyä eniten muistuttavat upotukset tunnistavat olennaiset tekstiosat, jotka palautetaan kehotteen mukana. Osittelu vähentää myös LLM-mallille välitettävien tokenien määrää ja voi siten pienentää kustannuksia.
+Koska LLM-mallien syötetokenien määrä on rajallinen, jaamme asiakirjat osiin ennen niiden upottamista. Jos käsittelet suuria asiakirjoja tai pitkiä tekstejä, voit jakaa ne odotettavissa olevien kyselyjen perusteella. Ositus voidaan tehdä virke- tai kappaletasolla. Koska osien merkitys määräytyy niitä ympäröivien sanojen perusteella, voit lisätä osaan kontekstia esimerkiksi liittämällä siihen asiakirjan otsikon tai tekstiä osan edeltä tai sen jälkeen. Voit jakaa tiedot osiin seuraavasti:
 
-Suosittuja vektoritietokantoja ovat esimerkiksi Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant ja DeepLake. Voit luoda Azure Cosmos DB -mallin Azure CLI:llä seuraavalla komennolla:
+Suosittuja vektoritietokantoja ovat esimerkiksi Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant ja DeepLake. Voit luoda Azure Cosmos DB -mallin Azure CLI:n avulla seuraavalla komennolla:
 
 ```bash
 az login
@@ -93,9 +93,9 @@ az cosmosdb create -n <cosmos-db-name> -r <resource-group-name>
 az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 ```
 
-### Tekstistä upotuksiin
+### Tekstistä upotuksiksi
 
-Ennen datan tallennusta meidän täytyy muuntaa se vektorimuotoisiksi upotuksiksi. Jos käsittelet suuria asiakirjoja tai pitkiä tekstejä, voit jakaa ne osiin odotettavien kyselyjen mukaan. Jakaminen voi tapahtua lause- tai kappaletasolla. Koska osiin jako perustuu sanojen ympärillä olevaan merkitykseen, voit lisätä osaan myös muuta kontekstia, esimerkiksi lisätä asiakirjan otsikon tai tekstin ennen tai jälkeen osan. Voit jakaa datan seuraavasti:
+Ennen tietojen tallentamista meidän on muunnettava ne vektoriupotuksiksi. Jos käsittelet suuria asiakirjoja tai pitkiä tekstejä, voit jakaa ne osiin odotettavissa olevien kyselyjen perusteella. Osituksen voi tehdä virke- tai kappaletasolla. Koska osien merkitys määräytyy niitä ympäröivien sanojen perusteella, voit lisätä osaan kontekstia esimerkiksi liittämällä siihen asiakirjan otsikon tai tekstiä osan edeltä tai sen jälkeen. Voit jakaa tiedot osiin seuraavasti:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -109,61 +109,61 @@ def split_text(text, max_length, min_length):
             chunks.append(' '.join(current_chunk))
             current_chunk = []
 
-    # Jos viimeinen palanen ei saavuttanut minimipituutta, lisää se kuitenkin
+    # If the last chunk didn't reach the minimum length, add it anyway
     if current_chunk:
         chunks.append(' '.join(current_chunk))
 
     return chunks
 ```
 
-Kun data on pilkottu, voimme upottaa tekstin eri upotusmalleja käyttäen. Mallit voivat olla esimerkiksi word2vec, OpenAI:n ada-002, Azure Computer Vision ja monet muut. Mallin valintaan vaikuttavat käytettävät kielet, koodattavan sisällön tyyppi (teksti/kuvat/audio), sisäänmenon koko ja upotuksen pituus.
+Kun teksti on jaettu osiin, voimme upottaa sen eri upotusmalleilla. Käytettäviä malleja ovat esimerkiksi word2vec, OpenAI:n ada-002 ja Azure Computer Vision. Mallin valinta riippuu käytetyistä kielistä, koodattavan sisällön (tekstin/kuvien/äänen)tyypistä, koodattavan syötteen koosta ja upotuksen tulosteen pituudesta.
 
-Esimerkki tekstin upotuksesta OpenAI:n `text-embedding-ada-002` mallilla:
-![sanan cat upotus](../../../translated_images/fi/cat.74cbd7946bc9ca38.webp)
+Esimerkki OpenAI:n `text-embedding-ada-002` mallilla upotetusta tekstistä:
+![sanan cat upotus](../../../translated_images/fi/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Haku ja vektorihaku
 
-Kun käyttäjä esittää kysymyksen, hakija muuntaa sen vektoriksi käyttäen kyselyn enkooderia, sitten etsii dokumenttihakemistostamme asiaankuuluvia vektoreita asiakirjoista, jotka liittyvät syötteeseen. Kun haku on tehty, se muuntaa sekä syötteen että dokumenttivektorit tekstiksi ja syöttää ne LLM:ään.
+Kun käyttäjä esittää kysymyksen, hakija muuntaa sen vektoriksi kyselyenkooderin avulla ja etsii sitten asiakirjojen hakuindeksistä syötteeseen liittyviä asiaankuuluvia vektoreita. Lopuksi se muuntaa sekä syötevektorin että asiakirjavektorit tekstiksi ja välittää ne LLM-mallille.
 
 ### Haku
 
-Haku tapahtuu, kun järjestelmä yrittää löytää mahdollisimman nopeasti hakemiston asiakirjat, jotka täyttävät hakuehdot. Hakijan tavoitteena on saada asiakirjat, joita käytetään kontekstin tarjoamiseen ja LLM:n perustamiseen datallasi.
+Haku tapahtuu, kun järjestelmä etsii nopeasti indeksistä hakuehtoja vastaavia asiakirjoja. Hakijan tavoitteena on löytää asiakirjoja, joita käytetään kontekstin tarjoamiseen ja LLM-mallin ankkuroimiseen tietoihisi.
 
-Hakua voidaan suorittaa useilla tavoilla tietokannassamme, kuten:
+Tietokannassamme voidaan tehdä hakuja usealla tavalla, esimerkiksi seuraavasti:
 
-- **Avainsanahaku** – käytetään tekstihakuihin
+- **Avainsanahaku** – käytetään tekstihakuun
 
-- **Vektorihaku** – muuntaa asiakirjat tekstistä vektoriesityksiksi upotusmalleilla, mahdollistaen **semanttisen haun**, jossa haetaan sanojen merkityksen perusteella. Haku tehdään kyselyn kanssa lähimpien vektoriesitysten asiakirjoihin.
+- **Vektorihaku** – muuntaa asiakirjat tekstistä vektoriesityksiksi upotusmalleilla, mikä mahdollistaa **semanttisen haun** sanojen merkityksen perusteella. Haussa kysely tehdään niihin asiakirjoihin, joiden vektoriesitykset ovat lähimpänä käyttäjän kysymystä.
 
-- **Hybridi** – yhdistelmä avainsana- ja vektorihakua.
+- **Yhdistelmähaku** – avainsanahaun ja vektorihaun yhdistelmä.
 
-Haasteena haussa on, jos tietokannasta ei löydy vastausta vastaavaa sisältöä, järjestelmä palauttaa parhaimman mahdollisen tiedon. Voit käyttää tekniikoita esim. asettamalla maksimietäisyyden relevanssille tai käyttäen hybridihakua, joka yhdistää avainsana- ja vektorihakuja. Tässä oppitunnissa käytämme hybridihakua. Tallennamme tietomme dataframeen, jonka sarakkeissa on sekä osat että upotukset.
+Haussa haasteeksi voi muodostua se, ettei tietokannassa ole kyselyä muistuttavaa vastausta. Tällöin järjestelmä palauttaa parhaat löytämänsä tiedot. Voit kuitenkin käyttää esimerkiksi relevanssille asetettua enimmäisetäisyyttä tai yhdistelmähakua, jossa yhdistyvät avainsana- ja vektorihaku. Tällä oppitunnilla käytämme yhdistelmähakua, joka yhdistää vektorihaun ja avainsanahaun. Tallennamme tiedot datakehykseen, jonka sarakkeet sisältävät osat ja niiden upotukset.
 
-### Vektoriläheisyys
+### Vektorien samankaltaisuus
 
-Tiedonhakija etsii tietämyskannasta lähekkäin olevia upotuksia eli lähimpiä naapureita, sillä ne edustavat samankaltaisia tekstejä. Tässä tilanteessa käyttäjän lähettämä kysely muunnetaan ensin upotukseksi, minkä jälkeen sitä verrataan samankaltaisiin upotuksiin. Yleisin vektorien samankaltaisuuden vertailuun käytetty mitta on kosinisamankaltaisuus, joka perustuu kahden vektorin väliseen kulmaan.
+Hakija etsii tietämyskannasta lähekkäin olevia upotuksia eli lähimpiä naapureita, sillä ne edustavat samankaltaisia tekstejä. Tässä tilanteessa käyttäjän kysely upotetaan ensin ja sitä verrataan samankaltaisiin upotuksiin. Yleisin vektorien samankaltaisuuden mittari on kosinisamankaltaisuus, joka perustuu kahden vektorin väliseen kulmaan.
 
-Muita samankaltaisuuden mittaamiseen käytettäviä metriikoita ovat euklidinen etäisyys, joka on vektorien päätepisteiden välinen suora, ja pistetulo, joka mittaa kahden vektorin vastaavien alkioiden tulojen summaa.
+Muita samankaltaisuuden mittareita ovat euklidinen etäisyys, joka on vektorien päätepisteiden välinen suora viiva, sekä pistetulo, joka mittaa kahden vektorin vastaavien alkioiden tulojen summaa.
 
-### Hakemisto
+### Hakuindeksi
 
-Hakua varten tarvitsemme hakemiston tietopohjallemme ennen haun suorittamista. Hakemisto tallentaa upotuksemme ja pystyy nopeasti hakemaan samankaltaisimmat osat, vaikka tietokanta olisi suuri. Voimme luoda hakemiston paikallisesti seuraavasti:
+Hakua varten meidän on luotava tietämyskannalle hakuindeksi. Indeksi tallentaa upotukset ja pystyy hakemaan nopeasti samankaltaisimmat osat suurestakin tietokannasta. Voimme luoda indeksin paikallisesti seuraavasti:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
 
 embeddings = flattened_df['embeddings'].to_list()
 
-# Luo hakemisto
+# Create the search index
 nbrs = NearestNeighbors(n_neighbors=5, algorithm='ball_tree').fit(embeddings)
 
-# Kyselyä varten voit käyttää kneighbors-metodia
+# To query the index, you can use the kneighbors method
 distances, indices = nbrs.kneighbors(embeddings)
 ```
 
-### Tulosten uudelleenjärjestely
+### Uudelleenjärjestäminen
 
-Kun olet hakenut tietokannasta, saatat haluta järjestää tulokset relevanssin mukaan. Uudelleenjärjestely LLM käyttää koneoppimista parantaakseen hakutulosten relevanssia järjestämällä ne merkityksellisimmästä vähiten merkitykselliseen. Azure AI Search suorittaa uudelleenjärjestelyn automaattisesti semanttisen uudelleenjärjestäjän avulla. Esimerkki uudelleenjärjestelystä lähimpien naapureiden avulla:
+Kun olet tehnyt kyselyn tietokantaan, tulokset voi olla tarpeen järjestää relevanssin mukaan. Uudelleenjärjestävä LLM-malli parantaa hakutulosten relevanssia koneoppimisen avulla järjestämällä ne merkityksellisimmästä alkaen. Azure AI Search tekee uudelleenjärjestämisen automaattisesti semanttisen uudelleenjärjestäjän avulla. Tässä on esimerkki uudelleenjärjestämisen toiminnasta lähimpien naapureiden avulla:
 
 ```python
 # Find the most similar documents
@@ -176,49 +176,50 @@ for distance, index in zip(distances[0][:3], indices[0][:3]):
     print(distance)
 ```
 
-### Valinnainen harjoitus: hylkää kysymykset, joille ei ole niitä tukevia tekstikohtia
+### Valinnainen harjoitus: hylkää kysymykset, joihin ei löydy tukea lähdekatkelmista
 
-Yllä oleva indeksi käyttää oletusarvoista euklidista etäisyyttä: **pienemmät etäisyydet ovat parempia**. `kneighbors` palauttaa silti lähimmät tekstikatkelmat, vaikka mikään niistä ei vastaisi kysymykseen. Kokeile asettaa enimmäisetäisyys ennen näiden tekstikatkelmien käyttöä:
+Yllä oleva indeksi käyttää oletusarvoisesti euklidista etäisyyttä: **pienemmät etäisyydet ovat parempia**. `kneighbors` se palauttaa silti lähimmät katkelmat, vaikka mikään niistä ei vastaisi kysymykseen. Kokeile asettaa enimmäisetäisyys ennen katkelmien käyttöä:
 
-1. Luo merkitty kalibrointijoukko, jossa on useita oppitunnin aineiston perusteella vastattavia kysymyksiä, kuten "Millaisen luokittelun perceptron suorittaa?" ja "Mitä neuroverkkokehyksiä käsitellään?", sekä useita tarkoituksella aineiston ulkopuolisia kysymyksiä, kuten "Mikä on Japanin pääkaupunki?" ja "Miten leivon hapanjuurileipää?" Tarkista lähdetekstit varmistaaksesi merkinnät.
-2. Muodosta kunkin kysymyksen upotus käyttämällä `create_embeddings`, tee kysely `nbrs.kneighbors([query_vector])` ja kirjaa lähin etäisyys (`distances[0][0]`) merkinnän rinnalle. Vertaa etäisyyksiä ja valitse suurin näistä merkityistä esimerkeistä; tulokset voivat mennä päällekkäin, joten huomioi sekä aineiston mukaiset kysymykset, jotka hylätään, että aineiston ulkopuoliset kysymykset, jotka hyväksytään.
-3. Testaa valitsemaasi enimmäisarvoa erillisillä aineiston mukaisilla ja aineiston ulkopuolisilla kysymyksillä, joita ei käytetty kalibrointiin. Tarkastele haettuja tekstikatkelmia ja vertaa päätöksiä merkintöihin. Jos tulokset ovat heikkoja, käy kalibrointijoukko uudelleen läpi ja arvioi se uudestaan uusilla testijoukkoon jätetyillä kysymyksillä.
-4. Laajenna alla olevaa chatbotia yhdistämällä kuhunkin palautettuun etäisyyteen sen indeksi ja sisällyttämällä mukaan vain tekstikatkelmat, joiden etäisyys on **enintään** valitsemasi enimmäisarvo. Jos yksikään tekstikatkelma ei täytä ehtoa, palauta ennen mallin kutsumista esimerkiksi viesti "Annetuissa asiakirjoissa ei ole riittävästi näyttöä tähän kysymykseen vastaamiseksi." Käytä muussa tapauksessa kontekstina vain ehdon täyttäviä tekstikatkelmia.
+1. Laadi merkitty kalibrointiaineisto, johon kuuluu useita oppitunnin tietojen avulla vastattavia kysymyksiä, kuten ”Millaisen luokituksen perceptroni tekee?” ja ”Mitä neuroverkkojen viitekehyksiä käsitellään?”, sekä useita kysymyksiä, joihin ei tarkoituksella löydy aineistosta tukea, kuten ”Mikä on Japanin pääkaupunki?” ja ”Miten hapanjuurileipää leivotaan?” Tarkista lähdekatkelmat ja varmista, että merkinnät ovat oikein.
+2. Upota kukin kysymys käyttämällä `create_embeddings`, tee kysely `nbrs.kneighbors([query_vector])`ja kirjaa lähin etäisyys (`distances[0][0]`) sen merkinnän yhteyteen. Vertaa etäisyyksiä ja valitse enimmäisarvo näiden merkittyjen esimerkkien perusteella. Tulokset voivat mennä päällekkäin, joten huomioi sekä tuetut kysymykset, jotka hylätään, että kysymykset, joita aineisto ei tue mutta jotka hyväksytään.
+3. Testaa valitsemaasi enimmäisarvoa erillisillä tuetuilla ja tukemattomilla kysymyksillä, joita ei käytetty kalibrointiin. Tarkastele haettuja katkelmia ja vertaa päätöksiä merkintöihin. Jos tulokset ovat heikkoja, tarkista kalibrointiaineisto ja arvioi malli uudelleen uusilla testikysymyksillä.
+4. Voit laajentaa alla olevaa chatbotia liittämällä kuhunkin palautettuun etäisyyteen sen indeksin ja sisällyttämällä mukaan vain ne osat, joiden etäisyys on **pienempi tai yhtä suuri kuin** asettamasi enimmäisarvo. Jos yksikään osa ei läpäise ehtoa, palauta ennen mallin kutsumista esimerkiksi viesti ”Annetuissa asiakirjoissa ei ole riittävästi näyttöä tähän kysymykseen vastaamiseksi.” Käytä muussa tapauksessa kontekstina vain ehdon läpäisseitä osia.
 
-Etäisyys on heuristiikka, ei todiste siitä, että tekstikatkelma vastaa kysymykseen. Määritä enimmäisarvo uudelleen, jos korpus tai upotukset muuttuvat; älä käytä uudelleen kynnysarvoa, joka on määritetty eri etäisyys- tai samankaltaisuusmittarille.
+Etäisyys on heuristinen mittari, ei todiste siitä, että katkelma vastaa kysymykseen. Kalibroi enimmäisarvo uudelleen, jos aineisto tai upotukset muuttuvat. Älä käytä toisesta etäisyys- tai samankaltaisuusmittarista peräisin olevaa kynnysarvoa.
 
-## Kaiken yhdistäminen
+## Kootaan kokonaisuus
 
-Viimeinen vaihe on lisätä LLM mukaan, jotta saamme vastauksia, jotka perustuvat dataamme. Toteutus voi olla seuraava:
+Viimeinen vaihe on lisätä LLM-malli mukaan, jotta se voi tuottaa tietoihimme ankkuroituja vastauksia. Voimme toteuttaa sen seuraavasti:
 
 ```python
 user_input = "what is a perceptron?"
 
 def chatbot(user_input):
-    # Muunna kysymys kyselyvektoriksi
+    # Convert the question to a query vector
     query_vector = create_embeddings(user_input)
 
-    # Etsi samankaltaisimmat dokumentit
+    # Find the most similar documents
     distances, indices = nbrs.kneighbors([query_vector])
 
-    # lisää dokumentteja kyselyyn kontekstin tarjoamiseksi
+    # add documents to query  to provide context
     history = []
     for index in indices[0]:
         history.append(flattened_df['chunks'].iloc[index])
 
-    # yhdistä historia ja käyttäjän syöte
+    # combine the history and the user input
     history.append(user_input)
 
-    # luo viestiobjekti
+    # create a message object
     messages=[
         {"role": "system", "content": "You are an AI assistant that helps with AI questions."},
         {"role": "user", "content": "\n\n".join(history) }
     ]
 
-    # käytä Responses API:ta vastauksen luomiseen
+    # use the Responses API to generate a response
     response = client.responses.create(
-        model="gpt-5-mini",
+        model="gpt-6-luna",
         max_output_tokens=800,
+        reasoning={"effort": "none"},
         input=messages,
         store=False,
     )
@@ -228,47 +229,47 @@ def chatbot(user_input):
 chatbot(user_input)
 ```
 
-## Sovelluksen arviointi
+## Sovelluksemme arviointi
 
 ### Arviointimittarit
 
-- Vastauksien laatu: varmistetaan, että se kuulostaa luonnolliselta, sujuvalta ja ihmismäiseltä
+- Annettujen vastausten laatu: arvioi, kuulostavatko vastaukset luontevilta, sujuvilta ja ihmismäisiltä
 
-- Dataperustaisuus: arvioidaan vastausten perustuvan toimitettuihin asiakirjoihin
+- Tietojen ankkurointi: arvioi, perustuuko vastaus annettuihin asiakirjoihin
 
-- Relevanssi: arvioidaan vastausten vastaavan ja liittyvän esitettyyn kysymykseen
+- Relevanssi: arvioi, vastaako tulos kysyttyä kysymystä ja liittyykö se siihen
 
-- Sujuvuus: arvioidaan, onko vastaus kieliopillisesti järkevä
+- Sujuvuus: arvioi, ovatko vastaukset kieliopillisesti järkeviä
 
-## RAG:n ja vektoritietokantojen käyttötilanteet
+## RAG:n käyttötapaukset (hakuavusteinen generointi) ja vektoritietokannat
 
-On monia erilaisia käyttötapauksia, joissa RAG voi parantaa sovellustasi, kuten:
+RAG voi parantaa sovellusta monissa eri käyttötapauksissa, kuten seuraavissa:
 
-- Kysymys- ja vastausjärjestelmät: yrityksen datan perustaminen chat-keskusteluun, jota työntekijät voivat käyttää kysymyksiin.
+- Kysymykset ja vastaukset: yrityksen tiedot ankkuroidaan keskusteluun, jossa työntekijät voivat esittää kysymyksiä.
 
-- Suositusjärjestelmät: joissa luodaan järjestelmä, joka löytää samankaltaisimmat arvot esimerkiksi elokuville, ravintoloille ja muille.
+- Suositusjärjestelmät: järjestelmä voi etsiä samankaltaisimpia kohteita, kuten elokuvia, ravintoloita ja monia muita.
 
-- Chatbot-palvelut: voit tallentaa keskusteluhistorian ja personoida keskustelua käyttäjädatan perusteella.
+- Chatbot-palvelut: voit tallentaa keskusteluhistorian ja mukauttaa keskustelua käyttäjätietojen perusteella.
 
-- Kuvahaku vektoriupotusten perusteella, hyödyllistä kuvantunnistuksessa ja poikkeavuuksien havaitsemisessa.
+- Vektoriupotuksiin perustuva kuvahaku, josta on hyötyä kuvantunnistuksessa ja poikkeamien havaitsemisessa.
 
 ## Yhteenveto
 
-Tässä oppitunnissa käsiteltiin RAG:n perusteita aina tietojen lisäämisestä sovellukseen kyselyn käsittelyyn ja vastauksen luomiseen. Semantic Kernelin ja LangChainin kaltaiset kehykset voivat auttaa hakuprosessien järjestämisessä. Jos sovelluksesi tarvitsee agentin, joka valitsee, milloin tietoja haetaan tai muita työkaluja kutsutaan, jatka oppituntiin [Oppitunti 17: Tekoälyagenttien rakentaminen](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), jossa käytetään Microsoft Agent Frameworkia ja Microsoft Foundrya.
+Tällä oppitunnilla käsiteltiin RAG:n perusteita tietojen lisäämisestä sovellukseen kyselyn käsittelyyn ja vastauksen luomiseen. Semantic Kernelin ja LangChainin kaltaiset kehykset voivat auttaa hakuprosessien järjestämisessä. Jos sovelluksesi tarvitsee agentin, joka valitsee, milloin tietoja haetaan tai muita työkaluja kutsutaan, jatka oppituntiin [Oppitunti 17: Tekoälyagenttien rakentaminen](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), jossa käytetään Microsoft Agent Frameworkia ja Microsoft Foundrya.
 
 ## Tehtävä
 
-Jatka oppimista Hakuavusteisesta generoinnista (RAG) rakentamalla:
+Voit jatkaa hakuavusteiseen generointiin tutustumista (RAG) rakentamalla seuraavat:
 
-- Luo käyttöliittymä sovellukselle valitsemallasi kehys
+- Rakenna sovellukselle käyttöliittymä valitsemallasi kehyksellä
 
-- Hyödynnä kehystä, joko LangChainia tai Semantic Kernelia, ja rakenna sovelluksesi uudelleen.
+- Käytä LangChain- tai Semantic Kernel -kehystä ja toteuta sovelluksesi uudelleen.
 
 Onnittelut oppitunnin suorittamisesta 👏.
 
-## Oppiminen ei lopu tähän, jatka matkaa
+## Oppiminen jatkuu edelleen – jatka matkaa
 
-Oppitunnin jälkeen tutustu [Generative AI Learning -kokoelmaamme](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) syventääksesi generatiivisen tekoälyn osaamistasi!
+Kun olet suorittanut tämän oppitunnin, tutustu [Generatiivisen tekoälyn oppimiskokoelmaan](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ja syvennä edelleen generatiivisen tekoälyn osaamistasi!
 
 ---
 

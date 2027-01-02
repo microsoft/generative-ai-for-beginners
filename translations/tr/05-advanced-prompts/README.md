@@ -2,35 +2,35 @@
 
 [![Gelişmiş İstemler Oluşturma](../../../translated_images/tr/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Önceki bölümden öğrendiklerimizi gözden geçirelim:
+Önceki bölümde öğrendiklerimizi gözden geçirelim:
 
-> İstem _mühendisliği_, daha faydalı talimatlar veya bağlam sağlayarak **modeli daha alakalı yanıtlar vermeye yönlendirme** sürecidir.
+> İstem _mühendisliği,_ daha yararlı yönergeler veya bağlam sağlayarak modeli **daha alakalı yanıtlar vermeye yönlendirdiğimiz** süreçtir.
 
-İstem yazmanın iki adımı da vardır: ilgili bağlamı sağlayarak istemi oluşturmak ve istemi kademeli olarak nasıl iyileştireceğimizi belirleyen _optimizasyon_.
+İstem yazmanın iki adımı vardır: ilgili bağlamı sağlayarak istemi oluşturmak ve _iyileştirmek;_, yani istemi kademeli olarak geliştirmek.
 
-Bu noktada istem yazma konusunda temel bir anlayışa sahibiz ancak daha derine inmemiz gerekiyor. Bu bölümde çeşitli istemleri denemekten, bir istemin neden diğerinden daha iyi olduğunu anlamaya geçeceksiniz. Herhangi bir LLM'ye uygulanabilecek bazı temel teknikleri izleyerek istemlerin nasıl oluşturulacağını öğreneceksiniz.
+Bu noktada istem yazma konusunda temel bir anlayışa sahibiz, ancak daha derine inmemiz gerekiyor. Bu bölümde çeşitli istemleri denemekten, bir istemin neden diğerinden daha iyi olduğunu anlamaya geçeceksiniz. Herhangi bir LLM'ye uygulanabilecek bazı temel teknikleri izleyerek istem oluşturmayı öğreneceksiniz.
 
 ## Giriş
 
-Bu bölümde aşağıdaki konuları ele alacağız:
+Bu bölümde şu konuları ele alacağız:
 
-- İstemlerinize farklı teknikler uygulayarak istem mühendisliği bilginizi geliştirin.
-- Çıktıyı çeşitlendirmek için istemlerinizi yapılandırın.
+- Farklı teknikleri istemlerinize uygulayarak istem mühendisliği bilginizi genişletin.
+- Çıktının çeşitlilik göstermesi için istemlerinizi yapılandırma.
 
 ## Öğrenme hedefleri
 
 Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
 - İstemlerinizin sonuçlarını iyileştiren istem mühendisliği tekniklerini uygulamak.
-- Çeşitli veya deterministik istemler oluşturmak.
+- Çeşitlilik gösteren veya deterministik istemler oluşturmak.
 
 ## İstem mühendisliği
 
-İstem mühendisliği, istenen sonucu sağlayacak istemler oluşturma sürecidir. İstem mühendisliği, yalnızca bir metin istemi yazmaktan ibaret değildir. İstem mühendisliği bir mühendislik disiplini değil, daha çok istenen sonucu elde etmek için uygulayabileceğiniz bir dizi tekniktir.
+İstem mühendisliği, istenen sonucu üretecek istemler oluşturma sürecidir. İstem mühendisliği, yalnızca metin biçiminde bir istem yazmaktan ibaret değildir. İstem mühendisliği bir mühendislik disiplini değil, istenen sonucu elde etmek için uygulayabileceğiniz bir teknikler kümesidir.
 
-### İstem örneği
+### Bir istem örneği
 
-Şöyle basit bir istem ele alalım:
+Şöyle temel bir istem ele alalım:
 
 > Coğrafya hakkında 10 soru oluştur.
 
@@ -43,84 +43,84 @@ Bunu inceleyelim.
 
 ### Basit istemlerin sınırlamaları
 
-İstediğiniz sonucu elde edebilir veya edemeyebilirsiniz. Sorularınız oluşturulur ancak coğrafya geniş bir konu olduğundan aşağıdaki nedenlerle istediğiniz sonucu alamayabilirsiniz:
+İstediğiniz sonucu elde edebilir de edemeyebilirsiniz. Sorularınız oluşturulur, ancak coğrafya çok geniş bir konudur ve aşağıdaki nedenlerden dolayı istediğinizi elde edemeyebilirsiniz:
 
-- **Geniş konu**, konunun ülkeler, başkentler, nehirler vb. hakkında olup olmayacağını bilemezsiniz.
+- **Geniş konu**, soruların ülkeler, başkentler, nehirler ve benzeri konularla ilgili olup olmayacağını bilemezsiniz.
 - **Biçim**, soruların belirli bir biçimde düzenlenmesini isteseydiniz ne olurdu?
 
-Gördüğünüz gibi istem oluştururken göz önünde bulundurulması gereken pek çok şey var.
+Gördüğünüz gibi, istem oluştururken dikkate alınması gereken pek çok şey var.
 
-Şimdiye kadar basit bir istem örneği gördük ancak üretken yapay zekâ, çeşitli rollerde ve sektörlerde çalışan insanlara yardımcı olmak için çok daha fazlasını yapabilir. Şimdi bazı temel teknikleri inceleyelim.
+Şimdiye kadar basit bir istem örneği gördük; ancak üretken yapay zekâ, çeşitli roller ve sektörlerdeki insanlara yardımcı olmak için çok daha fazlasını yapabilir. Şimdi bazı temel teknikleri inceleyelim.
 
 ### İstem oluşturma teknikleri
 
-Öncelikle istem oluşturmanın bir LLM'nin _ortaya çıkan_ bir özelliği olduğunu anlamamız gerekiyor; yani bu, modele yerleşik bir özellik değil, modeli kullandıkça keşfettiğimiz bir şeydir.
+Öncelikle, istem oluşturmanın bir LLM'nin _ortaya çıkan_ özelliği olduğunu anlamamız gerekiyor; yani bu, modelin içine yerleştirilmiş bir özellik değil, modeli kullandıkça keşfettiğimiz bir şeydir.
 
-Bir LLM'ye istem vermek için kullanabileceğimiz bazı temel teknikler vardır. Bunları inceleyelim.
+Bir LLM'ye istem vermek için kullanabileceğimiz bazı temel teknikler var. Bunları inceleyelim.
 
-- **Sıfır örnekli istem oluşturma**, istem oluşturmanın en temel biçimidir. Yalnızca eğitim verilerine dayanarak LLM'den yanıt isteyen tek bir istemden oluşur.
-- **Az örnekli istem oluşturma**, bu istem türünde LLM'ye yanıtını oluştururken yararlanabileceği bir veya daha fazla örnek sunulur.
-- **Düşünce zinciri**, bu istem türü LLM'ye bir problemi adımlara nasıl ayıracağını söyler.
-- **Bilgi üretimi**, bir istemin yanıtını iyileştirmek için isteminize ek olarak üretilmiş olgular veya bilgiler sağlayabilirsiniz.
-- **En azdan en çoğa**, düşünce zinciri gibi bu teknik de bir problemi bir dizi adıma ayırmayı ve ardından bu adımların sırayla uygulanmasını istemeyi içerir.
-- **Kendini iyileştirme**, bu teknik LLM'nin çıktısını eleştirmek ve ardından ondan iyileştirmesini istemekle ilgilidir.
-- **Maiötik istem oluşturma**. Burada amaç, LLM'nin yanıtının doğru olduğundan emin olmak ve ondan yanıtın çeşitli bölümlerini açıklamasını istemektir. Bu, kendini iyileştirmenin bir biçimidir.
+- **Sıfır örnekli istem oluşturma**, bu, istem oluşturmanın en temel biçimidir. LLM'den yalnızca eğitim verilerine dayanarak yanıt vermesini isteyen tek bir istemden oluşur.
+- **Az örnekli istem oluşturma**, bu istem oluşturma türünde, LLM'ye yanıtını oluştururken yararlanabileceği bir veya daha fazla örnek sunarak onu yönlendirirsiniz.
+- **Düşünce zinciri**, bu istem oluşturma türünde LLM'ye bir problemi adımlara nasıl ayıracağı söylenir.
+- **Üretilmiş bilgi**, bir istemin yanıtını iyileştirmek için isteminize ek olarak üretilmiş olgular veya bilgiler sağlayabilirsiniz.
+- **Basitten karmaşığa**, düşünce zinciri gibi, bu teknik de bir problemi bir dizi adıma ayırmayı ve ardından bu adımların sırayla uygulanmasını istemeyi içerir.
+- **Kendi kendini iyileştirme**, bu teknik, LLM'nin çıktısını eleştirmeyi ve ardından ondan çıktıyı iyileştirmesini istemeyi içerir.
+- **Maiötik istem oluşturma**. Buradaki amaç, LLM'nin yanıtının doğru olduğundan emin olmak ve yanıtın çeşitli bölümlerini açıklamasını istemektir. Bu, kendi kendini iyileştirmenin bir biçimidir.
 
 ### Sıfır örnekli istem oluşturma
 
-Bu istem biçimi çok basittir ve tek bir istemden oluşur. LLM'leri öğrenmeye başlarken muhtemelen kullandığınız teknik budur. İşte bir örnek:
+Bu istem oluşturma biçimi çok basittir; tek bir istemden oluşur. LLM'leri öğrenmeye başlarken muhtemelen kullandığınız teknik budur. İşte bir örnek:
 
 - İstem: "Cebir nedir?"
 - Yanıt: "Cebir, matematiksel sembolleri ve bu sembolleri işleme kurallarını inceleyen bir matematik dalıdır."
 
 ### Az örnekli istem oluşturma
 
-Bu istem biçimi, istekle birlikte birkaç örnek sunarak modele yardımcı olur. Göreve özgü ek veriler içeren tek bir istemden oluşur. İşte bir örnek:
+Bu istem oluşturma biçimi, isteğin yanına birkaç örnek sağlayarak modele yardımcı olur. Göreve özgü ek veriler içeren tek bir istemden oluşur. İşte bir örnek:
 
-- İstem: "Shakespeare tarzında bir şiir yaz. İşte Shakespeare'in sonelerinden birkaç örnek:
-  18. Sone: 'Seni bir yaz gününe benzetsem mi? Sen ondan daha güzelsin, daha ılımlısın...'
-  116. Sone: 'Gerçek gönüllerin evliliğine engel koymayayım. Değişince değişen sevgi, sevgi değildir...'
-  132. Sone: 'Gözlerini seviyorum; bana acıyarak, kalbinin beni küçümseyişinin bana eziyet ettiğini biliyorlar...'
+- İstem: "Shakespeare tarzında bir şiir yaz. İşte Shakespeare sonelerinden birkaç örnek:
+  Sone 18: 'Seni bir yaz gününe benzetsem mi? Sen ondan daha güzelsin, daha ılımlı...'
+  Sone 116: 'Gerçek gönüllerin evliliğine engel koymayayım. Değişince değişen sevgi, sevgi değildir...'
+  Sone 132: 'Gözlerini seviyorum; onlar, bana acıyarak, kalbinin beni küçümseyerek incittiğini biliyorlar...'
   Şimdi ayın güzelliği hakkında bir sone yaz."
-- Yanıt: "Gökyüzünde ay usulca parlar, gümüş ışığıyla nazikçe ışıldar,..."
+- Yanıt: "Gökyüzünde ay usulca parlar, Gümüş ışığı nazikçe lütuf saçar,..."
 
-Örnekler, LLM'ye istenen çıktının bağlamını, biçimini veya tarzını sunar. Modelin belirli görevi anlamasına ve daha doğru, daha alakalı yanıtlar oluşturmasına yardımcı olurlar.
+Örnekler, istenen çıktının bağlamını, biçimini veya tarzını LLM'ye sunar. Modelin belirli görevi anlamasına ve daha doğru, alakalı yanıtlar üretmesine yardımcı olurlar.
 
 ### Düşünce zinciri
 
-Düşünce zinciri, LLM'yi bir dizi adımdan geçirmeyi içerdiği için oldukça ilginç bir tekniktir. Amaç, LLM'ye bir şeyi nasıl yapacağını anlayacağı şekilde talimat vermektir. Düşünce zinciri kullanmadan ve kullanarak aşağıdaki örneği inceleyin:
+Düşünce zinciri, LLM'yi bir dizi adımdan geçirmeyi içerdiği için oldukça ilginç bir tekniktir. Amaç, LLM'ye bir şeyi nasıl yapacağını anlayacağı biçimde yönerge vermektir. Düşünce zinciri kullanıldığında ve kullanılmadığında ortaya çıkan sonuçları içeren şu örneği inceleyin:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
-LLM, yanlış olan 5 yanıtını veriyor. (5 -3 -2 + 1 = 1) işlemi göz önünde bulundurulduğunda doğru yanıt 1 elmadır.
+LLM 5 yanıtını veriyor; bu yanlıştır. Hesaplamaya göre doğru yanıt 1 elmadır (5 -3 -2 + 1 = 1).
 
-Peki LLM'ye bunu doğru yapmayı nasıl öğretebiliriz?
+Peki, LLM'ye bunu doğru yapmayı nasıl öğretebiliriz?
 
-Düşünce zincirini deneyelim. Düşünce zinciri uygulamak şu anlama gelir:
+Düşünce zincirini deneyelim. Düşünce zinciri uygulamak şunları içerir:
 
 1. LLM'ye benzer bir örnek verin.
 1. Hesaplamayı ve doğru şekilde nasıl yapılacağını gösterin.
-1. Özgün istemi sağlayın.
+1. Asıl istemi verin.
 
-İşte nasıl:
+Şöyle yapabilirsiniz:
 
-- İstem: "Lisa'nın 7 elması var, 1 elmayı atıyor, Bart'a 4 elma veriyor ve Bart bir tanesini geri veriyor:
+- İstem: "Lisa'nın 7 elması var, 1 elmasını atıyor, Bart'a 4 elma veriyor ve Bart da bir elmayı geri veriyor:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice'in 5 elması var, 3 elmayı atıyor, Bob'a 2 elma veriyor ve Bob bir tanesini geri veriyor. Alice'in kaç elması var?"
+  Alice'in 5 elması var, 3 elmasını atıyor, Bob'a 2 elma veriyor ve Bob da bir elmayı geri veriyor. Alice'in kaç elması var?"
   Yanıt: 1
 
-Başka bir örnek ve hesaplama ekleyip ardından özgün istemi yazarak çok daha uzun istemler oluşturduğumuza ve doğru yanıt olan 1'e ulaştığımıza dikkat edin.
+Başka bir örnek ve bir hesaplama ekleyerek, ardından asıl istemi vererek çok daha uzun istemler yazdığımıza ve doğru yanıt olan 1'e ulaştığımıza dikkat edin.
 
 Gördüğünüz gibi düşünce zinciri çok güçlü bir tekniktir.
 
-### Bilgi üretimi
+### Üretilmiş bilgi
 
-Çoğu zaman bir istem oluştururken bunu kendi şirketinizin verilerini kullanarak yapmak istersiniz. İstemin bir bölümünün şirketten alınmasını, diğer bölümünün ise ilgilendiğiniz asıl istem olmasını istersiniz.
+Çoğu zaman bir istem oluştururken bunu kendi şirketinizin verilerini kullanarak yapmak istersiniz. İstemin bir kısmının şirketten gelmesini, diğer kısmının ise ilgilendiğiniz asıl istem olmasını istersiniz.
 
-Örnek olarak, sigortacılık sektöründeyseniz isteminiz şöyle görünebilir:
+Örneğin, sigorta sektöründeyseniz isteminiz şöyle görünebilir:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Yukarıda, istemin bir şablon kullanılarak nasıl oluşturulduğunu görüyorsunuz. Şablonda, `{{variable}}` ile gösterilen ve şirket API'sinden alınan gerçek değerlerle değiştirilecek birkaç değişken vardır.
+Yukarıda, istemin bir şablon kullanılarak nasıl oluşturulduğunu görüyorsunuz. Şablonda şu şekilde gösterilen birkaç değişken bulunuyor: `{{variable}}`. Bunlar, şirket API'sinden alınan gerçek değerlerle değiştirilecektir.
 
-Şirketinizden alınan içerikle değişkenler yerlerine konduğunda istemin nasıl görünebileceğine dair bir örnek:
+Şirketinizden gelen içerikle değişkenler değiştirildikten sonra istemin nasıl görünebileceğine dair bir örnek:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Bu istemi bir LLM'den geçirdiğinizde şöyle bir yanıt alırsınız:
+Bu istemi bir LLM'de çalıştırmak şöyle bir yanıt üretir:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Gördüğünüz gibi, sunulmaması gerekirken Hayat Sigortası'nı da öneriyor. Bu sonuç, neleri önerebileceğini daha açık belirtmek için istemi değiştirerek optimize etmemiz gerektiğini gösteriyor. Biraz _deneme yanılma_ sonrasında aşağıdaki isteme ulaşıyoruz:
+Gördüğünüz gibi, olmaması gerekirken Hayat Sigortası'nı da öneriyor. Bu sonuç, neleri önerebileceğini daha açık belirtmek için istemi değiştirerek iyileştirmemiz gerektiğini gösteriyor. Biraz _deneme yanılmadan_, sonra aşağıdaki isteme ulaşıyoruz:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-_type_ ve _cost_ eklemenin, ayrıca _restrict_ anahtar sözcüğünü kullanmanın LLM'nin ne istediğimizi anlamasına nasıl yardımcı olduğuna dikkat edin.
+Şunu eklemenin _tür_ ve _maliyet_ yanı sıra _kısıtla_ anahtar sözcüğünü kullanmanın LLM'nin ne istediğimizi anlamasına yardımcı olduğuna dikkat edin.
 
 Şimdi şu yanıtı alıyoruz:
 
@@ -182,38 +182,38 @@ _type_ ve _cost_ eklemenin, ayrıca _restrict_ anahtar sözcüğünü kullanman�
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Bu örneğin amacı, _bilgi üretimi_ gibi temel bir teknik kullansak bile çoğu durumda istenen sonucu elde etmek için istemi optimize etmemiz gerektiğini göstermekti.
+Bu örneğin amacı, _üretilmiş bilgi_, gibi temel bir teknik kullanıyor olsak bile, çoğu durumda istenen sonucu elde etmek için istemi iyileştirmemiz gerektiğini göstermekti.
 
-### En azdan en çoğa
+### Basitten karmaşığa
 
-En azdan en çoğa istem oluşturmanın amacı, daha büyük bir problemi alt problemlere ayırmaktır. Böylece LLM'ye daha büyük problemi nasıl "fethetmesi" gerektiği konusunda yol gösterirsiniz. Veri bilimi buna iyi bir örnek olabilir; LLM'den bir problemi şöyle bölmesini isteyebilirsiniz:
+Basitten karmaşığa istem oluşturma tekniğinin amacı, büyük bir problemi alt problemlere ayırmaktır. Böylece LLM'yi büyük problemi nasıl "çözeceği" konusunda yönlendirmeye yardımcı olursunuz. Veri bilimi için LLM'den bir problemi aşağıdaki gibi bölmesini istemek iyi bir örnek olabilir:
 
 > İstem: Veri bilimi 5 adımda nasıl yapılır?
 
-Yapay zekâ asistanınızın vereceği yanıt:
+Yapay zekâ asistanınız şöyle yanıt verir:
 
-1. Veri topla
-1. Veriyi temizle
-1. Veriyi analiz et
-1. Verileri grafikle göster
-1. Verileri sun
+1. Veri toplama
+1. Verileri temizleme
+1. Verileri analiz etme
+1. Verileri grafiğe dökme
+1. Verileri sunma
 
-### Kendini iyileştirme, sonuçları eleştirme
+### Kendi kendini iyileştirme, sonuçları eleştirme
 
-Üretken yapay zekâlara ve LLM'lere çıktıları konusunda güvenemezsiniz. Bunları doğrulamanız gerekir. Sonuçta LLM size doğru olanı değil, söylenmesi en olası bir sonraki şeyi sunar. Bu nedenle LLM'den kendi çıktısını eleştirmesini istemek iyi bir fikirdir; bizi kendini iyileştirme tekniğine götüren de budur.
+Üretken yapay zekâlara ve LLM'lere güvenemezsiniz; çıktıyı doğrulamanız gerekir. Sonuçta LLM size doğru olanı değil, söylemesi en olası bir sonraki şeyi sunar. Bu nedenle, LLM'den kendi yanıtını eleştirmesini istemek iyi bir fikirdir; bu da bizi kendi kendini iyileştirme tekniğine götürür.
 
-Bu teknik şu adımları izleyerek çalışır:
+Bu teknik şöyle uygulanır:
 
 1. LLM'den bir problemi çözmesini isteyen ilk istem
 1. LLM yanıt verir
 1. Yanıtı eleştirir ve yapay zekâdan iyileştirmesini istersiniz
-1. LLM bu kez eleştiriyi dikkate alarak ve bulduğu çözümleri önererek yeniden yanıt verir
+1. LLM, bu kez eleştiriyi dikkate alarak ve bulduğu çözümleri önererek yeniden yanıt verir
 
 Bu süreci istediğiniz kadar tekrarlayabilirsiniz.
 
 İşte bu tekniği kullanan bir örnek:
 
-> İstem: "Ürünler ve müşteriler için yönlendirmeleri olan bir Python Web API'si oluştur"
+> İstem: "products ve customers rotalarına sahip bir Python Web API oluştur"
 
 Yapay zekâ yanıtı:
 
@@ -230,7 +230,7 @@ def customers():
     return 'Customers'
 ```
 
-> İstem: Yukarıdaki kodda 3 iyileştirme öner
+> İstem: yukarıdaki kod için 3 iyileştirme öner
 
 Yapay zekâ yanıtı:
 
@@ -261,21 +261,21 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Gördüğünüz gibi, yukarıdaki yapay zekâ yanıtı ilk yanıtı eleştirdiği için önerilen ilk kodu iyileştiriyor.
+Gördüğünüz gibi, ilk yanıtı eleştirmek sayesinde yukarıdaki yapay zekâ yanıtı ilk önerilen kodu iyileştiriyor.
 
 ### Maiötik istem oluşturma
 
-Maiötik istem oluşturma, kendini iyileştirmeye benzer ancak daha çok LLM'den kendisini açıklamasını istemeye dayanır. Amaç, doğru yanıta ulaştığından emin olmak için LLM'nin çıktısındaki tutarsızlıkları azaltmaktır. İzlenecek iş akışı şöyledir:
+Maiötik istem oluşturma, kendi kendini iyileştirmeye benzer bir tekniktir; ancak daha çok LLM'den kendini açıklamasını istemeye dayanır. Amaç, doğru yanıta ulaştığından emin olmak için LLM çıktısındaki tutarsızlıkları azaltmaktır. İzlenecek iş akışı şöyledir:
 
 1. LLM'den bir soruyu yanıtlamasını isteyin
-1. Yanıtın her bölümü için LLM'den bunu daha ayrıntılı açıklamasını isteyin.
-1. Tutarsızlıklar varsa tutarsız olan bölümleri çıkarın.
+1. Yanıtın her bölümü için LLM'den daha ayrıntılı açıklama isteyin.
+1. Tutarsızlıklar varsa tutarsız bölümleri çıkarın.
 
 Tüm bölümleri inceleyip yanıttan memnun kalana kadar 2. ve 3. adımları tekrarlayın.
 
-İşte örnek bir istem:
+İşte bir istem örneği:
 
-> istem: Bir salgının etkilerini azaltmak için 5 adımda nasıl bir kriz planı oluşturabilirim?
+> istem: Bir salgını hafifletmek için 5 adımlı bir kriz planını nasıl oluşturabilirim?
 > LLM yanıtı:
 
 ```text
@@ -286,9 +286,9 @@ Tüm bölümleri inceleyip yanıttan memnun kalana kadar 2. ve 3. adımları tek
 1. Identify the communication channels
 ```
 
-Beş adım belirledi. Peki bunların doğru olup olmadığını saptayabilir miyiz? LLM'den her adımı açıklamasını isteyelim:
+Beş adım belirledi; peki bunların doğru olduğunu saptayabilir miyiz? LLM'den her adımı açıklamasını isteyelim:
 
-> istem: İlk adımı daha ayrıntılı açıkla. Bir salgındaki riskler ayrıntılı olarak nelerdir?
+> istem: İlk adımı daha ayrıntılı açıkla; bir salgındaki riskler nelerdir?
 
 ```text
 The risks are the following:
@@ -300,7 +300,7 @@ The risks are the following:
 - Loss of employees
 ```
 
-Bu noktada LLM'nin doğru yanıt verdiğinden emin olmak istiyoruz; bu nedenle ilk riski daha ayrıntılı açıklamasını istiyor ve bunun yukarıdaki yanıtla tutarlı olmasını umuyoruz:
+Bu noktada LLM'nin doğru olduğundan emin olmak istiyoruz; bu yüzden ilk riski daha ayrıntılı açıklamasını istiyor ve açıklamanın yukarıdaki yanıtla tutarlı olmasını umuyoruz:
 
 > istem: Bir salgında en büyük risk hangisidir ve neden?
 
@@ -314,13 +314,13 @@ The biggest risk is loss of life because it's the most important thing to protec
 The two biggest risks are loss of life and loss of business.
 ```
 
-Bu noktada LLM tutarlıdır ve en büyük iki risk olarak "yaşam" ve "işletme"den söz eder. Artık sonraki adıma geçebilir ve kendimize oldukça güvenebiliriz. Ancak LLM'ye körü körüne güvenmemeliyiz; çıktıyı her zaman doğrulamalıyız.
+Bu noktada LLM tutarlı davranıyor ve en büyük iki risk olarak "yaşam" ve "iş dünyası"ndan söz ediyor. Şimdi sonraki adıma geçebilir ve kendimizi oldukça güvende hissedebiliriz. Ancak LLM'ye körü körüne güvenmemeli, çıktıyı her zaman doğrulamalıyız.
 
-## Çıktınızı çeşitlendirin
+## Çıktınızda çeşitlilik sağlayın
 
-LLM'ler doğaları gereği deterministik değildir; yani aynı istemi her çalıştırdığınızda farklı sonuçlar alırsınız. Örneğin aşağıdaki istemi deneyin:
+LLM'ler doğaları gereği deterministik değildir; yani aynı istemi her çalıştırdığınızda farklı sonuçlar alırsınız. Örneğin şu istemi deneyin:
 
-> "Python Web API'si için kod oluştur"
+> "Python Web API için kod oluştur"
 
 ```python
 # Import necessary modules
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Aynı istemi yeniden çalıştırdığınızda biraz farklı bir yanıt elde edersiniz:
+Aynı istemi yeniden çalıştırmak biraz farklı bir yanıt üretir:
 
 ```python
 #import necessary packages
@@ -424,17 +424,17 @@ def api_id():
 app.run()
 ```
 
-> Peki değişken çıktı bir sorun mu?
+> Peki, çıktıdaki çeşitlilik bir sorun mu?
 
-Ne yapmaya çalıştığınıza bağlı. Belirli bir yanıt istiyorsanız bu bir sorundur. "Coğrafya hakkında herhangi 3 soru oluştur" gibi değişken bir çıktı sizin için uygunsa sorun değildir.
+Ne yapmaya çalıştığınıza bağlı. Belirli bir yanıt istiyorsanız bu bir sorundur. "Coğrafya hakkında herhangi 3 soru oluştur" gibi çeşitlilik gösteren bir çıktı sizin için uygunsa sorun değildir.
 
-### Çıktınızı çeşitlendirmek için sıcaklık değerini kullanma
+### Çıktı çeşitliliğini sıcaklık ayarıyla kontrol etme
 
-Tamam, çıktıyı daha öngörülebilir, yani daha deterministik olacak şekilde sınırlamaya karar verdik. Bunu nasıl yaparız?
+Peki, çıktıyı daha öngörülebilir, yani daha deterministik olacak şekilde sınırlamak istediğimize karar verdik. Bunu nasıl yaparız?
 
-Sıcaklık, 0 ile 1 arasında bir değerdir; 0 en deterministik, 1 ise en değişken sonuçları verir. Varsayılan değer 0,7'dir. Aynı istemi sıcaklık değeri 0,1 olarak ayarlıyken iki kez çalıştırdığımızda neler olduğuna bakalım:
+Sıcaklık, 0 ile 1 arasında bir değerdir; 0 en deterministik, 1 ise en fazla çeşitlilik gösteren değerdir. Varsayılan değer 0,7'dir. Aynı istemi sıcaklık 0,1 olarak ayarlanmış şekilde iki kez çalıştırdığımızda ne olduğuna bakalım:
 
-> "Python Web API'si için kod oluştur"
+> "Python Web API için kod oluştur"
 
 ```python
 #import necessary libraries
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-İstemi yeniden çalıştırdığımızda şu sonucu elde ederiz:
+İstemi yeniden çalıştırdığımızda şu sonucu alıyoruz:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Bu iki çıktı arasında yalnızca çok küçük bir fark var. Bu kez tersini yapalım ve sıcaklık değerini 0,9 olarak ayarlayalım:
+Bu iki çıktı arasında yalnızca çok küçük bir fark var. Bu kez tersini yapalım ve sıcaklığı 0,9 olarak ayarlayalım:
 
 ```python
 # Import necessary libraries
@@ -568,23 +568,23 @@ def home():
 
 ```
 
-Gördüğünüz gibi, sonuçlar bundan daha değişken olamazdı.
+Gördüğünüz gibi sonuçlar birbirinden son derece farklı.
 
-> Not: Çıktıyı çeşitlendirmek için değiştirebileceğiniz top-k, top-p, tekrarlama cezası, uzunluk cezası ve çeşitlilik cezası gibi başka parametreler de vardır ancak bunlar bu müfredatın kapsamı dışındadır.
+> Çıktı çeşitliliğini değiştirmek için top-k, top-p, tekrar cezası, uzunluk cezası ve çeşitlilik cezası gibi değiştirebileceğiniz başka parametreler de olduğunu unutmayın; ancak bunlar bu müfredatın kapsamı dışındadır.
 
 ## İyi uygulamalar
 
-İstediğinizi elde etmeye çalışmak için uygulayabileceğiniz pek çok yöntem var. İstemleri giderek daha fazla kullandıkça kendi tarzınızı bulacaksınız.
+İstediğinizi elde etmek için uygulayabileceğiniz birçok yöntem var. İstem yazma pratiği yaptıkça kendi tarzınızı bulacaksınız.
 
-Ele aldığımız tekniklere ek olarak, bir LLM'ye istem verirken göz önünde bulundurmanız gereken bazı iyi uygulamalar var.
+Ele aldığımız tekniklere ek olarak, bir LLM'ye istem yazarken göz önünde bulundurmanız gereken bazı iyi uygulamalar var.
 
 Göz önünde bulundurmanız gereken bazı iyi uygulamalar şunlardır:
 
-- **Bağlamı belirtin**. Bağlam önemlidir; alan, konu vb. hakkında ne kadar fazla bilgi verirseniz o kadar iyi olur.
-- Çıktıyı sınırlayın. Belirli sayıda öğe veya belirli bir uzunluk istiyorsanız bunu belirtin.
-- **Hem ne istediğinizi hem de nasıl istediğinizi belirtin**. Hem ne istediğinizi hem de nasıl istediğinizi söylemeyi unutmayın; örneğin, "Ürünler ve müşteriler için rotaları olan bir Python Web API'si oluştur ve bunu 3 dosyaya böl".
-- **Şablonlar kullanın**. İstemlerinizi şirketinizden alınan verilerle zenginleştirmek isteyebilirsiniz. Bunu yapmak için şablonları kullanın. Şablonlarda gerçek verilerle değiştirebileceğiniz değişkenler bulunabilir.
-- **Doğru yazım kullanın**. LLM'ler size doğru bir yanıt verebilir, ancak siz doğru yazarsanız daha iyi bir yanıt alırsınız.
+- **Bağlamı belirtin**. Bağlam önemlidir; alan, konu vb. hakkında ne kadar fazla ayrıntı verirseniz o kadar iyi olur.
+- Çıktıyı sınırlandırın. Belirli sayıda öğe veya belirli bir uzunluk istiyorsanız bunu belirtin.
+- **Hem ne istediğinizi hem de nasıl istediğinizi belirtin**. Hem ne istediğinizi hem de bunu nasıl istediğinizi belirtmeyi unutmayın; örneğin, "Ürünler ve müşteriler için rotaları olan bir Python Web API'si oluştur ve bunu 3 dosyaya böl".
+- **Şablon kullanın**. İstemlerinizi şirketinizden alınan verilerle zenginleştirmek isteyebilirsiniz. Bunun için şablonlar kullanın. Şablonlarda gerçek verilerle değiştirebileceğiniz değişkenler bulunabilir.
+- **Yazım kurallarına uyun**. LLM'ler size doğru bir yanıt verebilir, ancak yazım kurallarına uyarsanız daha iyi bir yanıt alırsınız.
 
 ## Ödev
 
@@ -623,7 +623,7 @@ Kodu iyileştirmek için GitHub Copilot veya ChatGPT gibi bir yapay zekâ asista
 Lütfen koda uygun istemler ekleyerek ödevi çözmeye çalışın.
 
 > [!TIP]
-> İyileştirme istemi oluşturun; iyileştirme sayısını sınırlamak iyi bir fikirdir. Ayrıca belirli bir yönde iyileştirmesini isteyebilirsiniz; örneğin mimari, performans, güvenlik vb.
+> İyileştirme istemi oluşturun; iyileştirme sayısını sınırlandırmak iyi bir fikirdir. Ayrıca mimari, performans, güvenlik vb. belirli bir yönde iyileştirme yapmasını da isteyebilirsiniz.
 
 [Çözüm](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
@@ -635,23 +635,23 @@ python 05-advanced-prompts/python/aoai-solution.py
 
 ## Bilgi kontrolü
 
-Neden zincirleme düşünme istemi kullanayım? Bana 1 doğru ve 2 yanlış yanıt göster.
+Düşünce zinciri istemini neden kullanmalıyım? Bana 1 doğru ve 2 yanlış yanıt göster.
 
 1. LLM'ye bir problemi nasıl çözeceğini öğretmek için.
 1. B, LLM'ye koddaki hataları bulmayı öğretmek için.
 1. C, LLM'ye farklı çözümler üretmesini söylemek için.
 
-A: 1, çünkü zincirleme düşünme, LLM'ye bir dizi adım ve benzer problemlerle bunların nasıl çözüldüğünü sunarak bir problemi nasıl çözeceğini göstermeyi amaçlar.
+A: 1; çünkü düşünce zinciri, LLM'ye bir problemi nasıl çözeceğini bir dizi adım ve benzer problemlerle bunların nasıl çözüldüğünü göstererek anlatmakla ilgilidir.
 
-## 🚀 Meydan okuma
+## 🚀 Meydan Okuma
 
-Ödevde self-refine tekniğini kullandınız. Oluşturduğunuz herhangi bir programı ele alın ve ona hangi iyileştirmeleri uygulamak isteyeceğinizi düşünün. Şimdi önerilen değişiklikleri uygulamak için self-refine tekniğini kullanın. Sonuç hakkında ne düşündünüz; daha mı iyi, daha mı kötü?
+Ödevde self-refine tekniğini kullandınız. Oluşturduğunuz herhangi bir programı ele alın ve üzerinde hangi iyileştirmeleri yapmak istediğinizi değerlendirin. Ardından önerdiğiniz değişiklikleri uygulamak için self-refine tekniğini kullanın. Sonuç sizce daha mı iyi, yoksa daha mı kötü oldu?
 
 ## Harika İş! Öğrenmeye Devam Edin
 
-Bu dersi tamamladıktan sonra, Üretken Yapay Zekâ bilginizi geliştirmeye devam etmek için [Üretken Yapay Zekâ Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atın!
+Bu dersi tamamladıktan sonra, Üretken Yapay Zekâ bilginizi geliştirmeye devam etmek için [Üretken Yapay Zekâ Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atın!!
 
-İstem Mühendisliği bilgimizi [metin oluşturma uygulamaları geliştirerek](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst) uygulayacağımız 6. Derse geçin.
+İstem Mühendisliği hakkındaki bilgilerimizi uygulayacağımız 6. Derse geçin ve [metin oluşturma uygulamaları geliştirin](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

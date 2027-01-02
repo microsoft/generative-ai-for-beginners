@@ -1,6 +1,6 @@
 # Paghahanda ng data ng transkripsyon
 
-Dina-download ng mga script para sa paghahanda ng data ng transkripsyon ang mga transcript ng mga video sa YouTube at inihahanda ang mga ito para gamitin sa halimbawang Semantic Search with OpenAI Embeddings and Functions.
+Nagda-download ang mga script para sa paghahanda ng data ng transkripsyon ng mga transcript ng mga video sa YouTube at inihahanda ang mga ito para magamit sa halimbawang Semantic Search with OpenAI Embeddings and Functions.
 
 Nasubukan na ang mga script para sa paghahanda ng data ng transkripsyon sa mga pinakabagong release ng Windows 11, macOS Ventura at Ubuntu 22.04 (at mas bago).
 
@@ -8,20 +8,20 @@ Nasubukan na ang mga script para sa paghahanda ng data ng transkripsyon sa mga p
 
 > [!IMPORTANT]
 > Iminumungkahi naming i-update mo ang Azure CLI sa pinakabagong bersyon para matiyak ang pagiging tugma sa OpenAI
-> Tingnan ang [Dokumentasyon](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Tingnan ang [dokumentasyon](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Gumawa ng resource group
 
 > [!NOTE]
 > Para sa mga tagubiling ito, ginagamit namin ang resource group na pinangalanang "semantic-video-search" sa East US.
-> Maaari mong baguhin ang pangalan ng resource group, pero kapag binabago ang lokasyon ng mga resource, 
+> Maaari mong palitan ang pangalan ng resource group, pero kung babaguhin mo ang lokasyon para sa mga resource, 
 > tingnan ang [talahanayan ng availability ng modelo](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Gumawa ng Azure OpenAI Service resource.
+1. Gumawa ng resource ng Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
@@ -39,7 +39,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 
 1. I-deploy ang mga sumusunod na modelo:
    - `text-embedding-3-small` bersyon `1`, na pinangalanang `text-embedding-3-small`
-   - `gpt-5-mini` pinangalanang `gpt-5-mini`
+   - `gpt-6-luna` bersyon `2026-09-22`, na pinangalanang `gpt-6-luna`; tingnan muna ang [pagsusuri sa lifecycle ng provider](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) at ang availability sa rehiyon
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,30 +53,31 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## Kinakailangang software
 
-- [Python 3.12 o mas bago](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); inirerekomenda ang Python 3.14.11 para sa bagong environment.
+- [Python 3.12 o mas bago](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); inirerekomenda ang Python 3.14.11 para sa bagong kapaligiran.
 
-## Mga variable ng environment
+## Mga variable ng kapaligiran
 
-Kinakailangan ang mga sumusunod na variable ng environment para patakbuhin ang mga script para sa paghahanda ng data ng transkripsyon sa YouTube.
+Kinakailangan ang mga sumusunod na variable ng kapaligiran para patakbuhin ang mga script sa paghahanda ng data ng transkripsyon ng YouTube.
 
 ### Sa Windows
 
-Inirerekomendang idagdag ang mga variable sa iyong `user` mga variable ng environment.
+Inirerekomendang idagdag ang mga variable sa iyong `user` mga variable ng kapaligiran.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` para sa [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## I-install ang mga kinakailangang library ng Python
 
-Kasama sa repositoryong ito ang mga script para sa paghahanda ng data; hindi mo kailangang mag-clone ng hiwalay na sample repository. Mula sa root ng repository, pumunta sa folder na scripts at gumawa ng virtual environment.
+Kasama sa repositoryong ito ang mga script para sa paghahanda ng data; hindi mo kailangang i-clone ang hiwalay na sample repository. Mula sa root ng repository, pumunta sa folder ng mga script at gumawa ng virtual environment.
 
 Sa Windows:
 
@@ -115,9 +116,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Patakbuhin ang mga script para sa paghahanda ng data ng transkripsyon sa YouTube
+## Patakbuhin ang mga script para sa paghahanda ng data ng transkripsyon ng YouTube
 
-Patakbuhin ang command para sa iyong operating system mula sa `08-building-search-applications/scripts` folder. Tumatawag ang mga script sa YouTube Data API at Azure OpenAI, na maaaring magkaroon ng mga singil.
+Patakbuhin ang command para sa iyong operating system mula sa folder na `08-building-search-applications/scripts` . Tumatawag ang mga script sa YouTube Data API at Azure OpenAI, na maaaring magdulot ng mga singil.
 
 ### Sa Windows
 

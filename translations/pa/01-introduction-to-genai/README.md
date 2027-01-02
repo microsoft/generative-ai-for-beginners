@@ -133,7 +133,6 @@ AI ਖੇਤਰ ਵਿੱਚ ਦਹਾਕਿਆਂ ਦੀ ਖੋਜ ਤੋਂ �
 
 ਇਸ ਪਾਠ ਨੂੰ ਪੂਰਾ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਸਾਡੀ [ਜਨਰੇਟਿਵ AI ਸਿੱਖਣ ਵਾਲੀ ਸੰਗ੍ਰਹਿ](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ਵੇਖੋ ਤਾਂ ਜੋ ਆਪਣੀ ਜਨਰੇਟਿਵ AI ਜਾਣਕਾਰੀ ਨੂੰ ਹੋਰ ਵਧਾਇਆ ਜਾ ਸਕੇ!
 
-
 ਦਰਸਨ 2 ਵੱਲ ਜਾਓ ਜਿੱਥੇ ਅਸੀਂ ਦੇਖਾਂਗੇ ਕਿ ਕਿਵੇਂ ਅਸੀਂ [ਵੱਖ-ਵੱਖ LLM ਕਿਸਮਾਂ ਦੀ ਖੋਜ ਅਤੇ ਤੁਲਨਾ ਕਰ ਸਕਦੇ ਹਾਂ](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---

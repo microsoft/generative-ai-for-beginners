@@ -1,48 +1,48 @@
-# Cloud Setup ☁️ – GitHub Codespaces
+# Nastavenie cloudu ☁️ – GitHub Codespaces
 
-**Použite tento návod, ak si nechcete nič inštalovať lokálne.**  
-Codespaces vám poskytuje bezplatnú inštanciu VS Code priamo v prehliadači so všetkými predinštalovanými závislosťami.
+**Tento návod použite, ak nechcete nič inštalovať lokálne.**  
+Codespaces vám poskytne bezplatnú inštanciu VS Code v prehliadači so všetkými predinštalovanými závislosťami.
 
 ---
 
-## 1.  Prečo Codespaces?
+## 1. Prečo Codespaces?
 
-| Výhoda | Čo to znamená pre vás |
+| Výhoda | Čo to pre vás znamená |
 |---------|----------------------|
-| ✅ Žiadne inštalácie | Funguje na Chromebooku, iPade, počítačoch v školskej učebni... |
-| ✅ Predpripravený vývojový kontajner | Python 3, Node.js, .NET, Java už vo vnútri |
-| ✅ Bezplatná kvóta | Osobné účty dostávajú **120 jadro-hodín / 60 GB-hodín mesačne** |
+| ✅ Bez inštalácie | Funguje na Chromebooku, iPade, školských počítačoch… |
+| ✅ Predpripravený vývojový kontajner | Python 3, Node.js, .NET a Java už sú jeho súčasťou |
+| ✅ Bezplatný limit | Osobné účty získajú **120 jadrohodín / 60 GB-hodín mesačne** |
 
 > 💡 **Tip**  
-> Udržiavajte svoju kvótu zdravú tým, že **zastavíte** alebo **vymažete** nečinné codespace  
-> (Zobraziť ▸ Príkazovú paletu ▸ *Codespaces: Stop Codespace*).
+> Udržte svoj limit v dobrom stave tým, že **zastavíte** alebo **odstránite** neaktívne codespaces  
+> (Zobraziť ▸ Paleta príkazov ▸ *Codespaces: Zastaviť Codespace*).
 
 ---
 
-## 2.  Vytvorte Codespace (jedným klikom)
+## 2. Vytvorte Codespace (jedným kliknutím)
 
-1. **Vytvorte fork** tohto repozitára (hore vpravo tlačidlo **Fork**).  
+1. **Fork** tento repozitár (vpravo hore **Fork** tlačidla).  
 2. Vo svojom forku kliknite na **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialóg zobrazujúci tlačidlá na vytvorenie codespace](../../../translated_images/sk/who-will-pay.4c0609b1c7780f44.webp)
+   ![Dialógové okno s tlačidlami na vytvorenie codespace](../../../translated_images/sk/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Otvorí sa okno VS Code v prehliadači a začne sa budovať vývojový kontajner.
-Tento proces prvýkrát trvá **~2 minúty**.
+✅ Otvorí sa okno VS Code v prehliadači a začne sa vytvárať vývojový kontajner.
+Prvýkrát to trvá **~2 minúty** .
 
-## 3. Pridajte svoj API kľúč (bezpečná cesta)
+## 3. Pridajte svoj kľúč API (bezpečným spôsobom)
 
-### Možnosť A Tajomstvá Codespaces — Odporúčané
+### Možnosť A: Tajomstvá Codespaces — odporúčané
 
-1. ⚙️ Ikona ozubeného kolieska -> Príkazová paleta -> Codespaces : Spravovať používateľské tajomstvo -> Pridať nové tajomstvo.
+1. ⚙️ Ikona ozubeného kolieska -> Paleta príkazov-> Codespaces : Spravovať tajný údaj používateľa -> Pridať nový tajný údaj.
 2. Názov: OPENAI_API_KEY
-3. Hodnota: vložte svoj kľúč → Pridať tajomstvo
+3. Hodnota: vložte svoj kľúč → Pridať tajný údaj
 
-To je všetko — náš kód ho automaticky načíta.
+To je všetko — náš kód ho nájde automaticky.
 
-### Možnosť B .env súbor (ak ho naozaj potrebujete)
+### Možnosť B: súbor .env (ak ho naozaj potrebujete)
 
 ```bash
 cp .env.copy .env
-code .env         # vyplňte OPENAI_API_KEY=vaš_klúč_tu
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

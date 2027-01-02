@@ -1,40 +1,48 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.8 BLOCK -->
+
 ## 安全性
 
-Microsoft 非常重視我們軟體產品與服務的安全性，這包括所有透過我們的 GitHub 組織管理的原始碼庫，這些組織包括 [Microsoft](https://github.com/microsoft)、[Azure](https://github.com/Azure)、[DotNet](https://github.com/dotnet)、[AspNet](https://github.com/aspnet)、[Xamarin](https://github.com/xamarin) 以及 [我們的 GitHub 組織](https://opensource.microsoft.com/)。
+Microsoft 認真看待其軟件產品及服務的安全性，包括透過其 GitHub 組織管理的所有原始碼儲存庫，其中包括 [Microsoft](https://github.com/microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin)，以及 [我們的 GitHub 組織](https://opensource.microsoft.com/).
 
-如果您認為在任何 Microsoft 擁有的原始碼庫中發現了符合 [Microsoft 對安全漏洞定義](https://aka.ms/opensource/security/definition) 的安全漏洞，請依照以下說明向我們回報。
+如果您認為在任何由 Microsoft 擁有的儲存庫中發現符合 [Microsoft 對安全漏洞的定義](https://aka.ms/opensource/security/definition)，請按照下文所述向我們報告。
 
 ## 回報安全問題
 
-**請勿透過公開的 GitHub issue 回報安全漏洞。**
+**請勿透過公開 GitHub 問題回報安全漏洞.**
 
-請改為向 Microsoft 安全回應中心 (MSRC) 回報，網址為 [https://msrc.microsoft.com/create-report](https://aka.ms/opensource/security/create-report)。
+相反，請向 Microsoft 安全性回應中心 (MSRC) 回報，網址為 [https://msrc.microsoft.com/create-report](https://aka.ms/opensource/security/create-report).
 
-如果您偏好不登入即可提交，請寄信至 [secure@microsoft.com](mailto:secure@microsoft.com)。若可能，請使用我們的 PGP 金鑰加密您的訊息；您可以從 [Microsoft 安全回應中心 PGP 金鑰頁面](https://aka.ms/opensource/security/pgpkey) 下載。
+如果您想在不登入的情況下提交，請傳送電郵至 [secure@microsoft.com](mailto:secure@microsoft.com)。如可行，請使用我們的 PGP 金鑰加密您的訊息；請從以下頁面下載： [Microsoft 安全性回應中心 PGP 金鑰頁面](https://aka.ms/opensource/security/pgpkey).
 
-您應該會在 24 小時內收到回覆。如果因故未收到，請透過電子郵件追蹤，以確保我們已收到您的原始訊息。更多資訊請參考 [microsoft.com/msrc](https://aka.ms/opensource/security/msrc)。
+您應在 24 小時內收到回覆。如因任何原因未有收到，請透過電郵跟進，以確保我們已收到您的原始訊息。更多資料請參閱 [microsoft.com/msrc](https://aka.ms/opensource/security/msrc). 
 
-請盡可能提供以下資訊，以協助我們更好地了解問題的性質與範圍：
+請提供以下所列的所需資料 (盡可能提供) 以協助我們更清楚了解可能問題的性質及影響範圍：
 
-  * 問題類型（例如緩衝區溢位、SQL 注入、跨站腳本攻擊等）
-  * 與問題現象相關的原始碼檔案完整路徑
-  * 受影響原始碼的位置（標籤/分支/提交或直接 URL）
-  * 重現問題所需的特殊設定
-  * 重現問題的逐步說明
-  * 概念驗證或利用程式碼（如有）
-  * 問題的影響範圍，包括攻擊者可能如何利用此漏洞
+  * 問題類型 (例如緩衝區溢位、SQL 注入、跨網站指令碼等。)
+  * 相關原始碼檔案的完整路徑(（如有多個）) 與問題表現相關
+  * 受影響原始碼的位置 (標籤/分支/提交版本或直接 URL)
+  * 重現問題所需的任何特殊設定
+  * 重現問題的逐步指示
+  * 概念驗證或漏洞利用程式碼 (如可行)
+  * 問題的影響，包括攻擊者可能如何利用該問題
 
-這些資訊將幫助我們更快速地處理您的回報。
+這些資料有助我們更快地分類處理您的報告。
 
-若您是為了漏洞賞金而回報，提供更完整的報告有助於獲得更高的獎金。請造訪我們的 [Microsoft 漏洞賞金計畫](https://aka.ms/opensource/security/bounty) 頁面，了解更多關於現行計畫的詳情。
+如果您是為漏洞獎勵計劃提交報告，內容更完整的報告有助您獲得更高獎勵。請瀏覽我們的 [Microsoft 漏洞獎勵計劃](https://aka.ms/opensource/security/bounty) 頁面，進一步了解目前進行中的計劃。
 
-## 優先語言
+## 偏好的語言
 
-我們偏好所有溝通以英文進行。
+我們偏好以英文進行所有通訊。
 
 ## 政策
 
-Microsoft 遵循 [協調漏洞揭露](https://aka.ms/opensource/security/cvd) 原則。
+Microsoft 遵循 [協調式漏洞披露](https://aka.ms/opensource/security/cvd).
 
-**免責聲明**：  
-本文件係使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於重要資訊，建議採用專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤譯負責。
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

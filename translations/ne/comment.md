@@ -1,13 +1,13 @@
-# भाँचिएका URL जाँच गर्नुहोस्
+# टुटेका URL हरू जाँच्नुहोस्
 
-हामीले तपाईंका फाइलहरूमा स्वचालित रूपमा निम्न भाँचिएका URL हरू पत्ता लगाएका छौं। यो समस्या समाधान गर्न पथहरू समीक्षा गर्नुहोस् र मर्मत गर्नुहोस्।
+हामीले तपाईंका फाइलहरूमा निम्न टुटेका URL हरू स्वतः पत्ता लगाएका छौँ। यो समस्या समाधान गर्न पथहरू जाँच्नुहोस् र सच्याउनुहोस्।
 
-फाइल मार्गहरू र तिनीहरू भित्रका सम्बन्धित भाँचिएका URL हरू जाँच गर्नुहोस्।
-थप विवरणहरूको लागि, हाम्रो योगदान मार्गदर्शक जाँच गर्नुहोस्।
+फाइलका पथहरू र तिनमा रहेका सम्बन्धित टुटेका URL हरू जाँच्नुहोस्।
+ थप विवरणका लागि हाम्रो Contributing Guide हेर्नुहोस्।
 
-| फाइल पूर्ण पथ | समस्याहरू |
+| फाइलको पूरा पथ | समस्याहरू |
 |--------|--------|
-| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>लिंक</th><th>पङ्क्ति संख्या</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
+| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>लिङ्क</th><th>लाइन नम्बर</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 
 ---
 

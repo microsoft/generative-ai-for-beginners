@@ -2,81 +2,87 @@
 
 [![Szöveggeneráló alkalmazások készítése](../../../translated_images/hu/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
-> _(A lecke videójának megtekintéséhez kattints a fenti képre)_
+> _(A lecke videójának megtekintéséhez kattintson a fenti képre)_
 
-A tananyag során eddig láthattad, hogy léteznek olyan alapfogalmak, mint a promptok, sőt egy egész szakterület is, amelyet „prompttervezésnek” neveznek. Számos használható eszköz, például a ChatGPT, az Office 365 és a Microsoft Power Platform lehetővé teszi, hogy promptok segítségével végezz el feladatokat.
+A tananyag eddigi részeiben olyan alapfogalmakkal találkozott, mint a promptok, sőt egy teljes szakterülettel is, amelyet „prompttervezésnek” neveznek. Számos használható eszköz, például a ChatGPT, az Office 365 és a Microsoft Power Platform lehetővé teszi, hogy promptokkal végezzen el feladatokat.
 
-Ahhoz, hogy ilyen élményt építs egy alkalmazásba, meg kell értened többek között a promptok és a generált válaszok fogalmát, valamint választanod kell egy függvénytárat. Ebben a fejezetben pontosan ezeket tanulod meg.
+Ahhoz, hogy ilyen funkciót építsen egy alkalmazásba, meg kell értenie az olyan fogalmakat, mint a promptok és a generált válaszok, valamint ki kell választania egy megfelelő könyvtárat. Ebben a fejezetben pontosan ezt fogja megtanulni.
 
 ## Bevezetés
 
 Ebben a fejezetben:
 
-- Megismerkedsz az openai függvénytárral és annak alapfogalmaival.
-- Szöveggeneráló alkalmazást készítesz az openai használatával.
-- Megérted, hogyan használhatók a promptok, a hőmérséklet és a tokenek egy szöveggeneráló alkalmazás készítéséhez.
+- Megismeri az openai könyvtárat és annak alapfogalmait.
+- Szöveggeneráló alkalmazást készít az openai használatával.
+- Megérti, hogyan használhatja a prompt, a hőmérséklet és a tokenek fogalmát egy szöveggeneráló alkalmazás készítéséhez.
 
 ## Tanulási célok
 
-A lecke végére képes leszel:
+A lecke végére képes lesz:
 
 - Elmagyarázni, mi az a szöveggeneráló alkalmazás.
 - Szöveggeneráló alkalmazást készíteni az openai használatával.
-- Úgy konfigurálni az alkalmazást, hogy több vagy kevesebb tokent használjon, és a hőmérsékletet is módosítani a változatos kimenet érdekében.
+- Úgy konfigurálni az alkalmazást, hogy több vagy kevesebb tokent használjon, valamint módosítani a hőmérsékletet a változatos kimenet érdekében.
 
 ## Mi az a szöveggeneráló alkalmazás?
 
-Egy alkalmazásnak általában valamilyen felülete van, például az alábbiak egyike:
+Egy alkalmazás készítésekor általában valamilyen, az alábbiakhoz hasonló felületet alakít ki:
 
-- Parancsalapú. A konzolos alkalmazások tipikusan olyan programok, amelyekben beírsz egy parancsot, és az alkalmazás végrehajt egy feladatot. Például a `git` egy parancsalapú alkalmazás.
-- Felhasználói felület (UI). Egyes alkalmazások grafikus felhasználói felülettel rendelkeznek (GUI) amelyen gombokra kattinthatsz, szöveget írhatsz be, lehetőségeket választhatsz és egyebeket tehetsz.
+- Parancsalapú. A konzolos alkalmazások tipikus példák: beír egy parancsot, és az alkalmazás végrehajt egy feladatot. Például a `git` egy parancsalapú alkalmazás.
+- Felhasználói felület (UI). Egyes alkalmazások grafikus felhasználói felülettel rendelkeznek (GUI) , amelyen gombokra kattinthat, szöveget írhat be, lehetőségeket választhat ki és így tovább.
 
-### A konzolos és felhasználói felülettel rendelkező alkalmazások korlátozottak
+### A konzolos és grafikus felületű alkalmazások korlátai
 
-Hasonlítsuk ezt egy parancsalapú alkalmazáshoz, amelyben parancsot írsz be:
+Hasonlítsuk ezt össze egy parancsalapú alkalmazással, amelyben parancsot ír be:
 
-- **Korlátozott**. Nem írhatsz be tetszőleges parancsot, csak azokat, amelyeket az alkalmazás támogat.
-- **Nyelvhez kötött**. Egyes alkalmazások sok nyelvet támogatnak, de alapértelmezés szerint egy adott nyelvre készülnek, még ha további nyelvek támogatása hozzá is adható.
+- **Korlátozott**. Nem írhat be tetszőleges parancsot, csak olyanokat, amelyeket az alkalmazás támogat.
+- **Nyelvhez kötött**. Egyes alkalmazások sok nyelvet támogatnak, de az alkalmazást alapvetően egy adott nyelvre készítik, még ha további nyelvek támogatása hozzá is adható.
 
 ### A szöveggeneráló alkalmazások előnyei
 
 Miben különbözik tehát egy szöveggeneráló alkalmazás?
 
-Egy szöveggeneráló alkalmazásban nagyobb a rugalmasság: nem korlátoz parancsok egy adott készlete vagy egy meghatározott beviteli nyelv. Ehelyett természetes nyelven kommunikálhatsz az alkalmazással. További előny, hogy egy hatalmas információhalmazon tanított adatforrással lépsz kapcsolatba, míg egy hagyományos alkalmazás lehetőségeit korlátozhatja az adatbázis tartalma.
+Egy szöveggeneráló alkalmazás nagyobb rugalmasságot kínál: nem korlátozódik egy adott parancskészletre vagy bemeneti nyelvre. Ehelyett természetes nyelven kommunikálhat az alkalmazással. További előny, hogy egy hatalmas információkorpuszon betanított adatforrással dolgozik, míg egy hagyományos alkalmazás lehetőségeit az adatbázis tartalma korlátozhatja.
 
-### Mit készíthetek egy szöveggeneráló alkalmazással?
+### Mit készíthetek szöveggeneráló alkalmazással?
 
-Sokféle dolgot készíthetsz. Például:
+Sokféle dolgot készíthet. Például:
 
-- **Csevegőbot**. Jó megoldás lehet egy csevegőbot, amely például a vállalatoddal és annak termékeivel kapcsolatos kérdésekre válaszol.
-- **Segéd**. Az LLM-ek kiválóan alkalmasak többek között szövegek összefoglalására, a bennük rejlő információk feltárására és szövegek, például önéletrajzok készítésére.
-- **Kódolási asszisztens**. A használt nyelvi modelltől függően készíthetsz egy kódolási asszisztenst, amely segít a kódírásban. Például használhatsz olyan termékeket, mint a GitHub Copilot és a ChatGPT.
+- **Csevegőbot**. Jó megoldás lehet egy olyan csevegőbot, amely például a vállalatával és annak termékeivel kapcsolatos kérdésekre válaszol.
+- **Segédalkalmazás**. Az LLM-ek kiválóan alkalmasak például szövegek összefoglalására, a szövegből levonható következtetések megfogalmazására és szövegek, például önéletrajzok készítésére.
+- **Kódolási asszisztens**. A használt nyelvi modelltől függően olyan kódolási asszisztenst készíthet, amely segít a kódírásban. Ehhez például használhatja a GitHub Copilotot vagy a ChatGPT-t.
 
-## Hogyan kezdjek hozzá?
+## Hogyan kezdhetem el?
 
-Meg kell találnod a módját, hogy integráld az alkalmazást egy LLM-mel. Ehhez általában két megközelítés létezik:
+Először is meg kell találnia, hogyan csatlakozhat egy LLM-hez. Erre általában két megközelítés létezik:
 
-- API használata. Ebben az esetben webes kéréseket állítasz össze a promptoddal, és generált szöveget kapsz vissza.
-- Függvénytár használata. A függvénytárak segítenek az API-hívások becsomagolásában és egyszerűbb használatában.
+- API használata. Ekkor webes kéréseket állít össze a prompttal, és válaszként generált szöveget kap.
+- Könyvtár használata. A könyvtárak segítenek az API-hívások kezelésében, és megkönnyítik azok használatát.
 
-## Függvénytárak/SDK-k
+A Microsoft Foundry esetében az üzembe helyezés előtt kövesse az alábbi útmutatót: [a szolgáltató és az életciklus beállítása](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+Az [önálló Python-példa](../../../06-text-generation-apps/python/githubmodels-app.py?WT.mc_id=academic-105485-koreyst)
+támogatja az engedélyezett erőforráskulcsot és a [kulcs nélküli Microsoft Entra ID-hitelesítést](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation).
+Ez a hitelesítési módok közötti váltás csak erre a szkriptre vonatkozik; a jegyzetfüzetek és
+a TypeScript-példák továbbra is a dokumentált, kulcsalapú beállítást használják.
 
-Az LLM-ekkel való munkához több ismert függvénytár is rendelkezésre áll, például:
+## Könyvtárak/SDK-k
 
-- **openai**, ez a függvénytár megkönnyíti a modellhez való csatlakozást és a promptok küldését.
+Az LLM-ekkel való munkához több ismert könyvtár is rendelkezésre áll, például:
 
-Vannak magasabb szinten működő függvénytárak is, például:
+- **openai**, ez a könyvtár megkönnyíti a modellhez való csatlakozást és a promptok küldését.
 
-- **Langchain**. A Langchain jól ismert, és támogatja a Pythont.
-- **Semantic Kernel**. A Semantic Kernel a Microsoft függvénytára, amely támogatja a C#, Python és Java nyelveket.
+Léteznek magasabb szinten működő könyvtárak is, például:
 
-## Első alkalmazás az openai használatával
+- **Langchain**. A Langchain ismert könyvtár, amely támogatja a Pythont.
+- **Semantic Kernel**. A Semantic Kernel a Microsoft könyvtára, amely támogatja a C#, a Python és a Java nyelvet.
 
-Nézzük meg, hogyan készíthetjük el az első alkalmazásunkat, milyen függvénytárakra van szükségünk, mennyi munkával jár ez, és így tovább.
+## Az első alkalmazás openai használatával
+
+Nézzük meg, hogyan készíthetjük el az első alkalmazásunkat, milyen könyvtárakra van szükségünk, mennyi munkát igényel és így tovább.
 
 ### Az openai telepítése
 
-Számos függvénytár áll rendelkezésre az OpenAI-jal vagy az Azure OpenAI-jal való kapcsolattartáshoz. Több programozási nyelv is használható, például a C#, a Python, a JavaScript és a Java. Mi a következő Python-függvénytárat választottuk: `openai` , ezért a telepítéséhez ezt a parancsot használjuk: `pip` .
+Számos könyvtár létezik az OpenAI-val vagy az Azure OpenAI-val való kommunikációhoz. Sokféle programozási nyelv is használható, például a C#, a Python, a JavaScript, a Java és mások. Mi a következő Python-könyvtárat választottuk: `openai` , ezért a telepítéséhez a következőt használjuk: `pip` .
 
 ```bash
 pip install openai
@@ -84,34 +90,34 @@ pip install openai
 
 ### Erőforrás létrehozása
 
-A következő lépéseket kell elvégezned:
+A következő lépéseket kell végrehajtania:
 
-- Hozz létre egy Azure-fiókot [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-- Szerezz hozzáférést az Azure OpenAI-hoz. Lépj ide: [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) és kérj hozzáférést.
+- Hozzon létre egy Azure-fiókot: [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
+- Szerezzen hozzáférést az Azure OpenAI-hoz. Látogasson el ide: [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) , és igényeljen hozzáférést.
 
   > [!NOTE]
-  > Az írás időpontjában kérelmezni kell az Azure OpenAI-hoz való hozzáférést.
+  > A cikk írásakor az Azure OpenAI-hoz külön kell hozzáférést igényelni.
 
-- Telepítsd a Pythont <https://www.python.org/>
-- Hozz létre egy Azure OpenAI Service-erőforrást. Az útmutatóból megtudhatod, hogyan kell [erőforrást létrehozni](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Telepítse a Pythont: <https://www.python.org/>
+- Hozzon létre egy Azure OpenAI Service-erőforrást. A létrehozáshoz tekintse meg ezt az útmutatót: [erőforrás létrehozása](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
 ### Az API-kulcs és a végpont megkeresése
 
-Ezen a ponton meg kell adnod a `openai` függvénytárnak, hogy melyik API-kulcsot használja. A kulcs megkereséséhez lépj az Azure OpenAI-erőforrásod „Keys and Endpoint” szakaszába, és másold ki a „Key 1” értékét.
+Ezen a ponton meg kell adnia a `openai` könyvtárnak, hogy melyik API-kulcsot használja. Az API-kulcs megkereséséhez lépjen az Azure OpenAI-erőforrás „Keys and Endpoint” szakaszába, és másolja ki a „Key 1” értékét.
 
 ![A Keys and Endpoint erőforráspanel az Azure Portalon](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Most, hogy kimásoltad ezeket az adatokat, utasítsuk a függvénytárakat a használatukra.
+Most, hogy kimásolta ezeket az adatokat, állítsuk be a könyvtárakat a használatukra.
 
 > [!NOTE]
-> Érdemes elkülöníteni az API-kulcsot a kódtól. Ezt környezeti változók használatával teheted meg.
+> Érdemes az API-kulcsot külön kezelni a kódtól. Ezt környezeti változókkal teheti meg.
 >
-> - Állítsd be a következő környezeti változót: `OPENAI_API_KEY` Az értéke az API-kulcsod legyen.
+> - Állítsa be a következő környezeti változót: `OPENAI_API_KEY` az API-kulcsára.
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Az Azure konfigurálása
+### Azure-konfiguráció beállítása
 
-Ha Azure OpenAI-t használsz (amely már a Microsoft Foundry része), a következőképpen állíthatod be a konfigurációt. A szabványos `OpenAI` ügyfelet használjuk, amelyet az Azure OpenAI `/openai/v1/` végpontjára irányítunk. Ez működik a Responses API-val, és nincs szüksége erre: `api_version`:
+Ha az Azure OpenAI-t használja (amely ma már a Microsoft Foundry része), az alábbi módon végezheti el a konfigurációt. A szabványos `OpenAI` ügyfelet használjuk, amely az Azure OpenAI `/openai/v1/` végpontjára mutat, működik a Responses API-val, és nincs szüksége a következőre: `api_version`:
 
 ```python
 import os
@@ -125,48 +131,48 @@ client = OpenAI(
 
 A fentiekben a következőket állítjuk be:
 
-- `api_key`: ez az API-kulcsod, amelyet az Azure Portalon vagy a Microsoft Foundry portálján találsz.
-- `base_url`: ez a Foundry-erőforrásod végpontja, amelyhez hozzá van fűzve a `/openai/v1/` . A stabil v1 végpont egyaránt működik az OpenAI és az Azure OpenAI esetében, és nincs szükség `api_version` kezelésre.
+- `api_key`: ez az API-kulcs, amelyet az Azure Portalon vagy a Microsoft Foundry portálon talál.
+- `base_url`: ez a Foundry-erőforrás végpontja, amelyhez hozzá van fűzve a `/openai/v1/` . A stabil v1 végpont az OpenAI és az Azure OpenAI esetében is működik, a következő kezelése nélkül: `api_version` .
 
-> [!NOTE] > `os.environ` környezeti változókat olvas be. Használhatod például a következő környezeti változók beolvasására: `AZURE_OPENAI_API_KEY` és `AZURE_OPENAI_ENDPOINT`. Állítsd be ezeket a környezeti változókat a terminálban vagy egy ilyen függvénytár segítségével: `dotenv`.
+> [!NOTE] > `os.environ` környezeti változókat olvas be. Használhatja például a következő környezeti változók beolvasására: `AZURE_OPENAI_API_KEY` és `AZURE_OPENAI_ENDPOINT`. Állítsa be ezeket a környezeti változókat a terminálban, vagy használjon egy ilyen könyvtárat: `dotenv`.
 
 ## Szöveg generálása
 
-Szöveget a Responses API-n keresztül, a következő metódussal generálhatsz: `responses.create` . Íme egy példa:
+Szöveget a Responses API használatával, a `responses.create` metódussal generálhat. Íme egy példa:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # this is your model deployment name
+    model="gpt-6-luna",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-A fenti kódban létrehozunk egy választ, és megadjuk a használni kívánt modellt, valamint a promptot. Ezután a generált szöveget a következővel írjuk ki: `response.output_text`.
+A fenti kódban létrehozunk egy választ, és megadjuk a használni kívánt modellt és a promptot. Ezután kiírjuk a generált szöveget a következőn keresztül: `response.output_text`.
 
 ### Többfordulós beszélgetések
 
-A Responses API egyaránt alkalmas egyfordulós szöveggenerálásra és többfordulós csevegőbotokhoz. A beszélgetés felépítéséhez az üzenetek listáját itt adod meg: `input` :
+A Responses API egyfordulós szöveggeneráláshoz és többfordulós csevegőbotokhoz is jól használható: az üzenetek listáját a következőben adhatja meg: `input` , így építve fel a beszélgetést:
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(api_key="sk-...")
 
-response = client.responses.create(model="gpt-5-mini", input="Hello world", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Hello world", store=False)
 print(response.output_text)
 ```
 
-Erről a funkcióról egy későbbi fejezetben lesz még szó.
+Erről a funkcióról egy későbbi fejezetben lesz szó.
 
-## Gyakorlat – az első szöveggeneráló alkalmazásod
+## Gyakorlat – az első szöveggeneráló alkalmazás
 
-Most, hogy megtanultuk az openai telepítését és konfigurálását, itt az ideje elkészíteni az első szöveggeneráló alkalmazásodat. Kövesd az alábbi lépéseket:
+Most, hogy megtanultuk az openai telepítését és konfigurálását, ideje elkészíteni az első szöveggeneráló alkalmazását. Ehhez kövesse az alábbi lépéseket:
 
-1. Hozz létre egy virtuális környezetet, és telepítsd az openai-t:
+1. Hozzon létre egy virtuális környezetet, és telepítse az openai könyvtárat:
 
    ```bash
    python -m venv venv
@@ -175,12 +181,12 @@ Most, hogy megtanultuk az openai telepítését és konfigurálását, itt az id
    ```
 
    > [!NOTE]
-   > Ha Windowst használsz, ezt írd be: `venv\Scripts\activate` a következő helyett: `source venv/bin/activate`.
+   > Ha Windowst használ, írja be ezt: `venv\Scripts\activate` a következő helyett: `source venv/bin/activate`.
 
    > [!NOTE]
-   > Keresd meg az Azure OpenAI-kulcsodat: lépj ide: [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) és keress rá erre: `Open AI` majd válaszd ki ezt: `Open AI resource` ezután válaszd ki ezt: `Keys and Endpoint` és másold ki ennek az értékét: `Key 1` .
+   > Az Azure OpenAI-kulcs megkereséséhez lépjen ide: [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) , keressen rá erre: `Open AI` , válassza ki ezt: `Open AI resource` , majd válassza ki ezt: `Keys and Endpoint` , és másolja ki a következő értékét: `Key 1` .
 
-1. Hozz létre egy _app.py_ fájlt, és írd bele a következő kódot:
+1. Hozza létre az _app.py_ fájlt, és írja bele a következő kódot:
 
    ```python
    import os
@@ -203,9 +209,9 @@ Most, hogy megtanultuk az openai telepítését és konfigurálását, itt az id
    ```
 
    > [!NOTE]
-   > Ha a sima OpenAI-t használod (nem az Azure-t), használd ezt: `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (ne ezt: `base_url`) és egy üzembe helyezés neve helyett egy modellnevet adj meg, például ezt: `gpt-5-mini` .
+   > Ha a közvetlen OpenAI-szolgáltatást használja (nem az Azure-t), használja ezt: `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (nincs `base_url`) , és üzembe helyezési név helyett adjon meg egy modellnevet, például: `gpt-6-luna` . Tekintse meg a következőt: [szolgáltatóspecifikus életciklus-áttekintés](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review); az Azure és a közvetlen OpenAI eltérő ütemezést követ.
 
-   A következőhöz hasonló kimenetet kell látnod:
+   Az alábbihoz hasonló kimenetet kell látnia:
 
    ```output
     very unhappy _____.
@@ -215,23 +221,23 @@ Most, hogy megtanultuk az openai telepítését és konfigurálását, itt az id
 
 ## Különböző típusú promptok különböző feladatokhoz
 
-Most már láttad, hogyan lehet prompttal szöveget generálni. Van egy működő programod is, amelyet módosíthatsz, hogy különböző típusú szövegeket generáljon.
+Most már látta, hogyan generálhat szöveget egy prompttal. Egy működő programja is van, amelyet módosíthat különböző típusú szövegek generálásához.
 
 A promptok mindenféle feladatra használhatók. Például:
 
-- **Adott típusú szöveg generálása**. Generálhatsz például verset, kvízkérdéseket és így tovább.
-- **Információkeresés**. Promptokkal információt kereshetsz, például így: „Mit jelent a CORS a webfejlesztésben?”
-- **Kód generálása**. Promptokkal kódot is generálhatsz, például egy e-mail-címek ellenőrzésére szolgáló reguláris kifejezést, de akár egy teljes programot, például egy webes alkalmazást is.
+- **Egy adott típusú szöveg generálása**. Generálhat például verset, kvízkérdéseket és így tovább.
+- **Információ keresése**. Promptokkal információkat kereshet, például így: „Mit jelent a CORS a webfejlesztésben?”
+- **Kód generálása**. Promptokkal kódot is generálhat, például e-mail-címek ellenőrzésére szolgáló reguláris kifejezést, vagy akár egy teljes programot, például webalkalmazást.
 
-## Egy gyakorlatiasabb felhasználási példa: receptgenerátor
+## Gyakorlatiasabb felhasználási példa: receptgenerátor
 
-Képzeld el, hogy vannak otthon hozzávalóid, és szeretnél főzni valamit. Ehhez szükséged van egy receptre. Kereshetsz recepteket egy keresőmotorral, de használhatsz LLM-et is.
+Képzelje el, hogy vannak otthon hozzávalói, és szeretne főzni valamit. Ehhez receptre van szüksége. Receptek kereséséhez használhat keresőmotort vagy egy LLM-et is.
 
-Írhatsz például egy ilyen promptot:
+Írhat például egy ilyen promptot:
 
-> „Mutass 5 receptet, amely a következő hozzávalókból készül: csirke, burgonya és sárgarépa. Minden receptnél sorold fel az összes felhasznált hozzávalót.”
+> „Mutass 5 receptet az alábbi hozzávalókból készíthető ételekhez: csirke, burgonya és sárgarépa. Minden receptnél sorold fel az összes felhasznált hozzávalót.”
 
-A fenti promptra a következőhöz hasonló választ kaphatsz:
+A fenti promptra az alábbihoz hasonló választ kaphat:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +301,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-Ez nagyszerű eredmény, már tudom, mit főzzek. Ezen a ponton hasznos fejlesztések lehetnek:
+Ez nagyszerű eredmény, már tudom, mit főzzek. Ezen a ponton a következő fejlesztések lehetnek hasznosak:
 
-- Az általam nem kedvelt vagy allergiát okozó hozzávalók kiszűrése.
+- Azoknak a hozzávalóknak a kiszűrése, amelyeket nem szeretek, vagy amelyekre allergiás vagyok.
 - Bevásárlólista készítése arra az esetre, ha nincs otthon minden hozzávaló.
 
 A fenti esetekhez adjunk hozzá egy további promptot:
 
-> „Kérlek, távolítsd el a fokhagymát tartalmazó recepteket, mert allergiás vagyok rá, és cseréld le őket másra. Készíts bevásárlólistát is a receptekhez, figyelembe véve, hogy csirke, burgonya és sárgarépa már van otthon.”
+> „Kérlek, távolítsd el a fokhagymát tartalmazó recepteket, mert allergiás vagyok rá, és cseréld le őket másokra. Készíts bevásárlólistát is a receptekhez, figyelembe véve, hogy csirke, burgonya és sárgarépa már van otthon.”
 
-Most egy új eredményt kapsz, mégpedig:
+Most új eredményt kap, mégpedig:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +377,20 @@ Shopping List:
 - Pepper
 ```
 
-Megvan az öt recept fokhagyma nélkül, és egy bevásárlólistát is kaptál, amely figyelembe veszi, mi van már otthon.
+Megkapta az öt receptet, amelyekben nem szerepel fokhagyma, valamint egy bevásárlólistát is, amely figyelembe veszi, mi van már otthon.
 
 ## Gyakorlat – receptgenerátor készítése
 
-Most, hogy végigvettünk egy forgatókönyvet, írjunk hozzá kódot. Kövesd ezeket a lépéseket:
+Most, hogy végigjátszottunk egy forgatókönyvet, írjunk hozzá illeszkedő kódot. Ehhez kövesse az alábbi lépéseket:
 
-1. Használd a meglévő _app.py_ fájlt kiindulópontként
-1. Keresd meg a `prompt` változót, és módosítsd a kódját a következőre:
+1. Használja kiindulópontként a meglévő _app.py_ fájlt
+1. Keresse meg a következő változót: `prompt` , és módosítsa a kódját a következőre:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   Ha most futtatod a kódot, a következőhöz hasonló kimenetet kell látnod:
+   Ha most futtatja a kódot, az alábbihoz hasonló kimenetet kell látnia:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,9 +402,9 @@ Most, hogy végigvettünk egy forgatókönyvet, írjunk hozzá kódot. Kövesd e
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > MEGJEGYZÉS: az LLM nem determinisztikus, ezért a program minden futtatásakor eltérő eredményt kaphatsz.
+   > MEGJEGYZÉS: Az LLM nem determinisztikus, ezért a program minden futtatásakor eltérő eredményt kaphat.
 
-   Nagyszerű, nézzük meg, hogyan javíthatunk rajta. A fejlesztéshez gondoskodnunk kell arról, hogy a kód rugalmas legyen, és a hozzávalók, valamint a receptek száma módosítható legyen.
+   Remek, nézzük meg, hogyan javíthatunk rajta. A fejlesztéshez rugalmassá kell tennünk a kódot, hogy a hozzávalók és a receptek száma módosítható legyen.
 
 1. Módosítsuk a kódot a következőképpen:
 
@@ -411,7 +417,7 @@ Most, hogy végigvettünk egy forgatókönyvet, írjunk hozzá kódot. Kövesd e
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   A kód próbafuttatása így nézhet ki:
+   A kód próbafuttatása például így nézhet ki:
 
    ```output
    No of recipes (for example, 5): 3
@@ -422,13 +428,13 @@ Most, hogy végigvettünk egy forgatókönyvet, írjunk hozzá kódot. Kövesd e
    -Strawberry milk: milk, strawberries, sugar, vanilla extract
    ```
 
-### Fejlesztés szűrő és bevásárlólista hozzáadásával
+### Továbbfejlesztés szűrővel és bevásárlólistával
 
-Most már van egy működő alkalmazásunk, amely recepteket készít. Rugalmas is, mivel a felhasználótól kéri be a receptek számát és a felhasználandó hozzávalókat.
+Most már van egy működő, receptek előállítására képes alkalmazásunk, amely rugalmas: a receptek számát és a felhasznált hozzávalókat is a felhasználó adja meg.
 
 A további fejlesztéshez a következőket szeretnénk hozzáadni:
 
-- **Hozzávalók kiszűrése**. Szeretnénk kiszűrni azokat a hozzávalókat, amelyeket nem szeretünk, vagy amelyekre allergiásak vagyunk. Ehhez szerkeszthetjük a meglévő promptot, és egy szűrési feltételt adhatunk a végéhez, így:
+- **Hozzávalók kiszűrése**. Szeretnénk kiszűrni azokat a hozzávalókat, amelyeket nem szeretünk, vagy amelyekre allergiásak vagyunk. Ehhez módosíthatjuk a meglévő promptot, és hozzáadhatunk egy szűrési feltételt a végéhez, például így:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,7 +442,7 @@ A további fejlesztéshez a következőket szeretnénk hozzáadni:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  Fent a következőt adjuk hozzá: `{filter}` a prompt végéhez, és a szűrő értékét is bekérjük a felhasználótól.
+  Fent hozzáadjuk a következőt: `{filter}` a prompt végéhez, és a szűrési értéket is bekérjük a felhasználótól.
 
   A program futtatásakor megadott bemenet például így nézhet ki:
 
@@ -505,41 +511,41 @@ A további fejlesztéshez a következőket szeretnénk hozzáadni:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Mint láthatod, minden tejet tartalmazó receptet kiszűrtünk. Ha azonban laktózérzékeny vagy, a sajtot tartalmazó recepteket is érdemes lehet kiszűrni, ezért fontos egyértelműen fogalmazni.
+  Mint látható, minden tejet tartalmazó receptet kiszűrtünk. Ha azonban laktózérzékeny, a sajtot tartalmazó recepteket is érdemes kiszűrnie, ezért fontos a pontos megfogalmazás.
 
-- **Bevásárlólista készítése**. Bevásárlólistát szeretnénk készíteni, figyelembe véve, hogy mi van már otthon.
+- **Bevásárlólista készítése**. Bevásárlólistát szeretnénk készíteni annak figyelembevételével, hogy mi van már otthon.
 
-  Ezt a funkciót megpróbálhatjuk egyetlen prompttal megoldani, vagy két promptra bonthatjuk. Próbáljuk ki az utóbbi megközelítést. Egy további promptot adunk hozzá, de ahhoz, hogy ez működjön, az első prompt eredményét kontextusként hozzá kell adnunk a másodikhoz.
+  Ezt a funkciót megpróbálhatjuk egyetlen prompttal megoldani, vagy két promptra is bonthatjuk. Próbáljuk ki az utóbbi megközelítést. Ehhez egy további prompt hozzáadását javasoljuk, de ahhoz, hogy ez működjön, az első prompt eredményét kontextusként hozzá kell adnunk a másodikhoz.
 
-  Keresd meg a kódban azt a részt, amely kiírja az első prompt eredményét, és add hozzá alá a következő kódot:
+  Keresse meg a kódban azt a részt, amely kiírja az első prompt eredményét, és adja hozzá alá a következő kódot:
 
   ```python
   old_prompt_result = response.output_text
   prompt = "Produce a shopping list for the generated recipes and please don't include ingredients that I already have."
 
   new_prompt = f"{old_prompt_result} {prompt}"
-  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
 
   # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
-  Figyeld meg a következőket:
+  Figyelje meg a következőket:
 
-  1. Új promptot állítunk össze úgy, hogy hozzáadjuk az első prompt eredményét:
+  1. Új promptot állítunk össze úgy, hogy az első prompt eredményét hozzáadjuk az új prompthoz:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. Új kérést indítunk, de figyelembe vesszük az első promptnál kért tokenek számát is, ezért ezúttal azt adjuk meg, hogy `max_output_tokens` értéke 1200.
+  1. Új kérést küldünk, de figyelembe vesszük az első promptban kért tokenek számát is, ezért ezúttal azt mondjuk, hogy `max_output_tokens` 1200.
 
      ```python
-     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
      ```
 
-     A kód kipróbálásakor a következő kimenetet kapjuk:
+     Próbáljuk ki ezt a kódot, és máris a következő kimenetet kapjuk:
 
      ```output
      No of recipes (for example, 5): 2
@@ -555,9 +561,9 @@ A további fejlesztéshez a következőket szeretnénk hozzáadni:
 
 ## A beállítások továbbfejlesztése
 
-Eddig olyan kódunk van, amely működik, de van néhány finomítás, amellyel még tovább javíthatunk rajta. Néhány teendő:
+Eddig működő kódunk van, de néhány módosítással még tovább javíthatunk rajta. Néhány teendő:
 
-- **Válasszuk külön a titkokat a kódtól**, például az API-kulcsot. A titkoknak nincs helyük a kódban, biztonságos helyen kell tárolni őket. A titkok kódtól való elkülönítéséhez környezeti változókat és olyan könyvtárakat használhatunk, mint a `python-dotenv`, amellyel fájlból tölthetjük be őket. A kódban ez így nézne ki:
+- **A titkok elkülönítése a kódtól**, például az API-kulcs. A titkoknak nincs helyük a kódban; biztonságos helyen kell tárolni őket. A titkok kódtól való elkülönítésére környezeti változókat és olyan könyvtárakat használhatunk, mint a `python-dotenv` amellyel fájlból tölthetjük be őket. Így nézne ki ez a kódban:
 
   1. Hozz létre egy `.env` fájlt a következő tartalommal:
 
@@ -565,7 +571,7 @@ Eddig olyan kódunk van, amely működik, de van néhány finomítás, amellyel 
      OPENAI_API_KEY=sk-...
      ```
 
-     > Megjegyzés: a Microsoft Foundryban futó Azure OpenAI esetében ehelyett a következő környezeti változókat kell beállítanod:
+     > Megjegyzés: a Microsoft Foundryban használt Azure OpenAI esetében ehelyett a következő környezeti változókat kell beállítanod:
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -585,45 +591,45 @@ Eddig olyan kódunk van, amely működik, de van néhány finomítás, amellyel 
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Néhány szó a tokenhosszról**. Érdemes átgondolnunk, hány tokenre van szükségünk a kívánt szöveg létrehozásához. A tokenek pénzbe kerülnek, ezért ha lehet, igyekezzünk takarékosan bánni velük. Például megfogalmazhatjuk úgy a promptot, hogy kevesebb tokent használjunk?
+- **Néhány szó a tokenek hosszáról**. Érdemes átgondolnunk, hány tokenre van szükségünk a kívánt szöveg előállításához. A tokenek pénzbe kerülnek, ezért lehetőség szerint próbáljunk takarékosan bánni velük. Például megfogalmazhatjuk úgy a promptot, hogy kevesebb tokenre legyen szükség?
 
-  A felhasznált tokenek számát a `max_output_tokens` paraméterrel módosíthatod. Például, ha 100 tokent szeretnél használni, ezt tedd:
-
-  ```python
-  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
-  ```
-
-- **Kísérletezés a hőmérséklettel**. A hőmérséklet egy olyan fontos tényező, amelyről eddig nem esett szó, és amely befolyásolja a programunk működését. Minél nagyobb a hőmérséklet értéke, annál véletlenszerűbb lesz a kimenet. Ezzel szemben minél kisebb a hőmérséklet értéke, annál kiszámíthatóbb lesz a kimenet. Gondold át, szeretnél-e változatosságot a kimenetben.
-
-  A hőmérséklet módosításához a `temperature` paramétert használhatod. Például, ha 0,5-ös hőmérsékletet szeretnél beállítani, ezt tedd:
+  A felhasznált tokenek számának módosításához használhatod a `max_output_tokens` paramétert. Ha például 100 tokent szeretnél használni, így teheted meg:
 
   ```python
-  response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
+  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, reasoning={"effort": "none"}, store=False)
   ```
 
-  > Megjegyzés: minél közelebb van az érték az 1,0-hoz, annál változatosabb lesz a kimenet.
+- **Kísérletezés a hőmérséklettel**. A hőmérsékletet eddig nem említettük, pedig fontos tényező a program működésében. Minél magasabb a hőmérséklet értéke, annál véletlenszerűbb lesz a kimenet. Ezzel szemben minél alacsonyabb a hőmérséklet értéke, annál kiszámíthatóbb lesz a kimenet. Gondold át, szeretnél-e változatosságot a kimenetben.
 
-- **A következtető modellek nem használják a `temperature`-t**. Ez fontos változás 2026-ban. A Microsoft Foundryn jelenleg elérhető, nem elavult modellek **következtető modellek** (a GPT-5-család és az o-sorozat modelljei) – és **nem támogatják a `temperature`-t vagy a `top_p`-t** (és a `max_tokens`-t sem; helyette használd a `max_output_tokens`-t). Ha `temperature`-t küldesz a `gpt-5-mini`-nek, „a paraméter nem támogatott” hibaüzenetet kapsz. Ha tehát ki szeretnéd próbálni a fenti, hőmérsékletről szóló példát, olyan modellre irányítsd, amely még támogatja a mintavételezési beállításokat – például egy nyílt **Llama** modellre, például a `Llama-3.3-70B-Instruct`-ra a [Microsoft Foundry modellkatalógusából](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), amelyet a Foundry Models / Azure AI Inference végponton keresztül hívsz meg (ugyanúgy, mint a `githubmodels-*`-mintákat). A GPT-5-höz hasonló következtető modellek esetében másképp szabályozhatod a kimenetet:
-  - **Prompttervezés** – egyértelmű utasításokkal, példákkal és strukturált kimenettel (lásd a [04 – Prompttervezés](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst) leckét) érhetjük el azt, amit korábban a mintavételezési paraméterekkel.
-  - **Következtetési beállítások** – az olyan paraméterek, mint a következtetés mélysége/részletessége, a következtetés mélységét a késleltetés és a költség függvényében szabályozzák.
+  A hőmérséklet módosításához használhatod a `temperature` paramétert. Ha például 0,5-ös hőmérsékletet szeretnél beállítani, így teheted meg:
 
-  Röviden: a `temperature`/`top_p` továbbra is használható számos modellen (Llama, Mistral, Phi és a GPT-4.x-család modelljein – bár a GPT-4.x elavulóban van), de a fejlődés iránya a prompttervezés és a következtetési beállítások alkalmazása az olyan következtető modelleken, mint a GPT-5.
+  ```python
+  response = client.responses.create(model=deployment, input=prompt, reasoning={"effort": "none"}, temperature=0.5, store=False)
+  ```
+
+  > Megjegyzés: minél közelebb van az érték az 1,0-hez, annál változatosabb lesz a kimenet.
+
+- **A mintavételezés a modelltől és a reasoning beállításától függ**. Ezek a példák a következőt használják: `gpt-6-luna` kikapcsolt reasoninggel. A `githubmodels-*` hőmérséklettel foglalkozó jegyzetfüzetek és a JavaScript-példa a Chat Completions szolgáltatást használják, ezért ezeknél a következők vannak beállítva: `reasoning_effort="none"` és `max_completion_tokens` ehelyett. A hőmérsékletek összehasonlításakor tartsd meg ezt a beállítást. A régebbi `gpt-5-mini` példák nem támogatták ezeket a mintavételezési beállításokat, és a korábban használt, hosztolt Llama-modell választása a felülvizsgálati határidő előtt megszűnik. Reasoning engedélyezése mellett futó modell esetén használd a következőt:
+  - **Prompttervezés** – egyértelmű utasítások, példák és strukturált kimenet (lásd a leckét: [04 – Prompttervezés](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) veszi át a mintavételezési beállítások szerepét.
+  - **Reasoning-beállítások** – az olyan paraméterek, mint a reasoning mértéke/és a részletesség, a reasoning mélységét állítják szembe a késleltetéssel és a költséggel.
+
+  Nézd meg a [GPT-6 paramétereire vonatkozó útmutatót](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) és az [Azure reasoning-támogatását](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst) mielőtt modellt váltasz. Egy reasoningre képes modell nem feltétlenül fogadja el automatikusan a mintavételezési beállításokat. Az alacsony tokenkorlátba a reasoning tokenek is beleszámítanak, ezért ezekben a rövid gyakorlatokban kikapcsoljuk a reasoninget, hogy maradjon hely a látható kimenetnek.
 
 ## Feladat
 
-Ehhez a feladathoz te választhatod ki, mit szeretnél készíteni.
+Ehhez a feladathoz te választhatod ki, mit szeretnél létrehozni.
 
-Íme néhány ötlet:
+Íme néhány javaslat:
 
-- Finomítsd tovább a receptgeneráló alkalmazást. Kísérletezz különböző hőmérsékleti értékekkel és promptokkal, és nézd meg, mit tudsz kihozni belőlük.
-- Készíts egy „tanulótársat”. Az alkalmazásnak képesnek kell lennie egy adott témával – például a Pythonnal – kapcsolatos kérdések megválaszolására. Ilyen promptokat adhatsz neki: „Mi az a bizonyos téma a Pythonban?”, vagy kérheted például, hogy mutasson kódot egy adott témához.
-- Történelmi bot: keltsd életre a történelmet! Utasítsd a botot, hogy játsszon el egy bizonyos történelmi személyt, majd kérdezd az életéről és a koráról.
+- Módosítsd tovább a receptgeneráló alkalmazást. Kísérletezz a hőmérséklet értékeivel és a promptokkal, hogy lásd, mit tudsz kihozni belőle.
+- Készíts egy „tanulótársat”. Az alkalmazásnak képesnek kell lennie egy adott témával – például a Pythonnal – kapcsolatos kérdések megválaszolására. Használhatsz például ilyen promptokat: „Mi az adott fogalom a Pythonban?”, vagy kérheted azt is, hogy mutasson kódot egy adott témához.
+- Történelmi bot: keltsd életre a történelmet! Kérd meg a botot, hogy játsszon el egy történelmi személyiséget, majd kérdezd az életéről és a koráról.
 
 ## Megoldás
 
 ### Tanulótárs
 
-Alább egy kiinduló promptot találsz. Nézd meg, hogyan használhatod, és hogyan alakíthatod a saját igényeidhez.
+Alább találsz egy kezdő promptot; nézd meg, hogyan használhatod, és alakítsd kedvedre.
 
 ```text
 - "You're an expert on the Python language
@@ -638,7 +644,7 @@ Alább egy kiinduló promptot találsz. Nézd meg, hogyan használhatod, és hog
 
 ### Történelmi bot
 
-Íme néhány prompt, amelyet használhatsz:
+Íme néhány használható prompt:
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -649,19 +655,19 @@ Alább egy kiinduló promptot találsz. Nézd meg, hogyan használhatod, és hog
 
 ## Tudásellenőrzés
 
-Mit csinál a hőmérséklet fogalma?
+Mit szabályoz a hőmérséklet fogalma?
 
-1. A kimenet véletlenszerűségét szabályozza.
+1. Azt szabályozza, mennyire véletlenszerű a kimenet.
 1. A válasz hosszát szabályozza.
 1. A felhasznált tokenek számát szabályozza.
 
 ## 🚀 Kihívás
 
-A feladat megoldása közben próbálj változtatni a hőmérsékleten: állítsd 0-ra, 0,5-re és 1-re. Ne feledd, hogy a 0 jelenti a legkisebb, az 1 pedig a legnagyobb változatosságot. Melyik érték működik a legjobban az alkalmazásodhoz?
+A feladaton dolgozva próbálkozz különböző hőmérsékleti értékekkel: állítsd 0-ra, 0,5-re és 1-re. Ne feledd, hogy a 0 jelenti a legkevésbé változatos, az 1 pedig a legváltozatosabb kimenetet. Melyik érték működik a legjobban az alkalmazásodhoz?
 
 ## Szép munka! Folytasd a tanulást
 
-A lecke elvégzése után nézd meg a [Generatív MI tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább bővítsd a generatív MI-vel kapcsolatos tudásodat!
+A lecke elvégzése után nézd meg a [Generatív MI-tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) hogy tovább bővítsd a generatív MI-vel kapcsolatos tudásodat!
 
 Lépj tovább a 7. leckére, ahol megnézzük, hogyan lehet [csevegőalkalmazásokat készíteni](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 

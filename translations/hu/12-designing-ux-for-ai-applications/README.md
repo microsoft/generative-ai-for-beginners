@@ -1,123 +1,123 @@
-# UX tervezése AI alkalmazásokhoz
+# MI-alkalmazások felhasználói élményének megtervezése
 
-[![UX tervezése AI alkalmazásokhoz](../../../translated_images/hu/12-lesson-banner.c53c3c7c802e8f56.webp)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
+[![MI-alkalmazások felhasználói élményének megtervezése](../../../translated_images/hu/12-lesson-banner.c53c3c7c802e8f56.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
 
 > _(Kattints a fenti képre a lecke videójának megtekintéséhez)_
 
-A felhasználói élmény nagyon fontos szempont az alkalmazások fejlesztésében. A felhasználóknak hatékonyan kell tudniuk használni az alkalmazásodat a feladatok elvégzéséhez. A hatékonyság egy dolog, de az alkalmazásokat úgy is kell tervezni, hogy mindenki használni tudja, vagyis _akadálymentesek_ legyenek. Ez a fejezet erre a területre fókuszál, hogy remélhetőleg egy olyan alkalmazást tervezz, amit az emberek használni tudnak és akarnak is.
+A felhasználói élmény nagyon fontos szempont az alkalmazások készítésekor. A felhasználóknak hatékonyan kell tudniuk használni az alkalmazást feladataik elvégzéséhez. A hatékonyság fontos, de úgy is meg kell tervezni az alkalmazásokat, hogy mindenki használhassa őket, és _hozzáférhetővé_. Ez a fejezet erre a területre összpontosít, így remélhetőleg olyan alkalmazást tervezel majd, amelyet az emberek használni tudnak és szeretnének is.
 
 ## Bevezetés
 
-A felhasználói élmény azt jelenti, hogy miként lép kapcsolatba egy felhasználó egy adott termékkel vagy szolgáltatással, legyen az rendszer, eszköz vagy dizájn. AI alkalmazások fejlesztésekor a fejlesztők nemcsak a hatékony felhasználói élmény biztosítására összpontosítanak, hanem az etikus működésre is. Ebben a leckében azt tárgyaljuk, hogyan lehet olyan mesterséges intelligencia (AI) alkalmazásokat építeni, amelyek kielégítik a felhasználói igényeket.
+A felhasználói élmény azt mutatja meg, hogyan lép kapcsolatba a felhasználó egy adott termékkel vagy szolgáltatással, legyen az rendszer, eszköz vagy terv. MI-alkalmazások fejlesztésekor a fejlesztők nemcsak arra összpontosítanak, hogy a felhasználói élmény hatékony legyen, hanem arra is, hogy etikus legyen. Ebben a leckében azt mutatjuk be, hogyan készíthetünk mesterséges intelligencia (MI) alkalmazásokat, amelyek kielégítik a felhasználók igényeit.
 
-A lecke az alábbi területeket fogja érinteni:
+A lecke a következő témaköröket veszi sorra:
 
 - Bevezetés a felhasználói élménybe és a felhasználói igények megértése
-- AI alkalmazások tervezése bizalom és átláthatóság szempontjából
-- AI alkalmazások tervezése együttműködés és visszacsatolás céljából
+- MI-alkalmazások tervezése a bizalom és az átláthatóság jegyében
+- MI-alkalmazások tervezése az együttműködés és a visszajelzés jegyében
 
 ## Tanulási célok
 
 A lecke elvégzése után képes leszel:
 
-- Megérteni, hogyan építs olyan AI alkalmazásokat, amelyek megfelelnek a felhasználói igényeknek.
-- Olyan AI alkalmazásokat tervezni, amelyek elősegítik a bizalmat és az együttműködést.
+- Megérteni, hogyan készíthetők a felhasználói igényeket kielégítő MI-alkalmazások.
+- Olyan MI-alkalmazásokat tervezni, amelyek elősegítik a bizalmat és az együttműködést.
 
 ### Előfeltétel
 
-Szánj egy kis időt, és olvass többet a [felhasználói élményről és a design thinkingről.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
+Szánj egy kis időt arra, hogy többet olvass a következőkről: [felhasználói élmény és tervezői gondolkodás.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
 
 ## Bevezetés a felhasználói élménybe és a felhasználói igények megértése
 
-A képzeletbeli oktatási startupunkban két fő felhasználó van, tanárok és diákok. Mindkettőjüknek egyedi igényei vannak. Egy felhasználó-központú dizájn a felhasználót helyezi előtérbe, biztosítva, hogy a termékek relevánsak és előnyösek legyenek azok számára, akiknek szánják.
+A fiktív oktatási startupunknak két fő felhasználói csoportja van: a tanárok és a diákok. Mindkét csoportnak egyedi igényei vannak. A felhasználóközpontú tervezés a felhasználót helyezi előtérbe, hogy a termékek relevánsak és hasznosak legyenek azok számára, akiknek készültek.
 
-Az alkalmazásnak **hasznosnak, megbízhatónak, akadálymentesnek és kellemesnek** kell lennie, hogy jó felhasználói élményt nyújtson.
+Az alkalmazásnak **hasznosnak, megbízhatónak, hozzáférhetőnek és kellemesnek** kell lennie ahhoz, hogy jó felhasználói élményt nyújtson.
 
 ### Használhatóság
 
-Hasznosnak lenni azt jelenti, hogy az alkalmazás olyan funkciókat tartalmaz, amelyek megfelelnek a célnak, például az értékelési folyamat automatizálása vagy ismétlő kártyák generálása a tanuláshoz. Egy olyan alkalmazás, amely automatizálja az értékelését, pontosan és hatékonyan kell, hogy osztályozza a diákok munkáit előre meghatározott kritériumok alapján. Hasonlóképpen, egy ismétlő kártyákat generáló alkalmazásnak releváns és változatos kérdéseket kell tudnia készíteni az adatai alapján.
+A hasznosság azt jelenti, hogy az alkalmazás rendeltetésének megfelelő funkciókkal rendelkezik, például automatizálja az osztályozást vagy ismétlőkártyákat készít a tanuláshoz. Az osztályozást automatizáló alkalmazásnak képesnek kell lennie arra, hogy előre meghatározott szempontok alapján pontosan és hatékonyan értékelje a diákok munkáját. Hasonlóképpen, a tanuláshoz ismétlőkártyákat készítő alkalmazásnak képesnek kell lennie arra, hogy az adatai alapján releváns és változatos kérdéseket állítson össze.
 
 ### Megbízhatóság
 
-Megbízhatónak lenni azt jelenti, hogy az alkalmazás konzisztensen és hibamentesen tudja ellátni a feladatát. Azonban az AI – éppúgy, mint az ember – nem tökéletes, és előfordulhatnak hibák. Az alkalmazások hibákkal vagy váratlan helyzetekkel találkozhatnak, amelyek emberi beavatkozást vagy javítást igényelnek. Hogyan kezeled a hibákat? A lecke utolsó részében foglalkozunk azzal, hogy hogyan tervezzük meg AI rendszereket és alkalmazásokat együttműködésre és visszacsatolásra.
+A megbízhatóság azt jelenti, hogy az alkalmazás következetesen, hibák nélkül képes elvégezni a feladatát. Az MI azonban, akárcsak az ember, nem tökéletes, és előfordulhatnak benne hibák. Az alkalmazásokban is jelentkezhetnek olyan hibák vagy váratlan helyzetek, amelyek emberi beavatkozást vagy javítást igényelnek. Hogyan kezeled a hibákat? A lecke utolsó részében arról lesz szó, hogyan tervezik az MI-rendszereket és -alkalmazásokat az együttműködés és a visszajelzés támogatására.
 
-### Akadálymentesség
+### Hozzáférhetőség
 
-Akadálymentesnek lenni azt jelenti, hogy a felhasználói élményt kiterjesztjük különböző képességű felhasználókra, beleértve a fogyatékkal élőket is, így senki nem marad ki. Az akadálymentességi irányelvek és elvek követésével az AI megoldások befogadóbbá, használhatóbbá és előnyösebbé válnak minden felhasználó számára.
+A hozzáférhetőség azt jelenti, hogy a felhasználói élményt a különféle képességű felhasználók, köztük a fogyatékossággal élők számára is elérhetővé tesszük, így senki sem marad ki. A hozzáférhetőségi irányelvek és elvek követésével az MI-megoldások befogadóbbá, könnyebben használhatóvá és mindenki számára hasznosabbá válnak.
 
-### Kellemes
+### Kellemesség
 
-Kellemesnek lenni azt jelenti, hogy az alkalmazás használata örömet okoz. Egy vonzó felhasználói élmény pozitív hatással lehet a felhasználókra, ösztönözve őket az alkalmazás visszatérő használatára, ezzel növelve az üzleti bevételeket.
+A kellemesség azt jelenti, hogy az alkalmazás használata örömet okoz. A vonzó felhasználói élmény pozitívan hathat a felhasználóra, arra ösztönözve, hogy visszatérjen az alkalmazáshoz, és növelve a vállalkozás bevételét.
 
-![kép az AI UX szempontjairól](../../../translated_images/hu/uxinai.d5b4ed690f5cefff.webp)
+![Az MI-alkalmazások UX-szempontjait bemutató ábra](../../../translated_images/hu/uxinai.d5b4ed690f5cefff.webp?WT.mc_id=academic-105485-koreyst)
 
-Nem minden kihívás oldható meg AI-val. Az AI célja, hogy kiegészítse a felhasználói élményt, például manuális feladatok automatizálásával vagy személyre szabott élményekkel.
+Nem minden kihívás oldható meg MI-vel. Az MI kiegészíti a felhasználói élményt, például a manuális feladatok automatizálásával vagy a felhasználói élmény személyre szabásával.
 
-## AI alkalmazások tervezése bizalom és átláthatóság céljából
+## MI-alkalmazások tervezése a bizalom és az átláthatóság jegyében
 
-A bizalom kiépítése kritikus az AI alkalmazások tervezésekor. A bizalom biztosítja, hogy a felhasználó bízni tudjon abban, hogy az alkalmazás elvégzi a feladatot, következetesen szolgáltatja az eredményeket, és az eredmények megfelelnek a felhasználó igényeinek. Egy kockázat ebben a területen a bizalmatlanság és a túlzott bizalom. A bizalmatlanság akkor jelentkezik, amikor a felhasználónak kevés vagy semmilyen bizalma nincs az AI rendszer iránt, ez az alkalmazás elutasításához vezet. A túlzott bizalom pedig akkor, amikor a felhasználó túlbecsüli az AI rendszer képességeit, ez túlzott bizalmat eredményez. Például egy automatikus értékelési rendszer esetén a túlzott bizalom miatt a tanár nem ellenőrizheti át a dolgozatokat, így az értékelési rendszer hibás vagy igazságtalan jegyeket adhat, vagy így elmaradhat a visszacsatolás és fejlesztési lehetőség.
+Az MI-alkalmazások tervezésekor kritikus fontosságú a bizalom kiépítése. A bizalom révén a felhasználó biztos lehet abban, hogy az alkalmazás elvégzi a feladatot, következetes eredményeket ad, és ezek az eredmények megfelelnek az igényeinek. Ezen a területen a bizalmatlanság és a túlzott bizalom jelent kockázatot. Bizalmatlanságról akkor beszélünk, ha a felhasználó alig vagy egyáltalán nem bízik az MI-rendszerben, ezért elutasítja az alkalmazást. Túlzott bizalomról pedig akkor, ha a felhasználó túlbecsüli az MI-rendszer képességeit, és túlságosan megbízik benne. Például a túlzott bizalom miatt egy automatizált osztályozórendszert használó tanár nem ellenőriz néhány dolgozatot annak megállapítására, hogy a rendszer megfelelően működik-e. Ez igazságtalan vagy pontatlan osztályzatokhoz, illetve a visszajelzésre és fejlődésre kínálkozó lehetőségek elszalasztásához vezethet.
 
-Két módja annak, hogy a bizalom központi szerepet kapjon a tervezésben, az érthetőség és az irányítás.
+A bizalom tervezés középpontjába helyezésének két módja a megmagyarázhatóság és a felhasználói irányítás biztosítása.
 
-### Érthetőség
+### Megmagyarázhatóság
 
-Amikor az AI döntéseket támogat, például a jövő nemzedékek tudásának átadásában, elengedhetetlen, hogy a tanárok és a szülők megértsék, hogyan születnek az AI döntések. Ez az érthetőség – az AI alkalmazások döntéshozatalának megértése. Az érthetőség tervezése magában foglalja azokat a részleteket, amelyek kiemelik, hogyan jutott az AI az eredményhez. A közönségnek tudatában kell lennie annak, hogy az eredményt AI generálta és nem ember. Például ahelyett, hogy azt mondanánk: "Kezd el most beszélgetni a tutoroddal", azt mondjuk: "Használd az AI tutorát, amely alkalmazkodik az igényeidhez és segít a saját tempódban tanulni."
+Amikor az MI olyan döntéseket segít meghozni, amelyek például a jövő nemzedékeinek oktatását érintik, fontos, hogy a tanárok és a szülők megértsék, hogyan születnek az MI döntései. Ezt nevezzük megmagyarázhatóságnak: annak megértését, hogyan hoznak döntéseket az MI-alkalmazások. A megmagyarázhatóságot szolgáló tervezés része, hogy olyan részleteket adunk meg, amelyekből kiderül, hogyan jutott el az MI az eredményhez. A felhasználóknak tudniuk kell, hogy az eredményt MI, nem pedig ember állította elő. Például ahelyett, hogy azt mondanánk: „Kezdj el most csevegni a tanároddal”, mondjuk inkább ezt: „Használj olyan MI-tanárt, amely alkalmazkodik az igényeidhez, és a saját tempódban segít tanulni.”
 
-![egy alkalmazás kezdőoldala az AI alkalmazások érthetőségével](../../../translated_images/hu/explanability-in-ai.134426a96b498fbf.webp)
+![Alkalmazás nyitóoldala, amely világosan szemlélteti a megmagyarázhatóságot az MI-alkalmazásokban](../../../translated_images/hu/explanability-in-ai.134426a96b498fbf.webp?WT.mc_id=academic-105485-koreyst)
 
-Egy másik példa az, hogy az AI hogyan használja a felhasználói és személyes adatokat. Például egy diákokat megjelenítő személyiségű felhasználónak lehetnek korlátozásai a személyisége alapján. Az AI nem adhat választ a kérdésekre, de segíthet irányítani a felhasználót abban, hogy végiggondolja, hogyan oldhat meg egy problémát.
+Egy másik példa az, ahogyan az MI a felhasználói és személyes adatokat használja. Például egy diákszemélyiséggel rendelkező felhasználóra a szerepköréből adódó korlátozások vonatkozhatnak. Előfordulhat, hogy az MI nem adhatja meg a kérdésekre a választ, de segíthet a felhasználónak végiggondolni a probléma megoldásának módját.
 
-![AI válaszol kérdésekre személyiség alapján](../../../translated_images/hu/solving-questions.b7dea1604de0cbd2.webp)
+![Az MI a felhasználó szerepköre alapján válaszol a kérdésekre](../../../translated_images/hu/solving-questions.b7dea1604de0cbd2.webp?WT.mc_id=academic-105485-koreyst)
 
-Az érthetőség egy utolsó kulcsfontosságú része az egyszerűsítés. A diákok és tanárok nem feltétlenül AI szakértők, ezért az alkalmazás képességeiről szóló magyarázatokat egyszerűen és könnyen érthetően kell bemutatni.
+A megmagyarázhatóság utolsó fontos eleme a magyarázatok egyszerűsítése. A diákok és a tanárok nem feltétlenül MI-szakértők, ezért az alkalmazás képességeiről és korlátairól szóló magyarázatokat egyszerűen és könnyen érthetően kell megfogalmazni.
 
-![egyszerűsített magyarázatok az AI képességekről](../../../translated_images/hu/simplified-explanations.4679508a406c3621.webp)
+![Az MI képességeinek egyszerűsített magyarázata](../../../translated_images/hu/simplified-explanations.4679508a406c3621.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Irányítás
 
-A generatív AI együttműködést hoz létre az AI és a felhasználó között, ahol például a felhasználó a kéréseket különböző eredmények érdekében módosíthatja. Továbbá, miután egy eredmény generálásra került, a felhasználók módosíthatják a kimenetet, így uralmat kapnak. Például a Microsoft Copilot (korábban Bing Chat) használatakor a kérést formátum, hangnem és hossz alapján testre szabhatod. Emellett módosíthatod az eredményt, ahogy az alábbi példák mutatják:
+A generatív MI együttműködést teremt az MI és a felhasználó között: a felhasználó például módosíthatja az utasításokat, hogy más eredményeket kapjon. Emellett az eredmény létrehozása után a felhasználóknak módosíthatniuk kell tudniuk azt, hogy úgy érezzék, irányításuk alatt tartják a folyamatot. Például a Microsoft Copilot használatakor (korábban Bing Chat), az utasítást a kívánt formátumhoz, hangnemhez és hosszhoz igazíthatod. Emellett módosításokat is végezhetsz az eredményen, ahogy az alább látható:
 
-![Bing keresési eredmények, ahol a prompt és a kimenet módosítható](../../../translated_images/hu/bing1.293ae8527dbe2789.webp)
+![Bing-keresési találatok, az utasítás és az eredmény módosítására szolgáló lehetőségekkel](../../../translated_images/hu/bing1.293ae8527dbe2789.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-Egy másik Microsoft Copilot funkció, amely lehetőséget ad a felhasználónak az alkalmazás feletti kontrollra, az a lehetőség, hogy be- és kikapcsolhatja az AI által használt adatokat. Egy iskolai alkalmazás esetében a diák szeretné használni a saját jegyzeteit, valamint a tanárok forrásait ismétlési anyagként.
+A Microsoft Copilot egy másik, a felhasználó alkalmazás feletti irányítását biztosító funkciója, hogy be- vagy kikapcsolhatja az MI által használt adatokat. Egy iskolai alkalmazásban például egy diák az órai jegyzeteit és a tanárok tananyagait is felhasználhatja ismétlési anyagként.
 
-![Bing keresési eredmények, ahol a prompt és a kimenet módosítható](../../../translated_images/hu/bing2.309f4845528a88c2.webp)
+![Bing-keresési találatok, az utasítás és az eredmény módosítására szolgáló lehetőségekkel](../../../translated_images/hu/bing2.309f4845528a88c2.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-> AI alkalmazások tervezésekor a szándékosság kulcsfontosságú annak biztosításában, hogy a felhasználók ne bízzanak túlságosan az AI képességeiben és ne legyenek irreális elvárásaik. Ennek egyik módja, ha súrlódást teremtünk a kérések és az eredmények között, emlékeztetve a felhasználót, hogy ez AI és nem egy hús-vér ember.
+> Az MI-alkalmazások tervezésekor kulcsfontosságú a tudatos kialakítás, amely megakadályozza, hogy a felhasználók túlzottan megbízzanak az alkalmazásban, és irreális elvárásokat tápláljanak a képességeivel kapcsolatban. Ennek egyik módja, ha némi súrlódást iktatunk az utasítások és az eredmények közé. Emlékeztessük a felhasználót arra, hogy ez MI, nem pedig egy másik ember.
 
-## AI alkalmazások tervezése együttműködés és visszacsatolás céljából
+## MI-alkalmazások tervezése az együttműködés és a visszajelzés jegyében
 
-Mint korábban említettük, a generatív AI együttműködést hoz létre a felhasználó és az AI között. A legtöbb interakció azon alapul, hogy a felhasználó beír egy kérést, és az AI generál egy választ. Mi történik, ha a válasz helytelen? Hogyan kezeli az alkalmazás a hibákat, ha előfordulnak? Az AI a felhasználót hibáztatja vagy időt szán a hiba magyarázatára?
+Ahogy korábban említettük, a generatív MI együttműködést teremt a felhasználó és az MI között. A legtöbb esetben a felhasználó megad egy utasítást, az MI pedig létrehoz egy eredményt. Mi történik, ha az eredmény hibás? Hogyan kezeli az alkalmazás az esetleges hibákat? Az MI a felhasználót hibáztatja, vagy időt szán a hiba magyarázatára?
 
-Az AI alkalmazásoknak be kell építeniük a visszajelzések fogadásának és adásának lehetőségét. Ez nemcsak az AI rendszer fejlesztését segíti elő, hanem bizalmat is épít a felhasználók között. A tervezésbe visszacsatolási ciklust kell beépíteni, például egyszerű hüvelykujj fel vagy le az eredményeken.
+Az MI-alkalmazásokat úgy kell kialakítani, hogy képesek legyenek visszajelzést fogadni és adni. Ez nemcsak az MI-rendszer fejlődését segíti, hanem a felhasználók bizalmát is erősíti. A tervezés része kell legyen a visszajelzési lehetőség, például egy egyszerű pozitív vagy negatív értékelés az eredményről.
 
-Egy másik módja ennek a rendszer képességeinek és korlátainak világos kommunikálása. Ha a felhasználó olyan kérést tesz, amely meghaladja az AI képességeit, arra is legyen mód a kezelésére, az alábbiak szerint.
+A problémakezelés másik módja, ha egyértelműen közöljük a rendszer képességeit és korlátait. Ha a felhasználó az MI képességeit meghaladó kérést ad meg, akkor erre is megfelelő választ kell adni, ahogy az alább látható.
 
-![Visszacsatolás adása és hibakezelés](../../../translated_images/hu/feedback-loops.7955c134429a9466.webp)
+![Visszajelzés adása és hibák kezelése](../../../translated_images/hu/feedback-loops.7955c134429a9466.webp?WT.mc_id=academic-105485-koreyst)
 
-A rendszerhibák gyakoriak lehetnek olyan alkalmazásoknál, ahol a felhasználónak olyan információra van szüksége, ami kívül esik az AI hatáskörén, vagy az alkalmazás korlátozza, hogy hány kérdés/tárgy esetében generálhat összefoglalót. Például egy olyan AI alkalmazás, amely csak limitált tantárgyakból (például történelem és matematika) kapott képzést, nem tud kérdéseket kezelni földrajzból. Ennek mérséklésére az AI rendszer válaszolhat például így: "Sajnálom, termékünket az alábbi tantárgyak adatai alapján képezték..., nem tudok válaszolni az általad feltett kérdésre."
+Az alkalmazásoknál gyakoriak a rendszerhibák. Előfordulhat, hogy a felhasználónak az MI hatókörén kívül eső információval kapcsolatban van szüksége segítségre, vagy az alkalmazás korlátozza, hogy hány kérdésre/vagy témakörben készíthet összefoglalót a felhasználó. Például egy korlátozott témakörökhöz – például történelemhez és matematikához – tartozó adatokon betanított MI-alkalmazás nem feltétlenül tud földrajzi kérdésekre válaszolni. Ennek elkerülésére az MI-rendszer például így válaszolhat: „Sajnáljuk, a termékünket a következő tantárgyak adataival tanítottuk be: …, ezért nem tudok válaszolni a feltett kérdésre.”
 
-Az AI alkalmazások nem tökéletesek, ezért hibázhatnak. Alkalmazásaid tervezésekor biztosíts lehetőséget a felhasználói visszajelzésre és hibakezelésre úgy, hogy az egyszerű és könnyen érthető legyen.
+Az MI-alkalmazások nem tökéletesek, ezért elkerülhetetlenül hibáznak. Az alkalmazások tervezésekor gondoskodj arról, hogy a felhasználók visszajelzést adhassanak, a hibákat pedig egyszerűen és könnyen érthetően lehessen kezelni.
 
 ## Feladat
 
-Vegyél bármely AI alkalmazást, amit eddig építettél, és fontold meg az alábbi lépések megvalósítását:
+Válassz ki egyet az eddig elkészített MI-alkalmazásaid közül, és fontold meg az alábbi lépések megvalósítását:
 
-- **Kellemes:** Gondold át, hogyan teheted az alkalmazást élvezetesebbé. Mindenhol adsz magyarázatokat? Bátorítod a felhasználót a felfedezésre? Hogyan fogalmazod meg a hibaüzeneteket?
+- **Kellemesség:** Gondold át, hogyan tehetnéd kellemesebbé az alkalmazást. Mindenhol adsz magyarázatot? Ösztönzöd a felhasználót a felfedezésre? Hogyan fogalmazod meg a hibaüzeneteket?
 
-- **Használhatóság:** Webalkalmazást építesz? Győződj meg róla, hogy az alkalmazás navigálható egérrel és billentyűzettel is.
+- **Használhatóság:** Webalkalmazás készítésekor ügyelj arra, hogy az egérrel és a billentyűzettel is könnyen lehessen navigálni benne.
 
-- **Bizalom és átláthatóság:** Ne bízz teljesen az AI-ban és annak eredményeiben, gondold át, hogyan vonnál be egy embert az eredmény ellenőrzésére. Emellett érdemes más módokat is megvalósítani a bizalom és átláthatóság elérésére.
+- **Bizalom és átláthatóság:** Ne bízz vakon az MI-ben és az általa adott eredményekben; gondold át, hogyan vonhatnál be egy embert az eredmény ellenőrzésébe. A bizalom és az átláthatóság megteremtésének más módjait is fontold meg és valósítsd meg.
 
-- **Irányítás:** Biztosítsd a felhasználónak az adatai feletti kontrollt. Alkalmazz olyan megoldást, amely lehetővé teszi a felhasználó számára, hogy be- és kikapcsolhassa az adatgyűjtést az AI alkalmazásban.
+- **Irányítás:** Adj lehetőséget a felhasználónak az alkalmazásnak megadott adatok kezelésére. Valósíts meg egy olyan funkciót, amellyel a felhasználó engedélyezheti vagy letilthatja az adatgyűjtést az MI-alkalmazásban.
 
-<!-- ## [Előadás utáni kvíz](../../../12-designing-ux-for-ai-applications/quiz-url) -->
+<!-- ## [Post-lecture quiz](../../../12-designing-ux-for-ai-applications/quiz-url) -->
 
-## Folytasd a tanulást!
+## Folytasd a tanulást!!
 
-A lecke elvégzése után nézd meg a [Generatív AI tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább fejleszd generatív AI tudásodat!
+A lecke elvégzése után nézd meg a [Generatív MI-tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) hogy tovább bővítsd a generatív MI-vel kapcsolatos ismereteidet!
 
-Lépj át a 13. leckére, ahol azzal foglalkozunk, hogyan lehet [biztonságossá tenni AI alkalmazásokat](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Lépj tovább a 13. leckére, ahol megvizsgáljuk, hogyan lehet [biztonságossá tenni az MI-alkalmazásokat](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

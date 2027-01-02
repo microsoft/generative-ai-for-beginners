@@ -1,126 +1,126 @@
-# Creating Advanced prompts
+# How to Create Advanced Prompts
 
-[![Creating Advanced Prompts](../../../translated_images/pcm/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![How to Create Advanced Prompts](../../../translated_images/pcm/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Make we recap some tins we learn for di last chapter:
+Make we recap wetin we learn for di chapter wey pass:
 
-> Prompt _engineering_ na di process wey we **de guide di model make e give beta answers** by giving beta instructions or context.
+> Prompt _engineering_ na di process wey we dey use to **guide di model make e give answers wey relate pass** by giving am better instructions or context.
 
-E get two steps for how to write prompt dem: di construction of di prompt by providing relevant context, and _optimization_, how to improve di prompt steady steady.
+Two steps dey to write prompts: build di prompt by giving relevant context, and _optimization_, how to gradually make di prompt better.
 
-Now, we get small basic idea for how to write prompt, but now we gas go deeper. For dis chapter, you go move from just dey try different prompt dem come understand why one prompt good pass another. You go learn how to build prompt dem sef with beta techniques wey you fit use for any LLM.
+By now, we don get small understanding of how to write prompts, but we need to go deeper. For dis chapter, you go move from trying different prompts to understanding why one prompt better pass another one. You go learn how to build prompts with some basic techniques wey you fit use for any LLM.
 
 ## Introduction
 
-For dis chapter, we go talk about di following tin dem:
+For dis chapter, we go cover dese topics:
 
-- Extend your knowledge of prompt engineering by applying different techniques to your prompts.
-- Configuring your prompts to vary the output.
+- Use different techniques for your prompts to build your prompt engineering knowledge.
+- Set your prompts so di output fit change.
 
 ## Learning goals
 
 After you finish dis lesson, you go fit:
 
-- Use prompt engineering techniques wey go beta your prompt answers.
-- Fit do prompt wey go either dey varied or deterministic.
+- Use prompt engineering techniques wey go improve wetin your prompts produce.
+- Use prompting wey either dey change or dey give consistent result.
 
 ## Prompt engineering
 
-Prompt engineering na di process of making prompt dem wey go give di answer wey you want. E no be only to write text prompt pass. Prompt engineering no be real engineering, e be like sets of beta way dem wey you fit use make you get di correct answer.
+Prompt engineering na di process of creating prompts wey go produce di result wey you want. Prompt engineering no be only to write text prompts. E no be engineering discipline; na more like set of techniques wey you fit use to get di result wey you want.
 
-### An example of a prompt
+### Example of a prompt
 
-Make we take one simple prompt like dis:
+Make we look one simple prompt like dis:
 
-> Generate 10 questions on geography.
+> Generate 10 questions about geography.
 
-For dis prompt, you dey actually use different prompt technique dem.
+For dis prompt, you dey actually use different prompt techniques together.
 
 Make we break am down.
 
-- **Context**, you talk say e suppose be about "geography".
-- **Limiting the output**, you want make e no pass 10 questions.
+- **Context**, you specify say e suppose be about "geography".
+- **Limiting di output**, you no want pass 10 questions.
 
-### Limitations of simple prompting
+### Wetin simple prompting no fit do
 
-You fit no get di correct answer wey you want. You go get your question dem make dem, but geography na big subject and you fit no get wetin you want cos of dis reasons:
+You fit get di result wey you want, or you fit no get am. You go get your questions, but geography na big topic, and you fit no get wetin you want because of dese reasons:
 
-- **Big topic**, you no sure if e go be about country dem, capital, river dem and so on.
-- **Format**, how you want the questions make e look?
+- **Big topic**, you no know whether na about countries, capitals, rivers, and so on e go be.
+- **Format**, wetin if you want make dem format di questions one particular way?
 
-You see say, e plenty tins you gas consider when you dey make prompt.
+As you fit see, plenty tins dey to consider when you dey create prompts.
 
-For now, we don see simple prompt example, but generative AI fit do plenti things to help people for different roles and work dem. Make we check some basic techniques next.
+So far, we don see one simple prompt example, but generative AI fit do plenty more to help people for different jobs and industries. Make we check some basic techniques next.
 
 ### Techniques for prompting
 
-First, we go understand say prompting na _emergent_ property of any LLM, wey mean say e no be normal feature wey dey inside di model but na wetin we discover as we dey use am.
+First, we need understand say prompting na one _emergent_ property of an LLM. Dis mean say e no be feature wey dey built inside di model; na something we discover as we dey use di model.
 
-Some basic technique dem dey we fit use prompt LLM. Make we check dem.
+Some basic techniques dey wey we fit use to prompt an LLM. Make we look dem.
 
-- **Zero-shot prompting**, na di simplest kind of prompting. Na one prompt wey make LLM respond based on e training data.
-- **Few-shot prompting**, dis kind of prompt dey guide di LLM by giving am one or more examples wey e fit use generate e answer.
-- **Chain-of-thought**, dis kind of prompt tell di LLM how to break problem into steps.
-- **Generated knowledge**, to beta di answer, you fit add facts or knowledge wey you generate join your prompt.
-- **Least to most**, like chain-of-thought, dis technique mean break problem into steps, then ask make e do di steps one after di oda for order.
-- **Self-refine**, dis technique mean you go criticize di LLM output then ask am make e improve.
-- **Maieutic prompting**. You want make sure say di LLM answer correct, then you ask am to explain tins inside di answer. Dis one na kind self-refine.
+- **Zero-shot prompting**, na di most basic kind of prompting. Na one prompt wey ask di LLM for answer based only on di data wey e use train.
+- **Few-shot prompting**, dis kind of prompting dey guide di LLM by giving am one or more examples wey e fit use to generate answer.
+- **Chain-of-thought**, dis kind of prompting dey tell di LLM how to break problem into steps.
+- **Generated knowledge**, to improve di answer to a prompt, you fit add generated facts or knowledge to your prompt.
+- **Least to most**, like chain-of-thought, dis technique dey break problem into series of steps, then ask make dem do di steps one by one in order.
+- **Self-refine**, dis technique na to check di LLM output, then ask am to improve am.
+- **Maieutic prompting**. Wetin you want here na to make sure say di LLM answer correct, and you ask am to explain different parts of di answer. Dis na one kind of self-refine.
 
 ### Zero-shot prompting
 
-Dis kind prompt na very simple, na only one prompt. E fit be di technique wey you dey use as you dey start to learn LLM. Example be dis:
+Dis prompting style simple well-well; e get only one prompt. Na probably dis technique you dey use as you dey start to learn about LLMs. See one example:
 
-- Prompt: "What is Algebra?"
-- Answer: "Algebra na branch of mathematics wey dey study mathematical symbols and di rules to handle dem."
+- Prompt: "Wetin be Algebra?"
+- Answer: "Algebra na branch of mathematics wey dey study mathematical symbols and di rules for how to use and change dese symbols."
 
 ### Few-shot prompting
 
-Dis kind prompt dey help model by giving small example join di request. E get one prompt wey get more task data. Example:
+Dis prompting style dey help di model by giving am small number of examples together with di request. E get one prompt plus extra data wey relate to di task. See one example:
 
-- Prompt: "Write poem for Shakespeare style. Here na some Shakespearean sonnets:
-  Sonnet 18: 'Shall I compare thee to a summer's day? Thou art more lovely and more temperate...'
-  Sonnet 116: 'Let me not to the marriage of true minds Admit impediments. Love no be love wey change when e change find...'
-  Sonnet 132: 'Thine eyes I love, and they, as pitying me, Knowing thy heart torment me with disdain,...'
-  Now, write sonnet about moon beauty."
-- Answer: "Upon the sky, the moon doth softly gleam, In silv'ry light wey dey cast e gentle grace,..."
+- Prompt: "Write poem in Shakespeare style. Here get some examples of Shakespeare sonnets.:
+  Sonnet 18: 'Make I compare you to one summer day? You fine pass and more gentle...'
+  Sonnet 116: 'Make I no block di joining of true minds. Love no be love if e change when e find change...'
+  Sonnet 132: 'I love your eyes, and dem, as if dem dey pity me, know say your heart dey torment me with disdain,...'
+  Now, write sonnet about di beauty of di moon."
+- Answer: "Up for sky, di moon dey shine softly, with silver light wey dey spread gentle grace,..."
 
-Examples dey give LLM di context, format or style wey e suppose follow. Dem help model understand di task well so e fit generate better better answers.
+Examples dey give di LLM context, format, or style of di output wey you want. Dem dey help di model understand di exact task and generate answers wey accurate and relevant pass.
 
 ### Chain-of-thought
 
-Chain-of-thought na beta technique wey about guiding di LLM through steps. Di idea na to teach di LLM how to do tins step by step. Check dis example with and without chain-of-thought:
+Chain-of-thought na one very interesting technique because e dey take di LLM through series of steps. Di idea na to give di LLM instructions in a way wey go make am understand how to do something. Consider dis example, with and without chain-of-thought:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
-LLM answer 5, but e wrong. Correct answer na 1 apple after di calculation (5 -3 -2 + 1 = 1).
+LLM answer 5, and dat one no correct. Di correct answer na 1 apple, based on dis calculation (5 -3 -2 + 1 = 1).
 
-How we go take teach di LLM do am correct?
+So how we fit teach di LLM to do am correctly?
 
-Make we try chain-of-thought. E mean:
+Make we try chain-of-thought. To use chain-of-thought mean say:
 
 1. Give di LLM similar example.
-1. Show di calculation and how to do am correct.
+1. Show di calculation, and how to calculate am correctly.
 1. Give di original prompt.
 
-Dis na how e go be:
+Na so:
 
-- Prompt: "Lisa get 7 apples, throw 1 apple, give Bart 4 apples and Bart return one:
+- Prompt: "Lisa get 7 apples, throw away 1 apple, give 4 apples to Bart, and Bart give one back:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice get 5 apples, throw 3 apples, give Bob 2 and Bob return one, how many apples Alice get?"
+  Alice get 5 apples, throw away 3 apples, give 2 to Bob, and Bob give one back. How many apples Alice get?"
   Answer: 1
 
-Notice say we write long prompt with example, calculation and original prompt and na so we come get correct answer 1.
+Notice say we write prompt wey long well-well, with another example, one calculation, and then di original prompt, and we get di correct answer, 1.
 
-Chain-of-thought na strong technique.
+As you fit see, chain-of-thought na powerful technique well-well.
 
 ### Generated knowledge
 
-Many times, when you wan build prompt, you wan use your company own data. Part of prompt go be from company, other part na the prompt you dey interested for.
+Plenty times when you want to build prompt, you go want use data from your own company. You go want make part of di prompt come from di company, and di other part be di actual prompt wey you dey interested in.
 
-Example, dis na how your prompt fit be if you dey do insurance business:
+For example, if you dey work for insurance business, your prompt fit look like dis:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Above, you see prompt built with template. For template, e get variables like `{{variable}}` wey dem replace with values from company API.
+Up here, you fit see how dem build di prompt with template. Inside di template, some variables dey, and dem show dem with `{{variable}}`, wey company API go replace with actual values.
 
-This na example how prompt fit look after we don replace variables with company content:
+See one example of how di prompt fit look after dem don replace di variables with content from your company:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Running dis prompt for LLM go produce answer like dis:
+If you run dis prompt through an LLM, e go produce answer like dis:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-You fit see say e also suggest Life insurance, which no suppose be. Dis one mean say we need optimize di prompt, make e clear wetin e fit allow. After some _trial and error_, dis na the new prompt:
+As you fit see, e still suggest Life insurance, wey e suppose no do. Dis result show say we need optimize di prompt by changing am to make clear wetin e fit allow. After some _trial and error_, we get dis prompt:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,23 +174,23 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-See how adding _type_, _cost_ and using keyword _restrict_ help LLM understand wetin we want.
+Notice say when we add _type_ and _cost_ and we also use di keyword _restrict_ e dey help di LLM understand wetin we want.
 
-Now, we get answer:
+Now we get dis answer:
 
 ```output
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Point of example be say even with basic technique like _generated knowledge_, we go still need optimize prompt for most cases to get correct answer.
+Di point of dis example na to show say even though we dey use basic technique like _generated knowledge_, for plenty cases, we still need optimize di prompt to get di result we want.
 
 ### Least-to-most
 
-Least-to-most prompt idea na to break big problem into small small parts. E help guide LLM on how e go handle big problem. Example be data science, we fit ask LLM to break problem like dis:
+Di idea behind Least-to-most prompting na to break big problem into smaller problems. Dat way, you dey guide di LLM on how to "conquer" di big problem. Data science fit be one good example, where you fit ask di LLM to divide problem like dis:
 
 > Prompt: How to do data science in 5 steps?
 
-AI assistant go answer:
+Your AI assistant fit answer like dis:
 
 1. Collect data
 1. Clean data
@@ -198,22 +198,22 @@ AI assistant go answer:
 1. Plot data
 1. Present data
 
-### Self-refine, critique the results
+### Self-refine: check di results
 
-With generative AIs and LLMs, you no fit trust di output fully. You need check am well. LLM just dey show the next likely thing to talk, no be always wetin correct. So good idea be to ask di LLM make e self-criticize, dis be di self-refine way.
+You no fit trust wetin generative AIs and LLMs produce. You need to verify am. After all, di LLM dey only show you wetin e most likely go talk next, no be wetin correct. So e good to ask di LLM to check itself, and dis one lead us to di self-refine technique.
 
-How e dey work be say you go follow dis steps:
+E dey work like dis: you follow dese steps:
 
-1. First prompt wey ask LLM solve problem
+1. First prompt wey ask di LLM to solve problem
 1. LLM answer
-1. You critic di answer, ask AI make e improve
-1. LLM answer again, now e consider di critique and give better solution
+1. You check di answer and ask di AI to improve am
+1. LLM answer again, dis time e consider di feedback and suggest solutions wey e come up with
 
-You fit repeat dis process many times.
+You fit repeat dis process as many times as you want.
 
-Example for dis technique:
+See one example wey use dis technique:
 
-> Prompt: "Create Python Web API with routes products and customers"
+> Prompt: "Create one Python Web API with routes for products and customers"
 
 AI Answer:
 
@@ -230,7 +230,7 @@ def customers():
     return 'Customers'
 ```
 
-> Prompt: suggest 3 improvements for di code wey dey above
+> Prompt: suggest 3 improvements to di code wey dey above
 
 AI Answer:
 
@@ -261,21 +261,21 @@ if __name__ == '__main__':
     app.run()
 ```
 
-You fit see say AI improve di first code after e critique di answer.
+As you fit see, di AI answer above don improve di first code wey e suggest, because we check di first answer and give feedback.
 
 ### Maieutic prompting
 
-Maieutic prompting be technique like self-refine but e dey ask LLM to explain itself more. Goal na to reduce contradictions for LLM output so e fit give correct answer. Work process be:
+Maieutic prompting na technique wey similar to self-refine, but e focus more on asking di LLM to explain itself. Di goal na to reduce inconsistencies for di LLM output so e go give correct answer. Follow dis workflow:
 
-1. Ask LLM answer question
-1. For each part of answer, ask LLM to explain am well well.
-1. If e get contradictions, ignore di parts wey no consistent.
+1. Ask di LLM to answer question
+1. For each part of di answer, ask di LLM to explain am with more detail.
+1. If some parts no agree with each other, leave out di parts wey no agree.
 
-Repeat step 2 and 3 till you check all di parts and you happy with di answer.
+Repeat steps 2 and 3 until you don go through all di parts and you dey satisfied with di answer.
 
-Example prompt:
+See one example prompt:
 
-> prompt: How fit I make crisis plan to control pandemic in 5 steps?
+> prompt: How I fit create crisis plan to reduce di impact of pandemic in 5 steps?
 > LLM answer:
 
 ```text
@@ -286,9 +286,9 @@ Example prompt:
 1. Identify the communication channels
 ```
 
-E get 5 steps but we fit check if e correct? Make we ask LLM to explain each step:
+E don identify 5 steps, but we fit know whether dem correct? Make we ask di LLM to explain each step:
 
-> prompt: Explain first step more, wetin be risk in detail for pandemic?
+> prompt: Explain di first step with more detail. Wetin be di risks of pandemic, with details?
 
 ```text
 The risks are the following:
@@ -300,27 +300,27 @@ The risks are the following:
 - Loss of employees
 ```
 
-Now, we wan make sure say LLM correct so we ask am to explain first risk more and hope e match di previous answer:
+For dis point, we want make sure say di LLM correct, so we ask am to explain di first risk with more detail and hope say e go agree with di answer wey dey above:
 
-> prompt: For pandemic, which one be biggest risk and why?
+> prompt: During pandemic, wetin be di biggest risk and why?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Wetin be di two biggest risk for pandemic?
+> Wetin be di two biggest risks during pandemic?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-Now, LLM dey consistent, e talk say "life" and "business" na top two risk dem. We fit continue next step and dey sure. But make we no blindly trust LLM, always check di output.
+For dis point, di LLM answer dey consistent and e mention "life" and "business" as di two biggest risks. We fit continue to di next step now and feel fairly sure. But make we no trust di LLM without question; we suppose always verify wetin e produce.
 
-## Vary your output
+## Make your output dey change
 
-LLMs no dey deterministic, e mean say if you run di same prompt many times you go see different results. Try dis prompt for example:
+LLMs no dey give exactly di same result every time by nature, so you go get different results each time you run di same prompt. Try dis prompt, for example:
 
-> "Generate code for Python Web API"
+> "Generate code for a Python Web API"
 
 ```python
 # Import necessary modules
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Running di prompt again go give different answer small:
+If you run di same prompt again, e go generate answer wey small different:
 
 ```python
 #import necessary packages
@@ -424,17 +424,17 @@ def api_id():
 app.run()
 ```
 
-> So this varied output be problem?
+> So, di output wey dey change na problem?
 
-E depend on wetin you wan do. If you want exact answer, na problem. If you dey ok with different different answer like "Generate any 3 questions on geography", then no be problem.
+E depend on wetin you dey try to do. If you want one specific answer, then e be problem. If you no mind output wey fit change, like "Generate any 3 questions about geography", then e no be problem.
 
-### Using temperature to vary your output
+### Use temperature to make your output dey change
 
-Ok, we don decide say we wan limit output make e more predictable, more deterministic. How we go do am?
+Okay, we don decide say we want limit di output so e go predictable pass, dat is, more deterministic. How we go do am?
 
-Temperature na value between 0 and 1, wey 0 mean e go dey very deterministic and 1 mean e go dey very varied. Default na 0.7. Make we see wetin happen if we run prompt two times with temperature 0.1:
+Temperature na value between 0 and 1. Zero mean say di result go dey most consistent, and 1 mean say e go dey change pass. Di default value na 0.7. Make we see wetin go happen if we run di same prompt two times with temperature set to 0.1:
 
-> "Generate code for Python Web API"
+> "Generate code for a Python Web API"
 
 ```python
 #import necessary libraries
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Running di prompt again give dis output:
+If we run di prompt again, we get dis result:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Only small difference between di two outputs. Now, make we try di opposite, temperature 0.9:
+Small difference dey between dese two outputs. Dis time, make we do di opposite and set temperature to 0.9:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-and di second try at 0.9 temperature:
+and di second try with 0.9 as di temperature value:
 
 ```python
 import flask
@@ -568,39 +568,39 @@ def home():
 
 ```
 
-You fit see say di output dem different too much.
+As you fit see, di results dey different well-well.
 
-> Note, e get plenty more parameters you fit change to vary output like top-k, top-p, repetition penalty, length penalty and diversity penalty but dem no dey inside dis curriculum.
+> Note say more parameters dey wey you fit change to make di output vary, like top-k, top-p, repetition penalty, length penalty, and diversity penalty, but dem no dey inside wetin dis curriculum cover.
 
 ## Good practices
 
-Plenty tin dem dey wey you fit use try get wetin you want. You go find your own style as you dey use prompting more and more.
+Plenty practices dey wey you fit use try get wetin you want. As you dey use prompting more and more, you go find your own style.
 
-Plus di techniques we don already talk, some beta practice dey to keep for mind when you dey prompt LLM.
+Apart from the techniques we don cover, some good practices dey wey you fit consider when you dey prompt an LLM.
 
-Dis na some beta practice wey you fit consider:
+Na some good practices be these wey you fit consider:
 
-- **Specify context**. Context matter, di more you fit specify like domain, topic, and so on, di beta.
-- Limit the output. If you want specific number of items or specific length, make you specify am.
-- **Specify both what and how**. Make you still mention wetin you want and how you want am, example "Create a Python Web API with routes products and customers, divide am into 3 files".
-- **Use templates**. Many times, you go wan add your own company data inside your prompt. Use templates for this. Templates fit get variables wey you go take replace wit real data.
-- **Spell correctly**. LLMs fit give you correct answer, but if your spelling correct, you go get beta answer.
+- **Specify context**. Context matter; the more details you fit give, like domain, topic, etc., the better.
+- Limit the output. If you want a particular number of items or a particular length, talk am.
+- **Specify both wetin and how**. Remember to mention both wetin you want and how you want am, for example "Create a Python Web API with routes products and customers, divide it into 3 files".
+- **Use templates**. Many times, you go want add data from your company join your prompts. Use templates do am. Templates fit get variables wey you go replace with real data.
+- **Spell correctly**. LLMs fit give you correct response, but if your spelling correct, you go get better response.
 
 ## Assignment
 
-From the repository root, install di dependencies for di Flask assignment and reference solution.
+From the repository root, install the dependencies for the Flask assignment and reference solution.
 
 ```bash
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
 ```
 
-Run di starter from di repository root.
+Run the starter from the repository root.
 
 ```bash
 python 05-advanced-prompts/python/aoai-assignment.py
 ```
 
-Dis na code for Python wey show how to build simple API using Flask:
+Na so this Python code fit build simple API using Flask:
 
 ```python
 from flask import Flask, request
@@ -616,42 +616,42 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Use AI assistant like GitHub Copilot or ChatGPT and apply di "self-refine" technique to beta di code.
+Use AI assistant like GitHub Copilot or ChatGPT and apply the "self-refine" technique to improve the code.
 
 ## Solution
 
-Try solve di assignment by adding suitable prompts to di code.
+Abeg try solve the assignment by adding suitable prompts to the code.
 
 > [!TIP]
-> Phrase prompt wey go ask am to improve, na beta idea to limit how many improvements. You fit also ask make e improve am for certain way, like architecture, performance, security, etc.
+> Put prompt wey go ask am to improve. E good make you limit how many improvements. You fit also ask am to improve am in one particular way, like architecture, performance, security, etc.
 
 [Solution](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-After you stop di starter server, run di solution using di same Python environment.
+After you stop the starter server, run the solution using the same Python environment.
 
 ```bash
 python 05-advanced-prompts/python/aoai-solution.py
 ```
 
-## Knowledge check
+## Test your knowledge
 
-Why I go use chain-of-thought prompting? Show me 1 correct response and 2 wrong responses.
+Why I go use chain-of-thought prompting? Show me 1 correct response and 2 incorrect responses.
 
-1. To teach di LLM how to solve problem.
-1. B, To teach di LLM to find errors for code.
-1. C, To tell di LLM make e come up with different solutions.
+1. To teach the LLM how to solve one problem.
+1. B, To teach the LLM how to find errors for code.
+1. C, To tell the LLM make e come up with different solutions.
 
-A: 1, because chain-of-thought na to show di LLM how to solve problem by giving am steps, and similar problems and how dem solve am.
+A: 1, because chain-of-thought na about showing the LLM how to solve one problem by giving am series of steps, and similar problems and how dem solve am.
 
 ## 🚀 Challenge
 
-You just use di self-refine technique for di assignment. Take any program wey you build and think about wetin beta improvement you go like do for am. Now use di self-refine technique to apply di changes wey you propose. How you see di result, beta or worse?
+You just use the self-refine technique for the assignment. Pick any program wey you build and think about the improvements wey you go like make to am. Now use the self-refine technique apply the changes wey you propose. Wetin you think of the result, e better or worse?
 
-## Great Work! Continue Your Learning
+## Good work! Continue your learning
 
-After you finish dis lesson, check our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue make your Generative AI knowledge grow!
+After you finish this lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to improve your knowledge of Generative AI!
 
-Go Lesson 6 where we go apply our Prompt Engineering knowledge by [building text generation apps](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Go to Lesson 6, where we go use wetin we don learn about Prompt Engineering by [building apps wey dey generate text](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

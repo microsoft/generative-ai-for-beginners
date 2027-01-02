@@ -119,7 +119,6 @@ La sécurité, la gouvernance et la conformité des données sont critiques pour
 
 ### Simuler des menaces réelles - red teaming IA
 
-
 L’émulation des menaces du monde réel est désormais considérée comme une pratique standard dans la construction de systèmes d’IA résilients en employant des outils, tactiques et procédures similaires pour identifier les risques pour les systèmes et tester la réponse des défenseurs.
 
 > La pratique du red teaming en IA a évolué pour prendre un sens plus étendu : elle ne se limite pas à la recherche de vulnérabilités de sécurité, mais inclut également la recherche d’autres défaillances du système, comme la génération de contenu potentiellement nuisible. Les systèmes d’IA comportent de nouveaux risques, et le red teaming est essentiel pour comprendre ces risques inédits, tels que l’injection de requêtes et la production de contenu non fondé. - [Microsoft AI Red Team building future of safer AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)

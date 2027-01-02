@@ -1,123 +1,123 @@
-# Proiectarea UX pentru Aplicații AI
+# Proiectarea experienței utilizatorului pentru aplicații AI
 
-[![Proiectarea UX pentru Aplicații AI](../../../translated_images/ro/12-lesson-banner.c53c3c7c802e8f56.webp)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
+[![Proiectarea experienței utilizatorului pentru aplicații AI](../../../translated_images/ro/12-lesson-banner.c53c3c7c802e8f56.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
 
 > _(Faceți clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
 
-Experiența utilizatorului este un aspect foarte important în construirea aplicațiilor. Utilizatorii trebuie să poată folosi aplicația dvs. într-un mod eficient pentru a îndeplini sarcini. Fiind eficient este un lucru, dar trebuie și să proiectați aplicații astfel încât să poată fi utilizate de către toată lumea, pentru a le face _accesibile_. Acest capitol se va concentra pe această zonă, astfel încât sperăm să ajungeți să proiectați o aplicație pe care oamenii o pot și doresc să o folosească.
+Experiența utilizatorului este un aspect foarte important al dezvoltării aplicațiilor. Utilizatorii trebuie să poată folosi aplicația eficient pentru a îndeplini sarcini. Eficiența este un lucru, dar trebuie și să proiectați aplicații care să poată fi folosite de toată lumea, pentru a le face _accesibile_. Acest capitol se va concentra asupra acestui aspect, astfel încât, sperăm, să ajungeți să proiectați o aplicație pe care oamenii o pot și doresc să o folosească.
 
 ## Introducere
 
-Experiența utilizatorului este modul în care un utilizator interacționează și folosește un produs sau serviciu specific, fie acesta un sistem, un instrument sau un design. Când se dezvoltă aplicații AI, dezvoltatorii nu se concentrează doar pe asigurarea că experiența utilizatorului este eficientă, ci și etică. În această lecție, acoperim modul de construire a aplicațiilor de Inteligență Artificială (AI) care răspund nevoilor utilizatorilor.
+Experiența utilizatorului este modul în care un utilizator interacționează cu un anumit produs sau serviciu și îl folosește, fie că este vorba despre un sistem, un instrument sau un design. În dezvoltarea aplicațiilor de inteligență artificială, dezvoltatorii se concentrează nu numai pe asigurarea unei experiențe eficiente pentru utilizatori, ci și pe respectarea principiilor etice. În această lecție, vom aborda modul de creare a aplicațiilor de inteligență artificială (IA) care răspund nevoilor utilizatorilor.
 
-Lecția va acoperi următoarele domenii:
+Lecția va aborda următoarele subiecte:
 
-- Introducere în Experiența Utilizatorului și Întelegerea Nevoilor Utilizatorilor
-- Proiectarea Aplicațiilor AI pentru Încredere și Transparență
-- Proiectarea Aplicațiilor AI pentru Colaborare și Feedback
+- Introducere în experiența utilizatorului și înțelegerea nevoilor acestuia
+- Proiectarea aplicațiilor AI pentru încredere și transparență
+- Proiectarea aplicațiilor AI pentru colaborare și feedback
 
 ## Obiective de învățare
 
-După parcurgerea acestei lecții, veți fi capabil să:
+După parcurgerea acestei lecții, veți putea:
 
-- Înțelegeți cum să construiți aplicații AI care să răspundă nevoilor utilizatorilor.
-- Proiectați aplicații AI care să promoveze încrederea și colaborarea.
+- Să înțelegeți cum se creează aplicații AI care răspund nevoilor utilizatorilor.
+- Să proiectați aplicații AI care promovează încrederea și colaborarea.
 
-### Precondiții
+### Cunoștințe necesare
 
-Luați ceva timp pentru a citi mai mult despre [experiența utilizatorului și gândirea de design.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
+Acordați-vă puțin timp pentru a citi mai multe despre [experiența utilizatorului și gândirea de design.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
 
-## Introducere în Experiența Utilizatorului și Întelegerea Nevoilor Utilizatorilor
+## Introducere în experiența utilizatorului și înțelegerea nevoilor acestuia
 
-În startup-ul nostru fictiv de educație, avem doi utilizatori principali, profesorii și studenții. Fiecare dintre acești doi utilizatori are nevoi unice. Un design centrat pe utilizator pune utilizatorul pe primul loc, asigurând că produsele sunt relevante și benefice pentru cei pentru care sunt destinate.
+În startup-ul nostru educațional fictiv, avem doi utilizatori principali: profesori și elevi. Fiecare dintre aceștia are nevoi specifice. Designul centrat pe utilizator îi acordă acestuia prioritate, asigurându-se că produsele sunt relevante și utile pentru persoanele cărora le sunt destinate.
 
 Aplicația ar trebui să fie **utilă, fiabilă, accesibilă și plăcută** pentru a oferi o experiență bună utilizatorului.
 
-### Utilitate
+### Ușurință în utilizare
 
-A fi util înseamnă că aplicația are funcționalități care se potrivesc scopului său intenționat, cum ar fi automatizarea procesului de notare sau generarea de fișe de studiu pentru recapitulare. O aplicație care automatizează procesul de notare ar trebui să poată atribui scoruri lucrărilor studenților în mod precis și eficient, bazat pe criterii predefinite. Similar, o aplicație care generează fișe de studiu ar trebui să poată crea întrebări relevante și diverse, bazate pe datele sale.
+A fi utilă înseamnă că aplicația oferă funcționalități potrivite scopului pentru care a fost concepută, cum ar fi automatizarea procesului de notare sau generarea de cartonașe pentru recapitulare. O aplicație care automatizează procesul de notare ar trebui să poată acorda în mod precis și eficient note lucrărilor elevilor, pe baza unor criterii prestabilite. În mod similar, o aplicație care generează cartonașe pentru recapitulare ar trebui să poată crea întrebări relevante și variate pe baza datelor sale.
 
 ### Fiabilitate
 
-A fi fiabil înseamnă că aplicația poate executa sarcina sa în mod constant și fără erori. Totuși, AI, la fel ca oamenii, nu este perfect și poate fi predispus la erori. Aplicațiile pot întâmpina erori sau situații neașteptate care necesită intervenție umană sau corecție. Cum gestionați erorile? În ultima secțiune a acestei lecții vom acoperi cum sistemele și aplicațiile AI sunt proiectate pentru colaborare și feedback.
+A fi fiabilă înseamnă că aplicația își poate îndeplini sarcina în mod consecvent și fără erori. Totuși, inteligența artificială, la fel ca oamenii, nu este perfectă și poate face greșeli. Aplicațiile se pot confrunta cu erori sau situații neașteptate care necesită intervenția sau corectarea de către o persoană. Cum gestionați erorile? În ultima secțiune a acestei lecții, vom aborda modul în care sistemele și aplicațiile AI sunt proiectate pentru colaborare și feedback.
 
 ### Accesibilitate
 
-A fi accesibil înseamnă extinderea experienței utilizatorului către utilizatori cu diverse abilități, inclusiv cei cu dizabilități, asigurând că nimeni nu este exclus. Urmând ghidurile și principiile de accesibilitate, soluțiile AI devin mai incluzive, utilizabile și benefice pentru toți utilizatorii.
+A fi accesibilă înseamnă să extindă experiența utilizatorului la persoane cu diverse abilități, inclusiv la cele cu dizabilități, asigurându-se că nimeni nu este exclus. Respectarea îndrumărilor și principiilor de accesibilitate face ca soluțiile AI să fie mai incluzive, mai ușor de folosit și mai utile pentru toți utilizatorii.
 
-### Plăcut
+### Plăcută
 
-A fi plăcut înseamnă că aplicația este agreabilă de folosit. O experiență atractivă poate avea un impact pozitiv asupra utilizatorului, încurajându-l să revină la aplicație și crescând veniturile afacerii.
+A fi plăcută înseamnă că aplicația este agreabilă de folosit. O experiență atractivă pentru utilizator poate avea un impact pozitiv asupra acestuia, încurajându-l să revină la aplicație și sporind veniturile afacerii.
 
-![imagine ilustrând considerații UX în AI](../../../translated_images/ro/uxinai.d5b4ed690f5cefff.webp)
+![imagine care ilustrează aspecte de luat în considerare pentru UX în AI](../../../translated_images/ro/uxinai.d5b4ed690f5cefff.webp?WT.mc_id=academic-105485-koreyst)
 
-Nu toate provocările pot fi rezolvate cu AI. AI vine să îmbunătățească experiența utilizatorului, fie automatizând sarcini manuale, fie personalizând experiențele utilizatorilor.
+Nu orice provocare poate fi rezolvată cu ajutorul AI. AI vă îmbunătățește experiența utilizatorului, fie prin automatizarea sarcinilor manuale, fie prin personalizarea experiențelor utilizatorilor.
 
-## Proiectarea Aplicațiilor AI pentru Încredere și Transparență
+## Proiectarea aplicațiilor AI pentru încredere și transparență
 
-Construirea încrederii este critică când proiectați aplicații AI. Încrederea asigură că utilizatorul este încrezător că aplicația va îndeplini sarcina, va livra rezultate constante, iar rezultatele sunt cele de care utilizatorul are nevoie. Un risc în acest domeniu este neîncrederea și supraîncrederea. Neîncrederea apare când utilizatorul are puțină sau deloc încredere într-un sistem AI, ceea ce duce la respingerea aplicației. Supraîncrederea apare când utilizatorul supraestimează capacitatea unui sistem AI, determinând utilizatorii să aibă prea multă încredere în sistemul AI. De exemplu, un sistem automatizat de notare în cazul supraîncrederii poate determina profesorul să nu verifice lucrările pentru a se asigura că sistemul funcționează bine. Aceasta ar putea duce la note nedrepte sau inexacte pentru studenți, sau la oportunități ratate pentru feedback și îmbunătățire.
+Construirea încrederii este esențială în proiectarea aplicațiilor AI. Încrederea îi oferă utilizatorului siguranța că aplicația va duce treaba la bun sfârșit, va furniza rezultate consecvente, iar rezultatele vor corespunde nevoilor sale. Un risc în acest domeniu este lipsa de încredere sau încrederea excesivă. Lipsa de încredere apare atunci când un utilizator are puțină sau deloc încredere într-un sistem AI, ceea ce îl determină să respingă aplicația. Încrederea excesivă apare atunci când un utilizator supraestimează capacitățile unui sistem AI și ajunge să aibă prea multă încredere în acesta. De exemplu, într-un sistem automatizat de notare, încrederea excesivă ar putea face ca profesorul să nu mai verifice unele lucrări pentru a se asigura că sistemul de notare funcționează corect. Acest lucru ar putea duce la note incorecte sau nedrepte pentru elevi ori la ratarea unor oportunități de feedback și îmbunătățire.
 
-Două moduri de a asigura că încrederea este pusă în centrul designului sunt explicabilitatea și controlul.
+Două modalități de a pune încrederea în centrul procesului de proiectare sunt explicabilitatea și controlul.
 
 ### Explicabilitate
 
-Când AI ajută la informarea deciziilor, cum ar fi transmiterea cunoștințelor generațiilor viitoare, este esențial pentru profesori și părinți să înțeleagă cum sunt luate deciziile de AI. Aceasta este explicabilitatea - înțelegerea modului în care aplicațiile AI iau decizii. Proiectarea pentru explicabilitate include adăugarea de detalii care evidențiază cum a ajuns AI la rezultat. Publicul trebuie să fie conștient că rezultatul este generat de AI și nu de un om. De exemplu, în loc să spuneți "Începe să conversezi cu tutorul tău acum" spuneți "Folosește tutorul AI care se adaptează nevoilor tale și te ajută să înveți în ritmul tău."
+Atunci când AI contribuie la luarea unor decizii, de exemplu la transmiterea cunoștințelor generațiilor viitoare, este esențial ca profesorii și părinții să înțeleagă cum sunt luate deciziile de către AI. Aceasta este explicabilitatea: înțelegerea modului în care aplicațiile AI iau decizii. Proiectarea în vederea explicabilității presupune adăugarea unor detalii care arată cum a ajuns AI la rezultat. Publicul trebuie să știe că rezultatul este generat de AI, nu de o persoană. De exemplu, în loc să spuneți „Începeți acum să discutați cu tutorele”, spuneți „Folosiți tutorele AI, care se adaptează nevoilor dvs. și vă ajută să învățați în ritmul propriu.”
 
-![o pagină de aplicație cu ilustrații clare despre explicabilitate în aplicațiile AI](../../../translated_images/ro/explanability-in-ai.134426a96b498fbf.webp)
+![o pagină de destinație a unei aplicații, cu o ilustrație clară a explicabilității în aplicațiile AI](../../../translated_images/ro/explanability-in-ai.134426a96b498fbf.webp?WT.mc_id=academic-105485-koreyst)
 
-Un alt exemplu este modul în care AI folosește datele utilizatorului și datele personale. De exemplu, un utilizator cu persona student poate avea limitări bazate pe persona sa. AI poate să nu poată dezvălui răspunsurile la întrebări, dar poate să ghideze utilizatorul să gândească cum poate rezolva o problemă.
+Un alt exemplu este modul în care AI folosește datele utilizatorilor și datele personale. De exemplu, un utilizator cu profilul de elev poate avea anumite restricții asociate profilului său. Este posibil ca AI să nu poată dezvălui răspunsurile la întrebări, dar îl poate ajuta pe utilizator să se gândească la modul în care poate rezolva o problemă.
 
-![AI răspunzând la întrebări pe baza personalității](../../../translated_images/ro/solving-questions.b7dea1604de0cbd2.webp)
+![AI răspunde la întrebări în funcție de profilul utilizatorului](../../../translated_images/ro/solving-questions.b7dea1604de0cbd2.webp?WT.mc_id=academic-105485-koreyst)
 
-O ultimă parte cheie a explicabilității este simplificarea explicațiilor. Studenții și profesorii pot să nu fie experți în AI, prin urmare explicațiile despre ce poate sau nu poate face aplicația ar trebui să fie simplificate și ușor de înțeles.
+Un ultim aspect esențial al explicabilității este simplificarea explicațiilor. Este posibil ca elevii și profesorii să nu fie experți în AI; prin urmare, explicațiile despre ceea ce poate sau nu poate face aplicația ar trebui să fie simple și ușor de înțeles.
 
-![explicații simplificate despre capabilitățile AI](../../../translated_images/ro/simplified-explanations.4679508a406c3621.webp)
+![explicații simplificate despre capacitățile AI](../../../translated_images/ro/simplified-explanations.4679508a406c3621.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Control
 
-AI generativ creează o colaborare între AI și utilizator, unde, de exemplu, utilizatorul poate modifica prompturile pentru rezultate diferite. În plus, odată ce un rezultat este generat, utilizatorii ar trebui să poată modifica rezultatele, oferindu-le un sentiment de control. De exemplu, când folosiți Microsoft Copilot (fost Bing Chat), puteți adapta promptul în funcție de format, ton și lungime. În plus, puteți adăuga modificări la rezultatul dvs. și puteți modifica rezultatul, după cum se arată mai jos:
+AI generativă creează o colaborare între AI și utilizator; de exemplu, utilizatorul poate modifica prompturile pentru a obține rezultate diferite. În plus, după generarea unui rezultat, utilizatorii ar trebui să îl poată modifica, pentru a avea un sentiment de control. De exemplu, când folosiți Microsoft Copilot (cunoscut anterior ca Bing Chat), vă puteți adapta promptul în funcție de format, ton și lungime. În plus, puteți aduce modificări rezultatului și îl puteți ajusta, așa cum se arată mai jos:
 
-![Rezultate căutare Bing cu opțiuni de modificare a promptului și rezultatului](../../../translated_images/ro/bing1.293ae8527dbe2789.webp)
+![rezultatele căutării Bing cu opțiuni de modificare a promptului și a rezultatului](../../../translated_images/ro/bing1.293ae8527dbe2789.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-O altă caracteristică în Microsoft Copilot care permite utilizatorului să aibă control asupra aplicației este capacitatea de a accepta sau refuza datele pe care AI le utilizează. Pentru o aplicație școlară, un student poate dori să folosească notițele sale, precum și resursele profesorilor ca material de recapitulare.
+O altă funcție din Microsoft Copilot care îi permite utilizatorului să controleze aplicația este posibilitatea de a accepta sau refuza utilizarea datelor de către AI. Într-o aplicație școlară, un elev ar putea dori să folosească atât propriile notițe, cât și resursele profesorilor ca material pentru recapitulare.
 
-![Rezultate căutare Bing cu opțiuni de modificare a promptului și rezultatului](../../../translated_images/ro/bing2.309f4845528a88c2.webp)
+![rezultatele căutării Bing cu opțiuni de modificare a promptului și a rezultatului](../../../translated_images/ro/bing2.309f4845528a88c2.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-> Când proiectați aplicații AI, intenționalitatea este cheia pentru a vă asigura că utilizatorii nu au prea multă încredere, setând așteptări nerealiste privind capacitățile sale. Un mod de a face acest lucru este prin crearea de fricțiuni între prompturi și rezultate. Reamintind utilizatorului că aceasta este AI și nu un alt om.
+> Atunci când proiectați aplicații AI, este esențial să fiți intenționați, pentru a vă asigura că utilizatorii nu ajung să aibă încredere excesivă și așteptări nerealiste de la capacitățile aplicației. O modalitate de a face acest lucru este să creați un pas suplimentar între prompturi și rezultate. Reamintiți-i utilizatorului că interacționează cu AI, nu cu o altă persoană
 
-## Proiectarea Aplicațiilor AI pentru Colaborare și Feedback
+## Proiectarea aplicațiilor AI pentru colaborare și feedback
 
-Așa cum s-a menționat anterior, AI generativ creează o colaborare între utilizator și AI. Majoritatea interacțiunilor sunt cu un utilizator care introduce un prompt iar AI generează un rezultat. Ce se întâmplă dacă rezultatul este incorect? Cum gestionează aplicația erorile dacă apar? AI dă vina pe utilizator sau își ia timp să explice eroarea?
+După cum am menționat anterior, AI generativă creează o colaborare între utilizator și AI. În majoritatea interacțiunilor, utilizatorul introduce un prompt, iar AI generează un rezultat. Ce se întâmplă dacă rezultatul este incorect? Cum gestionează aplicația erorile atunci când apar? Dă vina pe utilizator sau își ia timp să explice eroarea?
 
-Aplicațiile AI ar trebui construite pentru a primi și oferi feedback. Aceasta nu doar ajută sistemul AI să se îmbunătățească, ci și construiește încredere cu utilizatorii. Un ciclu de feedback ar trebui inclus în design, un exemplu putând fi un simplu deget mare în sus sau în jos pentru rezultat.
+Aplicațiile AI ar trebui concepute astfel încât să poată primi și oferi feedback. Acest lucru nu numai că ajută la îmbunătățirea sistemului AI, ci și consolidează încrederea utilizatorilor. Procesul de proiectare ar trebui să includă o buclă de feedback; de exemplu, utilizatorii pot indica simplu dacă le place sau nu rezultatul, printr-un deget ridicat sau coborât.
 
-Un alt mod de a gestiona acest lucru este să comunicați clar capabilitățile și limitările sistemului. Când un utilizator face o greșeală cerând ceva dincolo de capabilitățile AI, ar trebui să existe și o modalitate de gestionare a acestei situații, așa cum se arată mai jos.
+O altă modalitate de a gestiona această situație este să comunicați clar capacitățile și limitele sistemului. Atunci când un utilizator face o solicitare care depășește capacitățile AI, ar trebui să existe și o modalitate de a gestiona situația, așa cum se arată mai jos.
 
-![Oferirea de feedback și gestionarea erorilor](../../../translated_images/ro/feedback-loops.7955c134429a9466.webp)
+![Oferirea de feedback și gestionarea erorilor](../../../translated_images/ro/feedback-loops.7955c134429a9466.webp?WT.mc_id=academic-105485-koreyst)
 
-Erorile de sistem sunt comune în aplicațiile unde utilizatorul poate avea nevoie de asistență cu informații din afara domeniului AI sau aplicația poate avea o limită privind câte întrebări/subiecte un utilizator poate genera rezumate. De exemplu, o aplicație AI antrenată cu date pe subiecte limitate, de exemplu, Istorie și Matematică, poate să nu poată gestiona întrebări despre Geografie. Pentru a atenua acest lucru, sistemul AI poate răspunde cu: "Îmi pare rău, produsul nostru a fost antrenat cu date despre următoarele subiecte....., nu pot să răspund la întrebarea pe care ați pus-o."
+Erorile de sistem sunt frecvente în aplicațiile în care utilizatorul poate avea nevoie de ajutor cu informații din afara domeniului acoperit de AI sau în care aplicația poate limita numărul de întrebări/sau subiecte pentru care un utilizator poate genera rezumate. De exemplu, este posibil ca o aplicație AI antrenată cu date despre un număr limitat de subiecte, precum istoria și matematica, să nu poată răspunde la întrebări despre geografie. Pentru a remedia această situație, sistemul AI poate răspunde astfel: „Ne pare rău, produsul nostru a fost antrenat cu date din următoarele domenii: .... Nu pot răspunde la întrebarea adresată.”
 
-Aplicațiile AI nu sunt perfecte, prin urmare, ele vor face greșeli. Când vă proiectați aplicațiile, trebuie să vă asigurați că creați spațiu pentru feedback de la utilizatori și gestionarea erorilor într-un mod simplu și ușor de explicat.
+Aplicațiile AI nu sunt perfecte și, prin urmare, vor face greșeli. Atunci când vă proiectați aplicațiile, ar trebui să vă asigurați că le permiteți utilizatorilor să ofere feedback și să gestionați erorile într-un mod simplu și ușor de explicat.
 
-## Sarcină
+## Temă
 
-Luați orice aplicații AI pe care le-ați construit până acum și luați în considerare implementarea următorilor pași în aplicația dvs.:
+Alegeți oricare dintre aplicațiile AI pe care le-ați creat până acum și luați în considerare implementarea următoarelor măsuri:
 
-- **Plăcut:** Gândiți-vă cum puteți face aplicația dvs. mai plăcută. Adăugați explicații peste tot? Încurajați utilizatorul să exploreze? Cum formulați mesajele de eroare?
+- **Plăcere în utilizare:** Gândiți-vă cum puteți face aplicația mai plăcută. Adăugați explicații peste tot? Încurajați utilizatorul să exploreze? Cum formulați mesajele de eroare?
 
-- **Utilitate:** Construiți o aplicație web. Asigurați-vă că aplicația este navigabilă atât cu mouse-ul, cât și cu tastatura.
+- **Ușurință în utilizare:** Dezvoltarea unei aplicații web. Asigurați-vă că aplicația poate fi navigată atât cu mouse-ul, cât și cu tastatura.
 
-- **Încredere și transparență:** Nu aveți încredere deplină în AI și în rezultatul său, gândiți-vă cum ați adăuga un om în proces pentru a verifica rezultatul. De asemenea, luați în considerare și implementați alte metode pentru a obține încredere și transparență.
+- **Încredere și transparență:** Nu aveți încredere deplină în AI și în rezultatele sale; gândiți-vă cum ați putea implica o persoană în proces, pentru a verifica rezultatul. De asemenea, luați în considerare și implementați alte modalități de a obține încredere și transparență.
 
-- **Control:** Oferiți utilizatorului controlul asupra datelor pe care le oferă aplicației. Implementați o modalitate prin care utilizatorul poate opta să participe sau să refuze colectarea datelor în aplicația AI.
+- **Control:** Oferiți-i utilizatorului control asupra datelor pe care le furnizează aplicației. Implementați o modalitate prin care utilizatorul poate accepta sau refuza colectarea datelor în aplicația AI.
 
 <!-- ## [Post-lecture quiz](../../../12-designing-ux-for-ai-applications/quiz-url) -->
 
-## Continuați-vă Învățarea!
+## Continuați să învățați!
 
-După ce ați terminat această lecție, verificați colecția noastră [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a continua să vă dezvoltați cunoștințele despre AI Generativ!
+După ce parcurgeți această lecție, consultați [colecția de materiale de învățare despre AI generativă](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a vă aprofunda în continuare cunoștințele despre AI generativă!
 
-Mergeți la Lecția 13, unde vom analiza cum să [securizăm aplicațiile AI](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Treceți la lecția 13, unde vom analiza cum să [securizați aplicațiile AI](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

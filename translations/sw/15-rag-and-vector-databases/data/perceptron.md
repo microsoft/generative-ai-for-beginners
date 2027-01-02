@@ -1,6 +1,6 @@
 # Utangulizi wa Mitandao ya Neva: Perceptron
 
-Moja ya jaribio la kwanza la kutekeleza kitu kinachofanana na mtandao wa neva wa kisasa lilifanywa na Frank Rosenblatt kutoka Cornell Aeronautical Laboratory mwaka 1957. Ilikuwa utekelezaji wa vifaa ulioitwa "Mark-1", ulioundwa kutambua takwimu za kijiometri za awali, kama vile mviringo, mraba na mviringo.
+Mojawapo ya majaribio ya kwanza ya kutekeleza kitu kinachofanana na mtandao wa kisasa wa neva yalifanywa na Frank Rosenblatt kutoka Cornell Aeronautical Laboratory mwaka wa 1957. Ulikuwa utekelezaji wa maunzi ulioitwa "Mark-1", uliobuniwa kutambua maumbo ya msingi ya kijiometri, kama vile pembetatu, miraba na duara.
 
 |      |      |
 |--------------|-----------|
@@ -8,40 +8,40 @@ Moja ya jaribio la kwanza la kutekeleza kitu kinachofanana na mtandao wa neva wa
 
 > Picha kutoka Wikipedia
 
-Picha ya ingizo iliwakilishwa na safu ya photocell 20x20, hivyo mtandao wa neva ulikuwa na ingizo 400 na toleo moja la binary. Mtandao rahisi ulikuwa na neva moja, pia uitwao **kitengo cha mantiki cha kikomo**. Uzito wa mtandao wa neva ulifanya kazi kama potentiometers ambazo zilihitaji kurekebishwa kwa mkono wakati wa awamu ya mafunzo.
+Picha ya ingizo iliwakilishwa na safu ya seli za picha za 20x20, kwa hiyo mtandao wa neva ulikuwa na ingizo 400 na tokeo moja la jozi. Mtandao rahisi ulikuwa na neuroni moja, inayoitwa pia **kitengo cha mantiki ya kizingiti**. Uzani wa mtandao wa neva ulifanya kazi kama vipima-upinzani vilivyohitaji kurekebishwa kwa mikono wakati wa awamu ya mafunzo.
 
-> ✅ Potentiometer ni kifaa kinachomruhusu mtumiaji kurekebisha upinzani wa mzunguko.
+> ✅ Kipima-upinzani ni kifaa kinachomwezesha mtumiaji kurekebisha upinzani wa saketi.
 
-> The New York Times ilichapisha kuhusu perceptron wakati huo: *mbegu ya kompyuta ya elektroniki ambayo [Navy] inatarajia itakuwa na uwezo wa kutembea, kuzungumza, kuona, kuandika, kujizalisha na kuwa na ufahamu wa kuwepo kwake.*
+> The New York Times iliandika kuhusu perceptron wakati huo: *kiinitete cha kompyuta ya kielektroniki ambacho [the Navy] kinatarajiwa kuwa na uwezo wa kutembea, kuzungumza, kuona, kuandika, kujizalisha na kufahamu kuwepo kwake.*
 
-## Mfano wa Perceptron
+## Muundo wa Perceptron
 
-Tuseme tuna sifa N katika mfano wetu, ambapo vector ya ingizo itakuwa vector ya ukubwa N. Perceptron ni mfano wa **ugawaji wa binary**, yaani inaweza kutofautisha kati ya makundi mawili ya data za ingizo. Tutadhani kwamba kwa kila vector ya ingizo x, toleo la perceptron yetu litakuwa +1 au -1, kulingana na kundi. Toleo litahesabiwa kwa kutumia fomula:
+Tuseme tuna vipengele N katika modeli yetu; katika hali hiyo, vekta ya ingizo itakuwa vekta yenye ukubwa wa N. Perceptron ni modeli ya **uainishaji wa jozi** inayoweza kutofautisha kati ya makundi mawili ya data ya ingizo. Tutachukulia kwamba kwa kila vekta ya ingizo x, tokeo la perceptron yetu litakuwa +1 au -1, kutegemea kundi husika. Tokeo litakokotolewa kwa kutumia fomula:
 
 y(x) = f(w<sup>T</sup>x)
 
-ambapo f ni kazi ya uanzishaji wa hatua
+ambapo f ni kitendakazi cha kuwezesha cha hatua
 
-## Mafunzo ya Perceptron
+## Kufunza Perceptron
 
-Ili kufundisha perceptron tunahitaji kupata vector ya uzito w inayogawanya kwa usahihi zaidi ya thamani, yaani kusababisha **kosa** ndogo zaidi. Kosa hili linafafanuliwa na **kigezo cha perceptron** kwa njia ifuatayo:
+Ili kufunza perceptron, tunahitaji kupata vekta ya uzani w inayoweka kwa usahihi nyingi ya thamani, yaani, inayosababisha **kosa**. Kosa hili hufafanuliwa kwa kutumia **kigezo cha perceptron** kwa namna ifuatayo:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 ambapo:
 
-* jumla inachukuliwa kwa data za mafunzo i ambazo husababisha ugawaji mbaya
-* x<sub>i</sub> ni data ya ingizo, na t<sub>i</sub> ni -1 au +1 kwa mifano hasi na chanya mtawalia.
+* jumla inajumuisha tu pointi za data za mafunzo i ambazo husababisha uainishaji usio sahihi
+* x<sub>i</sub> ni data ya ingizo, na t<sub>i</sub> ni -1 au +1 kwa mifano hasi na chanya, mtawalia.
 
-Kigezo hiki kinachukuliwa kama kazi ya uzito w, na tunahitaji kukipunguza. Mara nyingi, njia inayoitwa **kupungua kwa mwelekeo wa mwinuko** hutumika, ambapo tunaanza na uzito fulani wa awali w<sup>(0)</sup>, kisha kila hatua tunasasisha uzito kulingana na fomula:
+Kigezo hiki huchukuliwa kuwa kitendakazi cha uzani w, na tunahitaji kukipunguza. Mara nyingi, mbinu inayoitwa **kushuka kwa gradient** hutumika; tunaanza na uzani wa awali w<sup>(0)</sup>, kisha katika kila hatua tunasasisha uzani kulingana na fomula:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Hapa η ni kinachoitwa **kasi ya kujifunza**, na ∇E(w) inaonyesha **mwelekeo wa mwinuko** wa E. Baada ya kuhesabu mwelekeo wa mwinuko, tunapata
+Hapa &eta; ndiyo kinachoitwa **kiwango cha ujifunzaji**, na &nabla;E(w) humaanisha **gradient** ya E. Baada ya kukokotoa gradient, tunapata
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Algoriti katika Python inaonekana kama ifuatavyo:
+Algoriti katika Python inaonekana hivi:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -65,24 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Hitimisho
 
-Katika somo hili, umejifunza kuhusu perceptron, ambayo ni mfano wa ugawaji wa binary, na jinsi ya kuifundisha kwa kutumia vector ya uzito.
+Katika somo hili, umejifunza kuhusu perceptron, ambayo ni modeli ya uainishaji wa jozi, na jinsi ya kuifunza kwa kutumia vekta ya uzani.
 
 ## 🚀 Changamoto
 
-Ikiwa ungependa kujaribu kujenga perceptron yako mwenyewe, jaribu maabara hii kwenye Microsoft Learn inayotumia Azure ML designer
+Ikiwa ungependa kujaribu kujenga perceptron yako mwenyewe, jaribu zoezi hili la maabara kwenye Microsoft Learn linalotumia mbunifu wa Azure ML
 
-## Mapitio & Kujifunza Binafsi
 
-Ili kuona jinsi tunavyoweza kutumia perceptron kutatua tatizo la mfano pamoja na matatizo halisi ya maisha, na kuendelea kujifunza - nenda kwenye daftari la Perceptron.
+## Mapitio na Kujisomea
 
-Hapa kuna makala ya kuvutia kuhusu perceptrons pia.
+Ili kuona jinsi tunavyoweza kutumia perceptron kutatua tatizo dogo na pia matatizo halisi, na kuendelea kujifunza, nenda kwenye daftari la Perceptron.
 
-## Kazi ya Nyumbani
+Pia kuna makala ya kuvutia kuhusu perceptron.
 
-Katika somo hili, tumeunda perceptron kwa kazi ya ugawaji wa binary, na tumetumia kuainisha kati ya nambari mbili zilizoandikwa kwa mkono. Katika maabara hii, unahitajika kutatua tatizo la ugawaji wa nambari kikamilifu, yaani kubaini ni nambari gani ina uwezekano mkubwa zaidi kuendana na picha fulani.
+## Zoezi la Nyumbani
+
+Katika somo hili, tumetekeleza perceptron kwa kazi ya uainishaji wa jozi, na tumeitumia kuainisha kati ya tarakimu mbili zilizoandikwa kwa mkono. Katika zoezi hili la maabara, unatakiwa kutatua tatizo la uainishaji wa tarakimu kikamilifu, yaani, kubaini ni tarakimu ipi ambayo ina uwezekano mkubwa zaidi wa kuwakilishwa na picha fulani.
 
 * Maelekezo
 * Daftari
 
-**Kiarifu cha Kutotegemea**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatubebei dhamana kwa kutoelewana au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

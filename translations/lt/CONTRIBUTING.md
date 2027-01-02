@@ -1,142 +1,142 @@
 # Prisidėjimas
 
-Šis projektas laukia jūsų indėlio ir pasiūlymų. Daugumai indėlių reikia
-sutikti su Indėlio licencijos sutartimi (CLA) kuria patvirtinate, kad turite teisę
-ir iš tiesų suteikiate mums teises naudoti jūsų indėlį. Daugiau informacijos rasite
+Šis projektas laukia jūsų indėlio ir pasiūlymų. Daugumai pakeitimų reikia
+sutikti su Contributor License Agreement (CLA) ir patvirtinti, kad turite teisę
+ir iš tikrųjų suteikiate mums teises naudoti jūsų indėlį. Išsamesnės informacijos rasite apsilankę
 <https://cla.microsoft.com>.
 
-> Svarbu: versdami tekstą šioje saugykloje nenaudokite automatinio vertimo. Vertimus tikrins bendruomenė, todėl savanoriškai verskite tik į tas kalbas, kurias gerai mokate.
+> Svarbu: versdami tekstą šioje saugykloje nenaudokite automatinio vertimo. Vertimus patikrins bendruomenė, todėl vertimui rinkitės tik tas kalbas, kurias mokate.
 
-Kai pateiksite ištraukimo užklausą, CLA robotas automatiškai nustatys, ar jums reikia
-pateikti CLA, ir atitinkamai pažymės ištraukimo užklausą (pvz., etikete, komentaru). Tiesiog vykdykite
-roboto pateiktas instrukcijas. Tai reikės atlikti tik vieną kartą visose mūsų CLA naudojančiose saugyklose.
+Kai pateiksite pull request, CLA robotas automatiškai nustatys, ar jums reikia
+pateikti CLA, ir atitinkamai pažymės PR (pvz., žyma, komentaras). Tiesiog vykdykite
+roboto pateiktus nurodymus. Tai reikės atlikti tik vieną kartą visose mūsų CLA naudojančiose saugyklose.
 
 ## Elgesio kodeksas
 
-Šis projektas yra priėmęs [„Microsoft“ atvirojo kodo elgesio kodeksą](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-Daugiau informacijos rasite [elgesio kodekso DUK](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) arba kreipkitės adresu [opencode@microsoft.com](mailto:opencode@microsoft.com) jei turite papildomų klausimų ar pastabų.
+Šiame projekte taikomas [„Microsoft“ atvirojo kodo elgesio kodeksas](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Daugiau informacijos rasite [elgesio kodekso DUK](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) arba susisiekite su [opencode@microsoft.com](mailto:opencode@microsoft.com) jei turite papildomų klausimų ar pastabų.
 
 ## Klausimas ar problema?
 
-Nepranešinėkite apie bendro pobūdžio pagalbos klausimus „GitHub“ problemų sekimo sistemoje. „GitHub“ problemų sekimo sistema skirta funkcijų užklausoms ir pranešimams apie klaidas. Taip galėsime lengviau stebėti tikras kodo problemas ir klaidas bei atskirti bendro pobūdžio diskusijas nuo su kodu susijusių.
+Nekurkite „GitHub“ problemų dėl bendrųjų pagalbos klausimų, nes „GitHub“ problemų sąrašas skirtas funkcijų užklausoms ir pranešimams apie klaidas. Taip galėsime lengviau sekti tikrąsias problemas ar kodo klaidas ir atskirti jas nuo bendrų diskusijų.
 
 ## Rašybos klaidos, problemos, klaidos ir indėlis
 
 Pateikdami bet kokius „Generative AI for Beginners“ saugyklos pakeitimus, laikykitės šių rekomendacijų.
 
-* Prieš atlikdami pakeitimus, visada susikurkite saugyklos šaką savo paskyroje
-* Neįtraukite kelių skirtingų pakeitimų į vieną ištraukimo užklausą. Pavyzdžiui, klaidų taisymus ir dokumentacijos atnaujinimus pateikite atskiromis ištraukimo užklausomis
-* Jei ištraukimo užklausoje matote suliejimo konfliktų, prieš atlikdami pakeitimus atnaujinkite savo vietinę main šaką, kad ji atitiktų pagrindinę saugyklą
-* Jei teikiate vertimą, sukurkite vieną ištraukimo užklausą su visais išverstais failais, nes nepriimame dalinių turinio vertimų
-* Jei taisote rašybą ar dokumentaciją, prireikus pakeitimus galite sujungti į vieną ištraukimo užklausą
+* Prieš atlikdami pakeitimus, visada sukurkite saugyklos šaką savo paskyroje
+* Nedėkite kelių pakeitimų į vieną pull request. Pavyzdžiui, klaidų taisymus ir dokumentacijos atnaujinimus pateikite atskirais PR
+* Jei jūsų pull request rodo sujungimo konfliktus, prieš atlikdami pakeitimus atnaujinkite savo vietinę pagrindinę šaką, kad ji atitiktų pagrindinėje saugykloje esančią šaką
+* Jei pateikiate vertimą, sukurkite vieną PR su visais išverstais failais, nes nepriimame dalinių turinio vertimų
+* Jei taisote rašybos klaidą ar dokumentaciją, prireikus galite sujungti pakeitimus į vieną PR
 
-## Redakcinė apimtis ir trečiųjų šalių produktai
+## Redakcinė aprėptis ir trečiųjų šalių produktai
 
-Šioje mokymo programoje daugiausia dėmesio skiriama „Microsoft“ technologijoms ir nuo tiekėjų nepriklausantiems atviriesiems standartams. Indėlis turi turėti aiškų mokomąjį tikslą ir negali būti pirmiausia skirtas pristatyti ar reklamuoti trečiosios šalies komercinį produktą, priglobtą paslaugą, modelių maršrutizatorių, SDK, MCP serverį ar kitą konkretaus tiekėjo pasiūlymą.
+Šioje mokymo programoje daugiausia dėmesio skiriama „Microsoft“ technologijoms ir nuo tiekėjų nepriklausantiems atviriesiems standartams. Prisidėdami siekite aiškaus mokomojo tikslo; indėlis neturi būti pirmiausia skirtas trečiosios šalies komerciniam produktui, nuomojamai paslaugai, modelių maršrutizatoriui, SDK, MCP serveriui ar kitam konkretaus tiekėjo pasiūlymui pristatyti ar reklamuoti.
 
-Atvirojo kodo programinę įrangą ir trečiųjų šalių priklausomybes galima minėti, kai jos būtinos aiškinant atvirąjį standartą ar sąveikumo scenarijų, pateikiamos nešališkai ir nėra sutelktos į konkretaus tiekėjo produktą ar priglobtą galinį punktą. Jei jūsų siūlomame indėlyje minimas konkretaus tiekėjo produktas ar paslauga, prieš pateikdami ištraukimo užklausą sukurkite problemos įrašą ir gaukite prižiūrėtojų patvirtinimą.
+Atvirojo kodo programinę įrangą ir trečiųjų šalių priklausomybes galima nurodyti, jei jos būtinos aiškinant atvirąjį standartą ar sąveikumo scenarijų, pateikiamos nešališkai ir nesutelkiamas dėmesys į konkretaus tiekėjo produktą ar nuomojamą galinį punktą. Jei siūlomame indėlyje minimas konkretaus tiekėjo produktas ar paslauga, prieš pateikdami pull request sukurkite problemą ir gaukite prižiūrėtojų patvirtinimą.
 
-Indėlio autoriai privalo atskleisti bet kokius susijusius darbo santykius, nuosavybę, rėmimą ar kitus ryšius su indėlyje minimu produktu ar paslauga. Nepateikite nepagrįstų teiginių apie kainas, našumą, saugumą, privatumą ar palyginimus. Pagal numatytuosius nustatymus vykdomi pavyzdžiai negali perduoti besimokančiųjų duomenų ar atlikti viešų veiksmų naudodamiesi išorine trečiosios šalies paslauga.
+Prisidedantys asmenys privalo atskleisti bet kokius svarbius darbo, nuosavybės, rėmimo ar kitus ryšius su jų indėlyje nurodomu produktu ar paslauga. Nepateikite nepagrįstų teiginių apie kainas, našumą, saugumą, privatumą ar palyginimus. Pagal numatytuosius nustatymus vykdomi pavyzdžiai neturi perduoti besimokančiųjų duomenų ar atlikti viešų veiksmų naudojantis išorine trečiosios šalies paslauga.
 
 ## Bendrosios rašymo gairės
 
-- Užtikrinkite, kad visi URL būtų pateikti laužtiniuose skliaustuose, o po jų skliausteliuose nurodytas adresas būtų be papildomų tarpų nei prieš skliaustelius, nei jų viduje `[]()`.
-- Užtikrinkite, kad bet kokia santykinė nuoroda (t. y. nuoroda į kitus saugyklos failus ir aplankus) prasideda `./` nurodančia failą arba aplanką, esantį dabartiniame darbiniame kataloge, arba `../` nurodančia failą arba aplanką, esantį aukštesnio lygio darbiniame kataloge.
-- Užtikrinkite, kad bet kokia santykinė nuoroda (t. y. nuoroda į kitus saugyklos failus ir aplankus) turi sekimo ID (t. y. `?` arba `&` tada `wt.mc_id=` arba `WT.mc_id=`) jos pabaigoje. Nuorodoms į sugeneruotą `translations/` katalogą sekimo ID nereikia, tačiau jos vis tiek turi nurodyti esamus failus.
-- Užtikrinkite, kad bet kurio iš šių domenų URL _github.com, microsoft.com, visualstudio.com, aka.ms ir azure.com_ turėtų sekimo ID (t. y. `?` arba `&` tada `wt.mc_id=` arba `WT.mc_id=`) jos pabaigoje.
-- Užtikrinkite, kad nuorodose nebūtų šalies lokalės (t. y. `/en-us/` arba `/en/`).
+- Užtikrinkite, kad visi URL būtų apgaubti laužtiniais skliaustais, po kurių iškart eitų skliaustai, be tarpų nei tarp jų, nei jų viduje `[]()`.
+- Užtikrinkite, kad kiekviena santykinė nuoroda (t. y. nuoroda į kitus saugyklos failus ir aplankus) prasideda `./` nurodančia į failą ar aplanką, esantį dabartiniame darbiniame kataloge, arba `../` nurodančia į failą ar aplanką, esantį aukštesniame darbiniame kataloge.
+- Užtikrinkite, kad kiekviena santykinė nuoroda (t. y. nuoroda į kitus saugyklos failus ir aplankus) turėtų sekimo ID (t. y. `?` arba `&` tada `wt.mc_id=` arba `WT.mc_id=`) jos pabaigoje. Nuorodoms į sugeneruotą `translations/` katalogą sekimo ID nereikia, tačiau jos vis tiek turi nurodyti esamus failus.
+- Užtikrinkite, kad kiekvienas URL iš šių domenų _github.com, microsoft.com, visualstudio.com, aka.ms ir azure.com_ turėtų sekimo ID (t. y. `?` arba `&` tada `wt.mc_id=` arba `WT.mc_id=`) savo pabaigoje.
+- Užtikrinkite, kad nuorodose nebūtų šaliai būdingos lokalės (t. y. `/en-us/` arba `/en/`).
 - Užtikrinkite, kad visi vaizdai būtų saugomi `./images` aplanke.
-- Užtikrinkite, kad vaizdų failų pavadinimai būtų aprašomieji ir sudaryti iš angliškų raidžių, skaitmenų bei brūkšnelių.
+- Užtikrinkite, kad vaizdų pavadinimai būtų aprašomieji ir sudaryti iš lotyniškų raidžių, skaičių bei brūkšnelių.
 
 ## „GitHub“ darbo eigos
 
-Informacijos apie PDF eksportavimo sąranką ir „TypeScript“ priklausomybių priežiūrą rasite
-[saugyklos įrankių dokumentacijoje](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
+Apie PDF eksportavimo konfigūravimą ir „TypeScript“ priklausomybių priežiūrą skaitykite
+[Saugyklos įrankiai](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Pateikus ištraukimo užklausą, bus paleistos keturios skirtingos darbo eigos, kurios patikrins, ar laikomasi pirmiau išvardytų taisyklių.
+Pateikus pull request, bus paleistos keturios skirtingos darbo eigos, tikrinančios, ar laikomasi pirmiau nurodytų taisyklių.
 Kad darbo eigos patikros būtų sėkmingos, tiesiog vykdykite čia pateiktas instrukcijas.
 
-- [Tikrinti, ar nėra neveikiančių santykinių kelių](#check-broken-relative-paths)
-- [Tikrinti, ar keliuose yra sekimo ID](#check-paths-have-tracking)
+- [Tikrinti, ar nėra neveikiančių santykinių nuorodų](#check-broken-relative-paths)
+- [Tikrinti, ar nuorodose yra sekimo ID](#check-paths-have-tracking)
 - [Tikrinti, ar URL yra sekimo ID](#check-urls-have-tracking)
 - [Tikrinti, ar URL nėra lokalės](#check-urls-dont-have-locale)
 
-### Tikrinti, ar nėra neveikiančių santykinių kelių
+### Tikrinti, ar nėra neveikiančių santykinių nuorodų
 
-Ši darbo eiga patikrina, ar visi santykiniai keliai jūsų failuose veikia.
-Ši saugykla publikuojama „GitHub Pages“ platformoje, todėl rašydami nuorodas, kurios sujungia visus elementus, būkite itin atidūs, kad nenukreiptumėte žmonių į netinkamą vietą.
+Ši darbo eiga patikrina, ar visi jūsų failuose esantys santykiniai keliai veikia.
+Ši saugykla publikuojama „GitHub Pages“, todėl įvesdami nuorodas, kurios viską sujungia, būkite itin atidūs, kad nenukreiptumėte žmonių į netinkamą vietą.
 
-Norėdami įsitikinti, kad nuorodos veikia tinkamai, tiesiog patikrinkite jas naudodami VS Code.
+Kad įsitikintumėte, jog nuorodos veikia tinkamai, patikrinkite jas naudodami VS code.
 
-Pavyzdžiui, užvedus žymeklį ant bet kurios failo nuorodos, galėsite ją atidaryti paspaudę **ctrl + click**
+Pavyzdžiui, užvedus žymeklį ant bet kurios faile esančios nuorodos, būsite paraginti ją atidaryti paspaudus **ctrl + click**
 
-![VS Code nuorodos atidarymo ekrano kopija](../../translated_images/lt/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
+![VS code nuorodų atidarymo ekrano kopija](../../translated_images/lt/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Jei spustelėjus nuorodą ji neveikia vietoje, darbo eiga tikrai bus nesėkminga ir nuoroda neveiks „GitHub“ platformoje.
+Jei spustelėjus nuorodą ji neveikia jūsų kompiuteryje, ji tikrai nepraeis darbo eigos patikros ir neveiks „GitHub“.
 
-Norėdami tai ištaisyti, pabandykite įvesti nuorodą naudodami VS Code.
+Norėdami išspręsti šią problemą, įveskite nuorodą naudodami VS code.
 
-Įvedus `./` arba `../` VS Code pasiūlys pasirinkti iš galimų parinkčių pagal tai, ką įvedėte.
+Kai įvedate `./` arba `../` VS code pasiūlys pasirinkti vieną iš galimų parinkčių pagal tai, ką įvedėte.
 
-![VS Code santykinio kelio pasirinkimo ekrano kopija](../../translated_images/lt/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
+![VS code santykinio kelio pasirinkimo ekrano kopija](../../translated_images/lt/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-Pasirinkite reikiamą failą arba aplanką ir spustelėkite jį – taip įsitikinsite, kad kelias yra teisingas.
+Pasirinkite norimą failą ar aplanką spustelėdami jo kelią ir įsitikinsite, kad jūsų kelias veikia.
 
-Įtraukę teisingą santykinį kelią, išsaugokite pakeitimus ir nusiųskite juos į saugyklą. Darbo eiga bus paleista iš naujo ir patikrins jūsų pakeitimus.
-Jei patikrą išlaikėte, galite tęsti.
+Įvedę teisingą santykinį kelią, išsaugokite pakeitimus ir nusiųskite juos; tada darbo eiga vėl bus paleista ir patikrins jūsų pakeitimus.
+Jei patikrą atliksite sėkmingai, viskas paruošta.
 
-### Tikrinti, ar keliuose yra sekimo ID
+### Tikrinti, ar nuorodose yra sekimo ID
 
-Ši darbo eiga užtikrina, kad santykiniai keliai turėtų sekimo ID, išskyrus nuorodas į sugeneruotą `translations/` katalogą. Neveikiančių kelių patikra vis tiek tikrina šiuos vertimo tikslus.
-Ši saugykla publikuojama „GitHub Pages“ platformoje, todėl turime stebėti judėjimą tarp skirtingų failų ir aplankų.
+Ši darbo eiga patikrina, ar santykiniuose keliuose yra sekimo ID, išskyrus nuorodas į sugeneruotą `translations/` katalogą. Neveikiančių kelių patikra vis tiek patvirtina tuos vertimo tikslus.
+Ši saugykla publikuojama „GitHub Pages“, todėl turime sekti judėjimą tarp skirtingų failų ir aplankų.
 
-Norėdami įsitikinti, kad jūsų santykiniuose keliuose yra sekimo ID, patikrinkite, ar kelio pabaigoje yra šis tekstas `?wt.mc_id=` kelio pabaigoje.
+Norėdami patikrinti, ar santykiniuose keliuose yra sekimo ID, tiesiog pažiūrėkite, ar jų pabaigoje yra šis tekstas `?wt.mc_id=` kelio pabaigoje.
 Jei jis pridėtas prie santykinių kelių, šią patikrą išlaikysite.
 
-Priešingu atveju galite gauti šią klaidą.
+Jei ne, galite gauti tokią klaidą.
 
-![„GitHub“ patikros komentaras apie kelius, kuriuose nėra sekimo ID, ekrano kopija](../../translated_images/lt/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
+![„GitHub“ patikros komentaras apie trūkstamus sekimo ID keliuose – ekrano kopija](../../translated_images/lt/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Norėdami tai ištaisyti, atidarykite failo kelią, kurį nurodė darbo eiga, ir santykinių kelių pabaigoje pridėkite sekimo ID.
+Norėdami išspręsti šią problemą, atidarykite darbo eigos nurodytą failą ir santykinių kelių pabaigoje pridėkite sekimo ID.
 
-Pridėję sekimo ID, išsaugokite pakeitimus ir nusiųskite juos į saugyklą. Darbo eiga bus paleista iš naujo ir patikrins jūsų pakeitimus.
-Jei patikrą išlaikėte, galite tęsti.
+Pridėję sekimo ID, išsaugokite pakeitimus ir nusiųskite juos; tada darbo eiga vėl bus paleista ir patikrins jūsų pakeitimus.
+Jei patikrą atliksite sėkmingai, viskas paruošta.
 
 ### Tikrinti, ar URL yra sekimo ID
 
-Ši darbo eiga užtikrina, kad kiekviename žiniatinklio URL būtų sekimo informacija.
-Ši saugykla prieinama visiems, todėl turite sekti apsilankymus, kad žinotumėte, iš kur ateina srautas.
+Ši darbo eiga patikrina, ar visuose žiniatinklio URL yra sekimo ID.
+Ši saugykla prieinama visiems, todėl turite užtikrinti prieigos stebėjimą ir sužinoti, iš kur ateina lankytojai.
 
-Norėdami įsitikinti, kad URL yra sekimo informacija, tiesiog patikrinkite, ar URL pabaigoje yra šis tekstas `?wt.mc_id=` URL pabaigoje.
+Norėdami patikrinti, ar URL yra sekimo ID, tiesiog pažiūrėkite, ar URL pabaigoje yra šis tekstas `?wt.mc_id=` URL pabaigoje.
 Jei jis pridėtas prie URL, šią patikrą išlaikysite.
 
-Priešingu atveju galite gauti šią klaidą.
+Jei ne, galite gauti tokią klaidą.
 
-![„GitHub“ patikros komentaras apie URL, kuriuose nėra sekimo ID, ekrano kopija](../../translated_images/lt/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
+![„GitHub“ patikros komentaras apie trūkstamus sekimo ID URL – ekrano kopija](../../translated_images/lt/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Norėdami tai ištaisyti, atidarykite failo kelią, kurį nurodė darbo eiga, ir URL pabaigoje pridėkite sekimo ID.
+Norėdami išspręsti šią problemą, atidarykite darbo eigos nurodytą failą ir URL pabaigoje pridėkite sekimo ID.
 
-Pridėję sekimo ID, išsaugokite pakeitimus ir nusiųskite juos į saugyklą. Darbo eiga bus paleista iš naujo ir patikrins jūsų pakeitimus.
-Jei patikrą išlaikėte, galite tęsti.
+Pridėję sekimo ID, išsaugokite pakeitimus ir nusiųskite juos; tada darbo eiga vėl bus paleista ir patikrins jūsų pakeitimus.
+Jei patikrą atliksite sėkmingai, viskas paruošta.
 
 ### Tikrinti, ar URL nėra lokalės
 
-Ši darbo eiga užtikrina, kad žiniatinklio URL nebūtų šalies lokalės.
-Ši saugykla prieinama visame pasaulyje, todėl URL neturi būti įtraukta jūsų šalies lokalė.
+Ši darbo eiga patikrina, ar žiniatinklio URL nėra šaliai būdingos lokalės.
+Ši saugykla prieinama žmonėms visame pasaulyje, todėl URL neturi būti nurodyta jūsų šalies lokalė.
 
-Norėdami įsitikinti, kad URL nėra šalies lokalės, patikrinkite, ar URL nėra šio teksto `/en-us/` arba `/en/` ar bet kurios kitos kalbos lokalės bet kurioje URL vietoje.
-Jei URL šio teksto nėra, šią patikrą išlaikysite.
+Norėdami patikrinti, ar URL nėra šalies lokalės, tiesiog ieškokite šių teksto dalių `/en-us/` arba `/en/` arba bet kurios kitos kalbos lokalės bet kurioje URL vietoje.
+Jei URL jų nėra, šią patikrą išlaikysite.
 
-Priešingu atveju galite gauti šią klaidą.
+Jei ne, galite gauti tokią klaidą.
 
-![„GitHub“ patikros komentaras apie URL esančią šalies lokalę, ekrano kopija](../../translated_images/lt/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
+![„GitHub“ patikros komentaras apie šalies lokalę – ekrano kopija](../../translated_images/lt/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
 
-Norėdami tai ištaisyti, atidarykite failo kelią, kurį nurodė darbo eiga, ir pašalinkite šalies lokalę iš URL.
+Norėdami išspręsti šią problemą, atidarykite darbo eigos nurodytą failą ir pašalinkite iš URL šalies lokalę.
 
-Pašalinę šalies lokalę, išsaugokite pakeitimus ir nusiųskite juos į saugyklą. Darbo eiga bus paleista iš naujo ir patikrins jūsų pakeitimus.
-Jei patikrą išlaikėte, galite tęsti.
+Pašalinę šalies lokalę, išsaugokite pakeitimus ir nusiųskite juos; tada darbo eiga vėl bus paleista ir patikrins jūsų pakeitimus.
+Jei patikrą atliksite sėkmingai, viskas paruošta.
 
-Sveikiname! Kuo greičiau pateiksime atsiliepimą apie jūsų indėlį.
+Sveikiname! Kuo greičiau atsiųsime jums atsiliepimą apie jūsų indėlį.
 
 ---
 

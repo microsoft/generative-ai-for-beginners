@@ -2,125 +2,125 @@
 
 [![Izrada naprednih upita](../../../translated_images/hr/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Ponovimo neke zaključke iz prethodnog poglavlja:
+Ponovimo neka saznanja iz prethodnog poglavlja:
 
-> _Inženjering_ upita postupak je kojim **usmjeravamo model prema relevantnijim odgovorima** davanjem korisnijih uputa ili konteksta.
+> Inženjerstvo _upita_ postupak je kojim **usmjeravamo model prema relevantnijim odgovorima** davanjem korisnijih uputa ili konteksta.
 
 Postoje i dva koraka u pisanju upita: sastavljanje upita pružanjem relevantnog konteksta i _optimizacija_, odnosno postupno poboljšavanje upita.
 
-U ovom trenutku imamo osnovno razumijevanje pisanja upita, ali moramo ići dublje. U ovom ćete poglavlju prijeći od isprobavanja raznih upita do razumijevanja zašto je jedan upit bolji od drugoga. Naučit ćete sastavljati upite primjenom nekih osnovnih tehnika koje se mogu primijeniti na bilo koji LLM.
+Dosad smo stekli osnovno razumijevanje pisanja upita, no trebamo proučiti temu detaljnije. U ovom ćete poglavlju prijeći s isprobavanja različitih upita na razumijevanje zašto je jedan upit bolji od drugoga. Naučit ćete sastavljati upite primjenom osnovnih tehnika koje se mogu primijeniti na bilo koji LLM.
 
 ## Uvod
 
 U ovom ćemo poglavlju obraditi sljedeće teme:
 
-- Proširite svoje znanje o inženjeringu upita primjenom različitih tehnika na svoje upite.
-- Konfiguriranje upita za mijenjanje izlaza.
+- Proširite znanje o inženjerstvu upita primjenom različitih tehnika na svoje upite.
+- Konfiguriranje upita za variranje izlaznih rezultata.
 
 ## Ciljevi učenja
 
-Nakon što završite ovu lekciju, moći ćete:
+Nakon završetka ove lekcije moći ćete:
 
-- Primijeniti tehnike inženjeringa upita kojima se poboljšava rezultat upita.
-- Postavljati upite tako da odgovori budu raznoliki ili deterministički.
+- Primijeniti tehnike inženjerstva upita kojima se poboljšavaju rezultati upita.
+- Sastavljati upite s raznolikim ili determinističkim rezultatima.
 
-## Inženjering upita
+## Inženjerstvo upita
 
-Inženjering upita postupak je stvaranja upita koji će proizvesti željeni rezultat. Inženjering upita obuhvaća više od samog pisanja tekstualnog upita. Inženjering upita nije inženjerska disciplina, već skup tehnika koje možete primijeniti da biste dobili željeni rezultat.
+Inženjerstvo upita postupak je izrade upita koji će dati željeni rezultat. Inženjerstvo upita obuhvaća više od samog pisanja tekstualnog upita. To nije inženjerska disciplina, već skup tehnika koje možete primijeniti da biste dobili željeni rezultat.
 
 ### Primjer upita
 
 Uzmimo jednostavan upit poput ovoga:
 
-> Generiraj 10 pitanja iz geografije.
+> Sastavi 10 pitanja o zemljopisu.
 
-U ovom upitu zapravo primjenjujete skup različitih tehnika zadavanja upita.
+U ovom upitu zapravo primjenjujete skup različitih tehnika sastavljanja upita.
 
 Raščlanimo ga.
 
-- **Kontekst**: navodite da se upit treba odnositi na „geografiju”.
-- **Ograničavanje izlaza**: želite najviše 10 pitanja.
+- **Kontekst**, navodite da bi se trebao odnositi na „zemljopis”.
+- **Ograničavanje izlaznog rezultata**, želite najviše 10 pitanja.
 
-### Ograničenja jednostavnog zadavanja upita
+### Ograničenja jednostavnog sastavljanja upita
 
-Možda ćete dobiti željeni rezultat, a možda i ne. Dobit ćete generirana pitanja, ali geografija je široka tema i možda nećete dobiti ono što želite zbog sljedećih razloga:
+Možda ćete dobiti željeni rezultat, a možda i ne. Dobit ćete sastavljena pitanja, no zemljopis je široka tema i možda nećete dobiti ono što želite iz sljedećih razloga:
 
-- **Široka tema**: ne znate hoće li pitanja biti o državama, glavnim gradovima, rijekama i tako dalje.
-- **Format**: što ako želite da pitanja budu oblikovana na određeni način?
+- **Široka tema**, ne znate hoće li se pitanja odnositi na države, glavne gradove, rijeke i slično.
+- **Oblikovanje**, što ako želite da pitanja budu oblikovana na određeni način?
 
-Kao što vidite, pri stvaranju upita treba uzeti u obzir mnogo toga.
+Kao što vidite, pri sastavljanju upita treba uzeti u obzir mnogo toga.
 
-Dosad smo vidjeli primjer jednostavnog upita, ali generativna umjetna inteligencija može učiniti mnogo više kako bi pomogla ljudima u raznim ulogama i djelatnostima. U nastavku ćemo istražiti neke osnovne tehnike.
+Dosad smo vidjeli primjer jednostavnog upita, no generativna umjetna inteligencija može učiniti mnogo više kako bi pomogla ljudima u različitim ulogama i djelatnostima. Zatim ćemo istražiti nekoliko osnovnih tehnika.
 
-### Tehnike zadavanja upita
+### Tehnike sastavljanja upita
 
-Prije svega, moramo razumjeti da je zadavanje upita _emergentno_ svojstvo LLM-a, što znači da to nije značajka ugrađena u model, već nešto što otkrivamo dok se služimo modelom.
+Najprije moramo razumjeti da je sastavljanje upita _emergentno_ svojstvo LLM-a, što znači da to nije značajka ugrađena u model, već nešto što otkrivamo dok ga upotrebljavamo.
 
-Postoje neke osnovne tehnike kojima možemo zadavati upite LLM-u. Istražimo ih.
+Postoje neke osnovne tehnike koje možemo upotrijebiti za sastavljanje upita za LLM. Istražimo ih.
 
-- **Zadavanje upita bez primjera (zero-shot)** najosnovniji je oblik zadavanja upita. Riječ je o jednom upitu kojim se od LLM-a traži odgovor isključivo na temelju podataka na kojima je treniran.
-- **Zadavanje upita s nekoliko primjera (few-shot)** vrsta je zadavanja upita koja usmjerava LLM tako da mu pruža jedan ili više primjera na koje se može osloniti pri generiranju odgovora.
-- **Lanac misli (chain-of-thought)** vrsta je zadavanja upita kojom se LLM-u govori kako raščlaniti problem na korake.
-- **Generirano znanje**: da biste poboljšali odgovor na upit, uz upit možete pružiti dodatne generirane činjenice ili znanje.
-- **Od jednostavnijeg prema složenijem**: poput lanca misli, ova se tehnika temelji na raščlanjivanju problema na niz koraka, a zatim na traženju da se ti koraci izvedu redom.
-- **Samopoboljšanje**: ova se tehnika temelji na kritičkoj procjeni izlaza LLM-a i traženju da ga poboljša.
-- **Majeutičko zadavanje upita**. Cilj je osigurati da je odgovor LLM-a točan, pa od njega tražite da objasni različite dijelove odgovora. Ovo je oblik samopoboljšanja.
+- **Sastavljanje upita bez primjera**, ovo je najosnovniji oblik sastavljanja upita. Riječ je o jednom upitu kojim se od LLM-a traži odgovor isključivo na temelju njegovih podataka za učenje.
+- **Sastavljanje upita s nekoliko primjera**, ovim se oblikom sastavljanja upita LLM usmjerava tako što mu se pruži jedan ili više primjera na koje se može osloniti pri generiranju odgovora.
+- **Lanac razmišljanja**, ovim se oblikom sastavljanja upita LLM-u govori kako da problem raščlani na korake.
+- **Generirano znanje**, da biste poboljšali odgovor na upit, uz upit možete dodatno navesti generirane činjenice ili znanje.
+- **Od jednostavnog prema složenom**, poput lanca razmišljanja, ova se tehnika temelji na raščlanjivanju problema na niz koraka, a zatim se od modela traži da ih izvede redom.
+- **Samostalno poboljšavanje**, ovom se tehnikom kritizira izlazni rezultat LLM-a, a zatim se od njega traži da ga poboljša.
+- **Majevtičko sastavljanje upita**. Ovdje želite osigurati da LLM odgovori točno, pa od njega tražite da objasni različite dijelove odgovora. To je oblik samostalnog poboljšavanja.
 
-### Zadavanje upita bez primjera
+### Sastavljanje upita bez primjera
 
-Ovaj je način zadavanja upita vrlo jednostavan i sastoji se od jednog upita. Vjerojatno se upravo ovom tehnikom služite dok tek počinjete učiti o LLM-ovima. Evo primjera:
+Ovaj je način sastavljanja upita vrlo jednostavan i sastoji se od samo jednog upita. Vjerojatno ćete se njime služiti dok počinjete učiti o LLM-ovima. Evo primjera:
 
 - Upit: „Što je algebra?”
-- Odgovor: „Algebra je grana matematike koja proučava matematičke simbole i pravila za manipuliranje tim simbolima.”
+- Odgovor: „Algebra je grana matematike koja proučava matematičke simbole i pravila za rukovanje tim simbolima.”
 
-### Zadavanje upita s nekoliko primjera
+### Sastavljanje upita s nekoliko primjera
 
-Ovaj način zadavanja upita pomaže modelu tako što uz zahtjev pruža nekoliko primjera. Sastoji se od jednog upita s dodatnim podacima specifičnima za zadatak. Evo primjera:
+Ovaj način sastavljanja upita pomaže modelu tako što uz zahtjev navodi nekoliko primjera. Sastoji se od jednog upita s dodatnim podacima specifičnima za zadatak. Evo primjera:
 
-- Upit: „Napiši pjesmu u Shakespeareovu stilu. Evo nekoliko primjera Shakespeareovih soneta.:
-  Sonet 18: 'Usporedit ću te s ljetnim danom? Ljepši si i blaži od njega...'
-  Sonet 116: 'Ne stavljaj zapreke u brak vjernih duša. Ljubav nije ljubav ako se mijenja kad se promjena pojavi...'
-  Sonet 132: 'Volim tvoje oči, a one, kao da me sažalijevaju, znajući da mi srce mučiš prezirom,...'
-  Sada napiši sonet o ljepoti mjeseca.”
-- Odgovor: „Na nebu mjesec blago sja, srebrnim sjajem što nježnošću obasjava,...”
+- Upit: „Napiši pjesmu u Shakespeareovu stilu. Evo nekoliko primjera Shakespeareovih soneta:
+  Sonet 18: „Hoću li te usporediti s ljetnim danom? Ti si ljepši i blaži...”
+  Sonet 116: „Neka ne bude zapreka spajanju vjernih srca. Ljubav nije ljubav ako se mijenja kad se promjena pojavi...”
+  Sonet 132: „Volim tvoje oči, koje me, sažalijevajući me, znajući da me tvoje srce muči prezirom...”
+  A sada napiši sonet o ljepoti mjeseca.”
+- Odgovor: „Na nebu mjesec nježno blista, srebrnom svjetlošću koja blago miluje...”
 
-Primjeri pružaju LLM-u kontekst, format ili stil željenog izlaza. Pomažu modelu da razumije konkretan zadatak i generira točnije i relevantnije odgovore.
+Primjeri LLM-u pružaju kontekst, oblik ili stil željenog izlaznog rezultata. Pomažu modelu da razumije konkretan zadatak i generira točnije i relevantnije odgovore.
 
-### Lanac misli
+### Lanac razmišljanja
 
-Lanac misli vrlo je zanimljiva tehnika jer se temelji na vođenju LLM-a kroz niz koraka. Ideja je dati LLM-u upute na način koji mu omogućuje da razumije kako nešto učiniti. Razmotrite sljedeći primjer, s lancem misli i bez njega:
+Lanac razmišljanja vrlo je zanimljiva tehnika jer LLM vodi kroz niz koraka. Ideja je dati upute LLM-u na način koji mu pomaže razumjeti kako nešto učiniti. Pogledajmo sljedeći primjer s lancem razmišljanja i bez njega:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
-LLM odgovara s 5, što je netočno. Točan je odgovor 1 jabuka, prema izračunu (5 -3 -2 + 1 = 1).
+LLM odgovara s 5, što nije točno. Točan je odgovor 1 jabuka, prema izračunu (5 -3 -2 + 1 = 1).
 
 Kako onda možemo naučiti LLM da to ispravno učini?
 
-Isprobajmo lanac misli. Primjena lanca misli znači:
+Isprobajmo lanac razmišljanja. Primjena lanca razmišljanja znači:
 
 1. Dati LLM-u sličan primjer.
 1. Prikazati izračun i objasniti kako ga ispravno izvesti.
 1. Navesti izvorni upit.
 
-Evo kako:
+Ovako:
 
-- Upit: „Lisa ima 7 jabuka, baci 1 jabuku, da Bartu 4 jabuke, a Bart joj jednu vrati:
+- Upit: „Lisa ima 7 jabuka, baci 1 jabuku, da 4 jabuke Bartu, a Bart joj vrati jednu:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice ima 5 jabuka, baci 3 jabuke, da Bobu 2, a Bob joj jednu vrati. Koliko jabuka ima Alice?”
+  Alice ima 5 jabuka, baci 3 jabuke, da 2 Bobu, a Bob joj vrati jednu. Koliko jabuka ima Alice?”
   Odgovor: 1
 
-Primijetite da pišemo znatno duže upite s još jednim primjerom i izračunom, a zatim navodimo izvorni upit te dolazimo do točnog odgovora 1.
+Primijetite da pišemo znatno dulje upite s dodatnim primjerom i izračunom, a zatim navodimo izvorni upit te dolazimo do točnog odgovora 1.
 
-Kao što vidite, lanac misli vrlo je moćna tehnika.
+Kao što vidite, lanac razmišljanja vrlo je moćna tehnika.
 
 ### Generirano znanje
 
-Kad sastavljate upit, često ga želite sastaviti koristeći podatke vlastite tvrtke. Želite da jedan dio upita dolazi iz tvrtke, a da drugi dio bude sam upit koji vas zanima.
+Često pri sastavljanju upita želite upotrijebiti podatke vlastite tvrtke. Dio upita trebao bi se temeljiti na podacima tvrtke, a drugi dio trebao bi biti sam upit koji vas zanima.
 
-Primjerice, ako se bavite osiguranjem, vaš upit može izgledati ovako:
+Primjerice, ako se bavite osiguranjem, upit bi mogao izgledati ovako:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,7 +131,7 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Kao što vidite, upit je sastavljen pomoću predloška. Predložak sadrži nekoliko varijabli, označenih s `{{variable}}`, koje će biti zamijenjene stvarnim vrijednostima iz API-ja tvrtke.
+Iznad vidite kako se upit sastavlja pomoću predloška. Predložak sadrži nekoliko varijabli označenih s `{{variable}}`, koje će biti zamijenjene stvarnim vrijednostima iz API-ja tvrtke.
 
 Evo primjera kako bi upit mogao izgledati nakon što se varijable zamijene sadržajem iz vaše tvrtke:
 
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Prosljeđivanjem ovog upita LLM-u dobit ćemo odgovor poput ovoga:
+Pokretanjem ovog upita kroz LLM dobit ćete odgovor poput ovoga:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Kao što vidite, predlaže i životno osiguranje, što ne bi smio učiniti. Taj rezultat pokazuje da moramo optimizirati upit tako da ga izmijenimo i jasnije navedemo što smije dopustiti. Nakon nekoliko _pokušaja i pogrešaka_ dolazimo do sljedećeg upita:
+Kao što vidite, predlaže se i životno osiguranje, a to ne bi trebalo biti slučaj. Ovaj rezultat pokazuje da trebamo optimizirati upit tako da jasnije navedemo što može uključivati. Nakon malo _pokušaja i pogrešaka_, dolazimo do sljedećeg upita:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Primijetite da dodavanje riječi _type_ i _cost_, kao i uporaba ključne riječi _restrict_, pomažu LLM-u da razumije što želimo.
+Primijetite da dodavanje riječi _vrsta_ i _cijena_ te upotreba ključne riječi _ograniči_ pomažu LLM-u da razumije što želimo.
 
 Sada dobivamo sljedeći odgovor:
 
@@ -182,40 +182,40 @@ Sada dobivamo sljedeći odgovor:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Svrha ovog primjera bila je pokazati da, iako se služimo osnovnom tehnikom poput _generiranog znanja_, u većini slučajeva i dalje moramo optimizirati upit da bismo dobili željeni rezultat.
+Svrha ovog primjera bila je pokazati da čak i kada upotrebljavamo osnovnu tehniku poput _generiranog znanja_, u većini slučajeva i dalje trebamo optimizirati upit da bismo dobili željeni rezultat.
 
-### Od jednostavnijeg prema složenijem
+### Od jednostavnog prema složenom
 
-Ideja zadavanja upita od jednostavnijeg prema složenijem jest raščlaniti veći problem na manje potprobleme. Tako pomažete usmjeriti LLM i pokazujete mu kako „svladati” veći problem. Dobar primjer može biti znanost o podacima, gdje možete tražiti od LLM-a da podijeli problem ovako:
+Ideja sastavljanja upita od jednostavnog prema složenom jest raščlaniti veći problem na potprobleme. Tako pomažete usmjeriti LLM da „riješi” veći problem. Dobar primjer može biti znanost o podacima, gdje od LLM-a možete zatražiti da problem podijeli ovako:
 
-> Upit: Kako provoditi znanost o podacima u 5 koraka?
+> Upit: Kako provesti analizu podataka u 5 koraka?
 
-Vaš će AI pomoćnik odgovoriti ovako:
+AI pomoćnik odgovara:
 
 1. Prikupiti podatke
 1. Očistiti podatke
 1. Analizirati podatke
-1. Prikazati podatke grafički
+1. Prikazati podatke na grafu
 1. Predstaviti podatke
 
-### Samopoboljšanje: kritička procjena rezultata
+### Samostalno poboljšavanje i kritička procjena rezultata
 
-Generativnoj umjetnoj inteligenciji i LLM-ovima ne možete vjerovati na riječ. Morate provjeriti njihov izlaz. Naposljetku, LLM vam samo prikazuje ono što je najvjerojatnije sljedeće za reći, a ne ono što je točno. Zato je dobro tražiti od LLM-a da kritički procijeni vlastiti odgovor, što nas dovodi do tehnike samopoboljšanja.
+Ne možete vjerovati izlaznim rezultatima generativne umjetne inteligencije i LLM-ova. Morate ih provjeriti. Naposljetku, LLM vam samo iznosi ono što je najvjerojatnije sljedeće za reći, a ne ono što je točno. Zato je dobro zatražiti od LLM-a da kritički procijeni vlastiti odgovor, što nas dovodi do tehnike samostalnog poboljšavanja.
 
 Postupak se sastoji od sljedećih koraka:
 
-1. Početni upit kojim se od LLM-a traži da riješi problem
+1. Početni upit kojim se od LLM-a traži rješenje problema
 1. LLM odgovara
-1. Kritički procjenjujete odgovor i tražite od umjetne inteligencije da ga poboljša
+1. Kritički procjenjujete odgovor i tražite od AI-ja da ga poboljša
 1. LLM ponovno odgovara, ovaj put uzimajući u obzir kritiku i predlažući rješenja do kojih je došao
 
 Ovaj postupak možete ponavljati koliko god puta želite.
 
 Evo primjera primjene ove tehnike:
 
-> Upit: „Izradi Python Web API s rutama za proizvode i kupce”
+> Upit: „Izradi Python Web API s rutama products i customers”
 
-Odgovor umjetne inteligencije:
+Odgovor AI-ja:
 
 ```python
 import flask
@@ -230,9 +230,9 @@ def customers():
     return 'Customers'
 ```
 
-> Upit: predloži 3 poboljšanja gornjeg koda
+> Upit: predloži 3 poboljšanja prethodnog koda
 
-Odgovor umjetne inteligencije:
+Odgovor AI-ja:
 
 ```text
 Sure, here are three suggestions to improve the code:
@@ -261,17 +261,17 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Kao što vidite, gornji odgovor umjetne inteligencije poboljšava prvi predloženi kod zahvaljujući kritičkoj procjeni prvog odgovora.
+Kao što vidite, prethodni odgovor AI-ja poboljšava prvi predloženi kod zahvaljujući kritičkoj procjeni prvog odgovora.
 
-### Majeutičko zadavanje upita
+### Majevtičko sastavljanje upita
 
-Majeutičko zadavanje upita tehnika je slična samopoboljšanju, ali više se temelji na traženju od LLM-a da objasni vlastiti odgovor. Cilj je smanjiti nedosljednosti u izlazu LLM-a kako bi se osiguralo da dođe do točnog odgovora. Postupak je sljedeći:
+Majevtičko sastavljanje upita slična je tehnika samostalnom poboljšavanju, no više se usredotočuje na traženje od LLM-a da sam sebe objasni. Cilj je smanjiti nedosljednosti u izlaznom rezultatu LLM-a i tako osigurati da dođe do točnog odgovora. Slijedite ovaj postupak:
 
 1. Zatražite od LLM-a da odgovori na pitanje
 1. Za svaki dio odgovora zatražite od LLM-a da ga detaljnije objasni.
 1. Ako postoje nedosljednosti, odbacite nedosljedne dijelove.
 
-Ponavljajte 2. i 3. korak dok ne obradite sve dijelove i budete zadovoljni odgovorom.
+Ponavljajte 2. i 3. korak dok ne prođete sve dijelove i ne budete zadovoljni odgovorom.
 
 Evo primjera upita:
 
@@ -286,9 +286,9 @@ Evo primjera upita:
 1. Identify the communication channels
 ```
 
-Utvrdio je 5 koraka, ali možemo li odrediti je li to točno? Zatražimo od LLM-a da objasni svaki korak:
+Navedeno je 5 koraka, no možemo li utvrditi jesu li točni? Zatražimo od LLM-a da objasni svaki korak:
 
-> upit: Detaljnije objasni prvi korak; koji su rizici pandemije?
+> upit: Detaljnije objasni prvi korak. Koji su konkretni rizici povezani s pandemijom?
 
 ```text
 The risks are the following:
@@ -300,27 +300,27 @@ The risks are the following:
 - Loss of employees
 ```
 
-U ovom trenutku želimo biti sigurni da je LLM u pravu, pa tražimo da detaljnije objasni prvi rizik i nadamo se da je objašnjenje dosljedno prethodnom odgovoru:
+U ovom trenutku želimo biti sigurni da je LLM u pravu, pa tražimo da detaljnije objasni prvi rizik i nadamo se da je to u skladu s prethodnim odgovorom:
 
-> upit: Koji je najveći rizik tijekom pandemije i zašto?
+> upit: Koji je najveći rizik u pandemiji i zašto?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Koja su dva najveća rizika tijekom pandemije?
+> Koja su dva najveća rizika u pandemiji?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-U ovom je trenutku LLM dosljedan i navodi „život” i „poslovanje” kao dva najveća rizika. Sada možemo prijeći na sljedeći korak i biti prilično sigurni. Ipak, LLM-u ne bismo smjeli slijepo vjerovati; uvijek trebamo provjeriti izlaz.
+U ovom je trenutku LLM dosljedan i navodi „život” i „poslovanje” kao dva glavna rizika. Sada možemo prijeći na sljedeći korak s prilično velikim povjerenjem. Ipak, ne bismo trebali slijepo vjerovati LLM-u; izlazni rezultat uvijek trebamo provjeriti.
 
-## Mijenjanje izlaza
+## Variranje izlaznog rezultata
 
-LLM-ovi su po svojoj prirodi nedeterministički, što znači da ćete svaki put kad pokrenete isti upit dobiti različite rezultate. Pokušajte, primjerice, sa sljedećim upitom:
+LLM-ovi su po svojoj prirodi nedeterministički, što znači da ćete svaki put kada pokrenete isti upit dobiti drukčije rezultate. Primjerice, isprobajte sljedeći upit:
 
-> „Generiraj kod za Python Web API”
+> „Generiraj kôd za Python Web API”
 
 ```python
 # Import necessary modules
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Ponovnim pokretanjem istog upita generira se malo drukčiji odgovor:
+Ponovnim pokretanjem istog upita dobiva se malo drukčiji odgovor:
 
 ```python
 #import necessary packages
@@ -424,17 +424,17 @@ def api_id():
 app.run()
 ```
 
-> Je li onda raznolik izlaz problem?
+> Je li, dakle, variranje izlaznog rezultata problem?
 
-Ovisi o tome što pokušavate učiniti. Ako želite konkretan odgovor, onda je to problem. Ako vam odgovara raznolik izlaz, primjerice „Generiraj bilo koja 3 pitanja iz geografije”, onda to nije problem.
+Ovisi o tome što pokušavate postići. Ako želite konkretan odgovor, onda jest problem. Ako vam odgovara raznolik rezultat, poput upita „Generiraj bilo koja 3 pitanja o zemljopisu”, onda nije problem.
 
-### Mijenjanje izlaza pomoću temperature
+### Upotreba temperature za variranje izlaznog rezultata
 
-Dobro, odlučili smo da želimo ograničiti izlaz kako bi bio predvidljiviji, odnosno determinističkiji. Kako to učiniti?
+U redu, odlučili smo ograničiti izlazni rezultat kako bi bio predvidljiviji, odnosno determinističkiji. Kako to učiniti?
 
-Temperatura je vrijednost između 0 i 1, pri čemu je 0 najdeterminističkija vrijednost, a 1 najraznolikija. Zadana je vrijednost 0.7. Pogledajmo što se dogodi kad dvaput pokrenemo isti upit s temperaturom postavljenom na 0.1:
+Temperatura je vrijednost između 0 i 1, pri čemu je 0 najdeterminističkija, a 1 najraznolikija vrijednost. Zadana je vrijednost 0,7. Pogledajmo što se događa pri dvama pokretanjima istog upita s temperaturom postavljenom na 0,1:
 
-> „Generiraj kod za Python Web API”
+> „Generiraj kôd za Python Web API”
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Između ova dva izlaza postoji samo mala razlika. Ovaj put učinimo suprotno i postavimo temperaturu na 0.9:
+Razlika između ovih dvaju izlaznih rezultata vrlo je mala. Pokušajmo sada suprotno i postavimo temperaturu na 0,9:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-a ovo je drugi pokušaj s vrijednošću temperature 0.9:
+i drugi pokušaj s vrijednošću temperature 0,9:
 
 ```python
 import flask
@@ -568,27 +568,27 @@ def home():
 
 ```
 
-Kao što vidite, rezultati se ne mogu više razlikovati.
+Kao što vidite, rezultati se više ne bi mogli razlikovati.
 
-> Napomena: postoje i drugi parametri kojima možete mijenjati izlaz, poput top-k, top-p, kazne za ponavljanje, kazne za duljinu i kazne za raznolikost, ali oni nisu obuhvaćeni ovim nastavnim programom.
+> Imajte na umu da možete mijenjati i druge parametre kako biste varirali izlazni rezultat, primjerice top-k, top-p, kaznu za ponavljanje, kaznu za duljinu i kaznu za raznolikost, no oni nisu obuhvaćeni ovim nastavnim programom.
 
 ## Dobre prakse
 
-Postoje mnoge prakse koje možete primijeniti kako biste pokušali dobiti ono što želite. Kako budete sve više koristili promptove, pronaći ćete vlastiti stil.
+Postoje mnoge prakse koje možete primijeniti kako biste pokušali dobiti ono što želite. Kako budete sve više koristili prompting, pronaći ćete vlastiti stil.
 
-Osim tehnika koje smo obradili, postoje neke dobre prakse koje treba uzeti u obzir pri sastavljanju promptova za LLM.
+Osim tehnika koje smo obradili, postoje i neke dobre prakse koje treba uzeti u obzir pri promptingu LLM-a.
 
 Evo nekoliko dobrih praksi koje treba uzeti u obzir:
 
-- **Navedite kontekst**. Kontekst je važan; što više toga možete navesti, primjerice područje, temu itd., to bolje.
+- **Navedite kontekst**. Kontekst je važan; što više pojedinosti navedete, primjerice o domeni, temi itd., to bolje.
 - Ograničite izlaz. Ako želite određeni broj stavki ili određenu duljinu, navedite to.
-- **Navedite i što želite i kako to želite**. Ne zaboravite navesti i što želite i kako to želite, na primjer: "Izradite Python Web API s rutama products i customers, podijelite ga u 3 datoteke".
-- **Koristite predloške**. Često ćete htjeti obogatiti svoje promptove podacima iz svoje tvrtke. Za to koristite predloške. Predlošci mogu sadržavati varijable koje zamjenjujete stvarnim podacima.
-- **Pravilno pišite**. LLM-ovi vam mogu dati točan odgovor, ali ako pravilno pišete, dobit ćete bolji odgovor.
+- **Navedite i što želite i kako to želite**. Ne zaboravite navesti i što želite i kako to želite, na primjer: "Izradite web API u Pythonu s rutama products i customers te ga podijelite u 3 datoteke".
+- **Koristite predloške**. Često ćete htjeti obogatiti svoje promptove podacima iz svoje tvrtke. Za to upotrijebite predloške. Predlošci mogu sadržavati varijable koje zamjenjujete stvarnim podacima.
+- **Pišite ispravno**. LLM-ovi vam mogu dati točan odgovor, ali ako pišete ispravno, dobit ćete bolji odgovor.
 
 ## Zadatak
 
-U korijenskom direktoriju repozitorija instalirajte ovisnosti za zadatak s Flaskom i referentno rješenje.
+U korijenskom direktoriju repozitorija instalirajte ovisnosti za Flaskov zadatak i referentno rješenje.
 
 ```bash
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
@@ -616,18 +616,18 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Upotrijebite AI asistenta kao što su GitHub Copilot ili ChatGPT i primijenite tehniku „self-refine” kako biste poboljšali kod.
+Upotrijebite AI asistenta kao što su GitHub Copilot ili ChatGPT i primijenite tehniku "self-refine" kako biste poboljšali kod.
 
 ## Rješenje
 
 Pokušajte riješiti zadatak dodavanjem odgovarajućih promptova u kod.
 
 > [!TIP]
-> Sastavite prompt kojim ćete zatražiti poboljšanje; dobro je ograničiti broj poboljšanja. Možete zatražiti i poboljšanje na određeni način, primjerice u pogledu arhitekture, performansi, sigurnosti itd.
+> Sročite prompt kojim ćete zatražiti da ga poboljša; dobro je ograničiti broj poboljšanja. Možete zatražiti i poboljšanje na određeni način, primjerice u pogledu arhitekture, performansi, sigurnosti itd.
 
 [Rješenje](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-Nakon zaustavljanja početnog poslužitelja, pokrenite rješenje u istom Pythonovu okruženju.
+Nakon što zaustavite poslužitelj početnog projekta, pokrenite rješenje u istom Pythonovu okruženju.
 
 ```bash
 python 05-advanced-prompts/python/aoai-solution.py
@@ -635,23 +635,23 @@ python 05-advanced-prompts/python/aoai-solution.py
 
 ## Provjera znanja
 
-Zašto bih koristio promptiranje pomoću lanca misli? Pokaži mi 1 točan odgovor i 2 netočna odgovora.
+Zašto bih koristio prompting s lancem razmišljanja? Prikažite 1 točan odgovor i 2 netočna odgovora.
 
-1. Kako bi se LLM naučio riješiti problem.
-1. B, Kako bi se LLM naučio pronaći pogreške u kodu.
-1. C, Kako bi se LLM-u dalo uputu da smisli različita rješenja.
+1. Kako bi se LLM naučio rješavati problem.
+1. B, Kako bi se LLM naučio pronalaziti pogreške u kodu.
+1. C, Kako bi se LLM-u zadalo da smisli različita rješenja.
 
-O: 1, jer se lanac misli odnosi na to da se LLM-u pokaže kako riješiti problem tako da mu se pruži niz koraka te slični problemi i načini na koje su riješeni.
+A: 1, jer se lanac razmišljanja odnosi na pokazivanje LLM-u kako riješiti problem davanjem niza koraka, sličnih problema i načina na koji su riješeni.
 
 ## 🚀 Izazov
 
-Upravo ste primijenili tehniku self-refine u zadatku. Odaberite bilo koji program koji ste izradili i razmislite koja biste poboljšanja željeli primijeniti. Zatim tehnikom self-refine primijenite predložene promjene. Što mislite o rezultatu — je li bolji ili lošiji?
+Upravo ste u zadatku upotrijebili tehniku self-refine. Uzmite bilo koji program koji ste izradili i razmislite o poboljšanjima koja biste željeli primijeniti. Zatim tehnikom self-refine primijenite predložene izmjene. Što mislite o rezultatu: je li bolji ili lošiji?
 
-## Odlično! Nastavite učiti
+## Odlično odrađeno! Nastavite učiti
 
-Nakon što završite ovu lekciju, posjetite našu [zbirku materijala za učenje o generativnoj umjetnoj inteligenciji](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste nastavili usavršavati svoje znanje o generativnoj umjetnoj inteligenciji!
+Nakon što završite ovu lekciju, pogledajte našu [kolekciju sadržaja za učenje generativne umjetne inteligencije](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste nastavili produbljivati svoje znanje o generativnoj umjetnoj inteligenciji!
 
-Prijeđite na lekciju 6, gdje ćemo primijeniti svoje znanje o inženjerstvu promptova tako što ćemo [izraditi aplikacije za generiranje teksta](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Prijeđite na lekciju 6, u kojoj ćemo primijeniti svoje znanje o prompt engineeringu tako što ćemo izrađivati [aplikacije za generiranje teksta](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

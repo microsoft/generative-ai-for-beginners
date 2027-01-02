@@ -1,10 +1,10 @@
 # Geliştirilmiş Özellikler ve İyileştirmeler Yol Haritası
 
-Bu belge, kapsamlı bir kod incelemesi ve sektörün en iyi uygulamalarının analizine dayanarak Yeni Başlayanlar için Üretken Yapay Zekâ müfredatında önerilen geliştirmeleri ve iyileştirmeleri ana hatlarıyla belirtir.
+Bu belge, kapsamlı bir kod incelemesi ve sektördeki en iyi uygulamaların analizine dayanarak Üretken Yapay Zekâya Başlangıç müfredatı için önerilen geliştirmeleri ve iyileştirmeleri özetlemektedir.
 
 ## Yönetici Özeti
 
-Kod tabanı güvenlik, kod kalitesi ve eğitim etkinliği açısından analiz edilmiştir. Bu belge, acil düzeltmeler, kısa vadeli iyileştirmeler ve gelecekteki geliştirmeler için öneriler sunar.
+Kod tabanı güvenlik, kod kalitesi ve eğitim etkinliği açısından incelenmiştir. Bu belge; acil düzeltmeler, yakın vadeli iyileştirmeler ve gelecekteki geliştirmeler için öneriler sunmaktadır.
 
 ---
 
@@ -15,10 +15,10 @@ Kod tabanı güvenlik, kod kalitesi ve eğitim etkinliği açısından analiz ed
 | Sorun | Etkilenen Dosyalar | Durum |
 |-------|----------------|--------|
 | Sabit kodlanmış SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Düzeltildi |
-| Eksik ortam değişkeni doğrulaması | Birden çok JS/TS dosyası | Düzeltildi |
-| Güvensiz işlev çağrıları | `11-integrating-with-function-calling/js-githubmodels/app.js` | Düzeltildi |
+| Eksik ortam doğrulaması | Birden çok JS/TS dosyası | Düzeltildi |
+| Güvenli olmayan işlev çağrıları | `11-integrating-with-function-calling/js-githubmodels/app.js` | Düzeltildi |
 | Dosya tanıtıcısı sızıntıları | `08-building-search-applications/scripts/` | Düzeltildi |
-| Eksik istek zaman aşımları | `09-building-image-applications/python/` | Düzeltildi |
+| Eksik istek zaman aşımı | `09-building-image-applications/python/` | Düzeltildi |
 
 ### 1.2 Önerilen Ek Güvenlik Özellikleri
 
@@ -27,12 +27,12 @@ Kod tabanı güvenlik, kod kalitesi ve eğitim etkinliği açısından analiz ed
    - Üstel geri çekilme kalıplarını gösterin
 
 2. **API Anahtarı Döndürme**
-   - API anahtarlarını döndürmeye yönelik en iyi uygulamaları belgeleyin
+   - API anahtarlarını döndürmeye yönelik en iyi uygulamalar hakkında belgeler ekleyin
    - Azure Key Vault veya benzeri hizmetlerin kullanımına ilişkin örnekler ekleyin
 
 3. **İçerik Güvenliği Entegrasyonu**
    - Azure Content Safety API'sini kullanan örnekler ekleyin
-   - Girdi/çıktı denetimi kalıplarını gösterin
+   - Girdi/ve çıktı denetleme kalıplarını gösterin
 
 ---
 
@@ -49,23 +49,23 @@ Kod tabanı güvenlik, kod kalitesi ve eğitim etkinliği açısından analiz ed
 ### 2.2 Oluşturulan Paylaşılan Yardımcı Programlar
 
 Yeni `shared/python/` modül şunları içerir:
-- `env_utils.py` Ortam değişkeni yönetimi
-- `input_validation.py` Girdi doğrulama ve temizleme
-- `api_utils.py` Güvenli API istek sarmalayıcıları
+- `env_utils.py` - Ortam değişkeni işleme
+- `input_validation.py` - Girdi doğrulama ve temizleme
+- `api_utils.py` - Güvenli API istek sarmalayıcıları
 
 ### 2.3 Önerilen Kod İyileştirmeleri
 
-1. **Tür İpuçlarının Kapsamı**
+1. **Tür İpuçları Kapsamı**
    - Tüm Python dosyalarına tür ipuçları ekleyin
    - Tüm TS projelerinde katı TypeScript modunu etkinleştirin
 
 2. **Belgelendirme Standartları**
    - Tüm Python işlevlerine docstring ekleyin
-   - Tüm JavaScript işlevlerine JSDoc yorumları ekleyin/TypeScript işlevleri
+   - Tüm JavaScript/ve TypeScript işlevlerine JSDoc yorumları ekleyin
 
 3. **Test Çerçevesi**
-   - pytest yapılandırması ve örnek testler ekleyin _(tamamlandı: pytest yapılandırması `pyproject.toml`içinde [`tests/`](../../../tests) CI'da çalıştırılır)_
-   - JavaScript için Jest yapılandırması ekleyin/TypeScript
+   - pytest yapılandırması ve örnek testler ekleyin _(tamamlandı: pytest yapılandırması `pyproject.toml`; paylaşılan yardımcı programlar için örnek testler [`tests/`](../../../tests) CI'da çalıştırılır)_
+   - JavaScript için Jest yapılandırması ekleyin/ve TypeScript
 
 ---
 
@@ -74,19 +74,19 @@ Yeni `shared/python/` modül şunları içerir:
 ### 3.1 Yeni Ders Konuları
 
 1. **Yapay Zekâ Uygulamalarında Güvenlik** (Önerilen Ders 22)
-   - Prompt enjeksiyonu saldırıları ve savunmaları
+   - İstem enjeksiyonu saldırıları ve savunmaları
    - API anahtarı yönetimi
    - İçerik denetimi
-   - Hız sınırlama ve kötüye kullanımın önlenmesi
+   - Hız sınırlama ve kötüye kullanımı önleme
 
-2. **Üretim Ortamına Dağıtım** (Önerilen Ders 23)
+2. **Üretim Dağıtımı** (Önerilen Ders 23)
    - Docker ile kapsayıcılaştırma
-   - CI/CD iş akışları
+   - CI/CD işlem hatları
    - İzleme ve günlük kaydı
    - Maliyet yönetimi
 
-3. **Gelişmiş RAG Teknikleri** (Önerilen Ders 24)
-   - Hibrit arama (anahtar kelime + anlamsal)
+3. **İleri Düzey RAG Teknikleri** (Önerilen Ders 24)
+   - Hibrit arama (anahtar sözcük + anlamsal)
    - Yeniden sıralama stratejileri
    - Çok modlu RAG
    - Değerlendirme ölçütleri
@@ -95,21 +95,21 @@ Yeni `shared/python/` modül şunları içerir:
 
 | Ders | Önerilen İyileştirme |
 |--------|------------------------|
-| 06 - Metin Üretimi | Akışlı yanıt örnekleri ekleyin |
+| 06 - Metin Oluşturma | Akış yanıtı örnekleri ekleyin |
 | 07 - Sohbet Uygulamaları | Konuşma belleği kalıpları ekleyin |
 | 08 - Arama Uygulamaları | Vektör veritabanı karşılaştırması ekleyin |
-| 09 - Görüntü Üretimi | Görüntü düzenleme/ve varyasyon örnekleri ekleyin |
+| 09 - Görüntü Oluşturma | Görüntü düzenleme/ve varyasyon örnekleri ekleyin |
 | 11 - İşlev Çağırma | Paralel işlev çağırma ekleyin |
 | 15 - RAG | Parçalama stratejisi karşılaştırması ekleyin |
-| 17 - Yapay Zekâ Aracıları | Çoklu aracı orkestrasyonu ekleyin |
+| 17 - Yapay Zekâ Aracıları | Çok aracılı orkestrasyon ekleyin |
 
 ---
 
 ## 4. API Modernizasyonu
 
-### 4.1 Kullanımdan Kaldırılan API Kalıpları (Geçiş Tamamlandı)
+### 4.1 Kullanımdan Kaldırılmış API Kalıpları (Geçiş Tamamlandı)
 
-Tüm Python ve TypeScript **chat** örnekleri Chat Completions API'sinden **Responses API'ye** (`client.responses.create(...)` → `response.output_text`).
+Tüm Python ve TypeScript **chat** örnekleri, Chat Completions API'sinden **Responses API'sine geçirildi** (`client.responses.create(...)` → `response.output_text`).
 
 | Eski Kalıp | Yeni Kalıp | Durum |
 |-------------|-------------|--------|
@@ -118,7 +118,7 @@ Tüm Python ve TypeScript **chat** örnekleri Chat Completions API'sinden **Resp
 | `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` paketi `client.responses.create()` → `response.output_text` | Tamamlandı |
 | `df.append()` (pandas) | `pd.concat()` | Tamamlandı |
 
-> **Not:** beta `azure-ai-inference` / `@azure-rest/ai-inference` SDK'si (`client.complete()`) 26.08.2026 tarihinde kullanımdan kaldırıldı. Microsoft Foundry Models örnekleri artık `openai` SDK'sini Foundry `/openai/v1/` uç noktasıyla kullanıyor: `client.responses.create()` OpenAI modelleri için, örneğin `gpt-5-mini`ve `client.chat.completions.create()` OpenAI dışı modeller için (ör. Llama) ve `temperature` demoları. `AzureOpenAI()` hâlâ geçerli olduğu yerlerde bilerek korunmuştur (gömme ve görüntü oluşturma).
+> **Not:** beta `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) 2026-08-26 tarihinde kullanımdan kaldırıldı. Microsoft Foundry Models örnekleri artık `openai` SDK'sini Foundry `/openai/v1/` uç noktasıyla kullanıyor: `client.responses.create()` OpenAI modelleri gibi `gpt-5-mini`ve `client.chat.completions.create()` OpenAI dışındaki modeller için (ör. Llama) ve `temperature` demoları. `AzureOpenAI()` geçerliliğini koruduğu yerlerde bilerek tutulmuştur (gömme ve görüntü oluşturma).
 
 ### 4.2 Gösterilecek Yeni API Özellikleri
 
@@ -133,7 +133,7 @@ Tüm Python ve TypeScript **chat** örnekleri Chat Completions API'sinden **Resp
 3. **Responses API Yerleşik Araçları** (eski Assistants API'nin yerini alır)
    - Kod yorumlayıcı
    - Dosya arama
-   - Web araması ve özel araçlar
+   - Web arama ve özel araçlar
 
 ---
 
@@ -141,7 +141,7 @@ Tüm Python ve TypeScript **chat** örnekleri Chat Completions API'sinden **Resp
 
 ### 5.1 CI/CD İyileştirmeleri
 
-Şurada uygulandı [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python lint/biçimlendirme (Ruff + Black) uygulanır **zorunlu tutulur** bakımı yapılan `shared/` yardımcı programlar modülünde uygulanır ve çalıştırılır **tavsiye niteliğinde** müfredatın geri kalanında, ayrıca JavaScript/TypeScript için tavsiye niteliğinde bir ESLint denetimi yapılır. Örnek temel yapılandırma şöyleydi:
+Uygulanan [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python lint/ve biçimlendirme (Ruff + Black) zorunlu **tutulur** bakımı yapılan `shared/` yardımcı programlar modülünde uygulanır ve çalıştırılır **tavsiye niteliğindedir** müfredatın geri kalanında; ayrıca JavaScript için tavsiye niteliğinde bir ESLint denetimi/TypeScript genelinde uygulanır. Örnek temel yapılandırma şöyleydi:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -174,7 +174,7 @@ jobs:
 
 ### 5.2 Güvenlik Taraması
 
-Şurada uygulandı [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): Python ve JavaScript için CodeQL analizi/TypeScript (push, pull request ve haftalık zamanlamada) ayrıca pull request'lerde bağımlılık incelemesi yapılır. Örnek temel yapılandırma şöyleydi:
+Uygulanan [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): Python ve JavaScript için CodeQL analizi/ve TypeScript (push, pull request ve haftalık bir zamanlamada) pull request'lerde bağımlılık incelemesine ek olarak uygulanır. Örnek temel yapılandırma şöyleydi:
 
 ```yaml
 # .github/workflows/security.yml
@@ -205,7 +205,7 @@ jobs:
 
 ### 6.1 DevContainer İyileştirmeleri
 
-Şurada uygulandı [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) ve [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): kapsayıcı artık Pylance, Black biçimlendiricisi, Ruff, ESLint, Prettier ve Copilot uzantılarıyla birlikte gelir; depodaki Black/Prettier yapılandırmasına bağlı kaydetme sırasında biçimlendirmeyi etkinleştirir ve geliştirici araçlarını yükler (`ruff`, `black`, `mypy`, `pytest`) böylece [kod kalitesi iş akışı](../../../.github/workflows/code-quality.yml) yerel olarak yeniden üretilebilir. Temel `mcr.microsoft.com/devcontainers/universal` görüntüde Python ve Node zaten bulunduğundan ek özellik gerekmez. Örnek temel yapılandırma şöyleydi:
+Uygulanan [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) ve [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): kapsayıcı artık Pylance, Black biçimlendiricisi, Ruff, ESLint, Prettier ve Copilot uzantılarını içeriyor; depodaki Black/ve Prettier yapılandırmalarına bağlı kaydetme sırasında biçimlendirmeyi etkinleştiriyor ve geliştirici araçlarını yüklüyor (`ruff`, `black`, `mypy`, `pytest`) böylece [kod kalitesi iş akışı](../../../.github/workflows/code-quality.yml) yerel ortamda yeniden oluşturulabilir. Temel `mcr.microsoft.com/devcontainers/universal` görüntü Python ve Node'u zaten içerdiğinden ek özellik gerekmez. Örnek temel yapılandırma şöyleydi:
 
 ```json
 {
@@ -242,9 +242,9 @@ jobs:
 ### 6.2 Etkileşimli Oyun Alanı
 
 Şunları eklemeyi değerlendirin:
-- API anahtarları önceden doldurulmuş Jupyter not defterleri (ortam değişkenleri aracılığıyla)
-- Gradio/görsel öğrenenler için Streamlit demoları
-- bilgi değerlendirmesi için etkileşimli testler
+- Önceden doldurulmuş API anahtarlarına sahip Jupyter not defterleri (ortam değişkenleri aracılığıyla)
+- Görsel öğrenenler için/Gradio/Streamlit demoları
+- Bilgi değerlendirmesi için etkileşimli testler
 
 ---
 
@@ -257,11 +257,11 @@ jobs:
 | Python | Tümü | Tamamlandı |
 | TypeScript | 06-09, 11 | Kısmi |
 | JavaScript | 06-08, 11 | Kısmi |
-| .NET/C# | Bazıları | Kısmi |
+| .NET/C# | Bazı | Kısmi |
 
 ### 7.2 Önerilen Eklemeler
 
-1. **Go** - Yapay zekâ alanındaki/ML araçları
+1. **Go** - Yapay zekâda gelişen/ve makine öğrenimi araçları
 2. **Rust** - Performans açısından kritik uygulamalar
 3. **Java/Kotlin** - Kurumsal uygulamalar
 
@@ -271,15 +271,15 @@ jobs:
 
 ### 8.1 Kod Düzeyinde İyileştirmeler
 
-1. **Asenkron/Await Kalıpları**
-   - Toplu işleme için asenkron örnekler ekleyin
+1. **Async/Await Kalıpları**
+   - Toplu işlem için async örnekleri ekleyin
    - Eşzamanlı API çağrılarını gösterin
 
 2. **Önbelleğe Alma Stratejileri**
    - Gömme önbelleğe alma örnekleri ekleyin
    - Yanıt önbelleğe alma kalıplarını gösterin
 
-3. **Token Optimizasyonu**
+3. **Belirteç Optimizasyonu**
    - tiktoken kullanım örnekleri ekleyin
    - İstem sıkıştırma tekniklerini gösterin
 
@@ -287,7 +287,7 @@ jobs:
 
 Şunları gösteren örnekler ekleyin:
 - Görev karmaşıklığına göre model seçimi
-- Token verimliliği için istem mühendisliği
+- Belirteç verimliliği için istem mühendisliği
 - Toplu işlemler için toplu işleme
 
 ---
@@ -296,20 +296,20 @@ jobs:
 
 ### 9.1 Mevcut Çeviri Durumu
 
-Tüm çeviriler **tamamlanmıştır** ve otomatik olarak [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst)tarafından üretilir; bu araç, müfredatın 50'den fazla dildeki sürümünü İngilizce kaynakla eşzamanlı tutar. Çevrilmiş içerik şu konumda bulunur: `translations/` yerelleştirilmiş görseller ise şu konumdadır: `translated_images/`kullanılabilir dillerin tam listesi depo README dosyasının üst kısmında yayımlanmıştır.
+Tüm çeviriler **tamamlanmıştır** ve otomatik olarak [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst)tarafından üretilir ve müfredatın 50'den fazla dil sürümünü İngilizce kaynakla eşzamanlı tutar. Çevrilmiş içerik şu dizinde bulunur: `translations/` yerelleştirilmiş görseller ise şu dizindedir: `translated_images/`kullanılabilir dillerin tam listesi deponun README dosyasının en üstünde yayımlanmıştır.
 
-| Öğe | Durum |
+| Özellik | Durum |
 |--------|--------|
 | Çeviri kapsamı | Tamamlandı — 50'den fazla dil, tüm dersler |
 | Çeviri yöntemi | Otomatik olarak [Azure Co-op Translator aracılığıyla](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| İngilizce kaynakla eşzamanlı tutulur | Evet — otomatik olarak yeniden oluşturulur |
+| İngilizce kaynakla eşzamanlı tutuluyor | Evet — otomatik olarak yeniden oluşturuluyor |
 
 ### 9.2 Erişilebilirlik İyileştirmeleri
 
-1. Tüm görüntülere alternatif metin ekleyin
-2. Kod örneklerinin uygun sözdizimi vurgulamasına sahip olduğundan emin olun
+1. Tüm görsellere alternatif metin ekleyin
+2. Kod örneklerinde uygun sözdizimi vurgulaması olduğundan emin olun
 3. Tüm video içerikleri için video dökümleri ekleyin
-4. Renk karşıtlığının WCAG yönergelerine uygun olduğundan emin olun
+4. Renk karşıtlığının WCAG yönergelerini karşıladığından emin olun
 
 ---
 
@@ -317,24 +317,24 @@ Tüm çeviriler **tamamlanmıştır** ve otomatik olarak [Azure Co-op Translator
 
 ### Aşama 1: Acil (1-2. Hafta)
 - [x] Kritik güvenlik sorunlarını düzeltin
-- [x] Kod kalitesi yapılandırması ekleyin
+- [x] Kod kalitesi yapılandırmasını ekleyin
 - [x] Paylaşılan yardımcı programlar oluşturun
-- [x] Güvenlik yönergelerini belgeleyin
+- [x] Güvenlik yönergelerini belgelendirin
 
 ### Aşama 2: Kısa Vadeli (3-4. Hafta)
-- [x] Kullanımdan kaldırılan API kalıplarını güncelleyin (Chat Completions → Responses API, Python + TypeScript)
+- [x] Kullanımdan kaldırılmış API kalıplarını güncelleyin (Chat Completions → Responses API, Python + TypeScript)
 - [ ] Tüm Python dosyalarına tür ipuçları ekleyin (bakımı yapılan `shared/` modül için tamamlandı; ders örnekleri basit tutuldu)
-- [x] CI/kod kalitesi için CD iş akışları ekleyin
+- [x] CI/Kod kalitesi için CD iş akışları ekleyin
 - [x] Güvenlik tarama iş akışı oluşturun
 
 ### Aşama 3: Orta Vadeli (2-3. Ay)
 - [ ] Yeni bir güvenlik dersi ekleyin
-- [ ] Üretim ortamına dağıtım dersi ekleyin
+- [ ] Üretim dağıtımı dersi ekleyin
 - [x] DevContainer kurulumunu iyileştirin
 - [ ] Etkileşimli demolar ekleyin
 
 ### Aşama 4: Uzun Vadeli (4. Ay ve sonrası)
-- [ ] Gelişmiş RAG dersi ekleyin
+- [ ] İleri düzey RAG dersi ekleyin
 - [ ] Dil kapsamını genişletin
 - [ ] Kapsamlı bir test paketi ekleyin
 - [ ] Sertifika programı oluşturun
@@ -343,9 +343,9 @@ Tüm çeviriler **tamamlanmıştır** ve otomatik olarak [Azure Co-op Translator
 
 ## Sonuç
 
-Bu yol haritası, Yeni Başlayanlar için Üretken Yapay Zekâ müfredatını iyileştirmeye yönelik yapılandırılmış bir yaklaşım sunar. Güvenlik kaygılarını ele alarak, API'leri modernleştirerek ve eğitim içeriği ekleyerek kurs, öğrencileri gerçek dünyadaki yapay zekâ uygulamalarını geliştirmeye daha iyi hazırlayacaktır.
+Bu yol haritası, Üretken Yapay Zekâya Başlangıç müfredatını iyileştirmek için yapılandırılmış bir yaklaşım sunar. Güvenlik kaygılarını ele alarak, API'leri modernleştirerek ve eğitim içeriği ekleyerek kurs, öğrencileri gerçek dünyadaki yapay zekâ uygulamalarının geliştirilmesine daha iyi hazırlayacaktır.
 
-Sorularınız veya katkılarınız için lütfen GitHub deposunda bir sorun açın.
+Sorularınız veya katkılarınız için lütfen GitHub deposunda bir issue açın.
 
 ---
 

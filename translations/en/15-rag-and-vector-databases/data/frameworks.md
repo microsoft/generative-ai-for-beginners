@@ -1,51 +1,53 @@
 # Neural Network Frameworks
 
-As we have already learned, to train neural networks efficiently, we need to do two things:
+As we have learned already, to be able to train neural networks efficiently we need to do two things:
 
-* Work with tensors, for example, to multiply, add, and compute functions like sigmoid or softmax
-* Calculate gradients of all expressions to perform gradient descent optimization
+* To operate on tensors, eg. to multiply, add, and compute some functions such as sigmoid or softmax
+* To compute gradients of all expressions, in order to perform gradient descent optimization
 
-While the `numpy` library can handle the first part, we need a way to compute gradients. In the framework we developed in the previous section, we had to manually program all derivative functions inside the `backward` method, which performs backpropagation. Ideally, a framework should allow us to compute gradients of *any expression* we define.
 
-Another key aspect is the ability to run computations on GPUs or other specialized hardware like TPUs. Training deep neural networks requires *a lot* of computation, so being able to parallelize these operations on GPUs is crucial.
 
-> ✅ The term 'parallelize' means distributing computations across multiple devices.
+While the `numpy` library can do the first part, we need some mechanism to compute gradients. In our framework that we have developed in the previous section we had to manually program all derivative functions inside the `backward` method, which does backpropagation. Ideally, a framework should give us the opportunity to compute gradients of *any expression* that we can define.
 
-Currently, the two most popular neural network frameworks are TensorFlow and PyTorch. Both provide low-level APIs to work with tensors on CPU and GPU. On top of these low-level APIs, there are higher-level APIs called Keras and PyTorch Lightning, respectively.
+Another important thing is to be able to perform computations on GPU, or any other specialized compute units, such as TPU. Deep neural network training requires *a lot* of computations, and to be able to parallelize those computations on GPUs is very important.
 
-Low-Level API | TensorFlow | PyTorch
---------------|------------|---------
-High-level API| Keras      | PyTorch Lightning
+> ✅ The term 'parallelize' means to distribute the computations over multiple devices.
 
-**Low-level APIs** in both frameworks let you build **computational graphs**. These graphs define how to compute outputs (usually the loss function) from given inputs and can be executed on GPUs if available. There are functions to differentiate these graphs and compute gradients, which are then used to optimize model parameters.
+Currently, the two most popular neural frameworks are: TensorFlow and PyTorch. Both provide a low-level API to operate with tensors on both CPU and GPU. On top of the low-level API, there is also higher-level API, called Keras and PyTorch Lightning correspondingly.
 
-**High-level APIs** treat neural networks as a **sequence of layers**, making it much easier to build most neural networks. Training typically involves preparing the data and then calling a `fit` function to start the process.
+Low-Level API | TensorFlow| PyTorch
+--------------|-------------------------------------|--------------------------------
+High-level API| Keras| Pytorch
 
-The high-level API lets you quickly build typical neural networks without worrying about many details. Meanwhile, the low-level API offers much more control over training, which is why it’s often used in research when experimenting with new network architectures.
+**Low-level APIs** in both frameworks allow you to build so-called **computational graphs**. This graph defines how to compute the output (usually the loss function) with given input parameters, and can be pushed for computation on GPU, if it is available. There are functions to differentiate this computational graph and compute gradients, which can then be used for optimizing model parameters.
 
-It’s also important to know you can combine both APIs. For example, you can create your own network layer architecture using the low-level API and then use it within a larger network built and trained with the high-level API. Or you can define a network with the high-level API as a sequence of layers and then use your own low-level training loop for optimization. Both APIs share the same core concepts and are designed to work well together.
+**High-level APIs** pretty much consider neural networks as a **sequence of layers**, and make constructing most of the neural networks much easier. Training the model usually requires preparing the data and then calling a `fit` function to do the job.
+
+The high-level API allows you to construct typical neural networks very quickly without worrying about lots of details. At the same time, low-level API offer much more control over the training process, and thus they are used a lot in research, when you are dealing with new neural network architectures.
+
+It is also important to understand that you can use both APIs together, eg. you can develop your own network layer architecture using low-level API, and then use it inside the larger network constructed and trained with the high-level API. Or you can define a network using the high-level API as a sequence of layers, and then use your own low-level training loop to perform optimization. Both APIs use the same basic underlying concepts, and they are designed to work well together.
 
 ## Learning
 
-In this course, we provide most content for both PyTorch and TensorFlow. You can choose your preferred framework and follow only the corresponding notebooks. If you’re unsure which to pick, check out online discussions about **PyTorch vs. TensorFlow**. You can also explore both frameworks to get a better understanding.
+In this course, we offer most of the content both for PyTorch and TensorFlow. You can choose your preferred framework and only go through the corresponding notebooks. If you are not sure which framework to choose, read some discussions on the internet regarding **PyTorch vs. TensorFlow**. You can also have a look at both frameworks to get better understanding.
 
-Where possible, we’ll use High-Level APIs for simplicity. However, we believe it’s important to understand how neural networks work from the ground up, so we start by working with low-level APIs and tensors. If you want to get started quickly and don’t want to spend much time on these details, you can skip ahead to the high-level API notebooks.
+Where possible, we will use High-Level APIs for simplicity. However, we believe it is important to understand how neural networks work from the ground up, thus in the beginning we start by working with low-level API and tensors. However, if you want to get going fast and do not want to spend a lot of time on learning these details, you can skip those and go straight into high-level API notebooks.
 
 ## ✍️ Exercises: Frameworks
 
 Continue your learning in the following notebooks:
 
 Low-Level API | TensorFlow+Keras Notebook | PyTorch
---------------|----------------------------|---------
-High-level API| Keras                      | *PyTorch Lightning*
+--------------|-------------------------------------|--------------------------------
+High-level API| Keras | *PyTorch Lightning*
 
-After mastering the frameworks, let’s review the concept of overfitting.
+After mastering the frameworks, let's recap the notion of overfitting.
 
 # Overfitting
 
-Overfitting is a crucial concept in machine learning, and it’s very important to understand it well!
+Overfitting is an extremely important concept in machine learning, and it is very important to get it right!
 
-Consider the problem of approximating 5 points (marked as `x` on the graphs below):
+Consider the following problem of approximating 5 dots (represented by `x` on the graphs below):
 
 !linear | overfit
 -------------------------|--------------------------
@@ -53,64 +55,68 @@ Consider the problem of approximating 5 points (marked as `x` on the graphs belo
 Training error = 5.3 | Training error = 0
 Validation error = 5.1 | Validation error = 20
 
-* On the left, we see a good straight-line approximation. Because the number of parameters is appropriate, the model captures the general pattern behind the points.
-* On the right, the model is too complex. With only 5 points but 7 parameters, it can fit all points exactly, resulting in zero training error. However, this prevents the model from learning the true underlying pattern, causing a very high validation error.
+* On the left, we see a good straight line approximation. Because the number of parameters is adequate, the model gets the idea behind point distribution right.
+* On the right, the model is too powerful. Because we only have 5 points and the model has 7 parameters, it can adjust in such a way as to pass through all points, making training the error to be 0. However, this prevents the model from understanding the correct pattern behind data, thus the validation error is very high.
 
-It’s essential to find the right balance between the model’s complexity (number of parameters) and the amount of training data.
+It is very important to strike a correct balance between the richness of the model (number of parameters) and the number of training samples.
 
-## Why overfitting happens
+## Why overfitting occurs
 
   * Not enough training data
-  * Model is too complex
-  * Too much noise in the input data
+  * Too powerful model
+  * Too much noise in input data
 
 ## How to detect overfitting
 
-As shown in the graph above, overfitting can be detected by very low training error combined with high validation error. Typically, during training, both training and validation errors decrease at first, but at some point, the validation error stops decreasing and starts to rise. This signals overfitting and indicates that training should probably be stopped at this point (or at least save a snapshot of the model).
+As you can see from the graph above, overfitting can be detected by a very low training error, and a high validation error. Normally during training we will see both training and validation errors starting to decrease, and then at some point validation error might stop decreasing and start rising. This will be a sign of overfitting, and the indicator that we should probably stop training at this point (or at least make a snapshot of the model).
 
 overfitting
 
 ## How to prevent overfitting
 
-If you notice overfitting, you can try one of the following:
+If you can see that overfitting occurs, you can do one of the following:
 
  * Increase the amount of training data
- * Reduce the model’s complexity
- * Use regularization techniques like Dropout, which we will cover later
+ * Decrease the complexity of the model
+ * Use some regularization technique, such as Dropout, which we will consider later.
 
-## Overfitting and the Bias-Variance Tradeoff
+## Overfitting and Bias-Variance Tradeoff
 
-Overfitting is a specific case of a broader statistical problem called the Bias-Variance Tradeoff. When considering sources of error in our model, there are two types:
+Overfitting is actually a case of a more generic problem in statistics called Bias-Variance Tradeoff. If we consider the possible sources of error in our model, we can see two types of errors:
 
-* **Bias errors** occur when the algorithm can’t capture the relationship in the training data properly. This usually happens when the model is too simple (**underfitting**).
-* **Variance errors** happen when the model fits noise in the input data instead of the true relationship (**overfitting**).
+* **Bias errors** are caused by our algorithm not being able to capture the relationship between training data correctly. It can result from the fact that our model is not powerful enough (**underfitting**).
+* **Variance errors**, which are caused by the model approximating noise in the input data instead of meaningful relationship (**overfitting**).
 
-During training, bias error decreases as the model learns, but variance error increases. It’s important to stop training—either manually (when overfitting is detected) or automatically (using regularization)—to avoid overfitting.
+During training, bias error decreases (as our model learns to approximate the data), and variance error increases. It is important to stop training - either manually (when we detect overfitting) or automatically (by introducing regularization) - to prevent overfitting.
 
 ## Conclusion
 
-In this lesson, you learned about the differences between the various APIs in the two most popular AI frameworks, TensorFlow and PyTorch. You also covered an important topic: overfitting.
+In this lesson, you learned about the differences between the various APIs for the two most popular AI frameworks, TensorFlow and PyTorch. In addition, you learned about a very important topic, overfitting.
 
 ## 🚀 Challenge
 
-In the accompanying notebooks, you’ll find 'tasks' at the end; work through the notebooks and complete these tasks.
+In the accompanying notebooks, you will find 'tasks' at the bottom; work through the notebooks and complete the tasks.
 
 ## Review & Self Study
 
-Research the following topics:
+Do some research on the following topics:
 
 - TensorFlow
 - PyTorch
 - Overfitting
 
-Ask yourself:
+Ask yourself the following questions:
 
-- What are the differences between TensorFlow and PyTorch?
-- How do overfitting and underfitting differ?
+- What is the difference between TensorFlow and PyTorch?
+- What is the difference between overfitting and underfitting?
 
 ## Assignment
 
-In this lab, you are asked to solve two classification problems using single- and multi-layer fully connected networks with either PyTorch or TensorFlow.
+In this lab, you are asked to solve two classification problems using single- and multi-layered fully-connected networks using PyTorch or TensorFlow.
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

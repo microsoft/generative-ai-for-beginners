@@ -1,66 +1,66 @@
-# Generatív AI-vel működő csevegőalkalmazások építése
+# Generatív mesterséges intelligenciával működő csevegőalkalmazások készítése
 
-[![Generatív AI-vel működő csevegőalkalmazások építése](../../../translated_images/hu/07-lesson-banner.a279b937f2843833.webp)](https://youtu.be/R9V0ZY1BEQo?si=IHuU-fS9YWT8s4sA)
+[![Generatív mesterséges intelligenciával működő csevegőalkalmazások készítése](../../../translated_images/hu/07-lesson-banner.a279b937f2843833.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/R9V0ZY1BEQo?si=IHuU-fS9YWT8s4sA)
 
-> _(A fenti képre kattintva megtekintheti az óra videóját)_
+> _(A lecke videójának megtekintéséhez kattintson a fenti képre)_
 
-Most, hogy láttuk, hogyan építhetünk szöveggeneráló alkalmazásokat, nézzük meg a csevegőalkalmazásokat.
+Most, hogy láttuk, hogyan készíthetünk szöveggeneráló alkalmazásokat, nézzük meg a csevegőalkalmazásokat.
 
-A csevegőalkalmazások beépültek a mindennapi életünkbe, nem csupán alkalmi kommunikáció eszközei. Fontos részei az ügyfélszolgálatnak, műszaki támogatásnak, sőt, kifinomult tanácsadó rendszereknek is. Valószínűleg nemrégiben egy csevegőalkalmazástól kaptál segítséget. Ahogy egyre fejlettebb technológiákat, például generatív AI-t integrálunk ezekbe a platformokba, nő a komplexitás és a kihívások száma is.
+A csevegőalkalmazások mindennapi életünk részévé váltak, és többet kínálnak az alkalmi beszélgetések lehetőségénél. Az ügyfélszolgálat, a műszaki támogatás, sőt a kifinomult tanácsadó rendszerek szerves részét képezik. Valószínűleg nem is olyan régen Ön is kapott segítséget egy csevegőalkalmazástól. Ahogy egyre fejlettebb technológiákat, például generatív MI-t integrálunk ezekbe a platformokba, a komplexitás és vele együtt a kihívások is növekednek.
 
-Néhány kérdés, amire választ kell adnunk:
+Néhány kérdés, amelyre választ kell adnunk:
 
-- **Az alkalmazás építése**. Hogyan építsük hatékonyan és zökkenőmentesen ezeket az AI-alapú alkalmazásokat specifikus felhasználási esetekhez?
-- **Felügyelet**. A telepítés után hogyan tudjuk figyelemmel kísérni és biztosítani, hogy az alkalmazások a legmagasabb minőségi szinten működjenek, mind a funkcionális, mind a felelős AI hat alapelvének betartása szempontjából? [six principles of responsible AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst)
+- **Az alkalmazás létrehozása**. Hogyan hozhatjuk létre hatékonyan, és hogyan integrálhatjuk zökkenőmentesen ezeket a MI-alapú alkalmazásokat konkrét felhasználási esetekhez?
+- **Felügyelet**. Az üzembe helyezés után hogyan felügyelhetjük és biztosíthatjuk, hogy az alkalmazások a lehető legmagasabb minőségi szinten működjenek, mind a funkcionalitás, mind a következők betartása tekintetében: [a felelős MI hat alapelve](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst)?
 
-Ahogy egyre inkább az automatizáció és az ember-gép interakciók zökkenőmentes kora felé haladunk, alapvető fontosságú megérteni, hogy a generatív AI hogyan alakítja át a csevegőalkalmazások hatókörét, mélységét és alkalmazkodóképességét. Ez az óra megvizsgálja azokat a szerkezeti aspektusokat, amelyek támogatják ezeket az összetett rendszereket, bemutatja a domain-specifikus finomhangolás módszereit, és értékeli azokat a mérőszámokat és szempontokat, amelyek a felelős AI alkalmazáshoz szükségesek.
+Az automatizálás és a zökkenőmentes ember-gép interakciók által meghatározott korszakban egyre fontosabb megérteni, hogyan alakítja át a generatív MI a csevegőalkalmazások hatókörét, mélységét és alkalmazkodóképességét. Ez a lecke megvizsgálja azokat az architekturális szempontokat, amelyek támogatják ezeket az összetett rendszereket, bemutatja a területspecifikus feladatokra való finomhangolás módszereit, valamint értékeli a felelős MI-alkalmazás biztosítása szempontjából releváns mérőszámokat és megfontolásokat.
 
 ## Bevezetés
 
-Ez az óra a következőket fedi le:
+Ez a lecke a következőket tárgyalja:
 
-- Technikák a csevegőalkalmazások hatékony építéséhez és integrálásához.
-- Hogyan alkalmazzuk a testreszabást és finomhangolást az alkalmazásoknál.
+- A csevegőalkalmazások hatékony létrehozásának és integrálásának technikái.
+- Az alkalmazások testreszabásának és finomhangolásának módjai.
 - Stratégiák és szempontok a csevegőalkalmazások hatékony felügyeletéhez.
 
 ## Tanulási célok
 
-Az óra végére képes leszel:
+A lecke végére képes lesz:
 
-- Leírni a csevegőalkalmazások építésének és meglévő rendszerekbe való integrálásának szempontjait.
-- Testreszabni a csevegőalkalmazásokat specifikus felhasználási esetekhez.
-- Azonosítani a kulcsfontosságú mérőszámokat és szempontokat az AI-alapú csevegőalkalmazások minőségének hatékony felügyeletéhez és fenntartásához.
-- Biztosítani, hogy a csevegőalkalmazások felelősen használják az AI-t.
+- Ismertetni a csevegőalkalmazások meglévő rendszerekbe történő létrehozásával és integrálásával kapcsolatos megfontolásokat.
+- Csevegőalkalmazásokat testre szabni konkrét felhasználási esetekhez.
+- Azonosítani a MI-alapú csevegőalkalmazások minőségének hatékony felügyeletéhez és fenntartásához szükséges fő mérőszámokat és szempontokat.
+- Biztosítani, hogy a csevegőalkalmazások felelősen használják a MI-t.
 
-## Generatív AI integrálása csevegőalkalmazásokba
+## A generatív MI integrálása a csevegőalkalmazásokba
 
-A generatív AI-val történő emelése a csevegőalkalmazásoknak nem csupán azt jelenti, hogy okosabbá tesszük őket; az architektúra, a teljesítmény és a felhasználói felület optimalizálásáról is szól, hogy minőségi felhasználói élményt nyújtsunk. Ez magában foglalja az architekturális alapok, az API integrációk és a felhasználói felületi szempontok vizsgálatát. Ez a rész átfogó iránymutatást kínál ezeknek az összetett területeknek a kezeléséhez, akár meglévő rendszerekbe csatlakoztatod, akár önálló platformként építed őket.
+A csevegőalkalmazások generatív MI-vel való továbbfejlesztése nem csupán arról szól, hogy okosabbá tegyük őket; az architektúrájuk, a teljesítményük és a felhasználói felületük optimalizálásáról is, hogy minőségi felhasználói élményt nyújtsanak. Ehhez meg kell vizsgálni az architekturális alapokat, az API-integrációkat és a felhasználói felülettel kapcsolatos szempontokat. Ez a szakasz átfogó útmutatást kíván nyújtani e komplex területek áttekintéséhez, akár meglévő rendszerekbe illeszti be az alkalmazásokat, akár önálló platformként építi fel őket.
 
-Ennek a szakasznak a végére képes leszel hatékonyan felépíteni és integrálni csevegőalkalmazásokat.
+A szakasz végére rendelkezni fog a csevegőalkalmazások hatékony létrehozásához és beépítéséhez szükséges szakértelemmel.
 
 ### Chatbot vagy csevegőalkalmazás?
 
-Mielőtt belevágnánk a csevegőalkalmazások építésébe, hasonlítsuk össze a 'chatbotokat' és az 'AI-alapú csevegőalkalmazásokat', amelyek különböző szerepeket és funkciókat töltenek be. Egy chatbot fő célja, hogy automatizáljon specifikus beszélgetési feladatokat, mint például a gyakran ismételt kérdések megválaszolása vagy egy csomag nyomon követése. Általában szabályalapú logika vagy összetett AI algoritmusok alapján működik. Ezzel szemben az AI-alapú csevegőalkalmazás egy jóval tágabb környezet, amely különféle digitális kommunikációs formákat támogat, mint szöveges, hang- és videócsevegés emberi felhasználók között. Fő jellemzője egy generatív AI modell integrálása, amely árnyalt, emberi jellegű beszélgetéseket szimulál, válaszokat generálva sokféle bemenet és kontextuális jel alapján. Egy generatív AI-val működő csevegőalkalmazás képes nyílt témájú beszélgetésekre, alkalmazkodik a folyamatosan változó beszélgetési kontextushoz, sőt kreatív vagy összetett párbeszédeket is előállít.
+Mielőtt belevágnánk a csevegőalkalmazások készítésébe, hasonlítsuk össze a „chatbotokat” és a „MI-alapú csevegőalkalmazásokat”, amelyek eltérő szerepet töltenek be és különböző funkciókat látnak el. A chatbot fő célja bizonyos párbeszédes feladatok automatizálása, például a gyakran ismételt kérdések megválaszolása vagy egy csomag nyomon követése. Működését jellemzően szabályalapú logika vagy összetett MI-algoritmusok vezérlik. Ezzel szemben a MI-alapú csevegőalkalmazás sokkal tágabb környezetet kínál, amely a digitális kommunikáció különböző formáit, például az emberi felhasználók közötti szöveges, hang- és videocsevegéseket teszi lehetővé. Meghatározó jellemzője egy olyan generatív MI-modell integrációja, amely árnyalt, emberi jellegű beszélgetéseket szimulál, és sokféle bemenet, valamint kontextuális jelzés alapján hoz létre válaszokat. A generatív MI-alapú csevegőalkalmazás nyílt témájú beszélgetésekben vehet részt, alkalmazkodhat a beszélgetés változó kontextusához, sőt kreatív vagy összetett párbeszédet is létrehozhat.
 
-Az alábbi táblázat vázolja a fő különbségeket és hasonlóságokat, hogy segítsen megérteni egyedi szerepüket a digitális kommunikációban.
+Az alábbi táblázat bemutatja a főbb különbségeket és hasonlóságokat, hogy megértsük a digitális kommunikációban betöltött egyedi szerepüket.
 
-| Chatbot                               | Generatív AI-vel működő csevegőalkalmazás |
-| ------------------------------------- | ---------------------------------------- |
-| Feladatra fókuszált és szabályalapú   | Kontextusérzékeny                        |
-| Gyakran integrált nagyobb rendszerekbe | Egy vagy több chatbot otthont adhat       |
-| Csak előre programozott funkciókra korlátozódik | Generatív AI modelleket használ            |
-| Specializált és struktúrált interakciók | Képes nyílt témájú beszélgetésekre         |
+| Chatbot                               | Generatív MI-alapú csevegőalkalmazás |
+| ------------------------------------- | -------------------------------------- |
+| Feladatorientált és szabályalapú           | Kontextusérzékeny                          |
+| Gyakran nagyobb rendszerekbe integrálják  | Egy vagy több chatbotot is tartalmazhat      |
+| A programozott funkciókra korlátozódik       | Generatív MI-modelleket alkalmaz      |
+| Specializált és strukturált interakciók | Nyílt témájú beszélgetésekre is képes     |
 
-### Előre elkészített funkciók kihasználása SDK-kkal és API-kkal
+### Előre elkészített funkciók használata SDK-kkal és API-kkal
 
-Egy csevegőalkalmazás építésénél az első nagyszerű lépés az elérhető lehetőségek felmérése. SDK-k és API-k használata csevegőalkalmazások építéséhez előnyös stratégia számos okból. A jól dokumentált SDK-k és API-k integrálásával stratégiailag pozícionálod az alkalmazásodat a hosszú távú siker érdekében, megoldva a skálázhatóság és a karbantartás kérdéseit.
+Csevegőalkalmazás készítésekor első lépésként érdemes felmérni, hogy mi áll már rendelkezésre. Az SDK-k és API-k használata a csevegőalkalmazások létrehozásához számos okból előnyös stratégia. A jól dokumentált SDK-k és API-k integrálásával stratégiailag megalapozza az alkalmazás hosszú távú sikerét, és kezeli a skálázhatósággal, valamint a karbantartással kapcsolatos kérdéseket.
 
-- **Gyorsítja a fejlesztési folyamatot és csökkenti a terheket**: Az előre elkészített funkciókra támaszkodva a drága saját fejlesztési folyamat helyett más, fontosabb alkalmazásrészekre koncentrálhatsz, például az üzleti logikára.
-- **Jobb teljesítmény**: Ha saját magad építed a funkciókat, előbb-utóbb felteszed magadnak a kérdést: "Hogyan skálázódik? Képes ez az alkalmazás hirtelen nagy felhasználószámot kezelni?" A jól karbantartott SDK-k és API-k gyakran beépített megoldásokat kínálnak ezekre a problémákra.
-- **Könnyebb karbantartás**: A frissítések és fejlesztések egyszerűbben kezelhetők, mivel a legtöbb API és SDK esetében csak egy könyvtár frissítése szükséges, amikor új verzió jelenik meg.
-- **Hozzáférés a legkorszerűbb technológiához**: Olyan modellek használata, amelyeket finomhangoltak és kiterjedt adatkészleteken tanítottak, természetes nyelvi képességekkel ruházza fel az alkalmazást.
+- **Felgyorsítja a fejlesztési folyamatot és csökkenti a ráfordítást**: Ha az előre elkészített funkciókra támaszkodik, és nem maga építi fel őket költséges módon, az alkalmazás más, esetleg fontosabb részeire, például az üzleti logikára összpontosíthat.
+- **Jobb teljesítmény**: Ha a funkciókat a semmiből építi fel, előbb-utóbb felteszi magának a kérdést: „Hogyan skálázható? Képes kezelni az alkalmazás a felhasználók számának hirtelen növekedését?” A jól karbantartott SDK-k és API-k gyakran beépített megoldásokat kínálnak ezekre a problémákra.
+- **Egyszerűbb karbantartás**: A frissítések és fejlesztések könnyebben kezelhetők, mivel a legtöbb API és SDK esetében elegendő frissíteni egy könyvtárat, amikor megjelenik annak újabb verziója.
+- **Hozzáférés a legkorszerűbb technológiához**: A kiterjedt adathalmazokon finomhangolt és betanított modellek használata természetesnyelv-feldolgozási képességekkel ruházza fel az alkalmazást.
 
-Az SDK vagy API funkcióinak elérése általában a szolgáltatások használatára vonatkozó engedély megszerzését jelenti, ami gyakran egyedi kulcs vagy hitelesítő token használatán keresztül történik. Az OpenAI Python könyvtár segítségével vizsgáljuk meg, hogyan néz ez ki. Az alábbi [OpenAI jegyzetfüzetben](./python/oai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) vagy az [Azure OpenAI Szolgáltatások jegyzetfüzetben](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreys) is kipróbálhatod ezt az órán.
+Az SDK-k vagy API-k funkcióinak használatához általában engedélyt kell szerezni a szolgáltatások igénybevételére, ami gyakran egyedi kulccsal vagy hitelesítési tokennel történik. Nézzük meg, hogyan működik ez az OpenAI Python Library használatával. Ezt saját maga is kipróbálhatja az alábbi [OpenAI-jegyzetfüzetben](./python/oai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) vagy az alábbi [Azure OpenAI Services-jegyzetfüzetben](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreys) ehhez a leckéhez.
 
 ```python
 import os
@@ -72,117 +72,117 @@ client = OpenAI(
     api_key=API_KEY
     )
 
-response = client.responses.create(model="gpt-5-mini", input="Suggest two titles for an instructional lesson on chat applications for generative AI.", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Suggest two titles for an instructional lesson on chat applications for generative AI.", store=False)
 print(response.output_text)
 ```
 
-A fenti példa a GPT-5 mini modellt használja a Responses API-val a prompt kitöltéséhez, de vedd észre, hogy az API kulcsot előtte állítjuk be. Hibaüzenetet kapnál, ha nem állítanád be a kulcsot.
+A fenti példa a GPT-5 mini modellt használja a Responses API-val a prompt feldolgozásához, de figyelje meg, hogy ehhez előbb be kell állítani az API-kulcsot. Ha nem állította volna be a kulcsot, hibaüzenetet kapna.
 
 ## Felhasználói élmény (UX)
 
-Általános UX elvek érvényesek a csevegőalkalmazásokra, de íme néhány további szempont, amelyek különösen fontossá válnak a gépi tanulási összetevők miatt.
+A felhasználói élmény általános alapelvei a csevegőalkalmazásokra is érvényesek, de az alábbi további szempontok különösen fontosak az alkalmazásokban részt vevő gépi tanulási összetevők miatt.
 
-- **Ambiguitás kezelési mechanizmus**: A generatív AI modellek időnként kétértelmű válaszokat adnak. Egy olyan funkció, amely lehetővé teszi a felhasználók számára a tisztázás kérést, hasznos lehet, ha ilyen problémába ütköznek.
-- **Kontextus megőrzése**: A fejlett generatív AI modellek képesek emlékezni a beszélgetés kontextusára, ami szükséges lehet a felhasználói élményhez. Ha a felhasználók irányíthatják és kezelhetik a kontextust, az javítja az élményt, de növeli az érzékeny adatok megőrzésének kockázatát. Érdemes megfontolni, meddig tároljuk ezeket az adatokat, például egy megőrzési szabályzat bevezetésével, amely kiegyensúlyozza a kontextus szükségességét a magánszféra védelmével.
-- **Személyre szabás**: Az AI modellek tanulási és alkalmazkodási képessége révén személyre szabott élményt kínálnak a felhasználónak. A felhasználói profilokhoz hasonló funkciókon keresztül testre szabott élmény nemcsak azt a benyomást kelti, hogy a felhasználót megértik, hanem segíti is specifikus válaszok megtalálását, hatékonyabbá és kielégítőbbé téve a beszélgetést.
+- **A kétértelműség kezelésének lehetősége**: A generatív MI-modellek időnként kétértelmű válaszokat adnak. Hasznos lehet egy olyan funkció, amellyel a felhasználók pontosítást kérhetnek, ha ilyen problémával találkoznak.
+- **A kontextus megőrzése**: A fejlett generatív MI-modellek képesek megjegyezni egy beszélgetés kontextusát, ami fontos előny lehet a felhasználói élmény szempontjából. Ha a felhasználók szabályozhatják és kezelhetik a kontextust, az javítja a felhasználói élményt, ugyanakkor magában hordozza az érzékeny felhasználói adatok megőrzésének kockázatát. Annak mérlegelése, hogy mennyi ideig tároljuk ezeket az adatokat – például megőrzési szabályzat bevezetésével –, egyensúlyt teremthet a kontextus megőrzésének igénye és az adatvédelem között.
+- **Személyre szabás**: A MI-modellek tanulási és alkalmazkodási képessége révén személyre szabott élményt nyújthatnak a felhasználóknak. A felhasználói élmény olyan funkciókkal történő személyre szabása, mint a felhasználói profilok, nemcsak azt érezteti a felhasználóval, hogy megértik, hanem a konkrét válaszok megtalálását is segíti, így hatékonyabb és kielégítőbb interakciót eredményez.
 
-Egy ilyen személyre szabásra példa az OpenAI ChatGPT „Egyéni utasítások” beállítása. Megadhatod magadról azokat az információkat, amelyek fontos kontextust szolgáltathatnak a promptjaidhoz. Íme egy példa egy egyéni utasításra.
+A személyre szabás egyik példája az OpenAI ChatGPT „Egyéni utasítások” beállítása. Ez lehetővé teszi, hogy olyan információkat adjon meg magáról, amelyek fontos kontextust jelenthetnek a promptjaihoz. Íme egy példa az egyéni utasításra.
 
-![Egyéni utasítások beállítása a ChatGPT-ben](../../../translated_images/hu/custom-instructions.b96f59aa69356fcf.webp)
+![Az egyéni utasítások beállításai a ChatGPT-ben](../../../translated_images/hu/custom-instructions.b96f59aa69356fcf.webp?WT.mc_id=academic-105485-koreyst)
 
-Ez a „profil” arra készteti a ChatGPT-t, hogy egy oktatási tervet készítsen a láncolt listákról. Vegyük észre, hogy a ChatGPT figyelembe veszi, hogy a felhasználó tapasztalata alapján mélyebb oktatási tervet szeretne.
+Ez a „profil” arra kéri a ChatGPT-t, hogy készítsen óravázlatot a láncolt listákról. Figyelje meg, hogy a ChatGPT figyelembe veszi: a felhasználó a tapasztalata alapján részletesebb óravázlatot igényelhet.
 
-![Prompt a ChatGPT-ben egy láncolt listákról szóló oktatási tervhez](../../../translated_images/hu/lesson-plan-prompt.cc47c488cf1343df.webp)
+![Prompt a ChatGPT-ben láncolt listákról szóló óravázlat készítéséhez](../../../translated_images/hu/lesson-plan-prompt.cc47c488cf1343df.webp?WT.mc_id=academic-105485-koreyst)
 
-### A Microsoft rendszerüzenet keretrendszere nagy nyelvi modellekhez
+### A Microsoft rendszerüzenet-keretrendszere nagy nyelvi modellekhez
 
-[A Microsoft útmutatást nyújtott](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/system-message#define-the-models-output-format?WT.mc_id=academic-105485-koreyst) hatékony rendszerüzenetek írásához, amikor LLM-ekből generálnak válaszokat, 4 területre bontva:
+[A Microsoft útmutatást adott](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/system-message#define-the-models-output-format?WT.mc_id=academic-105485-koreyst) az LLM-ek válaszainak létrehozásakor használt hatékony rendszerüzenetek megfogalmazásához, négy területre bontva:
 
-1. A modell célcsoportjának, képességeinek és korlátainak meghatározása.
-2. A modell kimeneti formátumának definiálása.
-3. Konkrét példák biztosítása, amelyek bemutatják a modell szándékolt viselkedését.
-4. További viselkedési szabályok megadása.
+1. Annak meghatározása, hogy ki számára készült a modell, valamint a képességeinek és korlátainak megadása.
+2. A modell kimeneti formátumának meghatározása.
+3. A modell elvárt viselkedését bemutató konkrét példák megadása.
+4. További viselkedési korlátok meghatározása.
 
 ### Akadálymentesség
 
-Legyen a felhasználó vizuális, hallási, mozgás- vagy kognitív fogyatékossággal élő, egy jól megtervezett csevegőalkalmazásnak mindenkinek használhatónak kell lennie. Az alábbi lista konkrét funkciókat bont le, amelyek célja a hozzáférhetőség javítása különféle fogyatékosságok esetén.
+Akár látási, hallási, mozgási vagy kognitív fogyatékossággal él a felhasználó, egy jól megtervezett csevegőalkalmazásnak mindenki számára használhatónak kell lennie. Az alábbi lista a különböző fogyatékossággal élő felhasználók hozzáférhetőségét javító konkrét funkciókat ismerteti.
 
-- **Vizuális fogyatékosság esetére**: Magas kontrasztú témák és átméretezhető szöveg, képernyőolvasó kompatibilitás.
-- **Hallási fogyatékosság esetére**: Szöveg-beszéd és beszéd-szöveg funkciók, vizuális jelek audio értesítésekhez.
-- **Mozgáskorlátozottság esetére**: Billentyűzetes navigáció támogatása, hangvezérlés.
-- **Kognitív fogyatékosság esetére**: Egyszerűsített nyelvi opciók.
+- **Látássérülteknek szánt funkciók**: Nagy kontrasztú témák és átméretezhető szöveg, kompatibilitás képernyőolvasókkal.
+- **Hallássérülteknek szánt funkciók**: Szövegfelolvasás és beszédfelismerés, vizuális jelzések a hangértesítésekhez.
+- **Mozgáskorlátozottaknak szánt funkciók**: Billentyűzetes navigáció támogatása, hangvezérlés.
+- **Kognitív fogyatékossággal élőknek szánt funkciók**: Egyszerűsített nyelvi beállítások.
 
-## Testreszabás és finomhangolás domain-specifikus nyelvi modellekhez
+## Testreszabás és finomhangolás területspecifikus nyelvi modellekhez
 
-Képzelj el egy csevegőalkalmazást, amely érti a céged zsargonját, és előre látja a felhasználói bázis gyakori kérdéseit. Néhány megközelítés érdemes megemlíteni:
+Képzeljen el egy olyan csevegőalkalmazást, amely érti a vállalata szakzsargonját, és előre látja azokat a konkrét kérdéseket, amelyeket a felhasználói gyakran feltesznek. Érdemes megemlíteni néhány megközelítést:
 
-- **DSL modellek kihasználása**. A DSL domain-specifikus nyelvet jelent. Használhatsz úgynevezett DSL modellt, amely egy adott területen tanult, hogy megértse annak fogalmait és helyzeteit.
-- **Finomhangolás alkalmazása**. A finomhangolás a modell további, specifikus adatokkal való tanítása.
+- **DSL-modellek használata**. A DSL a területspecifikus nyelv rövidítése. Egy adott területen betanított, úgynevezett DSL-modell segítségével megértheti az adott terület fogalmait és helyzeteit.
+- **Finomhangolás alkalmazása**. A finomhangolás a modell további betanítása konkrét adatokkal.
 
 ## Testreszabás: DSL használata
 
-A domain-specifikus nyelvi modellek (DSL modellek) használata növelheti a felhasználók elkötelezettségét, mivel specializált, kontextuálisan releváns interakciókat biztosítanak. Olyan modellről van szó, amelyet kifejezetten egy adott szakterület, iparág vagy téma megértésére és szöveg generálására képztek vagy finomhangoltak. A DSL modell használati lehetőségei változóak: lehet nulláról képezni, vagy előre létezőket használni SDK-kon és API-kon keresztül. Egy másik lehetőség a finomhangolás, amely során egy meglévő előre kiképzett modellt adaptálnak egy adott területre.
+Területspecifikus nyelvi modellek használata (DSL-modellek) fokozhatják a felhasználói elköteleződést, és speciális, kontextushoz illő interakciókat biztosíthatnak. Olyan modellről van szó, amelyet arra tanítottak be vagy hangoltak finomra, hogy megértsen és létrehozzon egy adott területhez, iparághoz vagy témához kapcsolódó szövegeket. A DSL-modellek használatának lehetőségei a saját modell nulláról történő betanításától a már létező modellek SDK-kon és API-kon keresztüli használatáig terjednek. További lehetőség a finomhangolás, amelynek során egy már előtanított modellt egy adott terület igényeihez igazítanak.
 
 ## Testreszabás: finomhangolás alkalmazása
 
-A finomhangolást általában akkor veszik fontolóra, ha egy előre kiképzett modell nem elég jó egy specializált területen vagy adott feladatban.
+A finomhangolást gyakran akkor veszik fontolóra, ha egy előtanított modell nem teljesít megfelelően egy specializált területen vagy egy konkrét feladatban.
 
-Például az orvosi kérdések összetettek és sok kontextust igényelnek. Amikor egy orvos diagnózist állít fel, azt különböző tényezők, mint az életmód vagy meglévő betegségek alapján teszi, és esetleg a legfrissebb orvosi szakfolyóiratokkal igazolja. Ilyen finom helyzetekben egy általános AI csevegőalkalmazás nem lehet megbízható forrás.
+Az orvosi kérdések például összetettek, és sok kontextust igényelnek. Amikor egy egészségügyi szakember diagnosztizál egy pácienst, számos tényezőt vesz figyelembe, például az életmódot vagy a meglévő betegségeket, és a diagnózis ellenőrzéséhez akár friss orvosi szakfolyóiratokat is felhasználhat. Ilyen árnyalt helyzetekben egy általános célú MI-alapú csevegőalkalmazás nem tekinthető megbízható forrásnak.
 
-### Például: egy orvosi alkalmazás
+### Példa: orvosi alkalmazás
 
-Képzelj el egy csevegőalkalmazást, amely orvosi szakembereknek nyújt gyors hivatkozási pontokat a kezelési irányelvekhez, gyógyszer-kölcsönhatásokhoz vagy legfrissebb kutatási eredményekhez.
+Képzeljen el egy olyan csevegőalkalmazást, amely kezelési irányelvekkel, gyógyszerkölcsönhatásokkal vagy a legújabb kutatási eredményekkel kapcsolatos gyors tájékoztatással segíti az egészségügyi szakembereket.
 
-Egy általános modell elegendő lehet alapvető orvosi kérdések megválaszolásához vagy általános tanácsadásra, de nehézségekbe ütközhet az alábbi helyzetekben:
+Egy általános célú modell alkalmas lehet alapvető orvosi kérdések megválaszolására vagy általános tanácsok adására, de a következő esetekben nehézségei lehetnek:
 
-- **Nagyon specifikus vagy összetett esetek**. Például egy neurológus megkérdezheti az alkalmazást: „Mik a jelenlegi legjobb gyakorlatok a gyógyszerrezisztens epilepszia kezelésére gyerekeknél?”
-- **Hiányoznak a legújabb fejlesztések**. Egy általános modell nehezebben adhat naprakész választ, amely magában foglalja a legutóbbi neurológiai és farmakológiai előrelépéseket.
+- **Nagyon specifikus vagy összetett esetek**. Például egy neurológus megkérdezheti az alkalmazástól: „Melyek a jelenlegi legjobb gyakorlatok a gyógyszerrezisztens epilepszia kezelésére gyermekeknél?”
+- **A legújabb fejlemények ismeretének hiánya**. Egy általános célú modellnek nehézséget okozhat naprakész választ adni, amely figyelembe veszi a neurológia és a farmakológia legújabb fejleményeit.
 
-Ilyen esetekben a modell finomhangolása egy speciális orvosi adattal jelentősen javíthatja a kérdések pontosabb és megbízhatóbb kezelését. Ehhez nagy és releváns adatgyűjtemény szükséges, amely a domain-specifikus kihívásokat és kérdéseket reprezentálja, amelyeket meg kell oldani.
+Ilyen esetekben a modell specializált orvosi adathalmazzal történő finomhangolása jelentősen javíthatja annak képességét, hogy pontosabban és megbízhatóbban kezelje ezeket az összetett orvosi kérdéseket. Ehhez nagy és releváns adathalmazra van szükség, amely lefedi a megoldandó, területspecifikus kihívásokat és kérdéseket.
 
-## Szempontok a magas minőségű AI-alapú csevegőélményhez
+## Szempontok a kiváló minőségű, MI-vezérelt csevegési élményhez
 
-Ez a rész leírja a „magas minőségű” csevegőalkalmazások kritériumait, amelyek között szerepelnek az intézkedhető mérőszámok rögzítése és egy olyan keretrendszer követése, amely felelősen használja az AI technológiát.
+Ez a szakasz ismerteti a „kiváló minőségű” csevegőalkalmazások kritériumait, amelyek közé tartozik a hasznosítható mérőszámok gyűjtése, valamint a MI-technológiát felelősen alkalmazó keretrendszer betartása.
 
-### Kulcsfontosságú mérőszámok
+### Fő mérőszámok
 
-Ahhoz, hogy egy alkalmazás megbízhatóan magas teljesítményt nyújtson, elengedhetetlen a kulcsfontosságú mérőszámok és szempontok nyomon követése. Ezek a mérések nemcsak az alkalmazás működését biztosítják, hanem értékelik az AI modell és a felhasználói élmény minőségét is. Az alábbiakban felsorolunk alap-, AI- és felhasználói élményhez kapcsolódó mérőszámokat, amelyeket érdemes figyelembe venni.
+Az alkalmazás kiváló minőségű teljesítményének fenntartásához elengedhetetlen a fő mérőszámok és szempontok nyomon követése. Ezek a mérések nemcsak az alkalmazás működését biztosítják, hanem a MI-modell és a felhasználói élmény minőségét is értékelik. Az alábbi lista az alapvető, MI-vel kapcsolatos és felhasználóiélmény-mérőszámokat foglalja össze.
 
-| Mérőszám                      | Meghatározás                                                                                                              | Szempontok a csevegőfejlesztő számára                            |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| **Rendelkezésre állás (Uptime)** | Az idő, ameddig az alkalmazás működőképes és elérhető a felhasználók számára.                                               | Hogyan minimalizálod a leállásokat?                              |
-| **Válaszidő**                 | Az az idő, amely alatt az alkalmazás válaszol a felhasználó lekérdezésére.                                                   | Hogyan optimalizálod a lekérdezések feldolgozását a gyorsabb válaszhoz? |
-| **Precizitás (Precision)**    | A valódi pozitív találatok aránya az összes pozitív találathoz viszonyítva.                                                | Hogyan validálod a modell precizitását?                          |
-| **Visszahívás (Recall, érzékenység)** | A valódi pozitív találatok aránya a tényleges pozitív esetekhez képest.                                                    | Hogyan méred és javítod a visszahívást?                          |
-| **F1 pontszám**               | A precizitás és visszahívás harmonikus átlaga, amely kiegyensúlyozza a kettő közötti kompromisszumot.                        | Mi a célzott F1 pontszámod? Hogyan egyensúlyozod a precizitást és a visszahívást? |
-| **Zavaró tényező (Perplexity)** | Azt méri, mennyire illeszkedik a modell által jósolt valószínűségi eloszlás az adatok tényleges eloszlásához.                     | Hogyan minimalizálod a perplexity-t?                             |
-| **Felhasználói elégedettségi mérőszámok** | A felhasználó észlelését méri az alkalmazásról. Gyakran felmérésekből származik.                                              | Milyen gyakran gyűjtesz visszajelzést? Hogyan alkalmazkodsz ehhez? |
-| **Hibaarány**                | A modell hibáinak aránya az értelmezés vagy a kimenet során.                                                                 | Milyen stratégiáid vannak a hibaarány csökkentésére?             |
-| **Újraképzési ciklusok**     | Milyen gyakran frissítik a modellt új adatok és ismeretek integrálására.                                                     | Milyen gyakran újraképezed a modellt? Mi indítja el az újraképzési ciklust? |
-| **Anomália-észlelés**         | Olyan eszközök és technikák, amelyek szokatlan mintákat azonosítanak, amelyek nem felelnek meg a várható viselkedésnek.                        | Hogyan reagálsz az anomáliákra?                                        |
+| Mérőszám                        | Meghatározás                                                                                                             | Megfontolandó szempontok a csevegőalkalmazás fejlesztője számára                                         |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Üzemidő**                    | Azt méri, hogy az alkalmazás mennyi ideig működik és érhető el a felhasználók számára.                                              | Hogyan csökkenti az állásidőt?                                           |
+| **Válaszidő**             | Az az idő, amely alatt az alkalmazás válaszol a felhasználó kérdésére.                                                          | Hogyan optimalizálhatja a lekérdezések feldolgozását a válaszidő javítása érdekében?           |
+| **Precizitás**                 | A valódi pozitív előrejelzések aránya az összes pozitív előrejelzéshez viszonyítva                                     | Hogyan ellenőrzi a modell precizitását?                        |
+| **Visszahívás (Érzékenység)**      | A valódi pozitív előrejelzések aránya a tényleges pozitív esetek számához viszonyítva                                               | Hogyan méri és javítja a visszahívást?                                  |
+| **F1-pontszám**                  | A precizitás és a visszahívás harmonikus közepe, amely egyensúlyt teremt a kettő közötti kompromisszumban.                                   | Mi a célként kitűzött F1-pontszám? Hogyan teremt egyensúlyt a precizitás és a visszahívás között?  |
+| **Perplexitás**                | Azt méri, hogy a modell által előre jelzett valószínűségi eloszlás mennyire illeszkedik az adatok tényleges eloszlásához. | Hogyan csökkenti a perplexitást?                                         |
+| **Felhasználói elégedettségi mérőszámok** | Azt mérik, hogy a felhasználók hogyan ítélik meg az alkalmazást. Ezt gyakran felmérésekkel rögzítik.                                     | Milyen gyakran gyűjt visszajelzéseket a felhasználóktól? Hogyan alkalmazkodik ezek alapján? |
+| **Hibaarány**                | Annak aránya, hogy a modell milyen gyakran hibázik a megértés vagy a kimenet létrehozása során.                                                 | Milyen stratégiákat alkalmaz a hibaarány csökkentésére?               |
+| **Újratanítási ciklusok**         | Annak gyakorisága, hogy a modellt új adatok és ismeretek beépítésével frissítik.                                    | Milyen gyakran tanítja újra a modellt? Mi indít el egy újratanítási ciklust?   |
+| **Anomáliadetektálás**         | A várt viselkedéstől eltérő, szokatlan mintázatok azonosítására szolgáló eszközök és technikák.                        | Hogyan reagál az anomáliákra?                                        |
 
-### Felelős MI-gyakorlatok megvalósítása csevegőalkalmazásokban
+### Felelős MI-gyakorlatok alkalmazása a csevegőalkalmazásokban
 
-A Microsoft felelős MI-hez való megközelítése hat olyan elvet határozott meg, amelyeknek irányítaniuk kell az MI fejlesztését és használatát. Az alábbiakban az elveket, meghatározásukat, valamint azokat a szempontokat találja, amelyeket egy csevegő fejlesztőnek figyelembe kell vennie, és hogy miért fontos komolyan venni azokat.
+A Microsoft felelős MI-re vonatkozó megközelítése hat olyan alapelvet határoz meg, amelyeknek irányítaniuk kell a MI fejlesztését és használatát. Az alábbiakban bemutatjuk az alapelveket, azok meghatározását, valamint azokat a szempontokat, amelyeket a csevegőalkalmazás fejlesztőjének mérlegelnie kell, és amelyek miatt komolyan kell vennie ezeket.
 
-| Elvek             | A Microsoft meghatározása                                | Szempontok csevegő fejlesztők számára                                      | Miért fontos                                                                       |
+| Alapelvek             | A Microsoft meghatározása                                | Megfontolandó szempontok a csevegőalkalmazás fejlesztője számára                                      | Miért fontos                                                                     |
 | ---------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Méltányosság               | Az MI rendszereknek minden embert méltányosan kell kezelniük.            | Biztosítsa, hogy a csevegőalkalmazás ne diszkrimináljon a felhasználói adatok alapján.  | A felhasználók közötti bizalom és befogadás kiépítéséhez; jogi következmények elkerülése érdekében.                |
-| Megbízhatóság és biztonság | Az MI rendszereknek megbízhatóan és biztonságosan kell működniük.        | Vezessen be tesztelést és védelmi mechanizmusokat a hibák és kockázatok minimalizálására.         | Biztosítja a felhasználói elégedettséget és megelőzi az esetleges károkat.                                 |
-| Adatvédelem és biztonság   | Az MI rendszereknek biztonságosnak kell lenniük és tiszteletben kell tartaniuk a magánéletet.      | Erős titkosítást és adatvédelmi intézkedéseket kell bevezetni.              | Az érzékeny felhasználói adatok védelméhez és az adatvédelmi törvények betartásához.                         |
-| Befogadás          | Az MI rendszereknek mindenkit fel kell hatalmazniuk, és bevonniuk az embereket. | Olyan UI/UX tervezése, amely hozzáférhető és könnyen használható különféle közönségek számára. | Biztosítja, hogy szélesebb felhasználói kör hatékonyan használhassa az alkalmazást.                   |
-| Átláthatóság           | Az MI rendszereknek érthetőknek kell lenniük.                  | Biztosítson világos dokumentációt és indoklást az MI válaszokhoz.            | A felhasználók nagyobb valószínűséggel bíznak egy rendszerben, ha megértik, hogyan születnek a döntések. |
-| Felelősségvállalás         | Az embereknek vállalniuk kell a felelősséget az MI rendszerekért.          | Hozzon létre egyértelmű folyamatot az MI döntések auditálására és fejlesztésére.     | Lehetővé teszi a folyamatos fejlesztést és a javító intézkedéseket hiba esetén.               |
+| Méltányosság               | A mesterségesintelligencia-rendszereknek méltányosan kell bánniuk minden emberrel.            | Gondoskodjon arról, hogy a csevegőalkalmazás ne tegyen különbséget a felhasználói adatok alapján.  | Bizalmat és befogadást teremt a felhasználók körében, és segít elkerülni a jogi következményeket.                |
+| Megbízhatóság és biztonság | A mesterségesintelligencia-rendszereknek megbízhatóan és biztonságosan kell működniük.        | Végezzen teszteket, és építsen be hibabiztos megoldásokat a hibák és kockázatok minimalizálása érdekében.         | Gondoskodik a felhasználói elégedettségről, és megelőzi az esetleges károkat.                                 |
+| Adatvédelem és biztonság   | A mesterségesintelligencia-rendszereknek biztonságosnak kell lenniük, és tiszteletben kell tartaniuk a magánéletet.      | Alkalmazzon erős titkosítást és adatvédelmi intézkedéseket.              | Az érzékeny felhasználói adatok védelme és az adatvédelmi jogszabályok betartása érdekében.                         |
+| Befogadás          | A mesterségesintelligencia-rendszereknek mindenkit támogatniuk kell, és ösztönözniük kell az emberek részvételét. | A felhasználói felület/és a felhasználói élmény legyen hozzáférhető és könnyen használható a sokféle célközönség számára. | Gondoskodik arról, hogy az alkalmazást az emberek szélesebb köre hatékonyan tudja használni.                   |
+| Átláthatóság           | A mesterségesintelligencia-rendszereknek érthetőnek kell lenniük.                  | Biztosítson világos dokumentációt, és indokolja meg a mesterségesintelligencia-rendszer válaszait.            | A felhasználók nagyobb valószínűséggel bíznak egy rendszerben, ha értik, hogyan születnek a döntések. |
+| Elszámoltathatóság         | Az embereknek felelősséget kell vállalniuk a mesterségesintelligencia-rendszerekért.          | Alakítson ki egyértelmű folyamatot a mesterségesintelligencia-rendszerek döntéseinek ellenőrzésére és javítására.     | Lehetővé teszi a folyamatos fejlesztést, valamint a hibák esetén szükséges korrekciós intézkedések megtételét.               |
 
 ## Feladat
 
-Nézze meg a [feladatot](../../../07-building-chat-applications/python). Ez végigvezeti Önt egy sor gyakorlaton, az első csevegési parancsok futtatásától a szövegek osztályozásán és összefoglalásán át még sok másig. Vegye észre, hogy a feladatok különböző programozási nyelveken is elérhetők!
+Tekintse meg a [feladatot](../../../07-building-chat-applications/python?WT.mc_id=academic-105485-koreyst). A feladatok gyakorlatsorozaton vezetnek végig: az első csevegési utasítások futtatásától kezdve a szövegek osztályozásán és összefoglalásán át még sok mindenig. Ne feledje, hogy a feladatok különböző programozási nyelveken is elérhetők!
 
-## Remek munka! Folytassa az utazást
+## Nagyszerű munka! Folytassa az utat
 
-A lecke befejezése után tekintse meg a [Generatív MI tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább fejlessze generatív MI-ismereteit!
+A lecke elvégzése után tekintse meg a [Generatív MI-tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) hogy tovább bővítse a generatív MI-vel kapcsolatos ismereteit!
 
-Lépjen tovább a 8. leckére, hogy megnézze, hogyan kezdhet el [keresőalkalmazásokat építeni](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Lépjen tovább a 8. leckére, és nézze meg, hogyan kezdhet [keresőalkalmazásokat építeni](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

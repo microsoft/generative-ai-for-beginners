@@ -133,7 +133,6 @@ A: 3, LLM हे अनिश्चित प्रकारे कार्य 
 
 हा धडा पूर्ण केल्यानंतर, आमच्या [जनरेटिव AI शिकण्याच्या संग्रहास](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) भेट द्या आणि तुमचं जनरेटिव AI ज्ञान आणखी वाढवा!
 
-
 धडा 2 कडे चला जिथे आपण [विविध LLM प्रकारांचे अन्वेषण आणि तुलना कशी करावी](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst) याकडे पाहणार आहोत!
 
 ---

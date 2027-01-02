@@ -1,32 +1,38 @@
 # ローカル環境のセットアップ 🖥️
 
-**すべてを自分のノートパソコンで実行したい場合は、このガイドを使ってください.**   
-方法は2つあります： **(A) ネイティブPython + 仮想環境** または **(B) Dockerを使ったVS Code Dev Container**.  
-どちらでも使いやすい方を選んでください。どちらも同じレッスンを学べます。
+**すべてを自分のノートPCで実行したい場合は、このガイドを使用してください.**   
+選択肢は2つあります： **(A) ネイティブPython＋仮想環境** または **(B) Dockerを使ったVS Code Dev Container**.  
+どちらが簡単そうかで選んでください。どちらも同じレッスンに進めます。
+
+**ローカルコードとローカル推論は別物です.** 以下の選択肢では、コースの
+ツールをお使いのマシンにインストールします。クラウドのサンプルでは、引き続き各プロバイダーが必要です。デバイス上で
+推論するには、ネイティブ環境と [Foundry Localの診断](../19-slm/README.md?WT.mc_id=academic-105485-koreyst#foundry-local-text-diagnostic).
+CodespacesからはノートPCのループバックアドレスにアクセスできません。また、コンテナー内の
+`localhost` はホストマシンではなく、そのコンテナーを指します。
 
 ## 1. 前提条件
 
 | ツール               | バージョン / 備考                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) 推奨。最低でもPython 3.12が必要 |
-| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) レッスン6～9および11のTypeScriptサンプルで使用 |
+| **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) 推奨。最低Python 3.12 |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) レッスン6～9および11のTypeScriptサンプル用 |
 | **Git**            | 最新版 (Xcodeに付属 / Git for Windows / Linuxのパッケージマネージャー)                   |
 | **VS Code**        | 任意ですが、推奨 <https://code.visualstudio.com>                             |
-| **Docker Desktop** | <em>のみ</em> オプションBで使用。無料でインストールできます： <https://docs.docker.com/desktop/>                |
+| **Docker Desktop** | *オプションBの場合のみ* 無料でインストールできます： <https://docs.docker.com/desktop/>                |
 
 > 💡 <strong>ヒント</strong> – ターミナルでツールを確認します：  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-TypeScriptのサンプルでは、依存関係をインストールする前に `node --version` を確認してください。各サンプルのディレクトリで、次を実行します `npm ci`, `npm run build`、そして `npm start`。付属のTypeScript 5コンパイラーをそのまま使ってください。サンプルでは `ts-node`を使用しており、TypeScript 7にはないコンパイラーAPIが必要です。
+TypeScriptのサンプルでは、依存関係をインストールする前に `node --version` を確認してください。各サンプルディレクトリで、次を実行します `npm ci`, `npm run build`。また、付属のTypeScript 5コンパイラーをそのまま使用してください。サンプルでは `npm start`を使用しており、TypeScript 7にはないコンパイラーAPIが必要です。 `ts-node`。
 
-Python 3.14は、Pythonプロジェクトからバグ修正とセキュリティ修正が提供されます。Python
-3.12および3.13はセキュリティ修正のサポートが継続されますが、新しい環境の
-推奨開始バージョンではありません。インタープリターを選ぶ際は、 [Pythonバージョンのサポート状況](https://devguide.python.org/versions/)
-を確認してください。
+Python 3.14は、Pythonプロジェクトからバグ修正とセキュリティ修正を受け取ります。Python
+3.12と3.13もセキュリティ修正の対象ですが、新しい環境の開始時に推奨されるバージョンではありません。インタープリターを選ぶ際は、
+を確認してください。 [Pythonのバージョン状況](https://devguide.python.org/versions/)
+。
 
-新しいPythonリリースであれば何でもレッスン用のパッケージがあると考えず、まず推奨バージョンを使ってください。
-特に、レッスン20で使うFAISSライブラリは、PythonのバージョンとOSに対応したビルドが
-必要です。
+新しいPythonリリースならどのレッスンのパッケージにも対応していると考えず、推奨バージョンから始めてください。特に、レッスン20で使用するFAISSライブラリには、
+お使いのPythonバージョンとオペレーティングシステムに対応したビルドが必要です。
+。
 
 ## 2. オプションA – ネイティブPython (最速)
 
@@ -39,10 +45,10 @@ cd generative-ai-for-beginners
 
 ### ステップ2 仮想環境を作成して有効化する
 
-まず、次を実行して `python --version` ターミナルで使用されているインタープリターを確認します。
-既存の環境をアップグレードする場合は、古い環境をコピーするのではなく、新しいPython
-インストールで新しい環境を作成してください。仮想環境を使うと、このコースのパッケージを
-他のプロジェクトから分離できます。
+まず、次を実行して `python --version` ターミナルがどのインタープリターを使用しているか確認します。
+既存の環境をアップグレードする場合は、古い環境をコピーせず、新しいPythonインストールで新しい環境を作成してください。仮想環境を使うと、
+このコースのパッケージを他のプロジェクトから分離できます。
+。
 
 ```bash
 python -m venv .venv          # make one
@@ -50,7 +56,7 @@ source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ プロンプトの先頭が (.venv)になっていれば、環境内に入っています。
+✅ プロンプトの先頭が (.venv)になっていれば、環境内にいます。
 
 ### ステップ3 依存関係をインストールする
 
@@ -59,23 +65,23 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-レッスンに専用の `requirements.txt`がある場合は、そのレッスン用に別の仮想環境を作成し、
-代わりにそのファイルをインストールしてください。これによりSDKのバージョンをまとめて管理できます。
-たとえば、レッスン17では個別にバージョンが固定されたAgent Frameworkスタックを使用します。
+レッスンに独自の `requirements.txt`がある場合は、そのレッスン用に別の仮想環境を作成し、代わりにそのファイルをインストールしてください。
+これにより、そのレッスンのSDKバージョンをまとめて管理できます。
+たとえば、レッスン17では、バージョンを個別に固定したAgent Frameworkスタックを使用します。
 
-APIキーについてはセクション3に進んでください： [APIキー](#3-add-your-api-keys)
+「セクション3： [APIキー」へ進む](#3-add-your-api-keys)
 
 ## 2. オプションB – VS Code Dev Container (Docker)
 
-このリポジトリとコースは、 [開発コンテナー](https://containers.dev?WT.mc_id=academic-105485-koreyst) を使ってセットアップされています。Universalイメージの.NET、Node.js、Javaツールを利用し、Python 3.14.11を選択します。設定は `.devcontainer/devcontainer.json`にあります。ノートブックを開くときは、 **Python (GenAIコース)** カーネルを選択してください。
+このリポジトリとコースは、 [開発コンテナー](https://containers.dev?WT.mc_id=academic-105485-koreyst) を使ってセットアップされています。Universalイメージの.NET、Node.js、Javaツールを保持し、Python 3.14.11を選択します。構成は `.devcontainer/devcontainer.json`にあります。ノートブックを開いたら、 **Python (GenAIコース)** カーネルを選択します。
 
 >**これを選ぶ理由?**
 >Codespacesと同一の環境で、依存関係のずれがありません。
 
-### ステップ0 追加機能をインストールする
+### ステップ0 追加コンポーネントをインストールする
 
-Docker Desktopが ```docker --version``` 動作することを確認してください。
-VS Code Remote – Containers拡張機能 (ID: ms-vscode-remote.remote-containers).
+Docker Desktopで ```docker --version``` 動作することを確認してください。
+VS Code Remote – Containers拡張機能 (ID：ms-vscode-remote.remote-containers).
 
 ### ステップ1 VS Codeでリポジトリを開く
 
@@ -85,17 +91,17 @@ VS Codeが.devcontainerを検出し、/ プロンプトを表示します。
 
 ### ステップ2 コンテナーで再度開く
 
-「コンテナーで再度開く」をクリックします。最初のビルドでは、Pythonとコースのパッケージがインストールされるまで数分かかる場合があります。
-ターミナルのプロンプトが表示されたら、コンテナー内に入っています。
+「コンテナーで再度開く」をクリックします。最初のビルドでは、Pythonとコースのパッケージのインストールに数分かかることがあります。
+ターミナルプロンプトが表示されたら、コンテナー内にいます。
 
 ## 2. オプションC – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) は、 [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)やPython、およびいくつかのパッケージをインストールするための軽量インストーラーです。
-Condaはパッケージマネージャーで、複数のPython仮想環境を簡単にセットアップしたり切り替えたりできます。 [<strong>仮想環境</strong>](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) やパッケージを管理できます。また、次から入手できないパッケージのインストールにも便利です `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) は、 [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)、Python、およびいくつかのパッケージをインストールするための軽量インストーラーです。
+Condaはパッケージマネージャーで、複数のPython [<strong>仮想環境</strong>](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) やパッケージのセットアップと切り替えを簡単に行えます。また、次の方法では利用できないパッケージをインストールする際にも便利です： `pip`.
 
 ### ステップ0 Minicondaをインストールする
 
-次の [MiniCondaインストールガイド](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) に従ってセットアップしてください。
+「 [MiniCondaインストールガイド](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) 」に従ってセットアップしてください。
 
 ```bash
 conda --version
@@ -103,13 +109,13 @@ conda --version
 
 ### ステップ1 仮想環境を作成する
 
-リポジトリのルートにある `.devcontainer/environment.yml` ファイルを使います。
+用意されている `.devcontainer/environment.yml` ファイルを、リポジトリのルートから使用します。
 
-### ステップ2 環境ファイルを設定する
+### ステップ2 環境ファイルに内容を追加する
 
-このファイルは、Condaの `defaults`
-チャネルで利用できる最新のPython 3.14パッチを選択します。CondaパッケージはPython.orgのリリースより遅れて公開されることがあります。すぐにPython 3.14.11のインタープリターを正確に使う必要がある場合は、オプションAを利用してください。
-」
+このファイルでは、Condaの `defaults`
+チャネルで利用可能な最新のPython 3.14パッチを選択します。Condaパッケージの提供は、Python.orgのリリースより遅れる場合があります。すぐに正確なPython 3.14.11インタープリターが必要な場合は、オプションAを使用してください。
+。
 
 ```yml
 name: dev
@@ -122,7 +128,7 @@ dependencies:
 
 ### ステップ3 Conda環境を作成する
 
-以下のコマンドをコマンドラインの/ターミナル
+以下のコマンドをコマンドライン/ターミナル
 
 ```bash 
 conda env create --name ai4beg --file .devcontainer/environment.yml
@@ -131,16 +137,16 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-で実行してください。問題が発生した場合は、 [Conda環境ガイド](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) を参照してください。
+で実行します。問題が発生した場合は、 [Conda環境ガイド](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) を参照してください。
 
-## 2. オプションD – 従来のJupyter / Jupyter Lab (をブラウザーで使う)
+## 2 オプションD – 従来型Jupyter / Jupyter Lab (をブラウザーで使用)
 
-> **対象となる人?**  
-> 従来のJupyterインターフェースが好きな方、またはVS Codeを使わずにノートブックを実行したい方におすすめです。  
+> **対象となる方?**  
+> 従来型のJupyterインターフェイスを好む方、またはVS Codeを使わずにノートブックを実行したい方。  
 
 ### ステップ1 Jupyterがインストールされていることを確認する
 
-Jupyterをローカルで起動するには、ターミナルを開き、/コマンドラインでコースのディレクトリに移動して、次を実行します：
+Jupyterをローカルで起動するには、ターミナル/コマンドラインを開いてコースディレクトリに移動し、次を実行します：
 
 ```bash
 jupyter notebook
@@ -152,38 +158,38 @@ jupyter notebook
 jupyterhub
 ```
 
-これによりJupyterが起動し、アクセス用URLがコマンドラインのウィンドウに表示されます。
+これによりJupyterのインスタンスが起動し、アクセス用のURLがコマンドラインウィンドウに表示されます。
 
 URLにアクセスすると、コースの概要が表示され、任意の `*.ipynb` ファイルに移動できます。たとえば、 `08-building-search-applications/python/oai-solution.ipynb`.
 
 ## 3. APIキーを追加する
 
-あらゆる種類のアプリケーションを開発する際、APIキーを安全に保管することが重要です。APIキーをコードに直接保存しないことをおすすめします。キーを公開リポジトリにコミットすると、セキュリティ上の問題が発生したり、悪意のある第三者に利用されて予期しない費用が発生したりする可能性があります。
-Python用の `.env` ファイルを作成し、Microsoft Foundry Modelsの認証情報を追加する手順を以下に説明します：
+あらゆる種類のアプリケーションを構築する際は、APIキーを安全に保管することが重要です。APIキーをコードに直接保存しないことをお勧めします。これらの情報を公開リポジトリにコミットすると、セキュリティ上の問題が生じたり、悪意ある第三者に使用されて予期しない費用が発生したりする可能性があります。
+Python用の `.env` ファイルを作成し、Microsoft Foundry Modelsの認証情報を追加する手順を説明します：
 
-> **注:** このガイドでは [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [を使用します。レッスン17では同じPythonの最小バージョンを使用しますが、モデルAPIキーではなくMicrosoft Entra ID認証を使用します。レッスン内のセットアップ手順に従ってください。完全にオフラインで作業したい場合は、](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) を参照してください。 [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **注意:** このセクションでは、キーを使う [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) の例を設定します。お使いのリソースでAPIキーが無効になっている場合は、このコースのためだけにキーを有効にしないでください。代わりに [キー不要のレッスン06のセットアップ](./03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation) または [レッスン17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)を使用してください。Foundry Localにはクラウドキーは不要ですが、モデルの初回/ランタイムのダウンロードにはネットワーク接続が必要であり、プレビューサポートの期間は未確認です。
 
-1. <strong>プロジェクトのディレクトリに移動する</strong>: ターミナルまたはコマンドプロンプトを開き、 `.env` ファイルを作成するプロジェクトのルートディレクトリに移動します。
+1. <strong>プロジェクトディレクトリに移動する</strong>: ターミナルまたはコマンドプロンプトを開き、 `.env` ファイルを作成するプロジェクトのルートディレクトリに移動します。
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **作成する `.env` ファイル**: お好みのテキストエディターを使って、次の名前のファイルを新規作成します `.env`。コマンドラインを使う場合は、次のコマンドを使えます `touch` (Unix系システムの場合) または `echo` (Windowsの場合):
+2. **ファイルを `.env` 作成する**: 使い慣れたテキストエディターで、次の名前の新しいファイルを作成します： `.env`。コマンドラインを使う場合は、 `touch` (Unix系システムでは) を、 `echo` (Windowsでは):
 
-   Unix系システム：
+   を使用できます。
 
    ```bash
    touch .env
    ```
 
-   Windows：
+   Windowsの場合：
 
    ```cmd
    echo . > .env
    ```
 
-3. **ファイルを編集する `.env` ファイル**: ファイルを開きます `.env` テキストエディターで (（例：VS Code、Notepad++、その他のエディター）。ファイルに次の行を追加し、プレースホルダーを実際のMicrosoft FoundryプロジェクトのエンドポイントとAPIキーに置き換えます：)」
+3. **ファイルを `.env` 編集する**: ファイルを `.env` テキストエディターで開きます (（例：VS Code、Notepad++、その他のエディター）)。以下の行をファイルに追加し、プレースホルダーを実際のMicrosoft FoundryプロジェクトのエンドポイントとAPIキーに置き換えてください：
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
@@ -192,13 +198,13 @@ Python用の `.env` ファイルを作成し、Microsoft Foundry Modelsの認証
 
 4. <strong>ファイルを保存する</strong>: 変更を保存して、テキストエディターを閉じます。
 
-5. **インストールする `python-dotenv`**: まだインストールしていない場合は、 `python-dotenv` ファイルから環境変数を読み込むためのパッケージを、Pythonアプリケーションに `.env` インストールする必要があります。次のコマンドでインストールできます `pip`:
+5. **インストール `python-dotenv`**: まだインストールしていない場合は、 `python-dotenv` パッケージをインストールして、環境変数を `.env` ファイルからPythonアプリケーションに読み込む必要があります。次のコマンドでインストールできます。 `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Pythonスクリプトで環境変数を読み込む**: Pythonスクリプトで、 `python-dotenv` ファイルから環境変数を読み込むために、次のパッケージを使います `.env` ファイル：
+6. **Pythonスクリプトで環境変数を読み込む**: Pythonスクリプトでは、 `python-dotenv` パッケージを使って環境変数を `.env` ファイルから読み込みます：
 
    ```python
    from dotenv import load_dotenv
@@ -214,14 +220,14 @@ Python用の `.env` ファイルを作成し、Microsoft Foundry Modelsの認証
    print(endpoint)
    ```
 
-これで完了です! の作成に成功し、Microsoft Foundry Modelsの認証情報を追加して、 `.env` Pythonアプリケーションに読み込みました。
+以上です! これで `.env` ファイルを作成し、Microsoft Foundry Modelsの認証情報を追加して、Pythonアプリケーションに読み込めました。
 
-🔐 .envをコミットしないでください。.gitignoreにすでに追加されています。
+🔐 .envは絶対にコミットしないでください。.gitignoreにすでに含まれています。
 プロバイダーごとの詳しい手順は、 [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. 次のステップ
 
-| やりたいこと…          | 移動先…                                                                  |
+| やりたいこと          | 移動先                                                                  |
 |---------------------|-------------------------------------------------------------------------|
 | レッスン1を始める      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
 | LLMプロバイダーをセットアップする | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
@@ -229,15 +235,15 @@ Python用の `.env` ファイルを作成し、Microsoft Foundry Modelsの認証
 
 ## 5. トラブルシューティング
 
-| 症状                                   | 解決方法                                                             |
+| 症状                                   | 対処方法                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| `python not found`                        | PythonをPATHに追加するか、インストール後にターミナルを再度開いてください            |
-| `pip` wheelをビルドできない (Windows)       | `pip install --upgrade pip setuptools wheel` その後、もう一度試してください。        |
-| `ModuleNotFoundError: dotenv`             | 実行する `pip install -r requirements.txt` (環境がインストールされていない).   |
+| `python not found`                        | PythonをPATHに追加するか、インストール後にターミナルを開き直してください            |
+| `pip` wheelをビルドできない (Windows)       | `pip install --upgrade pip setuptools wheel` の場合は、その後もう一度試してください。        |
+| `ModuleNotFoundError: dotenv`             | を実行してください `pip install -r requirements.txt` (環境がインストールされていない).   |
 | Dockerのビルドに失敗する <em>空き容量がありません</em>        | Docker Desktop ▸ <em>設定</em> ▸ <em>リソース</em> → ディスクサイズを増やしてください。 |
-| VS Codeが再度開くよう何度も求める         | 両方のオプションが有効になっている可能性があります。どちらか一方を選んでください (venv <strong>または</strong> コンテナー)|
-| OpenAIの401エラー / 429エラー                   | を確認してください `OPENAI_API_KEY` 値 / リクエストのレート制限。             |
-| Condaで指定したPythonが見つからない    | 選択したチャネルで利用可能なバージョンを確認するか、Python.orgのリリースを使う場合はオプションAを利用してください。 |
+| VS Codeで再度開くよう繰り返し求められる         | 両方のオプションが有効になっている可能性があります。どちらか一方を選んでください： (venv <strong>または</strong> コンテナー)|
+| OpenAIの401エラー / 429エラー                   | を確認してください `OPENAI_API_KEY` の値と / リクエストのレート制限を確認してください。             |
+| Condaで指定したPythonが見つからない    | 選択したチャネルで利用可能なバージョンを確認するか、Python.orgのリリースを使う場合はオプションAを選んでください。 |
 
 ---
 

@@ -4,114 +4,120 @@
 
 > _(Spustelėkite aukščiau esantį paveikslėlį, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
 
-Iki šiol šioje mokymosi programoje matėte, kad yra pagrindinės sąvokos, tokios kaip užklausos (promptai), ir net visa disciplina, vadinama „užklausų inžinerija“. Daugelis įrankių, su kuriais galite bendrauti, pavyzdžiui, ChatGPT, Office 365, Microsoft Power Platform ir kiti, leidžia naudoti užklausas tam, kad pasiektumėte tam tikrą tikslą.
+Šioje mokymo programoje jau susipažinote su pagrindinėmis sąvokomis, tokiomis kaip užklausos, ir net su ištisa disciplina, vadinama „užklausų inžinerija“. Daugelis įrankių, su kuriais galite sąveikauti, pavyzdžiui, ChatGPT, Office 365, Microsoft Power Platform ir kiti, leidžia naudoti užklausas įvairioms užduotims atlikti.
 
-Norėdami pridėti tokio pobūdžio patirtį programėlėje, turite suprasti užklausų, atsakymų sąvokas ir pasirinkti biblioteką darbui. Būtent to mokysitės šiame skyriuje.
+Norėdami įtraukti tokią funkciją į programą, turite suprasti tokias sąvokas kaip užklausos ir generuojami atsakymai bei pasirinkti biblioteką darbui. Būtent to ir išmoksite šiame skyriuje.
 
 ## Įvadas
 
 Šiame skyriuje:
 
-- Sužinosite apie openai biblioteką ir jos pagrindines sąvokas.
-- Sukursite teksto generavimo programėlę naudodami openai.
-- Suprasite, kaip naudojant tokius parametrus kaip užklausa, temperatūra ir žetonai kurti teksto generavimo programėlę.
+- Sužinosite apie openai biblioteką ir pagrindines jos sąvokas.
+- Sukursite teksto generavimo programą naudodami openai.
+- Suprasite, kaip kuriant teksto generavimo programą naudoti tokias sąvokas kaip užklausa, temperatūra ir žetonai.
 
 ## Mokymosi tikslai
 
-Pamokos pabaigoje gebėsite:
+Baigę šią pamoką gebėsite:
 
-- Paaiškinti, kas yra teksto generavimo programėlė.
-- Sukurti teksto generavimo programėlę naudodami openai.
-- Konfigūruoti programėlę naudoti daugiau arba mažiau žetonų bei keisti temperatūrą, kad išvestis būtų įvairi.
+- Paaiškinti, kas yra teksto generavimo programa.
+- Sukurti teksto generavimo programą naudojant openai.
+- Sukonfigūruoti programą taip, kad ji naudotų daugiau arba mažiau žetonų, ir pakeisti temperatūrą, kad rezultatai būtų įvairesni.
 
-## Kas yra teksto generavimo programėlė?
+## Kas yra teksto generavimo programa?
 
-Paprastai kuriant programėlę ji turi tam tikrą sąsają, pavyzdžiui:
+Paprastai kuriama programa turi tam tikrą sąsają, pavyzdžiui:
 
-- Pagrįsta komandomis. Konsolinės programėlės yra tipinės programėlės, kuriose įrašote komandą ir ji atlieka užduotį. Pavyzdžiui, `git` yra komandinė programėlė.
-- Vartotojo sąsaja (UI). Kai kurios programėlės turi grafinę vartotojo sąsają (GUI), kur paspaudžiate mygtukus, įrašote tekstą, pasirenkate parinktis ir pan.
+- Komandinė sąsaja. Konsolės programos yra tipiškas pavyzdys: įvedate komandą, o programa atlieka užduotį. Pavyzdžiui, `git` yra komandinės sąsajos programa.
+- Naudotojo sąsaja (UI). Kai kurios programos turi grafines naudotojo sąsajas (GUI) kuriose galite spustelėti mygtukus, įvesti tekstą, pasirinkti parinktis ir atlikti kitus veiksmus.
 
-### Konsolinės ir UI programėlės yra ribotos
+### Konsolės ir naudotojo sąsajos programų galimybės ribotos
 
-Palyginkite su komandine programėle, kurioje rašote komandą:
+Palyginkime su komandine programa, kurioje įvedate komandą:
 
-- **Ji ribota**. Negalite įvesti bet kokios komandos, tik tas, kurias palaiko programėlė.
-- **Kalbinė ribotybė**. Kai kurios programėlės palaiko daugybę kalbų, tačiau numatytasis programėlės režimas skirtas konkrečiai kalbai, nors galite pridėti palaikymą daugiau kalbų.
+- **Ribotos galimybės**. Negalite įvesti bet kokios komandos, tik tas, kurias programa palaiko.
+- **Priklausomybė nuo kalbos**. Kai kurios programos palaiko daug kalbų, tačiau pagal numatytuosius nustatymus programa kuriama konkrečiai kalbai, net jei galima pridėti kitų kalbų palaikymą.
 
-### Teksto generavimo programėlių privalumai
+### Teksto generavimo programų privalumai
 
-Tai kaip skiriasi teksto generavimo programėlė?
+Kuo skiriasi teksto generavimo programa?
 
-Teksto generavimo programėlėje turite daugiau lankstumo, nesate apriboti komandų rinkiniu ar konkrečia įvesties kalba. Vietoje to galite naudoti natūralią kalbą sąveikai su programėle. Kitas privalumas - programėlėje jau bendraujate su duomenų šaltiniu, kuris buvo apmokytas didžiuliu informacijos korpusu, tuo tarpu tradicinė programėlė gali būti ribota duomenų baze.
+Teksto generavimo programa suteikia daugiau lankstumo: jūsų neriboja komandų rinkinys ar konkreti įvesties kalba. Vietoj to galite bendrauti su programa natūralia kalba. Dar vienas privalumas – naudojate duomenų šaltinį, kuris buvo išmokytas pasitelkus didžiulį informacijos rinkinį, o tradicinę programą gali riboti duomenų bazėje esanti informacija.
 
-### Ką galima sukurti su teksto generavimo programėle?
+### Ką galiu sukurti naudodamas teksto generavimo programą?
 
-Galite sukurti daugybę dalykų, pavyzdžiui:
+Galite sukurti daug įvairių dalykų. Pavyzdžiui:
 
-- **Chatbotą**. Chatbotas, atsakinėjantis į klausimus apie temas, kaip jūsų įmonė ir jos produktai, galėtų būti puikus pasirinkimas.
-- **Pagalbą**. Dideli kalbos modeliai (LLM) puikiai tinka tokiems darbams kaip teksto santraukos, įžvalgų išgavimas, CV rašymas ir kt.
-- **Kodo asistentą**. Priklausomai nuo naudojamo kalbos modelio, galite sukurti kodo asistentą, kuris padeda rašyti programinį kodą. Pavyzdžiui, galite naudoti produktus kaip GitHub Copilot ar ChatGPT, kad jums padėtų rašyti kodą.
+- **Pokalbių robotą**. Geras pasirinkimas galėtų būti pokalbių robotas, atsakantis į klausimus apie jūsų įmonę ir jos produktus.
+- **Pagalbininką**. Didieji kalbos modeliai puikiai apibendrina tekstus, padeda įžvelgti juose svarbią informaciją, kuria tekstus, pavyzdžiui, gyvenimo aprašymus, ir atlieka kitas užduotis.
+- **Kodo rašymo asistentą**. Atsižvelgdami į naudojamą kalbos modelį, galite sukurti kodo rašymo asistentą, kuris padės rašyti kodą. Pavyzdžiui, tam galite naudoti GitHub Copilot arba ChatGPT.
 
 ## Kaip pradėti?
 
-Reikia rasti būdą integruotis su LLM, dažniausiai tai atliekama šiais dviem būdais:
+Pirmiausia reikia rasti būdą integruoti didįjį kalbos modelį. Paprastai tam naudojamas vienas iš dviejų būdų:
 
-- Naudoti API. Čia kuriate žiniatinklio užklausas su savo užklausa (promptu) ir gaunate sugeneruotą tekstą atgal.
-- Naudoti biblioteką. Bibliotekos supaprastina API kvietimus ir daro juos lengviau naudojamus.
+- Naudoti API. Tokiu atveju sukuriate žiniatinklio užklausas su savo užduotimi ir gaunate sugeneruotą tekstą.
+- Naudoti biblioteką. Bibliotekos apgaubia API iškvietimus ir palengvina jų naudojimą.
 
-## Bibliotekos / SDK
+Prieš diegdami Microsoft Foundry, vadovaukitės [teikėjo ir gyvavimo ciklo nustatymo instrukcijomis](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+. [Atskiros Python programos pavyzdyje](../../../06-text-generation-apps/python/githubmodels-app.py?WT.mc_id=academic-105485-koreyst)
+galima naudoti leidžiamą ištekliaus raktą arba [autentifikavimą per Microsoft Entra ID be rakto](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation).
+Šis autentifikavimo būdo pasirinkimas taikomas tik šiam scenarijui; interaktyviuosiuose bloknotuose ir
+TypeScript pavyzdžiuose išlieka dokumentacijoje aprašyta raktais pagrįsta sąranka.
 
-Keletas gerai žinomų bibliotekų darbui su LLM:
+## Bibliotekos/SDK
 
-- **openai**, ši biblioteka leidžia lengvai jungtis prie jūsų modelio ir siųsti užklausas.
+Yra keletas gerai žinomų darbo su didžiaisiais kalbos modeliais bibliotekų, pavyzdžiui:
 
-Taip pat yra didesnio lygio bibliotekų, pavyzdžiui:
+- **openai**, ši biblioteka leidžia lengvai prisijungti prie modelio ir siųsti jam užklausas.
 
-- **Langchain**. Langchain yra gerai žinoma ir palaiko Python.
+Taip pat yra aukštesniu lygmeniu veikiančių bibliotekų, pavyzdžiui:
+
+- **Langchain**. Langchain yra gerai žinoma biblioteka, palaikanti Python.
 - **Semantic Kernel**. Semantic Kernel yra Microsoft biblioteka, palaikanti kalbas C#, Python ir Java.
 
-## Pirmoji programėlė naudojant openai
+## Pirmoji programa naudojant openai
 
-Pažiūrėkime, kaip galime sukurti pirmąją programėlę, kokios bibliotekos reikalingos, kiek reikia nustatymų ir pan.
+Pažiūrėkime, kaip galime sukurti pirmąją programą, kokių bibliotekų ir kitų priemonių tam reikia.
 
 ### Įdiekite openai
 
-Yra daug bibliotekų, skirtų bendrauti su OpenAI arba Azure OpenAI. Taip pat galima naudoti įvairias programavimo kalbas, pvz., C#, Python, JavaScript, Java ir kt. Mes pasirinkome naudoti `openai` Python biblioteką, todėl ją įdiegsime naudodami `pip`.
+Yra daug bibliotekų, skirtų sąveikai su OpenAI arba Azure OpenAI. Taip pat galima naudoti įvairias programavimo kalbas, pavyzdžiui, C#, Python, JavaScript, Java ir kitas. Pasirinkome Python biblioteką `openai` , todėl jai įdiegti naudosime `pip` .
 
 ```bash
 pip install openai
 ```
 
-### Sukurkite resursą
+### Sukurkite išteklių
 
 Turite atlikti šiuos veiksmus:
 
-- Sukurkite paskyrą Azure [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-- Gaukite prieigą prie Azure OpenAI. Eikite į [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) ir pateikite prieigos užklausą.
+- Sukurkite Azure paskyrą [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
+- Gaukite prieigą prie Azure OpenAI. Eikite į [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) ir paprašykite prieigos.
 
   > [!NOTE]
-  > Rašymo metu reikia prašyti prieigos prie Azure OpenAI.
+  > Rašymo metu norint gauti prieigą prie Azure OpenAI reikia pateikti paraišką.
 
 - Įdiekite Python <https://www.python.org/>
-- Sukurkite Azure OpenAI paslaugos resursą. Šiame vadove rasite, kaip [sukurti resursą](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Sukurkite Azure OpenAI Service išteklių. Kaip tai padaryti, žr. šiame vadove: [ištekliaus kūrimas](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
-### Suraskite API raktą ir galinį tašką
+### Raskite API raktą ir galinį tašką
 
-Dabar turite nurodyti savo `openai` bibliotekai, kokį API raktą naudoti. Norėdami rasti API raktą, eikite į „Raktai ir galiniai taškai“ skyrių savo Azure OpenAI resurse ir nukopijuokite „Raktas 1“ reikšmę.
+Dabar turite nurodyti bibliotekai `openai` , kurį API raktą naudoti. Norėdami jį rasti, atverkite Azure OpenAI ištekliaus skiltį „Keys and Endpoint“ ir nukopijuokite „Key 1“ reikšmę.
 
-![Raktai ir galinio taško valdiklis Azure portale](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Ištekliaus skydelis „Keys and Endpoint“ Azure portale](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Dabar, kai turite šią informaciją nukopijuotą, nurodysime bibliotekoms ją naudoti.
+Nukopijavę šią informaciją, nurodykime bibliotekoms ją naudoti.
 
 > [!NOTE]
-> Vertinga API raktą atskirti nuo kodo. Tai galite padaryti naudodami aplinkos kintamuosius.
+> API raktą verta laikyti atskirai nuo kodo. Tai galite padaryti naudodami aplinkos kintamuosius.
 >
-> - Nustatykite aplinkos kintamąjį `OPENAI_API_KEY` savo API raktu.
+> - Nustatykite aplinkos kintamojo `OPENAI_API_KEY` reikšmę į savo API raktą.
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Azure konfigūravimas
+### Azure konfigūracijos nustatymas
 
-Jei naudojate Azure OpenAI (dabar „Microsoft Foundry“ dalis), štai kaip nustatyti konfigūraciją. Naudojame standartinį `OpenAI` klientą, nukreiptą į Azure OpenAI `/openai/v1/` galinį tašką, kuris veikia su „Responses“ API ir nereikalauja `api_version`:
+Jei naudojate Azure OpenAI (dabar priklausančią Microsoft Foundry), štai kaip nustatyti konfigūraciją. Naudojame standartinį `OpenAI` klientą, nukreiptą į Azure OpenAI `/openai/v1/` galinį tašką, kuris veikia su Responses API ir kuriam nereikia `api_version`:
 
 ```python
 import os
@@ -123,50 +129,50 @@ client = OpenAI(
 )
 ```
 
-Aukščiau nustatome:
+Aukščiau nustatome šiuos parametrus:
 
-- `api_key`, tai jūsų API raktas, rastas Azure portale arba Microsoft Foundry portale.
-- `base_url`, tai jūsų Foundry resurso galinis taškas su prierašu `/openai/v1/`. Stabilus v1 galinis taškas veikia tiek OpenAI, tiek Azure OpenAI be `api_version` valdymo.
+- `api_key`– tai jūsų API raktas, kurį rasite Azure arba Microsoft Foundry portale.
+- `base_url`– tai jūsų Foundry ištekliaus galinis taškas, prie kurio pridėta `/openai/v1/` . Stabilus v1 galinis taškas veikia tiek su OpenAI, tiek su Azure OpenAI ir nereikalauja `api_version` valdymo.
 
-> [!NOTE] > `os.environ` skaito aplinkos kintamuosius. Jį galite naudoti skaityti aplinkos kintamuosius, tokius kaip `AZURE_OPENAI_API_KEY` ir `AZURE_OPENAI_ENDPOINT`. Nustatykite šiuos aplinkos kintamuosius terminale arba naudodami biblioteką kaip `dotenv`.
+> [!NOTE] > `os.environ` nuskaito aplinkos kintamuosius. Galite jį naudoti tokiems aplinkos kintamiesiems nuskaityti kaip `AZURE_OPENAI_API_KEY` ir `AZURE_OPENAI_ENDPOINT`. Nustatykite šiuos aplinkos kintamuosius terminale arba naudodami tokią biblioteką kaip `dotenv`.
 
 ## Teksto generavimas
 
-Tekstą generuoti galima naudojant „Responses“ API per `responses.create` metodą. Štai pavyzdys:
+Tekstas generuojamas naudojant Responses API ir metodą `responses.create` . Štai pavyzdys:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # this is your model deployment name
+    model="gpt-6-luna",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-Aukščiau pateiktame kode sukuriame atsakymą ir perduodame modelį, kurį norime naudoti, bei užklausą. Tada atspausdiname sugeneruotą tekstą naudodami `response.output_text`.
+Aukščiau pateiktame kode sukuriame atsakymą ir perduodame norimą naudoti modelį bei užklausą. Tada išvedame sugeneruotą tekstą naudodami `response.output_text`.
 
-### Daugkartinės pokalbių sesijos
+### Kelių žingsnių pokalbiai
 
-„Responses“ API puikiai tinka tiek vienkartiniam teksto generavimui, tiek daugkartiniams chatbotams - pateikiate pranešimų sąrašą `input`, kad sukurtumėte pokalbį:
+Responses API tinka ir vieno žingsnio tekstui generuoti, ir kelių žingsnių pokalbių robotams: norėdami sukurti pokalbį, pateikite pranešimų sąrašą parametre `input` :
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(api_key="sk-...")
 
-response = client.responses.create(model="gpt-5-mini", input="Hello world", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Hello world", store=False)
 print(response.output_text)
 ```
 
-Daugiau apie šią funkciją sužinosite būsimame skyriuje.
+Daugiau apie šią funkciją sužinosite kitame skyriuje.
 
-## Užduotis – jūsų pirma teksto generavimo programėlė
+## Pratimas – jūsų pirmoji teksto generavimo programa
 
-Dabar, kai išmokome nustatyti ir konfigūruoti openai, laikas sukurti jūsų pirmąją teksto generavimo programėlę. Norėdami sukurti programėlę, atlikite šiuos veiksmus:
+Dabar, kai išmokome įdiegti ir sukonfigūruoti openai, metas sukurti pirmąją teksto generavimo programą. Atlikite šiuos veiksmus:
 
-1. Sukurkite virtualią aplinką ir įdiekite openai:
+1. Sukurkite virtualiąją aplinką ir įdiekite openai:
 
    ```bash
    python -m venv venv
@@ -175,12 +181,12 @@ Dabar, kai išmokome nustatyti ir konfigūruoti openai, laikas sukurti jūsų pi
    ```
 
    > [!NOTE]
-   > Jei naudojate Windows, įveskite `venv\Scripts\activate` vietoje `source venv/bin/activate`.
+   > Jei naudojate Windows, įveskite `venv\Scripts\activate` vietoj `source venv/bin/activate`.
 
    > [!NOTE]
-   > Suraskite savo Azure OpenAI raktą apsilankę [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst), ieškodami `Open AI`, pasirinkite `Open AI resource` ir tada `Keys and Endpoint` ir nukopijuokite `Key 1` reikšmę.
+   > Norėdami rasti Azure OpenAI raktą, eikite į [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) ir ieškokite `Open AI` , tada pasirinkite `Open AI resource` , po to pasirinkite `Keys and Endpoint` ir nukopijuokite `Key 1` reikšmę.
 
-1. Sukurkite failą _app.py_ ir įklijuokite jame šį kodą:
+1. Sukurkite failą _app.py_ ir įrašykite į jį šį kodą:
 
    ```python
    import os
@@ -203,9 +209,9 @@ Dabar, kai išmokome nustatyti ir konfigūruoti openai, laikas sukurti jūsų pi
    ```
 
    > [!NOTE]
-   > Jei naudojate paprastą OpenAI (ne Azure), naudokite `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (be `base_url`) ir perduokite modelio pavadinimą, pvz., `gpt-5-mini`, o ne diegimo vardą.
+   > Jei naudojate tiesiogiai OpenAI (ne Azure), naudokite `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (be `base_url`) ir vietoj dieginio pavadinimo perduokite modelio pavadinimą, pavyzdžiui, `gpt-6-luna` . Peržiūrėkite [konkretaus teikėjo gyvavimo ciklo apžvalgą](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review); Azure ir tiesiogiai naudojamos OpenAI tvarkaraščiai skiriasi.
 
-   Turėtumėte pamatyti tokį išvesties rezultatą:
+   Turėtumėte pamatyti maždaug tokį rezultatą:
 
    ```output
     very unhappy _____.
@@ -213,25 +219,25 @@ Dabar, kai išmokome nustatyti ir konfigūruoti openai, laikas sukurti jūsų pi
    Once upon a time there was a very unhappy mermaid.
    ```
 
-## Skirtingų tipų užklausos skirtingiems tikslams
+## Skirtingų tipų užklausos skirtingoms užduotims
 
-Dabar, kai matėte, kaip generuoti tekstą naudojant užklausą, turite veikiančią programą, kurią galite keisti ir naudoti generuoti įvairiems tekstams.
+Dabar jau matėte, kaip generuoti tekstą naudojant užklausą. Taip pat turite veikiančią programą, kurią galite keisti, kad generuotumėte įvairių tipų tekstą.
 
-Užklausos gali būti naudojamos įvairioms užduotims, pavyzdžiui:
+Užklausas galima naudoti įvairioms užduotims. Pavyzdžiui:
 
-- **Generuoti tam tikrą teksto rūšį**. Pavyzdžiui, galite sugeneruoti eilėraštį, klausimus viktorinai ir pan.
-- **Ieškoti informacijos**. Galite naudoti užklausas informacijos paieškai, pvz., "Ką reiškia CORS tinklapių kūrime?".
-- **Generuoti kodą**. Galite naudoti užklausas kodo generavimui, pavyzdžiui, reguliariosios išraiškos kūrimui el. pašto validavimui ar net visos programos, kaip tinklapio programėlės, generavimui.
+- **Generuoti tam tikro tipo tekstą**. Pavyzdžiui, galite sugeneruoti eilėraštį, viktorinos klausimus ir pan.
+- **Ieškoti informacijos**. Galite naudoti užklausas informacijai ieškoti, pavyzdžiui: „Ką žiniatinklio kūrime reiškia CORS?“
+- **Generuoti kodą**. Galite naudoti užklausas kodui generuoti, pavyzdžiui, sukurti reguliariąją išraišką el. pašto adresams tikrinti. O kodėl nesugeneravus visos programos, pavyzdžiui, žiniatinklio programos?
 
-## Praktinis pavyzdys: receptų generatorius
+## Praktiškesnis pavyzdys: receptų generatorius
 
-Įsivaizduokite, kad namuose turite ingredientų ir norite ką nors pagaminti. Tam reikia recepto. Receptus galima rasti naudodami paieškos sistemą arba naudoti LLM.
+Įsivaizduokite, kad namuose turite ingredientų ir norite ką nors pagaminti. Tam reikia recepto. Jo galite ieškoti paieškos sistemoje arba pasitelkti didįjį kalbos modelį.
 
-Galite sukurti tokią užklausą:
+Galėtumėte parašyti tokią užklausą:
 
-> „Parodyk 5 receptus patiekalams su šiais ingredientais: vištiena, bulvės ir morkos. Kiekvienam receptui išvardink visus naudojamus ingredientus“
+> „Pateik 5 patiekalų receptus iš šių ingredientų: vištienos, bulvių ir morkų. Prie kiekvieno recepto išvardyk visus naudojamus ingredientus.“
 
-Gavę aukščiau nurodytą užklausą, galite gauti panašų atsakymą:
+Į šią užklausą galite gauti maždaug tokį atsakymą:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +301,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-Šis rezultatas puikus – žinau, ką gaminti. Dabar galėtų būti naudinga tai patobulinti:
+Rezultatas puikus – žinau, ką gaminti. Dabar būtų naudinga atlikti šiuos patobulinimus:
 
-- Išfiltruoti ingredientus, kurių nemėgstu arba kuriems esu alergiškas.
-- Paruošti pirkinių sąrašą, jei namuose neturiu visų ingredientų.
+- Atmesti ingredientus, kurių nemėgstu arba kuriems esu alergiškas.
+- Sudaryti pirkinių sąrašą, jei namuose neturiu visų ingredientų.
 
-Dėl šių priežasčių pridėsime papildomą užklausą:
+Šiems atvejams pridėkime papildomą užklausą:
 
-> „Prašau pašalinti receptus su česnaku, nes man alergija, ir pakeisti jį kitu ingredientu. Taip pat paruošk pirkinių sąrašą receptams, atsižvelgiant, kad namuose jau turiu vištieną, bulves ir morkas.“
+> „Pašalink receptus su česnakais, nes esu jiems alergiškas, ir pakeisk juos kitais. Taip pat sudaryk receptams reikalingų pirkinių sąrašą, atsižvelgdamas į tai, kad namuose jau turiu vištienos, bulvių ir morkų.“
 
-Dabar gausite naują rezultatą, būtent:
+Dabar gausite naują rezultatą:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +377,20 @@ Shopping List:
 - Pepper
 ```
 
-Tai jūsų penki receptai be česnako, taip pat pirkinių sąrašas, atsižvelgiant į tai, ką jau turite namuose.
+Tai jūsų penki receptai be česnakų ir pirkinių sąrašas, sudarytas atsižvelgiant į tai, ką jau turite namuose.
 
-## Užduotis – sukurkite receptų generatorių
+## Pratimas – sukurkite receptų generatorį
 
-Dabar, kai pademonstravome scenarijų, parašykite kodą, atitinkantį šį scenarijų. Atlikite šiuos žingsnius:
+Dabar, kai aptarėme scenarijų, parašykime jį įgyvendinantį kodą. Atlikite šiuos veiksmus:
 
-1. Naudokitės esamu _app.py_ failu kaip pradiniu tašku
-1. Raskite `prompt` kintamąjį ir pakeiskite jo kodą taip:
+1. Pradėkite nuo esamo failo _app.py_ .
+1. Raskite kintamąjį `prompt` ir pakeiskite jo kodą taip:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   Dabar paleidus kodą, turėtumėte pamatyti panašią išvestį:
+   Paleidę kodą turėtumėte pamatyti maždaug tokį rezultatą:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,9 +402,9 @@ Dabar, kai pademonstravome scenarijų, parašykite kodą, atitinkantį šį scen
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > PASTABA, jūsų LLM veikia nedeterministiškai, todėl kiekvieną kartą paleidus programą gali būti skirtingi rezultatai.
+   > PASTABA. Jūsų didysis kalbos modelis yra nedeterministinis, todėl kiekvieną kartą paleidę programą galite gauti skirtingus rezultatus.
 
-   Puiku, dabar pažiūrėkime, kaip galėtume patobulinti programą. Norime užtikrinti, kad kodas būtų lankstus, todėl ingredientų ir receptų kiekį galima būtų keisti.
+   Puiku, pažiūrėkime, kaip galime patobulinti programą. Kad ją būtų lengva pritaikyti, kodas turi būti lankstus, o ingredientus ir receptų skaičių turi būti galima keisti.
 
 1. Pakeiskime kodą taip:
 
@@ -411,7 +417,7 @@ Dabar, kai pademonstravome scenarijų, parašykite kodą, atitinkantį šį scen
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Testinio paleidimo kodas gali atrodyti taip:
+   Kodo bandomasis paleidimas galėtų atrodyti taip:
 
    ```output
    No of recipes (for example, 5): 3
@@ -422,13 +428,13 @@ Dabar, kai pademonstravome scenarijų, parašykite kodą, atitinkantį šį scen
    -Strawberry milk: milk, strawberries, sugar, vanilla extract
    ```
 
-### Tobulinkite pridėdami filtrą ir pirkinių sąrašą
+### Patobulinkite programą pridėdami filtrą ir pirkinių sąrašą
 
-Dabar turime veikiančią programėlę, gebančią kurti receptus, ir ji yra lanksti, nes remiasi vartotojo įvestimis, tiek receptų kiekiu, tiek naudojamais ingredientais.
+Dabar turime veikiančią programą, galinčią kurti receptus. Ji lanksti, nes receptų skaičių ir naudojamus ingredientus nurodo naudotojas.
 
-Toliau norime pridėti šiuos dalykus:
+Norėdami ją dar labiau patobulinti, pridėkime šias funkcijas:
 
-- **Filtruoti ingredientus**. Norime galėti filtruoti nemėgstamus ar alergiškumą sukeliantčius ingredientus. Šiam tikslui galime pakeisti esamą užklausą ir pridėti filtravimo sąlygą pabaigoje:
+- **Ingredientų filtravimas**. Norime turėti galimybę atmesti ingredientus, kurių nemėgstame arba kuriems esame alergiški. Tam galime pakeisti esamą užklausą ir jos pabaigoje pridėti filtro sąlygą:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +442,9 @@ Toliau norime pridėti šiuos dalykus:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  Aukščiau pridėjome `{filter}` į užklausos pabaigą ir iš vartotojo gauname filtro reikšmę.
+  Aukščiau užklausos pabaigoje pridedame `{filter}` ir taip pat gauname filtro reikšmę iš naudotojo.
 
-  Pavyzdinė programos paleidimo įvestis dabar galėtų atrodyti taip:
+  Paleidus programą įvesties pavyzdys dabar gali atrodyti taip:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,41 +511,41 @@ Toliau norime pridėti šiuos dalykus:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Kaip matote, receptai, kuriuose yra pieno, buvo filtruojami. Tačiau jei esate netoleruoti laktozės, gal norėtumėte filtruoti ir receptus su sūriu, tad būtina būti aiškiems.
+  Kaip matote, visi receptai su pienu buvo atmesti. Tačiau jei netoleruojate laktozės, galbūt norėsite atmesti ir receptus su sūriu, todėl svarbu tai aiškiai nurodyti.
 
-- **Paruošti pirkinių sąrašą**. Norime paruošti pirkinių sąrašą atsižvelgiant į tai, ką jau turime namuose.
+- **Pirkinių sąrašo sudarymas**. Norime sudaryti pirkinių sąrašą atsižvelgdami į tai, ką jau turime namuose.
 
-  Šiai funkcijai galime arba spręsti viską vienoje užklausoje, arba padalinti į dvi užklausas. Pabandykime antrą variantą. Čia siūlome pridėti papildomą užklausą, tačiau tam, kad ji veiktų, pirmosios užklausos rezultatą turime pateikti kaip kontekstą antrajai užklausai.
+  Šią funkciją galime pabandyti įgyvendinti viena užklausa arba padalyti į dvi užklausas. Išbandykime antrąjį būdą. Siūlome pridėti papildomą užklausą, tačiau, kad ji veiktų, turime pridėti pirmosios užklausos rezultatą kaip antrosios užklausos kontekstą.
 
-  Raskite kodo dalį, kuri atspausdina pirmosios užklausos rezultatą, ir po ja pridėkite šį kodą:
+  Raskite kodo vietą, kurioje išvedamas pirmosios užklausos rezultatas, ir po ja pridėkite šį kodą:
 
   ```python
   old_prompt_result = response.output_text
   prompt = "Produce a shopping list for the generated recipes and please don't include ingredients that I already have."
 
   new_prompt = f"{old_prompt_result} {prompt}"
-  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
 
   # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
-  Atkreipkite dėmesį į šiuos dalykus:
+  Atkreipkite dėmesį:
 
-  1. Kuriame naują užklausą, pridėdami pirmosios užklausos rezultatą prie naujos užklausos:
+  1. Kuriame naują raginimą, į naują raginimą įtraukdami pirmojo raginimo rezultatą:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. Atliekame naują užklausą, tačiau taip pat atsižvelgiame į žetonų skaičių, kurį prašėme pirmoje užklausoje, taigi šį kartą sakome, kad `max_output_tokens` yra 1200.
+  1. Sukuriame naują užklausą, tačiau atsižvelgiame ir į pirmojo raginimo užklausoje nurodytų žetonų skaičių, todėl šį kartą nurodome, kad `max_output_tokens` yra 1200.
 
      ```python
-     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
      ```
 
-     Paleidus šį kodą, gauname tokią išvestį:
+     Išbandę šį kodą, gauname tokią išvestį:
 
      ```output
      No of recipes (for example, 5): 2
@@ -553,11 +559,11 @@ Toliau norime pridėti šiuos dalykus:
      -Flour, baking powder, baking soda, salt, sugar, egg, buttermilk, butter, apple, nutmeg, cinnamon, allspice
      ```
 
-## Tobulinkite savo aplinką
+## Patobulinkite savo sąranką
 
-Tai, ką turime iki šiol, yra veikiantis kodas, tačiau yra keletas patobulinimų, kuriuos turėtume atlikti norėdami dar labiau pagerinti situaciją. Kai ką reikėtų padaryti:
+Kol kas turime veikiantį kodą, tačiau galime atlikti keletą pakeitimų ir dar labiau viską patobulinti. Štai ką turėtume padaryti:
 
-- **Atskirkite paslaptis nuo kodo**, pavyzdžiui, API raktą. Paslaptys neturėtų būti kodo dalis ir jas reikia saugoti saugioje vietoje. Norėdami atskirti paslaptis nuo kodo, galime naudoti aplinkos kintamuosius ir tokius bibliotekas kaip `python-dotenv`, kad juos užkrautume iš failo. Štai kaip tai atrodytų kode:
+- **Atskirkite slaptus duomenis nuo kodo**, pavyzdžiui, API raktą. Slapti duomenys neturėtų būti kode – juos reikėtų saugoti saugioje vietoje. Norėdami atskirti slaptus duomenis nuo kodo, galime naudoti aplinkos kintamuosius ir tokias bibliotekas kaip `python-dotenv` kad įkeltume juos iš failo. Štai kaip tai atrodytų kode:
 
   1. Sukurkite `.env` failą su tokiu turiniu:
 
@@ -565,7 +571,7 @@ Tai, ką turime iki šiol, yra veikiantis kodas, tačiau yra keletas patobulinim
      OPENAI_API_KEY=sk-...
      ```
 
-     > Pastaba, Azure OpenAI Microsoft Foundry platformoje reikia nustatyti šiuos aplinkos kintamuosius:
+     > Atkreipkite dėmesį: naudojant „Azure OpenAI“ sistemoje „Microsoft Foundry“, vietoj jų reikia nustatyti šiuos aplinkos kintamuosius:
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -573,7 +579,7 @@ Tai, ką turime iki šiol, yra veikiantis kodas, tačiau yra keletas patobulinim
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     Kode aplinkos kintamuosius užkrausite taip:
+     Kode aplinkos kintamuosius įkeltumėte taip:
 
      ```python
      import os
@@ -585,45 +591,45 @@ Tai, ką turime iki šiol, yra veikiantis kodas, tačiau yra keletas patobulinim
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Žodis apie žetonų ilgį**. Reikėtų apsvarstyti, kiek žetonų reikia norimam tekstui sugeneruoti. Žetonai kainuoja pinigus, todėl, kur įmanoma, verta taupyti jų naudojimą. Pavyzdžiui, ar galime formuluoti užklausą taip, kad panaudotume mažiau žetonų?
+- **Keletas žodžių apie žetonų skaičių**. Turėtume apsvarstyti, kiek žetonų reikia norimam tekstui sugeneruoti. Žetonai kainuoja, todėl, kai įmanoma, reikėtų stengtis jų naudoti taupiai. Pavyzdžiui, ar galime suformuluoti raginimą taip, kad reikėtų mažiau žetonų?
 
-  Norėdami keisti panaudojamų žetonų skaičių, galite naudoti parametrą `max_output_tokens`. Pavyzdžiui, norint naudoti 100 žetonų, naudotumėte:
-
-  ```python
-  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
-  ```
-
-- **Eksperimentavimas su temperatūra**. Temperatūra - tai aspektas, kurio iki šiol nepaminėjome, tačiau jis svarbus mūsų programos veikimui. Kuo didesnė temperatūros reikšmė, tuo atsitiktinesnis bus išvestis. Atvirkščiai, kuo mažesnė temperatūros reikšmė, tuo labiau prognozuojama bus išvestis. Nuspręskite, ar norite turėti variacijų savo išvestyje, ar ne.
-
-  Norėdami pakeisti temperatūrą, galite naudoti parametrą `temperature`. Pavyzdžiui, norėdami naudoti 0.5 temperatūrą, darykite taip:
+  Norėdami pakeisti naudojamų žetonų skaičių, galite naudoti `max_output_tokens` parametrą. Pavyzdžiui, jei norite naudoti 100 žetonų, tai atrodytų taip:
 
   ```python
-  response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
+  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, reasoning={"effort": "none"}, store=False)
   ```
 
-  > Pastaba, kuo arčiau 1.0, tuo įvairesnė bus išvestis.
+- **Eksperimentuokite su temperatūra**. Iki šiol temperatūros neminėjome, tačiau ji yra svarbus veiksnys, turintis įtakos programos veikimui. Kuo didesnė temperatūros reikšmė, tuo atsitiktinesnė bus išvestis. Ir atvirkščiai – kuo mažesnė temperatūros reikšmė, tuo nuspėjamesnė bus išvestis. Pagalvokite, ar norite, kad išvestis būtų įvairi.
 
-- **Išvedimo modeliai nenaudoja `temperature`**. Tai svarbus 2026 metų pokytis. Dabartiniai nepasenę Microsoft Foundry modeliai yra **išvedimo modeliai** (GPT-5 šeima, o serija) - ir jie **neremia `temperature` ar `top_p`** (taip pat ne `max_tokens`; vietoj to naudokite `max_output_tokens`). Jei siųsite `temperature` į `gpt-5-mini`, gausite klaidą "parametras nepalaikomas". Tad norint išbandyti aukščiau nurodytą temperatūros pavyzdį, nukreipkite jį į modelį, kuris dar palaiko samplaikos valdymą - pavyzdžiui atviras **Llama** modelis, toks kaip `Llama-3.3-70B-Instruct` iš [Microsoft Foundry modelių katalogo](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), kviečiamas per Foundry Models / Azure AI Inference galutinį tašką (taip pat kaip ir `githubmodels-*` pavyzdžiai). Išvedimo modeliams, pavyzdžiui, GPT-5, išvestis valdomas kitaip:
-  - **Užklausų inžinerija** - aiškios instrukcijos, pavyzdžiai ir struktūruota išvestis (žr. pamoką [04 - Užklausų inžinerija](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) atlieka darbą, kurį anksčiau atlikdavo samplaikos valdikliai.
-  - **Išvedimo valdikliai** - parametrai, tokie kaip reasoning effort/verbosity, balansuoja tarp išvedimo gylio, vėlinimo ir sąnaudų.
+  Norėdami pakeisti temperatūrą, galite naudoti `temperature` parametrą. Pavyzdžiui, jei norite nustatyti 0,5 temperatūrą, tai atrodytų taip:
 
-  Trumpai: `temperature`/`top_p` vis dar veikia daugelyje modelių (Llama, Mistral, Phi ir GPT-4.x šeima - nors GPT-4.x eina į pasenimą), tačiau kryptis yra užklausų inžinerija + išvedimo valdikliai išvedimo modeliams, tokiems kaip GPT-5.
+  ```python
+  response = client.responses.create(model=deployment, input=prompt, reasoning={"effort": "none"}, temperature=0.5, store=False)
+  ```
 
-## Užduotis
+  > Atkreipkite dėmesį: kuo reikšmė artimesnė 1,0, tuo įvairesnė bus išvestis.
 
-Šiai užduočiai galite pasirinkti, ką norite kurti.
+- **Mėginių ėmimas priklauso nuo modelio ir samprotavimo nustatymo**. Šiuose pavyzdžiuose naudojame `gpt-6-luna` išjungę samprotavimo režimą. Temperatūros bloknotuose ir „JavaScript“ pavyzdyje naudojamas „Chat Completions“, todėl juose nustatomi `githubmodels-*` ir `reasoning_effort="none"` parametrai. Lygindami temperatūros reikšmes, palikite šį nustatymą. Ankstesniuose `max_completion_tokens` pavyzdžiuose šie mėginių ėmimo valdikliai nebuvo palaikomi, o ankstesnis priglobtas „Llama“ modelis nebebus pasiekiamas iki mūsų peržiūros termino. Jei modelis veikia įjungus samprotavimą, naudokite: `gpt-5-mini` Raginimų kūrimas
+  - **– aiškios instrukcijos, pavyzdžiai ir struktūrizuota išvestis** žr. pamoką (04 – Raginimų kūrimas [atlieka darbą, kurį anksčiau atlikdavo mėginių ėmimo nustatymai.](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) Samprotavimo valdikliai
+  - **– tokie parametrai kaip samprotavimo pastangos** ir išsamumas lemia kompromisą tarp samprotavimo gilumo, delsos ir kainos./Prieš keisdami modelį, peržiūrėkite
 
-Štai keli pasiūlymai:
+  GPT-6 parametrų gaires [ir](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) „Azure“ samprotavimo palaikymo informaciją [Modelis, palaikantis samprotavimą, nebūtinai priima mėginių ėmimo valdiklius. Maža žetonų riba apima ir samprotavimo žetonus, todėl šiuose trumpuose pratimuose samprotavimas išjungtas, kad liktų vietos matomai išvesčiai.](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst) Užduotis
 
-- Patobulinkite receptų generatoriaus programėlę dar labiau. Išbandykite temperatūros reikšmes ir užklausas, kad pamatytumėte, ką galite sukurti.
-- Sukurkite „mokymosi draugą“. Ši programa turėtų sugebėti atsakyti į klausimus apie tam tikrą temą, pavyzdžiui, Python. Galėtumėte naudoti užklausas, tokias kaip „Kas yra tam tikra tema Python?“ arba „Parodyk man kodo pavyzdį tam tikrai temai“.
-- Istorijos robotas, suteikite istorijai gyvybės, nurodykite robotui vaidinti tam tikrą istorinę asmenybę ir užduokite klausimus apie jos gyvenimą ir laikotarpį.
+## Šiai užduočiai galite pasirinkti, ką sukurti.
 
-## Sprendimas
+Štai keletas pasiūlymų:
 
-### Mokymosi draugas
+Patobulinkite receptų generatoriaus programėlę. Paeksperimentuokite su temperatūros reikšmėmis ir raginimais – pažiūrėkite, ką pavyks sukurti.
 
-Žemiau pateikiama pradinė užklausa, pažiūrėkite, kaip ją galite naudoti ir pritaikyti savo nuožiūra.
+- Sukurkite „mokymosi bičiulį“. Ši programėlė turėtų gebėti atsakyti į klausimus apie pasirinktą temą, pavyzdžiui, „Python“. Galite naudoti tokius raginimus kaip „Kas yra tam tikra Python tema?“ arba paprašyti parodyti tam tikros temos kodo pavyzdį ir pan.
+- Istorijos pokalbių robotas: atgaivinkite istoriją, nurodykite robotui įsikūnyti į tam tikrą istorinę asmenybę ir klauskite apie jos gyvenimą bei laikmetį.
+- Sprendimas
+
+## Mokymosi bičiulis
+
+### Toliau pateiktas pradinis raginimas. Pažiūrėkite, kaip galite jį panaudoti ir pritaikyti savo poreikiams.
+
+Istorijos pokalbių robotas
 
 ```text
 - "You're an expert on the Python language
@@ -636,9 +642,9 @@ Tai, ką turime iki šiol, yra veikiantis kodas, tačiau yra keletas patobulinim
     - exercise in code with solutions"
 ```
 
-### Istorijos robotas
+### Štai keletas raginimų, kuriuos galėtumėte naudoti:
 
-Štai keletas užklausų, kurias galėtumėte naudoti:
+Žinių patikrinimas
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -647,23 +653,23 @@ Tai, ką turime iki šiol, yra veikiantis kodas, tačiau yra keletas patobulinim
    Tell me about your greatest accomplishments, in 300 words"
 ```
 
-## Žinių patikrinimas
+## Ką daro temperatūros sąvoka?
 
-Ką daro temperatūros sąvoka?
+Ji valdo, kiek atsitiktinė yra išvestis.
 
-1. Ji kontroliuoja, kiek atsitiktinė yra išvestis.
-1. Ji kontroliuoja, kokio ilgio atsakymas bus.
-1. Ji kontroliuoja, kiek žetonų yra naudojama.
+1. Ji valdo atsakymo ilgį.
+1. Ji valdo, kiek naudojama žetonų.
+1. 🚀 Iššūkis
 
-## 🚀 Iššūkis
+## Atlikdami užduotį pabandykite keisti temperatūrą – nustatykite ją į 0, 0,5 ir 1. Atminkite, kad esant 0 išvestis mažiausiai įvairi, o esant 1 – įvairiausia. Kokia reikšmė geriausiai tinka jūsų programėlei?
 
-Dirbdami prie užduoties, pabandykite kisti temperatūrą, nustatydami ją į 0, 0.5 ir 1. Atminkite, kad 0 reiškia mažiausiai įvairią, o 1 - daugiausiai įvairią išvestį. Kokia reikšmė geriausiai tinka jūsų programėlėje?
+Puikiai padirbėta
 
-## Puikus darbas! Tęskite mokymąsi
+## Tęskite mokymąsi! Baigę šią pamoką, peržiūrėkite mūsų
 
-Baigę šią pamoką, peržiūrėkite mūsų [Generatyviosios AI mokymosi kolekciją](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kad toliau gilintumėte savo žinias apie generatyviąją AI!
+generatyviojo DI mokymosi rinkinį [ir toliau gilinkite žinias apie generatyvųjį DI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) Pereikite prie 7 pamokos, kurioje nagrinėsime, kaip!
 
-Ženkite į 7 pamoką, kurioje žiūrėsime, kaip [kurti pokalbių programas](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+kurti pokalbių programėles [!](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

@@ -32,16 +32,27 @@
 
 ### أي نموذج من `gpt-image` يجب أن أستخدم؟
 
-على Microsoft Foundry النماذج التالية متاحة **عموماً:**
+**مراجعة دورة الحياة، 11 ديسمبر 2026:** تستخدم الأمثلة الآن بلغة Python وTypeScript **`gpt-image-2.5-flare`**, مع تنسيقات طلبات الإنشاء والتحرير الموضحة أدناه. يُعد Flare خيار الصور السريع للاستخدام اليومي؛ ونستخدم الجودة المتوسطة بدلًا من الإعداد الأقصى الأعلى تكلفة. وتزيل هذه الهجرة الاعتماد المباشر على OpenAI `gpt-image-2` إيقاف التشغيل، لكنها **لا تضمن عدم إيقافه نهائيًا حتى 11 يونيو 2027**. لدى Azure وOpenAI المباشر جداول زمنية مختلفة.
 
 | النموذج | ملاحظات |
 | --- | --- |
-| **`gpt-image-2`** | أحدث وأقوى نموذج للصور - الافتراضي الموصى به. |
-| `gpt-image-1.5` | متاح عموماً؛ جودة قوية بتكلفة أقل. |
-| `gpt-image-1-mini` | متاح عموماً؛ الأسرع / الأقل تكلفة. |
-| `gpt-image-1` | للمعاينة فقط. |
+| **`gpt-image-2.5-flare`** | خيار العينة الجديد. يدرج الجدول الزمني العام لـ Azure الإصدار `2026-09-09`، والمتاح عمومًا (GA)، مع تاريخ تقاعد 9 سبتمبر 2027؛ ويورد مرجع Images API الخاص به اللقطة `2026-09-08`. تحقّق من إصدار النشر وSKU المحددين بدلًا من اعتبار هذه التواريخ متطابقة. يستخدم OpenAI المباشر اللقطة `gpt-image-2.5-flare-2026-09-08`، من دون إعلان عن موعد إيقاف في الجدول الذي جرى التحقق منه؛ وهذا لا يشكّل ضمانًا لمدة ستة أشهر. |
+| `gpt-image-2` | خيار العينة السابق. إصدار Azure `2026-04-21` يتقاعد في 21 أكتوبر 2027. وقد أوقفه OpenAI المباشر وأغلقه في 10 فبراير 2027. |
+| `gpt-image-2.5-sunburst` | خيار آخر متاح عمومًا في Azure وفق الجدول. ليس مطلوبًا لهذا التمرين؛ قيّم تكلفته وجودته قبل التبديل إليه. |
+| `gpt-image-1.5` | تقاعد Azure في 16 يونيو 2027 لا يترك سوى خمسة أيام بعد الموعد النهائي، ولا يضمن عدم إيقافه. أوقفه OpenAI المباشر في 1 ديسمبر 2026. |
+| `gpt-image-1-mini` | يتقاعد Azure في 7 أبريل 2027؛ وأوقفه OpenAI المباشر في 1 ديسمبر 2026. ليس بديلًا مناسبًا لهذه الفترة. |
+| `gpt-image-1` | انتهى عرض Azure التجريبي في 28 أكتوبر 2026. لا تنشره. |
 
-تحقق دائماً من قائمة نماذج الصور الحالية على [Foundry](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) للمدى والتوافر الإقليمي.
+توثّق Azure استخدام Flare على الإصدار v1 [نقطة نهاية التوليد](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) و [نقطة نهاية التحرير](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). وتقبل كلتاهما `1024x1024`, `quality="medium"` و `output_format="png"` وتعيدان بيانات الصور بترميز base64. لا ترسل المعلمة القديمة `response_format` معلمة. إنّ [بطاقة نموذج OpenAI](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) تؤكد دعم التوليد والتحرير والإكمال داخل الصورة في لقطة OpenAI المباشرة.
+
+قبل التهيئة، أكمل [مراجعة دورة حياة المزوّد](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review)، بما في ذلك تواريخ إيقاف الدعم للعملاء الجدد، والتوافر الإقليمي والتكلفة. تمت مراجعة تنسيقات واجهة API بالاستناد إلى الوثائق والاختبارات غير المتصلة، وليس إلى نشر صورة فعلي مباشر.
+
+**لا يزال المختبر المباشر متعذرًا خلال فترة المراجعة هذه.** لم يُرجِع البحث أي إدخال لـ Flare
+في الفهرس الإقليمي لمورد الاختبار الذي جرى التحقق منه، ولم يكن أي نموذج صور قد
+نُشر. تنص سياسة الصور المباشرة لدى OpenAI على إشعار مسبق بالتقاعد مدته ثلاثة أشهر كحد أدنى
+، وليس ستة أشهر. وتحافظ التعليمات أدناه على تمرين التوليد والتحرير لنشرٍ معتمد على نحو منفصل؛ فلا بايتات PNG الوهمية
+ولا توليد النصوص باستخدام Foundry Local يتحققان من صلاحية مختبر الصور هذا
+.
 
 > **مهم:** نماذج `gpt-image` تعيد الصورة المولدة كـ **base64** (`b64_json`)، وليس كرابط URL. يقوم الكود بفك ترميز سلسلة base64 إلى بايتات ويحفظها - لا يوجد رابط صورة للتحميل.
 
@@ -51,17 +62,19 @@
 
 ### 1. إنشاء ونشر نموذج
 
-اتبع دليل [إنشاء مورد](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) لإنشاء مورد Microsoft Foundry، ثم انشر نموذج صور - ينصح بـ **`gpt-image-2`**.
+بالنسبة إلى Azure، اختر `gpt-image-2.5-flare` عملية نشر بعد التحقق من الإصدار الدقيق والمنطقة ودورة الحياة أعلاه. استخدم [دليل إنشاء مورد](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) إذا لم يكن لديك مورد متوافق بالفعل. وبالنسبة إلى OpenAI المباشر، تأكد من إمكانية الوصول إلى `gpt-image-2.5-flare-2026-09-08`. تترتب رسوم على طلبات الصور؛ ويُجري البرنامج النصي المباشر لـ OpenAI طلبًا واحدًا للتوليد وطلبًا واحدًا للتحرير.
 
 ### 2. تكوين ملف `.env`
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-تجد هذه القيم في صفحة **النشر** لموردك في [بوابة Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+اعثر على هذه القيم في صفحة **عمليات النشر** الخاصة بموردك في [بوابة Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). أبقِ عملية نشر الصور منفصلة عن `AZURE_OPENAI_DEPLOYMENT`، الذي تستخدمه الدروس الأخرى للنص. ولا تزال البرامج النصية المستقلة لـ Azure وتطبيق TypeScript يقبلان المتغير القديم كقيمة احتياطية للإعدادات الحالية المخصصة للصور فقط.
+
+للاستخدام المباشر مع OpenAI، عيّن `OPENAI_API_KEY`. يستخدم البرنامج النصي افتراضيًا لقطة Flare المؤرخة؛ عيّن `OPENAI_IMAGE_MODEL` فقط عند اختيار نموذج صور آخر متوافق وخضع لمراجعة دورة حياته عن قصد.
 
 ### 3. تثبيت المكتبات
 
@@ -88,30 +101,31 @@ pip install -r requirements.txt
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# وجه العميل نحو مورد Azure OpenAI الخاص بك (Microsoft Foundry).
-# تتطلب نماذج الصور نسخة حديثة من API - تحقق من مستندات Foundry للنموذج الذي تحتاجه.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # مثال: "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # أيضًا 1536x1024 (أفقي)، 1024x1536 (رأسي)، أو "تلقائي"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# نماذج gpt-image تعيد base64 (b64_json)، ليست عنوان URL - فقم بفك ترميزها إلى بايتات.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -128,15 +142,22 @@ Image.open(image_path).show()
 
 ## تحرير الصور
 
-نماذج `gpt-image` يمكنها **تحرير** صورة موجودة: قدم الصورة، وقناعًا اختياريًا (يحدد المنطقة المراد تغييرها)، وموجهًا يصف التغيير. مثل التوليد، التعديلات تُعاد بصيغة base64.
+`gpt-image` يمكن للنماذج **تعديل** صورة موجودة: قدّم الصورة، مع إمكانية إضافة **قناع** (الذي يحدّد المنطقة المراد تغييرها)، ومطالبة تصف التغيير. وكما في التوليد، تُعاد التعديلات بصيغة base64. يجب أن يكون القناع ملف PNG أصغر من 4 MB، وأن تكون أبعاده مطابقة لأبعاد الصورة المدخلة، وأن تستخدم وحدات البكسل الشفافة للمنطقة المراد تغييرها.
+
+شغّل هذا المثال من دليل الدرس لاستخدام صورة الصالة والقناع المطابق في `images/`. يستخدم العميل نفسه والنشر نفسه المستخدمين في مثال التوليد. استخدم `images.edit`، وليس عملية DALL-E المتوقفة `images.create_variation` عملية.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -176,13 +197,13 @@ prompt = f"{meta_prompt}\nCreate an image of a bunny on a horse, holding a lolli
 
 جرب بنفسك، ثم قارن مع الحلول المرجعية:
 
-- بايثون (أزور): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- تطبيق توليد كامل (أزور) بايثون: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- بايثون (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (أزور): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (أزور): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) حل:** قارن عملك مع [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) تطبيق:** استكشف مثال التوليد الكامل في [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) تطبيق:** اطّلع على مثال OpenAI المباشر في [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) تطبيق:** استكشف [مشروع توليد الصور](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) دفتر ملاحظات:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) يحتفظ بمسار SDK الأقدم. ولا يزال عقد طلب Flare وبيئة التشغيل بحاجة إلى التحقق؛ استخدم مثال v1 بلغة Python أو TypeScript لإجراء هذا الترحيل.
 
-أيضًا اعمل عبر دفاتر الملاحظات في [python/](../../../09-building-image-applications/python) (`aoai-assignment.ipynb` للأزور، و`oai-assignment.ipynb` لـ OpenAI).
+للتدريب الموجّه، اعمل على دفاتر الملاحظات الموجودة في [مجلد Python](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` لـ Azure أو `oai-assignment.ipynb` لـ OpenAI.
 
 ## عمل رائع! استمر في التعلم
 

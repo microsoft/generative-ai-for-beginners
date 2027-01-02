@@ -35,12 +35,13 @@ to state and tools.**
 ![An agent combines a language model, conversation state and tools to act on a user's request.](../../../translated_images/en/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
 **Large language model** - The model interprets a request and proposes the next action.
-Examples in the Foundry catalogue include `gpt-5-mini` (version `2025-08-07`),
-`gpt-5.4-mini` (version `2026-03-17`) and `Llama-3.3-70B-Instruct`. These are
-generally available (GA) in the checked
-[model lifecycle table](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
-GA does not mean available in every region or compatible with every tool. This lesson
-uses the course default, `gpt-5-mini`, deployed under a name you choose.
+The course text default is `gpt-6-luna` (Azure version `2026-09-22`), deployed under
+a name you choose. Its published retirement is **11 March 2028**. A GA label does
+not establish access in every region, tool compatibility, or a six-month guarantee.
+Follow the [provider lifecycle review](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review),
+then validate this lesson's agent tools and conversation state on your deployment.
+Use Responses for reasoning with tools; Chat Completions function calls require
+`reasoning_effort="none"` for this model.
 
 **State** - Conversation history, tool results and application data provide context
 for the next turn. State is not the same as model training, and it does not
@@ -83,7 +84,7 @@ Do not assume that changing a model name preserves agent behaviour.
    and [Foundry resource quickstart](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
    to create a Foundry resource and project in your Azure subscription.
 2. In the [Foundry catalogue](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
-   choose `gpt-5-mini` and deploy it using an available **Global Standard** deployment.
+   choose `gpt-6-luna` version `2026-09-22` and deploy it using an available **Global Standard** deployment.
    Record the **deployment name**, not just the catalogue model ID.
 3. Copy the **project endpoint** from your project's welcome/overview page. It looks like
    `https://<resource>.services.ai.azure.com/api/projects/<project>`.
@@ -148,9 +149,9 @@ code or persist your state.
 
 ### Set up this lesson
 
-Use **Python 3.11+**. Although some Foundry SDKs support Python 3.10, the current
-Agent Framework packages require 3.11 or later. These lesson-local dependencies do
-not change the Python requirements for the rest of the course.
+Use **Python 3.14.11** for a new environment; **Python 3.12** is the course minimum.
+Keep this lesson's pinned Agent Framework packages in a separate virtual
+environment rather than mixing them with the root course dependencies.
 
 From `17-ai-agents`, create and activate a virtual environment using the
 [local setup instructions](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst), then run:

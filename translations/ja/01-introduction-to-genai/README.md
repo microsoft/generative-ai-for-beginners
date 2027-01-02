@@ -133,7 +133,6 @@ A: 3が正しいです。LLMは非決定論的で応答は変化しますが、t
 
 このレッスンを終えたら、[Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) をチェックして、生成型AIの知識をさらに深めましょう！
 
-
 レッスン2へ進み、[さまざまなLLMタイプを探索・比較する方法](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)を見ていきましょう！
 
 ---

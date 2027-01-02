@@ -133,7 +133,6 @@ _(انقر على الصورة أعلاه لمشاهدة فيديو هذا ال�
 
 بعد إتمام هذا الدرس، تفقد مجموعتنا [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) لتواصل تعزيز معرفتك بالذكاء الاصطناعي التوليدي!
 
-
 انتقل إلى الدرس 2 حيث سنلقي نظرة على كيفية [استكشاف ومقارنة أنواع مختلفة من نماذج اللغة الكبيرة](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---

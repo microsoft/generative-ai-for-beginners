@@ -32,16 +32,27 @@ LLM हरूमा पाठ सिर्जनाभन्दा बढी क
 
 ### कुन `gpt-image` मोडेल प्रयोग गर्ने?
 
-Microsoft Foundry मा निम्नहरू **सामान्यतया उपलब्ध** छन्:
+**जीवनचक्र समीक्षा, ११ डिसेम्बर २०२६:** Python र TypeScript नमुनाहरूले अब प्रयोग गर्छन् **`gpt-image-2.5-flare`**, तल वर्णन गरिएका सिर्जना र सम्पादन अनुरोधका ढाँचाहरूसहित। Flare छिटो, दैनिक प्रयोगको छवि विकल्प हो; हामी बढी महँगो अधिकतम सेटिङको सट्टा मध्यम गुणस्तर प्रयोग गर्छौं। यो माइग्रेसनले प्रत्यक्ष OpenAI `gpt-image-2` बन्द गर्छ, तर यसले **११ जुन २०२७ सम्म अप्रचलित हुने घोषणा नहुने ग्यारेन्टी गर्दैन**. Azure र प्रत्यक्ष OpenAI का समयतालिकाहरू फरक छन्।
 
 | मोडेल | टिप्पणीहरू |
 | --- | --- |
-| **`gpt-image-2`** | सबैभन्दा नयाँ र सबैभन्दा सक्षम छवि मोडेल - सिफारिस गरिएको डिफल्ट। |
-| `gpt-image-1.5` | सामान्यतया उपलब्ध; कम लागतमा उच्च गुणस्तर। |
-| `gpt-image-1-mini` | सामान्यतया उपलब्ध; सबैभन्दा छिटो / सबैभन्दा कम लागत। |
-| `gpt-image-1` | पूर्वावलोकन मात्र। |
+| **`gpt-image-2.5-flare`** | नयाँ नमुना विकल्प। Azure को सामान्य तालिकामा संस्करण `2026-09-09`, GA, अवकाश मिति 9 September 2027 उल्लेख छ; यसको Images API सन्दर्भमा snapshot `2026-09-08`। ती मितिहरूलाई एकअर्काको ठाउँमा लागू हुने ठानेर होइन, deployment को ठ्याक्कै संस्करण र SKU जाँच गर्नुहोस्। Direct OpenAI ले snapshot `gpt-image-2.5-flare-2026-09-08`प्रयोग गर्छ, जाँच गरिएको तालिकामा बन्द हुने कुनै मिति घोषणा गरिएको छैन; यसको अर्थ छ महिनाको प्रत्याभूति होइन। |
+| `gpt-image-2` | अघिल्लो नमुना विकल्प। Azure संस्करण `2026-04-21` को सेवा 21 October 2027 मा समाप्त हुन्छ। Direct OpenAI ले यसलाई अप्रचलित घोषित गरेको छ र 10 February 2027 मा बन्द गर्छ। |
+| `gpt-image-2.5-sunburst` | तालिकामा रहेको अर्को Azure GA विकल्प। यो अभ्यासका लागि आवश्यक छैन; यसमा स्विच गर्नुअघि यसको लागत र गुणस्तर मूल्याङ्कन गर्नुहोस्। |
+| `gpt-image-1.5` | Azure मा 16 June 2027 को अवकाश मितिले कटअफपछि पाँच दिन मात्र दिन्छ, अप्रचलित नहुने प्रत्याभूति होइन। Direct OpenAI ले यसलाई 1 December 2026 मा बन्द गर्‍यो। |
+| `gpt-image-1-mini` | Azure ले यसलाई 7 April 2027 मा अवकाश दिन्छ; Direct OpenAI ले 1 December 2026 मा बन्द गर्‍यो। यो अवधिका लागि प्रतिस्थापन होइन। |
+| `gpt-image-1` | Azure को पूर्वावलोकन प्रस्ताव 28 October 2026 मा अवकाश लिइसकेको छ। यसलाई डिप्लोय नगर्नुहोस्। |
 
-सदैव हालको [Foundry छवि मोडेल सूची](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) लाई उपलब्धता र क्षेत्रहरूको लागि जाँच गर्नुहोस्।
+Azure को दस्तावेजमा v1 [जेनेरेसन एन्डपोइन्ट](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) र [सम्पादन एन्डपोइन्ट](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst)। दुवैले स्वीकार गर्छन् `1024x1024`, `quality="medium"` र `output_format="png"` र base64 छवि डेटा फर्काउँछन्। पुरानो `response_format` प्यारामिटर। [OpenAI मोडेल कार्डले](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) प्रत्यक्ष OpenAI स्न्यापसटमा जेनेरेसन, सम्पादन र इनपेन्टिङको पुष्टि गर्छ।
+
+प्रावधानअघि पूरा गर्नुपर्ने [प्रदायकको जीवनचक्र समीक्षा](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), जसमा नयाँ ग्राहकका लागि सेवा बन्द हुने मितिहरू, क्षेत्रीय उपलब्धता र लागत समावेश छन्। API ढाँचाहरूलाई प्रत्यक्ष image deployment मा होइन, कागजात र अफलाइन परीक्षणहरूमा जाँचिएको थियो।
+
+**यो समीक्षा अवधिमा लाइभ ल्याब अझै अवरुद्ध छ.** कुनै Flare प्रविष्टि
+जाँच गरिएको परीक्षण स्रोतको क्षेत्रीय सूचीमा फेला परेन, र कुनै छवि मोडेल
+डिप्लोय गरिएको थिएन। Direct OpenAI को छवि नीतिले छ महिनाको होइन, कम्तीमा तीन महिनाको अवकाश सूचना
+प्रदान गर्छ। तलका निर्देशनहरूले छुट्टै स्वीकृत डिप्लोयमेन्टका लागि सिर्जना र
+सम्पादन अभ्यासलाई कायम राख्छन्; नक्कली PNG बाइटहरू
+न त Foundry Local को पाठ सिर्जनाले नै यो छवि ल्याबको पुष्टि गर्छ।
 
 > **महत्त्वपूर्ण:** `gpt-image` मोडेलहरू सिर्जना गरिएका छविलाई **base64** (`b64_json`) रूपमा फिर्ता गर्छन्, URL को रूपमा होइन। तपाईंको कोडले base64 स्ट्रिङलाई बाइट्समा डिकोड गरेर बचत गर्छ - डाउनलोड गर्नको लागि कुनै छवि URL हुँदैन।
 
@@ -51,17 +62,19 @@ Microsoft Foundry मा निम्नहरू **सामान्यतय�
 
 ### 1. मोडेल सिर्जना र डिप्लोय गर्नुहोस्
 
-Microsoft Foundry स्रोत सिर्जना गर्न [स्रोत सिर्जना गर्ने](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) मार्गदर्शन पालना गर्नुहोस्, त्यसपछि एउटा छवि मोडेल डिप्लोय गर्नुहोस् - **`gpt-image-2`** सिफारिस गरिएको छ।
+Azure का लागि, एउटा `gpt-image-2.5-flare` माथि उल्लेख गरिएको सटीक संस्करण, क्षेत्र र जीवनचक्र जाँच गरेपछि डिप्लोयमेन्ट चयन गर्नुहोस्। यदि तपाईंसँग पहिले नै मिल्दो स्रोत छैन भने [स्रोत सिर्जना गर्ने मार्गदर्शिका](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) । प्रत्यक्ष OpenAI का लागि, पहुँच पुष्टि गर्नुहोस् `gpt-image-2.5-flare-2026-09-08`. छवि अनुरोधहरूमा शुल्क लाग्छ; प्रत्यक्ष OpenAI स्क्रिप्टले एउटा जेनेरेसन अनुरोध र एउटा सम्पादन अनुरोध गर्छ।
 
 ### 2. `.env` कन्फिगर गर्नुहोस्
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-यी मानहरू तपाईंको स्रोतको **Deployments** पृष्ठमा [Foundry पोर्टल](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) मा पाउन सकिन्छ।
+यी मानहरू फेला पार्नुहोस्: **डिप्लोयमेन्टहरू** तपाईंको स्रोतको [Foundry पोर्टल](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)पृष्ठमा। छवि डिप्लोयमेन्टलाई अलग राख्नुहोस् `AZURE_OPENAI_DEPLOYMENT`, जसलाई अन्य पाठका लागि प्रयोग गरिन्छ। स्ट्यान्डअलोन Azure स्क्रिप्टहरू र TypeScript एपले अझै पनि पहिलेको चरलाई, केवल-छविका सेटअपहरूका लागि, fallback का रूपमा स्वीकार गर्छन्।
+
+प्रत्यक्ष OpenAI का लागि, सेट गर्नुहोस् `OPENAI_API_KEY`. स्क्रिप्टले पूर्वनिर्धारित रूपमा मिति उल्लेख गरिएको Flare स्न्यापसट प्रयोग गर्छ; सेट गर्नुहोस् `OPENAI_IMAGE_MODEL` अन्य कुनै मिल्दो, जीवनचक्र-समीक्षा गरिएको छवि मोडेल जानाजानी छनोट गर्दा मात्र।
 
 ### 3. पुस्तकालयहरू स्थापना गर्नुहोस्
 
@@ -88,30 +101,31 @@ pip install -r requirements.txt
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# क्लाइन्टलाई तपाईंको Azure OpenAI (Microsoft Foundry) स्रोततिर संकेत गर्नुहोस्।
-# छवि मोडेलहरूले नयाँ API संस्करण आवश्यक पर्छ - तपाईंको मोडेलले चाहेको संस्करणको लागि Foundry का कागजातहरू जाँच गर्नुहोस्।
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # जस्तै "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # साथै 1536x1024 (ल्याण्डस्केप), 1024x1536 (पोर्ट्रेट), वा "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# gpt-image मोडेलहरूले URL होइन, base64 (b64_json) फिर्ता गर्छन् - यसलाई बाइट्समा डिकोड गर्नुहोस्।
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -128,15 +142,22 @@ Image.open(image_path).show()
 
 ## छवि सम्पादन
 
-`gpt-image` मोडेलहरूले अवस्थित छवि सम्पादन गर्न सक्छन्: छवि, वैकल्पिक **मास्क** (परिवर्तन गर्ने क्षेत्र चिन्हित गर्ने), र परिवर्तन वर्णन गर्ने प्रॉम्प्ट प्रदान गर्नुहोस्। सिर्जना जस्तै, सम्पादन पनि base64 मा फिर्ता हुन्छ।
+`gpt-image` मोडेलहरूले सक्छन् **सम्पादन गर्न** अवस्थित तस्बिर: तस्बिर र वैकल्पिक **मास्क** (जसले परिवर्तन गर्नुपर्ने क्षेत्र चिनाउँछ), र परिवर्तनको वर्णन गर्ने prompt। जेनेरेसनमा जस्तै, सम्पादनका नतिजाहरू base64 को रूपमा फर्काइन्छन्। मास्क 4 MB भन्दा सानो PNG हुनुपर्छ, इनपुट तस्बिरकै आयामको हुनुपर्छ, र परिवर्तन गर्नुपर्ने क्षेत्रका लागि पारदर्शी पिक्सेल प्रयोग गर्नुपर्छ।
+
+लाउन्ज छवि र त्यससँग मिल्ने मास्क प्रयोग गर्न यो उदाहरण पाठको डाइरेक्टरीबाट चलाउनुहोस् मा `images/`। यसले generation उदाहरणमा प्रयोग गरिएको उही client र deployment प्रयोग गर्छ। प्रयोग गर्नुहोस् `images.edit`, हटाइएको DALL-E `images.create_variation` अपरेसन।
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -176,13 +197,13 @@ Edu4All का विद्यार्थीहरूलाई मूल्य�
 
 आफैं प्रयास गर्नुहोस्, त्यसपछि सन्दर्भ समाधानहरूसँग तुलना गर्नुहोस्:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) पूर्ण सिर्जना अनुप्रयोग: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) समाधान:** आफ्नो कामसँग तुलना गर्नुहोस् [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) एप:** पूर्ण सामग्री सिर्जना गर्ने उदाहरण हेर्नुहोस् [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) एप:** प्रत्यक्ष OpenAI उदाहरण हेर्नुहोस् [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) एप:** अन्वेषण गर्नुहोस् [छवि सिर्जना परियोजना](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) नोटबुक:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) यसले पुरानो SDK मार्गलाई कायम राख्छ। यसको Flare अनुरोध करार र रनटाइमलाई अझै प्रमाणीकरण गर्न आवश्यक छ; यो माइग्रेसनका लागि Python वा TypeScript v1 उदाहरण प्रयोग गर्नुहोस्।
 
-साथै [python/](../../../09-building-image-applications/python) मा नोटबुकहरूमार्फत काम गर्नुहोस् (`aoai-assignment.ipynb` Azure को लागि, `oai-assignment.ipynb` OpenAI को लागि)।
+निर्देशित अभ्यासका लागि, नोटबुकहरू अभ्यास गर्नुहोस् [Python फोल्डरमा](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` Azure का लागि वा `oai-assignment.ipynb` OpenAI का लागि।
 
 ## उत्कृष्ट काम! आफ्नो सिकाइ जारी राख्नुहोस्
 

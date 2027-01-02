@@ -1,14 +1,14 @@
 # ट्रान्सक्रिप्सन डेटा तयारी
 
-ट्रान्सक्रिप्सन डेटा तयारीका स्क्रिप्टहरूले YouTube भिडियोका ट्रान्सक्रिप्टहरू डाउनलोड गरी Semantic Search with OpenAI Embeddings and Functions नमुनामा प्रयोग गर्न तयार पार्छन्।
+ट्रान्सक्रिप्सन डेटा तयारीका स्क्रिप्टहरूले YouTube भिडियोका ट्रान्सक्रिप्टहरू डाउनलोड गर्छन् र तिनलाई ‘Semantic Search with OpenAI Embeddings and Functions’ नमुनामा प्रयोग गर्न तयार गर्छन्।
 
-ट्रान्सक्रिप्सन डेटा तयारीका स्क्रिप्टहरू Windows 11, macOS Ventura र Ubuntu 22.04 का नवीनतम संस्करणहरूमा परीक्षण गरिएका छन् (र त्यसपछिका संस्करणहरूमा).
+ट्रान्सक्रिप्सन डेटा तयारीका स्क्रिप्टहरू Windows 11, macOS Ventura र Ubuntu 22.04 का नवीनतम संस्करणहरूमा परीक्षण गरिएका छन् (र त्यसपछिका संस्करणहरूमा पनि).
 
 ## आवश्यक Azure OpenAI Service स्रोतहरू सिर्जना गर्नुहोस्
 
 > [!IMPORTANT]
 > OpenAI सँग अनुकूलता सुनिश्चित गर्न Azure CLI लाई नवीनतम संस्करणमा अद्यावधिक गर्न हामी सुझाव दिन्छौँ
-> हेर्नुहोस् [कागजात](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> हेर्नुहोस् [दस्तावेजीकरण](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. स्रोत समूह सिर्जना गर्नुहोस्
 
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. निम्न मोडेलहरू डिप्लोय गर्नुहोस्:
-   - `text-embedding-3-small` संस्करण `1`, नामको `text-embedding-3-small`
-   - `gpt-5-mini` नामको `gpt-5-mini`
+   - `text-embedding-3-small` संस्करण `1`, नाम दिइएको `text-embedding-3-small`
+   - `gpt-6-luna` संस्करण `2026-09-22`, नाम दिइएको `gpt-6-luna`; पहिले जाँच गर्नुहोस् [प्रदायकको जीवनचक्र समीक्षा](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) र क्षेत्रीय उपलब्धता
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,16 +53,17 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## आवश्यक सफ्टवेयर
 
-- [Python 3.12 वा सोभन्दा पछिल्लो संस्करण](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); नयाँ वातावरणका लागि Python 3.14.11 सिफारिस गरिन्छ।
+- [Python 3.12 वा त्यसपछिको संस्करण](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); नयाँ वातावरणका लागि Python 3.14.11 सिफारिस गरिन्छ।
 
 ## वातावरणीय चरहरू
 
@@ -70,20 +71,20 @@ YouTube ट्रान्सक्रिप्सन डेटा तयार�
 
 ### Windows मा
 
-यी चरहरूलाई तपाईंका `user` वातावरणीय चरहरूमा थप्न सिफारिस गरिन्छ।
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` का लागि [USER] > `New`.
+चरहरूलाई आफ्नो `user` वातावरणीय चरहरूमा थप्न सिफारिस गरिन्छ।
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` प्रयोगकर्ताका लागि [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### Linux र macOS मा
 
-निम्न निर्यात आदेशहरू तपाईंको `~/.bashrc` वा `~/.zshrc` फाइलमा थप्न सिफारिस गरिन्छ।
+तलका export आदेशहरू आफ्नो `~/.bashrc` वा `~/.zshrc` फाइलमा थप्न सिफारिस गरिन्छ।
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## आवश्यक Python लाइब्रेरीहरू स्थापना गर्नुहोस्
 
-डेटा तयारीका स्क्रिप्टहरू यस रिपोजिटरीमा समावेश छन्; तपाईंले छुट्टै नमुना रिपोजिटरी क्लोन गर्नुपर्दैन। रिपोजिटरीको मूल फोल्डरबाट scripts फोल्डरमा जानुहोस् र भर्चुअल वातावरण सिर्जना गर्नुहोस्।
+डेटा तयारीका स्क्रिप्टहरू यस रिपोजिटरीमा समावेश छन्; छुट्टै नमुना रिपोजिटरी क्लोन गर्न आवश्यक छैन। रिपोजिटरीको मूल फोल्डरबाट scripts फोल्डरमा जानुहोस् र भर्चुअल वातावरण सिर्जना गर्नुहोस्।
 
 Windows मा:
 
@@ -131,7 +132,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-तीन-मिनेटको खोज सूचकाङ्क यहाँ लेखिन्छ `transcripts_the_ai_show/output/embedding_index_3m.json`.
+तीन मिनेटको खोज अनुक्रमणिका यस स्थानमा लेखिन्छ `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

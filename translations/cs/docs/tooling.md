@@ -1,4 +1,4 @@
-# Nástroje pro práci s repozitářem
+# Nástroje repozitáře
 
 ## Export kurikula do PDF
 
@@ -10,26 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-V Linuxu může Playwright vyžadovat také systémové závislosti prohlížeče. Nainstalujte je
+V Linuxu může Playwright také vyžadovat systémové závislosti prohlížeče. Nainstalujte je
 pomocí `npx playwright install --with-deps chromium`.
 
-Převaděč čte odkazy na kapitoly Markdownu uvedené v `docs/_sidebar.md`, v daném pořadí,
-a zapisuje `pdf/readme.pdf`. Upravte `docsifytopdf.js` a změňte soubory s obsahem,
-cestu výstupu, okraje tisku nebo režim média. Relativní obrázky kapitol se hledají v
-jejich původních adresářích. Dočasné HTML se vždy odstraní, i v případě selhání.
+Převaděč načítá odkazy na kapitoly v Markdownu v `docs/_sidebar.md`, v daném pořadí,
+a zapisuje do `pdf/readme.pdf`. Upravte `docsifytopdf.js` a změňte soubory s obsahem,
+cestu výstupu, okraje tisku nebo režim média. Relativní obrázky kapitol se načítají z
+jejich původních adresářů. Dočasný HTML soubor se vždy odstraní, a to i při chybě.
 
-Export používá Markdown-it a Chromium v Playwrightu namísto již vyřazeného
-nástrojového řetězce docsify-to-pdf. JavaScript v renderovaném dokumentu je zakázán.
+Export používá Markdown-it a Chromium v Playwrightu namísto zastaralé sady nástrojů
+docsify-to-pdf. JavaScript ve vykresleném dokumentu je zakázán.
 
 ## Závislosti lekcí TypeScriptu
 
 Aplikace lekcí TypeScriptu vyžadují Node.js 20 nebo 22 a novější. Dočasně
-přepisují pouze závislost minimatch nástroje nodemon na verzi 11, protože nodemon 3.1.14
-stále požaduje verzi 10. Udržujte každou uzamčenou kopii minimatch na verzi 11.0.10 nebo
-novější, včetně tranzitivní závislosti glob, na kterou se přepsání nodemon nevztahuje
+přepisují pouze závislost minimatch balíčku nodemon na verzi 11, protože nodemon 3.1.14
+stále požaduje verzi 10. Ponechte všechny uzamčené kopie minimatch ve verzi 11.0.10 nebo
+novější, včetně tranzitivní závislosti glob, na kterou se přepis nodemon nevztahuje.
 Verze 11.0.6 až 11.0.9 jsou postiženy chybou
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
-Přepis odstraňte, až nodemon začne upstream podporovat opravenou verzi minimatch.
+Přepis odstraňte, až bude nodemon upstream podporovat opravenou verzi minimatch.
 
 ---
 

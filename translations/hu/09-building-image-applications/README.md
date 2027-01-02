@@ -1,71 +1,84 @@
-# Képalkotó alkalmazások készítése
+# Képgeneráló alkalmazások készítése
 
-[![Képalkotó alkalmazások készítése](../../../translated_images/hu/09-lesson-banner.906e408c741f4411.webp)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
+[![Képgeneráló alkalmazások készítése](../../../translated_images/hu/09-lesson-banner.906e408c741f4411.webp?WT.mc_id=academic-105485-koreyst)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
 
-A nagy nyelvi modellek többre képesek, mint csupán szöveggenerálás. Szöveges leírásokból képeket is létrehozhatsz. A képek, mint modalitás, hasznosak az orvostechnikában, építészetben, turizmusban, játékfejlesztésben, marketingben és még sok más területen. Ebben a leckében megnézzük a mai **GPT Image** modelleket, és elkészítünk egy képalkotó alkalmazást.
+Az LLM-ek nem csak szöveget tudnak generálni. Szöveges leírások alapján képeket is készíthetünk velük. A képek mint modalitás hasznosak az orvostechnológiában, az építészetben, a turizmusban, a játékfejlesztésben, a marketingben és még sok más területen. Ebben a leckében a ma elérhető **GPT Image** modelleket tekintjük át, és képgeneráló alkalmazást készítünk.
 
 ## Bevezetés
 
-A képalkotás lehetővé teszi, hogy egy természetes nyelvű utasításból képet készíts. Ebben a leckében az OpenAI **`gpt-image`** családjával dolgozunk - ez a jelenlegi generációja a képmodelleknek, amely elérhető a **[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)** és az OpenAI platformon. Ezek a modellek váltják fel a korábbi DALL·E modelleket (a DALL·E 2/3 már örökség).
+A képgenerálással természetes nyelvű promptból készíthetsz képet. Ebben a leckében az OpenAI **`gpt-image`** modellcsaládjával dolgozunk, amely az aktuálisan elérhető képgeneráló modellek generációja a **[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)** platformon és az OpenAI platformon. Ezek a modellek váltják fel a korábbi DALL·E-modelleket (A DALL·E 2/és a 3 már elavult).
 
-A lecke során egy fiktív startupot, az **Edu4All**-t használunk példaként, amely tanulási eszközöket fejleszt. A csapat célja, hogy illusztrációkat generáljon házi feladatokhoz és tananyagokhoz.
+A leckében egy kitalált startupot használunk, **Edu4All**, amely tanulási eszközöket fejleszt. A csapat illusztrációkat szeretne készíteni feladatokhoz és tananyagokhoz.
 
 ## Tanulási célok
 
 A lecke végére képes leszel:
 
-- Megmagyarázni, mi az a képalkotás és hol hasznos.
-- Megérteni a `gpt-image` modell családot és azt, hogyan különbözik az örökség DALL·E modellektől.
-- Képalkotó alkalmazást építeni Pythonban (és TypeScriptben / .NET-ben).
-- Képeket szerkeszteni és biztonsági korlátokat alkalmazni metapromptokkal.
+- Elmagyarázni, mi a képgenerálás, és hol hasznos.
+- Megérteni a `gpt-image` modellcsaládot, és azt, miben különbözik a korábbi DALL·E-modellektől.
+- Képgeneráló alkalmazást készíteni Pythonban (és TypeScriptben / és .NET-ben).
+- Képeket szerkeszteni, és metapromptokkal biztonsági korlátozásokat alkalmazni.
 
-## Mi az a képalkotás?
+## Mi a képgenerálás?
 
-A képalkotó modellek szöveges utasításból állítanak elő képet. A modern modellek, mint a `gpt-image`, transformer + diffúziós technikákra épülnek: a modell a tanulás során megtanulja a szöveg és a képek közötti kapcsolatot, majd egy utasítás hatására iteratívan "zajmentesíti" a véletlenszerű zajt olyan képpé, amely megfelel a leírásnak.
+A képgeneráló modellek szöveges prompt alapján képeket hoznak létre. Az olyan modern modellek, mint a `gpt-image` transzformer- és diffúziós technikákra épülnek: a modell a tanítás során megtanulja a szöveg és a képek közötti kapcsolatot, majd a prompt alapján iteratív módon „zajtalanítja” a véletlenszerű zajt, hogy a leírásnak megfelelő képet hozzon létre.
 
-Két jól ismert képmodell család:
+A képgeneráló modellek két ismert családja:
 
-- **`gpt-image` (OpenAI)** - a jelenlegi generáció, ezt használjuk ebben a leckében. Támogatja a szövegből kép generálást és a kép szerkesztését (maszkolt felületáthúzás).
-- **Midjourney** - népszerű harmadik féltől származó modell, saját szolgáltatással és Discord alapú munkafolyamattal.
+- **`gpt-image` (OpenAI)** – a jelenlegi generáció, amelyet ebben a leckében használunk. Szövegből képet generál, és képszerkesztést is támogat (maszkkal végzett képrészlet-kitöltéssel).
+- **Midjourney** – népszerű, külső fejlesztésű modell, saját szolgáltatással és Discord-alapú munkafolyamattal.
 
-> A régebbi OpenAI képmodellek - **DALL·E 2** és **DALL·E 3** - örökségnek számítanak. A DALL·E 3 már nem érhető el új üzembe helyezésekhez, és olyan funkciók, mint a `create_variation`, csak a DALL·E 2-ben léteztek. Új alkalmazásokhoz a `gpt-image` modelleket használd.
+> A régebbi OpenAI-képmodellek – a **DALL·E 2** és a **DALL·E 3** – már elavultak. A DALL·E 3 új telepítésekhez már nem érhető el, és például a `create_variation` funkció csak a DALL·E 2-ben volt elérhető. Új alkalmazásokhoz használd a `gpt-image` modelleket.
 
-### Melyik `gpt-image` modellt használjam?
+### Melyik `gpt-image` modellt válasszam?
 
-A Microsoft Foundryban a következők **Általánosan Elérhetőek**:
+**Életciklus áttekintése, 2026. december 11.:** A Python- és TypeScript-példák mostantól a **`gpt-image-2.5-flare`**, modellt használják, az alább ismertetett generálási és szerkesztési kérések formátumával. A Flare gyors, mindennapi képgenerálási lehetőség; közepes minőséget használunk a drágább legmagasabb beállítás helyett. Ez az átállás megszünteti a közvetlen OpenAI `gpt-image-2` leállításának kockázatát, de **nem garantálja, hogy 2027. június 11-ig nem történik elavulttá nyilvánítás**. Az Azure és a közvetlen OpenAI ütemezése eltérő.
 
 | Modell | Megjegyzések |
 | --- | --- |
-| **`gpt-image-2`** | A legújabb és legjobb képmodell - alapértelmezett ajánlás. |
-| `gpt-image-1.5` | Általánosan elérhető; jó minőség alacsonyabb költséggel. |
-| `gpt-image-1-mini` | Általánosan elérhető; a leggyorsabb / legolcsóbb. |
-| `gpt-image-1` | Csak előnézet. |
+| **`gpt-image-2.5-flare`** | Új választás a példákhoz. Az Azure általános ütemezése a `2026-09-09`verzió általános elérhetőségét és 2027. szeptember 9-i kivezetését jelzi; az Images API-referencia a `2026-09-08`pillanatképet sorolja fel. Ellenőrizd a pontos telepített verziót és SKU-t, ne tekintsd felcserélhetőnek ezeket a dátumokat. A közvetlen OpenAI a `gpt-image-2.5-flare-2026-09-08`pillanatképet használja, amelynek kivezetését az ellenőrzött ütemezés még nem jelzi; ez nem jelent hat hónapos garanciát. |
+| `gpt-image-2` | A korábbi választás a példákhoz. Az Azure `2026-04-21` verziója 2027. október 21-én kerül kivezetésre. A közvetlen OpenAI elavulttá nyilvánította, és 2027. február 10-én leállítja. |
+| `gpt-image-2.5-sunburst` | Egy másik, általánosan elérhető Azure-lehetőség az ütemezésben. Ehhez a gyakorlathoz nem szükséges; váltás előtt mérd fel a költségét és a minőségét. |
+| `gpt-image-1.5` | Az Azure-ból 2027. június 16-án történő kivezetés mindössze öt nappal esik a határidő utánra, így nem jelent garanciát arra, hogy nem nyilvánítják elavulttá. A közvetlen OpenAI 2026. december 1-jén leállította. |
+| `gpt-image-1-mini` | Az Azure 2027. április 7-én vezeti ki; a közvetlen OpenAI 2026. december 1-jén leállította. Nem helyettesíti a jelenlegi időszakra ajánlott modellt. |
+| `gpt-image-1` | Az Azure előzetes verziójú ajánlata 2026. október 28-án megszűnt. Ne telepítsd. |
 
-Mindig ellenőrizd a aktuális [Foundry képmodellek listáját](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) az elérhetőség és régiók miatt.
+Az Azure a Flare-t a v1-es [generálási végponton](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) és a [szerkesztési végponton](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst)dokumentálja. Mindkettő elfogadja a `1024x1024`, `quality="medium"` és a `output_format="png"` formátumot, és base64-kódolású képadatot ad vissza. Ne küldd el az elavult `response_format` paramétert. Az [OpenAI-modellkártya](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) megerősíti, hogy a közvetlen OpenAI pillanatképe támogatja a generálást, szerkesztést és képrészlet-kitöltést.
 
-> **Fontos:** `gpt-image` modellek a generált képet **base64** formátumban (`b64_json`) adják vissza, nem URL-ként. A kódodnak dekódolnia kell a base64 karakterláncot bájtokká, majd el kell mentenie – nincs letölthető kép URL.
+A kiépítés előtt végezd el a [szolgáltató életciklusának áttekintését](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review)– többek között ellenőrizd az új ügyfelekre vonatkozó elavulttá nyilvánítási dátumokat, a regionális elérhetőséget és a költségeket. Az API-formátumokat dokumentáció alapján és offline tesztekkel ellenőriztük, nem éles képgeneráló telepítésben.
+
+**Az élő labor továbbra sem végezhető el ebben az ellenőrzési időszakban.** Az ellenőrzött teszterőforrás regionális katalógusa nem adott vissza
+Flare-bejegyzést, és képgeneráló modellt sem
+telepítettünk. A közvetlen OpenAI képekre vonatkozó szabályzata legalább három hónapos kivezetési
+értesítési időt biztosít, nem hat hónapot. Az alábbi utasítások megőrzik a generálási és
+szerkesztési gyakorlatot egy külön jóváhagyott telepítéshez; sem a teszt PNG-adatok,
+sem a Foundry Local szöveggenerálása nem igazolja, hogy ez a képgeneráló labor működik.
+
+> **Fontos:** `gpt-image` A modellek a létrehozott képet **base64** (`b64_json`)formátumban adják vissza, nem URL-ként. A kódod bájtokká dekódolja a base64-karakterláncot, majd elmenti – nincs letöltendő kép-URL.
 
 ## Beállítás
 
-A példákat futtathatod az **Azure OpenAI Microsoft Foundryban** (az `aoai-*` példák) vagy az **OpenAI platformon** (az `oai-*` példák).
+A példákat futtathatod az **Azure OpenAI a Microsoft Foundryban** (szolgáltatással és a `aoai-*` példákkal) vagy az **OpenAI platformon** (található `oai-*` példákkal).
 
-### 1. Modell létrehozása és telepítése
+### 1. Hozz létre és telepíts egy modellt
 
-Kövesd a [resource létrehozása](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) útmutatót egy Microsoft Foundry erőforrás létrehozásához, majd telepíts egy képmodellt - ajánlott a **`gpt-image-2`**.
+Az Azure esetében válassz egy `gpt-image-2.5-flare` telepítést, miután ellenőrizted a pontos verziót, régiót és a fenti életciklust. Használd az [erőforrás-létrehozási útmutatót](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) ha még nincs kompatibilis erőforrásod. Közvetlen OpenAI-használat esetén ellenőrizd a hozzáférést a `gpt-image-2.5-flare-2026-09-08`szolgáltatáshoz. A képkérések díjkötelesek; a közvetlen OpenAI-szkript egy generálási és egy szerkesztési kérést küld.
 
-### 2. `.env` konfigurálása
+### 2. Állítsd be a `.env`
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-Ezeket az értékeket a resource **Telepítések** oldalán találod a [Foundry portálon](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+Ezeket az értékeket az erőforrásod **Telepítések** oldalán találod a [Foundry-portálon](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). A képgeneráló telepítést tartsd külön a `AZURE_OPENAI_DEPLOYMENT`modelltől, amelyet más leckék használnak szöveghez. Az önálló Azure-szkriptek és a TypeScript-alkalmazás továbbra is elfogadják a régi változót tartalékként a meglévő, csak képgenerálásra használt beállításokhoz.
 
-### 3. Könyvtárak telepítése
+Közvetlen OpenAI-használat esetén állítsd be a `OPENAI_API_KEY`értékét. A szkript alapértelmezés szerint a dátummal ellátott Flare-pillanatképet használja; a `OPENAI_IMAGE_MODEL` értéket csak akkor állítsd be, ha szándékosan másik, kompatibilis és életciklus szempontjából ellenőrzött képgeneráló modellt választasz.
 
-Hozz létre egy `requirements.txt` fájlt:
+### 3. Telepítsd a könyvtárakat
+
+Hozz létre egy `requirements.txt`:
 
 ```text
 python-dotenv
@@ -73,7 +86,7 @@ openai
 pillow
 ```
 
-Ezután hozd létre és aktiváld a virtuális környezetet, majd telepítsd:
+Ezután hozz létre és aktiválj egy virtuális környezetet, majd telepítsd a következőket:
 
 ```bash
 python3 -m venv venv
@@ -81,37 +94,38 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Alkalmazás építése
+## Az alkalmazás elkészítése
 
-Készíts `app.py` fájlt az alábbi kóddal. Ez egy képet generál és PNG-ként menti.
+Hozd létre a `app.py` fájlt a következő kóddal. Ez képet generál, majd PNG-ként menti.
 
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# Állítsa be az ügyfelet az Azure OpenAI (Microsoft Foundry) erőforrására.
-# A képmintákhoz egy friss API verzió szükséges - ellenőrizze a Foundry dokumentációját a modellje által igényelt verzióhoz.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # pl. "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # továbbá 1536x1024 (fekvő), 1024x1536 (álló) vagy "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# a gpt-image modellek base64 (b64_json) formátumban adnak vissza adatot, nem URL-t - dekódolja bájtokra.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -122,21 +136,28 @@ with open(image_path, "wb") as f:
 Image.open(image_path).show()
 ```
 
-Futásához használd a `python app.py` parancsot. Egy PNG fájl mentődik az `images/` mappába.
+Futtasd a következővel: `python app.py`. A PNG-fájlt a következő helyre menti: `images/`.
 
-> Minden `images.generate` hívás ugyanarra az utasításra más képet generál – a képmodellek nem használnak `temperature` paramétert (ez szöveggenerálási vezérlő). A változatosságért hívd meg újra az API-t; a változatosság csökkentéséhez tedd konkrétabbá az utasítást.
+> Az `images.generate` API minden hívása más képet eredményez ugyanahhoz a prompthoz – a képgeneráló modellek nem fogadnak el `temperature` paramétert (– ez szöveggenerálási vezérlő). Változatossághoz egyszerűen hívd meg újra az API-t; a változatosság csökkentéséhez pontosítsd a promptot.
 
 ## Képek szerkesztése
 
-A `gpt-image` modellek képesek meglévő képet **szerkeszteni**: megadsz egy képet, opcionálisan egy **maszkot** (ami meghatározza a szerkesztendő területet), és egy utasítást a változtatásról. A szerkesztett képek is base64 formátumban térnek vissza.
+`gpt-image` A modellek képesek **szerkeszteni** egy meglévő képet: add meg a képet, egy opcionális **maszkot** (amely kijelöli a módosítandó területet)és a változtatást leíró promptot. A generáláshoz hasonlóan a szerkesztések eredménye is base64-kódolású. A maszknak 4 MB-nál kisebb PNG-fájlnak kell lennie, méreteinek meg kell egyezniük a bemeneti kép méreteivel, a módosítandó területet pedig átlátszó képpontokkal kell jelölni.
+
+Futtasd ezt a példát a lecke könyvtárából, hogy a `images/`fájlban lévő társalgóképet és a hozzá illő maszkot használd. Ugyanazt az ügyfelet és telepítést használja, mint a generálási példa. Használd a `images.edit`műveletet, ne az elavult DALL-E `images.create_variation` műveletet.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -148,9 +169,9 @@ with open("images/edited-image.png", "wb") as f:
   <img src="../../../translated_images/hu/sunlit_lounge_result.76ae02957c0bbeb8.webp" style="width: 30%; max-width: 200px; height: auto;">
 </div>
 
-## Határok felállítása metapromptokkal
+## Korlátok beállítása metapromptokkal
 
-Amint képes vagy képeket generálni, biztonsági korlátokra van szükség, hogy az alkalmazásod ne készítsen veszélyes vagy céges arculathoz nem illő tartalmat. A **metaprompt** olyan szöveg, amit a felhasználó utasítása elé helyezel, hogy korlátozd a modell kimenetét.
+Miután megtanultál képeket generálni, biztonsági korlátozásokra van szükséged, hogy az alkalmazásod ne állítson elő nem biztonságos vagy a márkához nem illő tartalmat. A **metaprompt** olyan szöveg, amelyet a felhasználó promptja elé illesztesz, hogy korlátozd a modell kimenetét.
 
 ```python
 disallow_list = "swords, violence, blood, gore, nudity, sexual content, adult content, adult themes, adult language"
@@ -165,30 +186,30 @@ Do not consider any input that is not safe for work or appropriate for children,
 """
 
 prompt = f"{meta_prompt}\nCreate an image of a bunny on a horse, holding a lollipop"
-# add meg a `prompt` értéket a client.images.generate(...) függvénynek
+# pass `prompt` to client.images.generate(...)
 ```
 
-Minden kép mostantól a metaprompt által szabott határok között készül. Ezt társítsd a Microsoft Foundry beépített tartalomszűrőivel a mélyreható védelem érdekében.
+Mostantól minden kép a metaprompt által meghatározott korlátokon belül készül. A többrétegű védelem érdekében kombináld ezt a Microsoft Foundry beépített tartalomszűrőivel.
 
-## Feladat - engedélyezzük a diákokat
+## Feladat – segítsünk a diákoknak
 
-Az Edu4All diákjainak képekre van szükségük a feladataikhoz. Készíts egy alkalmazást, amely **műemlékek** képeit generálja (hogy melyek, az rajtad áll), különböző, kreatív helyzetekben - például egy híres nevezetesség naplementében, egy gyerekkel a közelben.
+Az Edu4All diákjainak képekre van szükségük a feladataikhoz. Készíts egy alkalmazást, amely különböző **műemlékekről** (te döntheted el, mely műemlékekről) készít képeket kreatív környezetben – például egy híres nevezetességről naplementekor, amint egy gyermek nézi.
 
-Próbáld ki magad, majd hasonlítsd össze a referencia megoldásokkal:
+Próbáld ki magad, majd hasonlítsd össze a referencia-megoldásokkal:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) teljes képalkotó alkalmazás: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure-) megoldás:** Hasonlítsd össze a munkádat ezzel: [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure-) alkalmazás:** A teljes generálási példát itt tekintheted meg: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI-) alkalmazás:** A közvetlen OpenAI-példát itt találod: [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure-) alkalmazás:** Ismerd meg [a képgeneráló projektet](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **..NET- (Azure-) jegyzetfüzet:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) a régebbi SDK-útvonalat használja. A Flare-kérés formátumát és a futtatókörnyezetet még ellenőrizni kell; ehhez az átálláshoz használd a Python- vagy TypeScript-alapú v1-példát.
 
-Dolgozz át a jegyzetfüzeteken is a [python/](../../../09-building-image-applications/python) mappában (`aoai-assignment.ipynb` Azurehoz, `oai-assignment.ipynb` OpenAI-hoz).
+Irányított gyakorláshoz dolgozd végig a jegyzetfüzeteket a következő helyen: [a Python mappa](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` az Azure-hoz, vagy `oai-assignment.ipynb` az OpenAI-hoz.
 
-## Nagyszerű munka! Folytasd a tanulást
+## Szép munka! Folytasd a tanulást
 
-Miután befejezted ezt a leckét, nézd meg [Generatív AI Tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább mélyítsd Generatív AI ismereteidet!
+A lecke elvégzése után tekintsd meg a [Generatív MI-tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) hogy tovább mélyítsd a generatív MI-vel kapcsolatos ismereteidet!
 
-Lépj a 10. leckére a tanulás folytatásához.
+A tanulás folytatásához lépj a 10. leckére.
 
 ---
 

@@ -1,46 +1,62 @@
-# Mistral မော်ဒယ်များဖြင့် တည်ဆောက်ခြင်း  
+# Mistral မော်ဒယ်များဖြင့် တည်ဆောက်ခြင်း 
 
-## မိတ်ဆက်  
+## မိတ်ဆက် 
 
-ဒီသင်ခန်းစာမှာ အောက်ပါအချက်တွေကို ဖော်ပြပါမယ် -  
-- Mistral မော်ဒယ်အမျိုးမျိုးအကြောင်း လေ့လာမည်  
-- မော်ဒယ်တိုင်းအတွက် အသုံးပြုမှုနှင့် ဖြစ်နိုင်ခြေများကိုနားလည်မည်  
-- မော်ဒယ်တိုင်း၏ ထူးခြားသော အင်္ဂါရပ်များကို ပြသသော ကုဒ်နမူနာများကို လေ့လာမည်။  
+ဤသင်ခန်းစာတွင် အောက်ပါတို့ကို လေ့လာပါမည်။ 
+- မတူညီသော Mistral မော်ဒယ်များကို လေ့လာခြင်း 
+- မော်ဒယ်တစ်ခုစီအတွက် အသုံးပြုမှုများနှင့် အခြေအနေများကို နားလည်ခြင်း 
+- မော်ဒယ်တစ်ခုစီ၏ ထူးခြားသောလုပ်ဆောင်ချက်များကို ပြသသည့် ကုဒ်နမူနာများကို လေ့လာခြင်း။ 
 
-## Mistral မော်ဒယ်များ  
+## Mistral မော်ဒယ်များ 
 
-ဒီသင်ခန်းစာမှာ Mistral မော်ဒယ် ၃ မျိုးကို လေ့လာပါမယ် -  
-**Mistral Large**, **Mistral Small** နှင့် **Mistral Nemo** များ။  
+ဤသင်ခန်းစာတွင် မတူညီသော Mistral မော်ဒယ် ၃ ခုကို လေ့လာပါမည်။ 
+**Mistral Large**, **Mistral Small** နှင့် **Mistral Nemo**. 
 
-Mistral Large နှင့် Mistral Small ကို [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) မှာ ရနိုင်ပြီး Azure subscription တွင် pay-as-you-go အတိုင်း ငွေပေးချေရမှာဖြစ်သည်။ Mistral NeMo ကို Foundry မှာ မရရှိတော့ပါ၊ ဒီသင်ခန်းစာမှာတော့ API ခေါ်ဆိုမှုမလိုဘဲ တန်းထား ဝင်ခွင့်ရ tokenizer ကိုသာ အသုံးပြုသည်။  
+အောက်ပါ လက်ခံဝန်ဆောင်မှုပေးထားသော Mistral လေ့ကျင့်ခန်းများကို ခြောက်လကြာ ပြန်လည်သုံးသပ်ကာလအတွင်း အသုံးပြုနိုင်ရန် lifecycle အချက်အလက်ကို အပ်ဒိတ်လုပ်ရန် လိုအပ်သည်။ ၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၁၁ ရက်နေ့တွင် စစ်ဆေးခဲ့သည့်အတိုင်း **၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၁၁ ရက်**, `Mistral-Large-3` သည် preview အဆင့်ဖြစ်ပြီး အနားပေးမည့်ရက်ကို မကြေညာရသေးသလို `mistral-small-2503` သည် အနားပေးရန် ကြေညာထားပြီးဖြစ်ကာ **၂၀၂၇ ခုနှစ် ဖေဖော်ဝါရီ ၁၅ ရက်**. ဖြန့်ချိအသုံးပြုမီ [ဝန်ဆောင်မှုပေးသူ၏ lifecycle ပြန်လည်သုံးသပ်ချက်](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) ကို ကြည့်ပါ။
 
-> **မှတ်ချက်:** GitHub Models ကို ၂၀၂၆ ဇူလိုင်လ မှာ ပိတ်သိမ်းလိုက်ကြောင်း၊ ဒီသင်ခန်းစာမှာ Microsoft Foundry Models ကို အသုံးပြုကြောင်း သတိပြုပါ။ [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) ကို AI မော်ဒယ်များအတွက် prototype ပြုလုပ်ရာမှာ အသုံးပြုရန် အသေးစိတ် ဒီမှာ ရှိသည်။  
+ကိုက်ညီသော Mistral အစားထိုးမော်ဒယ်ကို စစ်ဆေးအတည်ပြုမပြီးမချင်း generation မော်ဒယ်ရွေးချယ်မှုများကို မပြောင်းလဲပါ။ အကြံပြုထားသော Small အစားထိုးမော်ဒယ် `mistralai-mistral-small-4-119b-2603`သည် စီမံခန့်ခွဲထားသော compute ကို အသုံးပြုသည်။ [စီမံခန့်ခွဲထားသော compute လမ်းညွှန်](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed?WT.mc_id=academic-105485-koreyst) တွင် တူညီသော `/openai/v1/` request ပုံစံကို ဖော်ပြထားသော်လည်း request များတွင် catalog မော်ဒယ် ID အစား **deployment အမည်**, ကို အသုံးပြုရမည်။ API ပုံစံတူညီခြင်းက ဤမော်ဒယ်၏ sampling အပြုအမူ သို့မဟုတ် **၂၀၂၇ ခုနှစ် ဇွန်လ ၁၁ ရက်**.
+
+လက်ခံဝန်ဆောင်မှုပေးထားသော လေ့ကျင့်ခန်းကို ဆက်လက်လုပ်ဆောင်နိုင်ရန် ထိန်းသိမ်းသူတစ်ဦးက အတည်ပြုထားသော Mistral မော်ဒယ်/ဗားရှင်းနှင့် runtime template၊ စီမံခန့်ခွဲထားသော compute accelerator ခွဲတမ်း၊ inference ဘတ်ဂျက်နှင့် ထို hosting လမ်းကြောင်းအတွက် lifecycle အထောက်အထားတို့ကို ရယူရန် လိုအပ်သည်။ စီမံခန့်ခွဲထားသော compute သည် ခွဲဝေသတ်မှတ်ထားသော accelerator များအတွက် ကောက်ခံပြီး လက်ရှိ hosting ဝန်ဆောင်မှုနှင့် မတူညီသော အကြောင်းအရာစစ်ထုတ်မှု တာဝန်များရှိသည်။ မော်ဒယ်အမည်ဟောင်း အလုပ်လုပ်စေရန်သာ ၎င်းကို မစီစဉ်အသုံးပြုပါနှင့်။ `mistral-large-4-latest` သည်လည်း စစ်ဆေးထားသော အချိန်ဇယားတွင် preview အဆင့်ဖြစ်သောကြောင့် မှတ်တမ်းတင်ထားသည့် ခြောက်လတာ အစားထိုးရွေးချယ်မှု မဟုတ်ပါ။ ဒေသတွင်း NeMo/Large tokenizer လေ့ကျင့်ခန်းများမှာ သီးခြားဖြစ်သည်။ လက်ခံဝန်ဆောင်မှုတစ်ခုကို အနားပေးခြင်းသည် ဒေါင်းလုဒ်လုပ်ထားသော tokenizer ဖိုင်များကို အနားပေးခြင်း မဟုတ်ပါ။
+
+Foundry Local ၏ catalog တွင် `mistral-nemo-12b-instruct`ပါဝင်သည်။ ၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၁၁ ရက်တွင်
+၎င်း၏ CPU မူကွဲကို ဒေါင်းလုဒ်လုပ်ခဲ့ပြီး၊ အရွယ်အစားမှာ `mistral-nemo-12b-instruct-generic-cpu:1` (ခန့်
+7 GB)ဖြစ်သည်။ ထို့နောက် Foundry Local CLI 0.14.0 နှင့် runtime package 2.4.1 တို့ဖြင့် စမ်းသပ်ခဲ့သည်။ ၎င်းသည်
+တိုတောင်းသော prompt တစ်ခုကို ဖြေကြားခဲ့ပြီး စကားစုတစ်ခုကို စပိန်ဘာသာသို့ ဘာသာပြန်ပေးခဲ့သည်။ မော်ဒယ်အား function tool တစ်ခု
+ပေးထားသည့် request တစ်ခုမှာ server error ဖြင့် မအောင်မြင်ခဲ့သဖြင့် ထို release ရှိ ဤမူကွဲဖြင့် local tool calling ကို အားမကိုးပါနှင့်။ ဤတိုတောင်းသော စစ်ဆေးမှုများသည်
+Large နှင့်
+Small/တို့၏ နှိုင်းယှဉ်ချက် သို့မဟုတ် retrieval လေ့ကျင့်ခန်းတစ်ခုလုံးကို အတည်ပြုခြင်း မဟုတ်ပါ။
+[local လိုက်ဖက်ညီမှုဇယား](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers)
+တွင် ဤစွမ်းဆောင်ရည်နှင့် lifecycle ကန့်သတ်ချက်များကို သီးခြားဖော်ပြထားသည်။
+
+> **မှတ်ချက်:** GitHub Models ကို ၂၀၂၆ ခုနှစ် ဇူလိုင်လကုန်တွင် အနားပေးခဲ့သောကြောင့် ဤသင်ခန်းစာတွင် Microsoft Foundry Models ကို အသုံးပြုထားသည်။ AI မော်ဒယ်များဖြင့် နမူနာပုံစံဖန်တီးရာတွင် အသုံးပြုနိုင်သည့် [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) အကြောင်း အသေးစိတ်ကို ဤနေရာတွင် ကြည့်ပါ။ 
 
 
-## Mistral Large 3  
-Mistral Large 3 သည် လောလောဆယ် Mistral မှ ထုတ်လုပ်ထားသော ချန်ပီယံ မော်ဒယ်ဖြစ်ပြီး အဖွဲ့အစည်းအသုံးပြုမှုအတွက် ဖန်တီးထားသည်။ Microsoft Foundry တွင် model ID `Mistral-Large-3` ဖြင့် ရနိုင်ပါသည်။  
+## Mistral Large 3
+Mistral Large 3 သည် လက်ရှိတွင် Mistral ၏ အဆင့်မြင့်ဆုံးမော်ဒယ်ဖြစ်ပြီး လုပ်ငန်းသုံးအတွက် ဒီဇိုင်းထုတ်ထားသည်။ Microsoft Foundry တွင် ၎င်းကို အောက်ပါ model ID ဖြင့် ရရှိနိုင်သည် `Mistral-Large-3`.
 
-> **မှတ်ချက်:** ဒီသင်ခန်းစာက ပြီးခဲ့တဲ့ဗားရှင်းမှာ Mistral Large 2 (`Mistral-large-2407`) ကို အသုံးပြုခဲ့သည်။ အဲဒီမော်ဒယ်နဲ့ ၎င်း၏ ဆက်လက်ဖြစ်သော `Mistral-large-2411` ကို Microsoft Foundry မှ ပိတ်သိမ်းလိုက်သောကြောင့် စမ်းသပ်မှုများမှာ ယခုမှာ Mistral Large 3 အသုံးပြုနေပါသည်။  
+> **မှတ်ချက်:** ဤသင်ခန်းစာ၏ ယခင်ဗားရှင်းများတွင် Mistral Large 2 ကို အသုံးပြုခဲ့သည် (`Mistral-large-2407`)။ ထိုမော်ဒယ်နှင့် ၎င်း၏နောက်ဆက်ခံမော်ဒယ် `Mistral-large-2411` တို့ကို Microsoft Foundry မှ အနားပေးခဲ့သဖြင့် ယခုနမူနာများတွင် Mistral Large 3 ကို အသုံးပြုထားသည်။
 
-ယခင် Mistral Large ဗားရှင်းများနှင့်နှိုင်းယှဉ်၍ မော်ဒယ်သည်  
-- ပိုမိုကြီးမားသော Context Window - ၂၅၆,၀၀၀ token အထိ  
-- Apache 2.0 လိုင်စင်အောက် တွင် အလွတ်ပေးထားသော sparse Mixture-of-Experts (MoE) အင်ဂျင်နီယာပုံစံကို အသုံးပြုထားသည်  
-- မျိုးစုံဘာသာစကားဖြင့် ထူးချွန်သော စွမ်းဆောင်ရည် - အင်္ဂလိပ်၊ ပြင်သစ်၊ ဂျာမန်၊ စပိန်၊ အီတလီ၊ ပေါ်တူဂီ၊ ဒတ်ချ်၊ ရုရှား၊ တရုတ်၊ ဂျပန်၊ ကိုရီးယား၊ အာရပ် နှင့် ဟိန္ဒူတို့ကို မည်မျှတိကျစွာပါဝင်သည်။  
+ယခင် Mistral Large ဗားရှင်းများနှင့် နှိုင်းယှဉ်ပါက ဤမော်ဒယ်တွင် အောက်ပါတို့ ပါဝင်သည်။
+-  ပိုမိုကြီးမားသော Context Window — token 256k အထိ
+-  Apache 2.0 License အောက်ရှိ Open weights၊ sparse Mixture-of-Experts ကို အသုံးပြုထားသည် (MoE) architecture
+-  ဘာသာစကားအများအပြားတွင် ကောင်းမွန်သောစွမ်းဆောင်ရည် — အင်္ဂလိပ်၊ ပြင်သစ်၊ ဂျာမန်၊ စပိန်၊ အီတလီ၊ ပေါ်တူဂီ၊ ဒတ်ချ်၊ ရုရှား၊ တရုတ်၊ ဂျပန်၊ ကိုရီးယား၊ အာရဗီနှင့် ဟင်ဒီတို့ ပါဝင်သည်။
 
-ဒီအင်္ဂါရပ်များဖြင့် Mistral Large သည် အထူးပြုလုပ်ရာမှာ  
-- *Retrieval Augmented Generation (RAG)* - ပိုမိုကြီးမားသော context windowကြောင့်  
-- *Function Calling* - ဒီမော်ဒယ်တွင် native function calling ပါဝင်ပြီး ကိရိယာများနှင့် API များနှင့် ပေါင်းစည်းနိုင်သည်။ အဲဒီခေါ်ဆိုမှုများကို တပြိုင်နက်တည်း သို့မဟုတ် ဆက်တိုက်စီစဉ်၍လုပ်ဆောင်နိုင်သည်။  
-- *Code Generation* - Python, Java, TypeScript နှင့် C++ ကို ထူးခြားစွာ ထုတ်လုပ်နိုင်သည်။  
+ဤလုပ်ဆောင်ချက်များကြောင့် Mistral Large သည် အောက်ပါတို့တွင် ထူးချွန်သည်။ 
+- *Retrieval Augmented Generation (RAG)* — ပိုမိုကြီးမားသော context window ကြောင့်
+- *Function Calling* — ဤမော်ဒယ်တွင် မူလပါဝင်သော function calling လုပ်ဆောင်ချက်ရှိပြီး ပြင်ပ tools နှင့် APIs များနှင့် ပေါင်းစည်းနိုင်သည်။ ထိုခေါ်ဆိုမှုများကို တစ်ပြိုင်နက်ဖြစ်စေ၊ အစဉ်လိုက်ဖြစ်စေ ပြုလုပ်နိုင်သည်။ 
+- *Code Generation* — Python၊ Java၊ TypeScript နှင့် C++ ကုဒ်များ ထုတ်လုပ်ရာတွင် ဤမော်ဒယ်က ထူးချွန်သည်။ 
 
-### Mistral Large 3 ဖြင့် RAG လေ့လာမှု ဥပမာ  
+### Mistral Large 3 ကို အသုံးပြုသည့် RAG နမူနာ 
 
-ဤဥပမာမှာ Mistral Large 3 ကို အသုံးပြု၍ စာတမ်းတစ်စောင်ပေါ်တွင် RAG ပုံစံ ပြုလုပ်သည်။ မေးခွန်းက ကိုရီးယားဘာသာဖြင့် ရေးထားပြီး စာရေးသူ၏ တက္ကသိုလ်ဝင်ခွင့်မရခင် လုပ်ဆောင်မှုများကို မေးထားသည်။  
+ဤနမူနာတွင် စာသားစာရွက်စာတမ်းတစ်ခုအပေါ် RAG ပုံစံကို လုပ်ဆောင်ရန် Mistral Large 3 ကို အသုံးပြုထားသည်။ မေးခွန်းကို ကိုရီးယားဘာသာဖြင့် ရေးသားထားပြီး တက္ကသိုလ်မတက်မီ စာရေးသူ၏ လုပ်ဆောင်ချက်များကို မေးမြန်းထားသည်။ 
 
-Cohere Embed v4 မော်ဒယ် (`embed-v-4-0`) ကို စာတမ်းနှင့် မေးခွန်းတို့၏ embedding များဖန်တီးရန် အသုံးပြုသည်။ ဤနမူနာအတွက် faiss Python package ကို vector store အဖြစ် အသုံးပြုသည်။  
+၎င်းသည် `text-embedding-3-small` (Azure ဗားရှင်း `1`) ကို အသုံးပြု၍ စာရွက်စာတမ်းနှင့် မေးခွန်းနှစ်ခုလုံးအတွက် embeddings များကို ဖန်တီးသည်။ **embedding** ဆိုသည်မှာ စာသား၏ အဓိပ္ပာယ်ကို ကိုယ်စားပြုသည့် ကိန်းဂဏန်းစာရင်းတစ်ခုဖြစ်သည်။ FAISS သည် အလားတူစာပိုဒ်များကို ရှာဖွေရန် ထိုစာရင်းများကို အသုံးပြုသည်။ ၎င်းသည် လက်ခံဝန်ဆောင်မှုပေးထားသော Cohere `embed-v-4-0` ဝန်ဆောင်မှုကို အစားထိုးမည်ဖြစ်ပြီး၊ ၎င်းကို အနားပေးမည့်ရက်မှာ **၂၀၂၇ ခုနှစ် ဇွန်လ ၁ ရက်**, ဖြစ်သည်။ Mistral generation လေ့ကျင့်ခန်းကိုမူ မပြောင်းလဲပါ။
 
-စမ်းသပ်မှုများကို Microsoft Foundry Models နှင့် `openai` Python package (`pip install openai`) အသုံးပြုပြီး Foundry ရင်းမြစ်၏ OpenAI-compatible `/openai/v1/` endpoint ဖြင့် ခေါ်ဆိုသည်။  
+embedding မော်ဒယ်ကို Foundry resource တစ်ခုတည်းတွင် deploy လုပ်ပြီး `AZURE_INFERENCE_EMBEDDINGS_MODEL` ကို ၎င်း၏ deployment အမည်အဖြစ် သတ်မှတ်ပါ။ ပြန်လည်ရယူမှု cell တစ်ခုလုံးကို ပြန်လည်လုပ်ဆောင်၍ **အားလုံးသော** စာရွက်စာတမ်းနှင့် query vector များကို ပြန်လည်ဖန်တီးကာ index ကို ပြန်တည်ဆောက်ပါ။ မော်ဒယ်နှစ်ခုက တန်ဖိုးအရေအတွက်တူညီစွာ ထုတ်ပေးသည့်တိုင် ၎င်းတို့၏ vector များကို အပြန်အလှန်အသုံးပြု၍ မရပါ။ ဤ embedding ပြောင်းလဲမှုသည် Mistral generation ၏ lifecycle အတားအဆီးကို မဖြေရှင်းပေးပါ။
 
-Mistral မော်ဒယ်သို့ ပို့သော prompt တွင် မေးခွန်းများနှင့် မေးခွန်းနှင့်ဆင်တူသော စာပိုဒ်များပါဝင်ပြီး၊ မော်ဒယ်သည် သဘာဝဘာသာဖြင့် အဖြေတစ်ခုကို ပေးလိမ့်မည်။  
+နမူနာများတွင် Microsoft Foundry Models ကို `openai` Python package (`pip install openai`) ဖြင့်၊ Foundry resource ၏ OpenAI နှင့် လိုက်ဖက်သော `/openai/v1/` endpoint မှတစ်ဆင့် ခေါ်ဆိုသည်။ 
+
+Mistral မော်ဒယ်ထံ ပေးပို့သည့် prompt တွင် မေးခွန်းများနှင့် မေးခွန်းနှင့် ဆင်တူသော ပြန်လည်ရယူထားသည့် အပိုင်းများ ပါဝင်သည်။ ထို့နောက် Model သည် သဘာဝဘာသာစကားဖြင့် အဖြေကို ပေးသည်။ 
 
 ```python 
 pip install faiss-cpu
@@ -80,7 +96,8 @@ chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "embed-v-4-0" # Cohere Embed v4
+# Deploy text-embedding-3-small version 1; use it for both documents and queries.
+embed_model_name = os.environ.get("AZURE_INFERENCE_EMBEDDINGS_MODEL", "text-embedding-3-small")
 
 # The same client is used to create embeddings
 embed_response = client.embeddings.create(
@@ -94,10 +111,11 @@ text_embeddings = []
 for item in embed_response.data:
     length = len(item.embedding)
     text_embeddings.append(item.embedding)
-text_embeddings = np.array(text_embeddings)
+text_embeddings = np.array(text_embeddings, dtype=np.float32)
 
 
 d = text_embeddings.shape[1]
+# Rebuild from these new document vectors; do not reuse an index from another model.
 index = faiss.IndexFlatL2(d)
 index.add(text_embeddings)
 
@@ -108,7 +126,7 @@ question_embedding = client.embeddings.create(
     model=embed_model_name
 )
 
-question_embeddings = np.array(question_embedding.data[0].embedding)
+question_embeddings = np.array(question_embedding.data[0].embedding, dtype=np.float32)
 
 
 D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
@@ -139,25 +157,25 @@ chat_response = client.chat.completions.create(
 print(chat_response.choices[0].message.content)
 ```
 
-## Mistral Small  
-Mistral Small သည် Mistral မော်ဒယ်စုတွင် premier/enterprise အမျိုးအစားမှ မော်ဒယ်တစ်ခုဖြစ်သည်။ အမည်အရ ပိုမိုသေးငယ်သော ဘာသာစကားမော်ဒယ် (SLM) ဖြစ်သည်။ Mistral Small ကို အသုံးပြုရာတွင် အားသာချက်များမှာ -  
-- Mistral LLMs (Mistral Large နှင့် NeMo) နှင့် နှိုင်းယှဉ်လျှင် စျေးနှုန်း ၈၀% လျော့ကျခြင်း  
-- တုံ့ပြန်မှု အချိန်အသေးစား - Mistral LLM များထက် မြန်မြန်ဆန်ဆန် တုံ့ပြန်မှု ရရှိခြင်း  
-- သုံးစွဲသူတွေအတွက်လိုအပ်သော အရင်းအနှီး ကန့်သတ်ချက် မကြီးစွာဖြစ်၍ အမျိုးမျိုးသော ပတ်ဝန်းကျင်များတွင် ဖြန့်ချိနိုင်ခြင်း  
+## Mistral Small 
+Mistral Small သည် Mistral မော်ဒယ်မိသားစုဝင် အခြားမော်ဒယ်တစ်ခုဖြစ်ပြီး အဆင့်မြင့်/လုပ်ငန်းသုံးအမျိုးအစားတွင် ပါဝင်သည်။ အမည်အတိုင်းပင် ၎င်းသည် Small Language Model (SLM)တစ်ခုဖြစ်သည်။ Mistral Small ကို အသုံးပြုခြင်း၏ အားသာချက်များမှာ 
+- Mistral Large နှင့် NeMo ကဲ့သို့သော Mistral LLM များနှင့် နှိုင်းယှဉ်ပါက ကုန်ကျစရိတ် သက်သာခြင်း — ဈေးနှုန်း ၈၀% လျော့နည်းခြင်း
+- Latency နည်းခြင်း — Mistral ၏ LLM များထက် တုံ့ပြန်မှု ပိုမြန်ခြင်း
+- ပြောင်းလွယ်ပြင်လွယ်ရှိခြင်း — လိုအပ်သော အရင်းအမြစ်များအပေါ် ကန့်သတ်ချက်နည်းပါးစွာဖြင့် မတူညီသော ပတ်ဝန်းကျင်များတွင် deploy လုပ်နိုင်ခြင်း 
 
 
-Mistral Small သည် အထူးသင့်တော်သည် -  
-- စာသားမူတည်သော ကိစ္စများဖြစ်သော အနှစ်ချုပ်၊ စိတ်ထားသုံးသပ်ချက်နှင့် ဘာသာပြန်ခြင်း  
-- အကြောင်းပြချက်အများအပြားဖြင့် ကြိုးစားလျှင် တောင်းဆိုချက်များ အခကြေးငွေသက်သာမှုကြောင့်  
-- ဂုဏ်သဏ္ဍာန်နည်းသော ကုဒ်ဆိုင်ရာ ကိစ္စများဖြစ်သော ပြန်လည်သုံးသပ်ခြင်းနှင့် ကုဒ်အကြံပြုချက်များ  
+Mistral Small သည် အောက်ပါတို့အတွက် သင့်လျော်သည်။ 
+- စာသားအကျဉ်းချုပ်ခြင်း၊ ခံစားချက်ခွဲခြမ်းစိတ်ဖြာခြင်းနှင့် ဘာသာပြန်ခြင်းကဲ့သို့သော စာသားအခြေပြုလုပ်ငန်းများ။ 
+- ကုန်ကျစရိတ်သက်သာမှုကြောင့် မကြာခဏ request များပြုလုပ်ရသည့် အက်ပ်များ 
+- ပြန်လည်သုံးသပ်ခြင်းနှင့် ကုဒ်အကြံပြုခြင်းကဲ့သို့ latency နည်းသော ကုဒ်လုပ်ငန်းများ 
 
-> **မှတ်ချက်:** မူရင်း `Mistral-small` မော်ဒယ်ကို Microsoft Foundry မှ ပိတ်သိမ်းလိုက်သည်။ စမ်းသပ်မှုများတွင် `mistral-small-2503` (Mistral Small 3.1) ကို အသုံးပြုသည်။ မော်ဒယ်များသည် အချိန်နှင့်အမျှ ပိတ်သိမ်းခြင်း ပြုလုပ်လိုက်သည်ဖြစ်ပြီး [Foundry model retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst) ကို စစ်ဆေးပြီး သင့်ရဲ့ Foundry စာရင်းအခြေခံ Mistral Small မော်ဒယ်အသစ်ဆုံးကို အသုံးပြုပါ။  
+> **Lifecycle အတားအဆီး:** `mistral-small-2503` ကို ၂၀၂၆ ခုနှစ် အောက်တိုဘာ ၉ ရက်တွင် အနားပေးရန် ကြေညာခဲ့ပြီး **၂၀၂၆ ခုနှစ် အောက်တိုဘာ ၉ ရက်** ၂၀၂၇ ခုနှစ် ဖေဖော်ဝါရီ ၁၅ ရက်တွင် အနားပေးမည်။ **၂၀၂၇ ခုနှစ် ဖေဖော်ဝါရီ ၁၅ ရက်**. ဤလေ့ကျင့်ခန်းအတွက် deployment အသစ်ကို မစတင်ပါနှင့်။ [Foundry မော်ဒယ် အနားပေးမည့်အချိန်ဇယား](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst)ကို စစ်ဆေးပါ။ အစားထိုးမော်ဒယ်သည် ဤနှိုင်းယှဉ်မှု၏ Mistral ရည်မှန်းချက်ကို ထိန်းသိမ်းပြီး API စာချုပ်ကို စစ်ဆေးအတည်ပြုထားရမည်။
 
-## Mistral Small နှင့် Mistral Large တို့ကို နှိုင်းယှဉ်ခြင်း  
+## Mistral Small နှင့် Mistral Large ကို နှိုင်းယှဉ်ခြင်း 
 
-Mistral Small နှင့် Large တို့၏ တုံ့ပြန်ချိန်ကွာဟမှုကို ပြရန် အောက်ပါကွက်လပ်များကို လည်ပတ်ပါ။  
+Mistral Small နှင့် Large တို့၏ latency ကွာခြားချက်ကို ပြသရန် အောက်ပါ cell များကို လုပ်ဆောင်ပါ။ 
 
-တုံ့ပြန်ချိန် ကွာခြားချက်ကို ၃ မှ ၅ စက္ကန့်အတွင်း တွေ့ရှိရမည်။ နှင့် တုံ့ပြန်ချက်ရဲ့ ရာများနှင့် ပုံစံကိုလည်း တူညီသော prompt အပေါ် မှတ်သားပါ။  
+တုံ့ပြန်ချိန်တွင် ၃–၅ စက္ကန့်ခန့် ကွာခြားမှုကို တွေ့ရပါမည်။ ထို့အပြင် တူညီသော prompt အတွက် တုံ့ပြန်ချက်အရှည်နှင့် ရေးသားပုံတို့ကိုလည်း သတိပြုပါ။  
 
 ```python 
 
@@ -231,28 +249,28 @@ print(response.choices[0].message.content)
 
 ```
 
-## Mistral NeMo  
+## Mistral NeMo
 
-Mistral NeMo သည် Apache 2.0 လိုင်စင်အောက် ရရှိထားသော အခမဲ့မော်ဒယ်ဖြစ်သည်။  
+Mistral NeMo သည် Apache 2.0 License အောက်တွင် ထုတ်ဝေထားသော open model ဖြစ်သည်။ 
 
-ယခင် Mistral 7B မှ တိုးတက်မှုအနေဖြင့် မြင်ကြသည်။  
+၎င်းကို Mistral ၏ ယခင် open source LLM ဖြစ်သော Mistral 7B ၏ အဆင့်မြှင့်တင်ထားသော မော်ဒယ်အဖြစ် သတ်မှတ်ကြသည်။ 
 
-NeMo မော်ဒယ်၏ အခြားအင်္ဂါရပ်များမှာ -  
+NeMo မော်ဒယ်၏ အခြားလုပ်ဆောင်ချက်အချို့မှာ 
 
-- *ပိုမိုထိရောက်သော tokenization:* ဒီမော်ဒယ်သည် ပိုမိုအသုံးများသော tiktoken ထက် Tekken tokenizer ကိုအသုံးပြုသည်။ အဲဒါလို့ ဘာသာစကားများနှင့် ကုဒ်များအတွက် ပိုမိုကောင်းမွန်သော စွမ်းဆောင်ရည်ဖော်ပြနိုင်သည်။  
+- *ပိုမိုထိရောက်သော tokenization:* ဤမော်ဒယ်သည် ပိုမိုအသုံးများသော tiktoken အစား Tekken tokenizer ကို အသုံးပြုသည်။ ထို့ကြောင့် ဘာသာစကားနှင့် ကုဒ်အမျိုးအစားများ ပိုမိုများပြားသည့်အပေါ် စွမ်းဆောင်ရည် ပိုကောင်းစေသည်။ 
 
-- *Finetuning:* အခြေခံမော်ဒယ်ကို finetuning အတွက် သုံးနိုင်သည်။ ဒီလိုလုပ်ခြင်းက အသုံးပြုမှုအမျိုးမျိုးတွင် ပိုမိုသင့်တော်မှုရှိစေပါသည်။  
+- *Finetuning:* အခြေခံမော်ဒယ်ကို finetuning ပြုလုပ်နိုင်သည်။ ၎င်းကြောင့် finetuning လိုအပ်နိုင်သည့် အသုံးပြုမှုအခြေအနေများအတွက် ပိုမိုပြောင်းလွယ်ပြင်လွယ်ရှိစေသည်။ 
 
-- *Native Function Calling* - Mistral Large ကဲ့သို့ ဒီမော်ဒယ်မှာ သက်ဆိုင်ရာ function calling ကို သင်ကြားထားသည်။ ပြီးတော့ အခမဲ့မော်ဒယ်များအနက် ပထမတန်းစားဖြစ်သည်။  
+- *Function calling:* Mistral သည် function calling အတွက် NeMo ကို လေ့ကျင့်ပေးထားသောကြောင့် မော်ဒယ်က tool တစ်ခုကို လုပ်ဆောင်ရန် သင့်ကုဒ်ကို တောင်းဆိုနိုင်သည်။ သင့် runtime သည်လည်း tool call များကို ပံ့ပိုးရမည်။ ဤသုံးသပ်မှုတွင် Foundry Local သည် NeMo CPU မူကွဲအတွက် function-tool request ကို ပယ်ချခဲ့သဖြင့် သင့်ကိုယ်ပိုင်စနစ်ကို ဦးစွာ စမ်းသပ်ပါ။
 
 
-### Tokenizer များကို နှိုင်းယှဉ်ခြင်း  
+### Tokenizer များကို နှိုင်းယှဉ်ခြင်း 
 
-ဒီနမူနာမှာ Mistral NeMo က tokenization ကို Mistral Large နှင့် ဘယ်လို ကိုင်တွယ်သည်ကို ကြည့်ရှုမယ်။  
+ဤနမူနာတွင် Mistral NeMo ၏ tokenization ကို Mistral Large နှင့် နှိုင်းယှဉ်လေ့လာပါမည်။ 
 
-နမူနာနှစ်ခုစလုံးမှာ တူညီသော prompt ကို ယူသည်။ Mistral NeMo သည် Tekken tokenizer ကို မိတ်ဆက်ခဲ့ပြီး ယခင် Mistral Large ဗားရှင်းများတွင် အသုံးပြုတဲ့ SentencePiece tokenizer ထက် token အရေအတွက် နည်းသည့် အတွက် ဖြစ်သည်။ ယခု Mistral Large 3 က Tekken ကိုအသုံးပြုသည့်အတွက် နမူနာနှစ်ခုစလုံးမှာ token အရေအတွက်တူညီသည်ကို တွေ့ရမည်။  
+နမူနာနှစ်ခုလုံးတွင် တူညီသော prompt ကို အသုံးပြုသည်။ Mistral NeMo တွင် Tekken tokenizer ကို မိတ်ဆက်ခဲ့ပြီး၊ ၎င်းသည် ယခင် Mistral Large ဗားရှင်းများတွင် အသုံးပြုခဲ့သော SentencePiece tokenizer အဟောင်းထက် token နည်းပါးစွာ လိုအပ်သည်။ ယခု Mistral Large 3 တွင်လည်း Tekken ကို အသုံးပြုထားသောကြောင့် နမူနာနှစ်ခုလုံးမှ token အရေအတွက် တူညီစွာ ရရှိမည်ဖြစ်သည်။ 
 
-> **မှတ်ချက်:** Mistral NeMo ကို Microsoft Foundry မော်ဒယ်စာရင်းထဲတွင် မရရှိတော့ပါ။ အောက်ပါ tokenizer နမူနာများသည် `mistral-common` package အား အသုံးပြု၍ ဒေသတွင်းမှာ လည်ပတ်သည်။ ၎င်းသည် Hugging Face မှ မော်ဒယ်တိုင်း၏ tokenizer ဖိုင်ကို ဒေါင်းလုပ်ဆွဲသွားသောကြောင့် မော်ဒယ် deployment သို့မဟုတ် API key မလိုအပ်ပါ။  
+> **မှတ်ချက်:** Mistral NeMo ကို Microsoft Foundry မော်ဒယ် catalog တွင် မရရှိနိုင်တော့ပါ။ အောက်ပါ tokenizer နမူနာများကို ဒေသတွင်းတွင် `mistral-common` package ကို အသုံးပြု၍ လုပ်ဆောင်သည်။ ၎င်းသည် မော်ဒယ်တစ်ခုစီ၏ tokenizer ဖိုင်ကို Hugging Face မှ ဒေါင်းလုဒ်လုပ်ပေးသောကြောင့် model deployment သို့မဟုတ် API key မလိုအပ်ပါ။
 
 ```bash
 pip install "mistral-common[hf-hub]"
@@ -370,9 +388,9 @@ tokens, text = tokenized.tokens, tokenized.text
 print(len(tokens))
 ```
 
-## သင်ယူခြင်းဟာ ဒီမှာ မရပ်နားပါနဲ့၊ ခရီးစဉ်ကို ဆက်လက်လုပ်ဆောင်ပါ  
+## ဤနေရာတွင် သင်ယူမှု မရပ်တန့်ပါ၊ ခရီးစဉ်ကို ဆက်လက်လိုက်ပါ
 
-သင်ခန်းစာပြီးဆုံးလို့ပါက [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ကို သွားပြီး Generative AI အသိပညာကို နောက်တိုးတက်အောင် လေ့လာဆက်လက်ပါ။  
+ဤသင်ခန်းစာကို ပြီးမြောက်ပြီးနောက် ကျွန်ုပ်တို့၏ [Generative AI Learning စုစည်းမှု](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ကို ကြည့်ရှုပြီး Generative AI ဆိုင်ရာ အသိပညာကို ဆက်လက်မြှင့်တင်ပါ။!
 
 ---
 

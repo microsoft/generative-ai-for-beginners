@@ -1,48 +1,48 @@
 # Cloud Setup ☁️ – GitHub Codespaces
 
-**Use dis guide if you no wan install anything for your local machine.**  
-Codespaces dey give you free VS Code wey you fit run for browser with all dependencies wey don install before.
+**Use dis guide if you no wan install anything for your own computer.**  
+Codespaces give you free VS Code wey dey run for browser, and all dependencies don already dey inside.
 
 ---
 
-## 1. Why Codespaces?
+## 1.  Why use Codespaces?
 
 | Benefit | Wetin e mean for you |
 |---------|----------------------|
-| ✅ Zero installs | E dey work for Chromebook, iPad, school lab PCs… |
-| ✅ Pre-built dev container | Python 3, Node.js, .NET, Java don already dey inside |
-| ✅ Free quota | Personal accounts go get **120 core-hours / 60 GB-hours every month** |
+| ✅ No installation at all | E dey work for Chromebook, iPad, school lab PCs… |
+| ✅ Dev container wey don ready | Python 3, Node.js, .NET, Java don already dey inside |
+| ✅ Free quota | Personal accounts dey get **120 core-hours / 60 GB-hours every month** |
 
 > 💡 **Tip**  
-> Make your quota dey okay by **stopping** or **deleting** codespaces wey no dey use  
+> Make your quota no finish quick by **stopping** or **deleting** Codespaces wey you no dey use  
 > (View ▸ Command Palette ▸ *Codespaces: Stop Codespace*).
 
 ---
 
-## 2. Create Codespace (just one click)
+## 2.  Create a Codespace (na one click)
 
 1. **Fork** dis repo (top-right **Fork** button).  
 2. For your fork, click **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialog showing buttons to create a codespace](../../../translated_images/pcm/who-will-pay.4c0609b1c7780f44.webp)
+   ![Dialog wey show buttons to create codespace](../../../translated_images/pcm/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Browser VS Code window go open and dev container go start to build.
-E go still take **~2 minutes** di first time.
+✅ Browser VS Code window go open, and dev container go start to build.
+Dis one go take **~2 minutes** the first time.
 
-## 3. Add your API key (di safe way)
+## 3. Add your API key (the safe way)
 
-### Option A Codespaces Secrets — Na di recommended way
+### Option A Codespaces Secrets — Recommended
 
-1. ⚙️ Gear icon -> Command Pallete-> Codespaces : Manage user secret -> Add new secret.
+1. ⚙️ Gear icon -> Command Pallete-> Codespaces : Manage user secret -> Add a new secret.
 2. Name: OPENAI_API_KEY
 3. Value: paste your key → Add secret
 
-Na so e be—our code go identify am automatically.
+Na so—our code go pick am up by itself.
 
-### Option B .env file (if na really you need am)
+### Option B .env file (if you really need one)
 
 ```bash
 cp .env.copy .env
-code .env         # put for OPENAI_API_KEY=your_key_here
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---
