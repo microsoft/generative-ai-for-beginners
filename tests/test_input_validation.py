@@ -94,6 +94,10 @@ class TestSanitizePromptInput:
         with pytest.raises(ValueError, match="too long"):
             sanitize_prompt_input("x" * 11, max_length=10)
 
+    def test_checks_length_before_removing_patterns(self):
+        with pytest.raises(ValueError, match="too long"):
+            sanitize_prompt_input("ok" + "{{a}}" * 2, max_length=10)
+
     def test_only_invalid_characters_raises(self):
         with pytest.raises(ValueError, match="invalid characters"):
             sanitize_prompt_input("{{a}}")
