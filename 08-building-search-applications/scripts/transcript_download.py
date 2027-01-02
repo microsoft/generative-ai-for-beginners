@@ -116,14 +116,18 @@ def get_transcript(playlist_item, counter_id):
 
 def process_queue():
     """process the queue"""
-    while not q.empty():
-        video = q.get()
+    while True:
+        try:
+            video = q.get_nowait()
+        except queue.Empty:
+            return
 
-        counter.increment()
-
-        if get_transcript(video, counter.value):
-            gen_metadata(video)
-        q.task_done()
+        try:
+            counter.increment()
+            if get_transcript(video, counter.value):
+                gen_metadata(video)
+        finally:
+            q.task_done()
 
 
 logger.debug("Transcription folder: %s", TRANSCRIPT_FOLDER)
