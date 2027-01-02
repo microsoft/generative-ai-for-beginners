@@ -181,6 +181,8 @@ def test_rag_chunking_neighbors_and_precision(monkeypatch):
     )
     frame = namespace["flattened_df"]
     assert len(namespace["df"]) == 3
+    split_text = namespace["split_text"]
+    assert split_text("the cat is resting now", 6, 3) == ["the", "cat is", "resting", "now"]
     assert len(frame) >= 5
     assert all(len(value) == 5 for value in frame["indices"])
     assert all(np.isfinite(value).all() for value in frame["distances"])

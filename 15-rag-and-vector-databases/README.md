@@ -104,8 +104,14 @@ def split_text(text, max_length, min_length):
     current_chunk = []
 
     for word in words:
+        # Leave room for the space before the next word.
+        chunk = ' '.join(current_chunk)
+        if chunk and len(chunk) + 1 + len(word) > max_length:
+            chunks.append(chunk)
+            current_chunk = []
+
         current_chunk.append(word)
-        if len(' '.join(current_chunk)) < max_length and len(' '.join(current_chunk)) > min_length:
+        if len(' '.join(current_chunk)) > min_length:
             chunks.append(' '.join(current_chunk))
             current_chunk = []
 
