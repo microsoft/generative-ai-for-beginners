@@ -75,12 +75,28 @@ class TestSanitizePromptInput:
         result = sanitize_prompt_input("click javascript:alert(1)")
         assert "javascript:" not in result.lower()
 
+    @pytest.mark.parametrize(
+        "value, strict, expected",
+        [
+            ("javasjavascript:cript:alert(1)", False, "alert(1)"),
+            ("ok {${x}{secret}} ok", False, "ok ok"),
+            # The strict filter drops "|", which joins the two halves
+            ("java|script:alert(1)", True, "alert(1)"),
+        ],
+    )
+    def test_removes_patterns_joined_by_a_removal(self, value, strict, expected):
+        assert sanitize_prompt_input(value, strict=strict) == expected
+
     def test_empty_returns_empty(self):
         assert sanitize_prompt_input("") == ""
 
     def test_too_long_raises(self):
         with pytest.raises(ValueError, match="too long"):
             sanitize_prompt_input("x" * 11, max_length=10)
+
+    def test_checks_length_before_removing_patterns(self):
+        with pytest.raises(ValueError, match="too long"):
+            sanitize_prompt_input("ok" + "{{a}}" * 2, max_length=10)
 
     def test_only_invalid_characters_raises(self):
         with pytest.raises(ValueError, match="invalid characters"):

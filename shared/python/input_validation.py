@@ -102,7 +102,7 @@ def sanitize_prompt_input(value: str, max_length: int = 1000, strict: bool = Fal
 
     Args:
         value: The string to sanitize.
-        max_length: Maximum allowed length after sanitization.
+        max_length: Maximum allowed length, checked before patterns are removed.
         strict: If True, only allow alphanumeric, spaces, and basic punctuation.
 
     Returns:
@@ -123,6 +123,10 @@ def sanitize_prompt_input(value: str, max_length: int = 1000, strict: bool = Fal
     # Remove null bytes and control characters (except newlines and tabs)
     sanitized = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", sanitized)
 
+    # Check the length before the patterns run, so that a long input cannot keep them busy
+    if len(sanitized) > max_length:
+        raise ValueError(f"Input too long. Maximum {max_length} characters allowed.")
+
     # Remove potentially dangerous template/injection patterns
     dangerous_patterns = [
         r"\{\{.*?\}\}",  # Template injection
@@ -131,12 +135,17 @@ def sanitize_prompt_input(value: str, max_length: int = 1000, strict: bool = Fal
         r"javascript:",  # JavaScript URLs
     ]
 
-    for pattern in dangerous_patterns:
-        sanitized = re.sub(pattern, "", sanitized, flags=re.IGNORECASE | re.DOTALL)
+    # Removing a match can join the text around it into a new one, so repeat until
+    # nothing changes
+    previous = None
+    while sanitized != previous:
+        previous = sanitized
+        for pattern in dangerous_patterns:
+            sanitized = re.sub(pattern, "", sanitized, flags=re.IGNORECASE | re.DOTALL)
 
-    if strict:
-        # In strict mode, only allow safe characters (the hyphen is escaped, not a range)
-        sanitized = re.sub(r"[^\w\s,.\'\"\-/?!@#$%&*()+=:;]", "", sanitized, flags=re.UNICODE)
+        if strict:
+            # In strict mode, only allow safe characters (the hyphen is escaped, not a range)
+            sanitized = re.sub(r"[^\w\s,.\'\"\-/?!@#$%&*()+=:;]", "", sanitized, flags=re.UNICODE)
 
     # Normalize line endings and collapse runs of spaces to a single space, but
     # preserve the newlines and tabs deliberately kept above so multi-line and
@@ -144,9 +153,6 @@ def sanitize_prompt_input(value: str, max_length: int = 1000, strict: bool = Fal
     sanitized = sanitized.replace("\r\n", "\n").replace("\r", "\n")
     sanitized = re.sub(r" {2,}", " ", sanitized)
     sanitized = sanitized.strip()
-
-    if len(sanitized) > max_length:
-        raise ValueError(f"Input too long. Maximum {max_length} characters allowed.")
 
     if not sanitized:
         raise ValueError("Input contains only invalid characters")
