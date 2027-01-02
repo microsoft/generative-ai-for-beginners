@@ -514,10 +514,21 @@ def test_foundry_local_diagnostic_never_downloads_or_starts_server(monkeypatch, 
 SEARCH_SCRIPTS = ROOT / "08-building-search-applications" / "scripts"
 
 
-def run_enrich_script(monkeypatch, tmp_path, script_name, statuses):
+def run_enrich_script(monkeypatch, tmp_path, script_name, statuses, output=None):
     """Run a lesson 08 enrich script against canned HTTP statuses, return the sends."""
     sends = []
     answers = iter(statuses)
+    output = output or [
+        {
+            "type": "message",
+            "id": "msg_1",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+                {"type": "output_text", "text": "generated summary", "annotations": []}
+            ],
+        }
+    ]
 
     def reply(self, request, **kwargs):
         sends.append(request.url.path)
@@ -532,17 +543,7 @@ def run_enrich_script(monkeypatch, tmp_path, script_name, statuses):
                 "parallel_tool_calls": False,
                 "tool_choice": "auto",
                 "tools": [],
-                "output": [
-                    {
-                        "type": "message",
-                        "id": "msg_1",
-                        "role": "assistant",
-                        "status": "completed",
-                        "content": [
-                            {"type": "output_text", "text": "generated summary", "annotations": []}
-                        ],
-                    }
-                ],
+                "output": output,
             }
         else:
             body = {"error": {"message": "test"}}
@@ -654,3 +655,29 @@ def test_speaker_script_stops_on_rejected_credentials(
     assert len(sends) == 1
     assert "AZURE_OPENAI_API_KEY" in caplog.text
     assert "AZURE_OPENAI_ENDPOINT" in caplog.text
+
+
+def test_speaker_script_reports_partial_save_on_rejected_credentials(
+    monkeypatch, tmp_path, caplog
+):
+    for name in ("one", "two"):
+        (tmp_path / f"{name}.json").write_text(json.dumps({"title": "t", "description": "d"}))
+        (tmp_path / f"{name}.json.vtt").write_text(json.dumps([{"start": 0, "text": "hi"}]))
+    call = {
+        "type": "function_call",
+        "id": "fc_1",
+        "call_id": "call_1",
+        "name": "get_speaker_name",
+        "arguments": json.dumps({"speakers": "Ada"}),
+    }
+    script = SEARCH_SCRIPTS / "transcript_enrich_speaker.py"
+    sends = run_enrich_script(monkeypatch, tmp_path, script.name, [200, 401], [call])
+
+    with pytest.raises(SystemExit) as exit_info:
+        runpy.run_path(str(script), run_name="__main__")
+
+    saved = [json.loads((tmp_path / f"{name}.json").read_text()) for name in ("one", "two")]
+    assert exit_info.value.code != 0
+    assert len(sends) == 2
+    assert [row.get("speaker") for row in saved].count("Ada") == 1
+    assert "1 of 2 files had their speakers saved" in caplog.text

@@ -110,6 +110,7 @@ class Counter:
 
 
 counter = Counter()
+saved_counter = Counter()
 
 
 @retry(
@@ -226,6 +227,7 @@ def process_queue(progress, task):
             # SECURITY: Use context manager to properly close file handles
             with open(filename, "w", encoding="utf-8") as out_file:
                 json.dump(metadata, out_file)
+            saved_counter.increment()
 
         q.task_done()
         time.sleep(0.2)
@@ -242,7 +244,8 @@ for filename in glob.glob(folder):
     q.put(filename)
 
 
-logger.debug("Starting speaker name update. Files to be processed: %s", q.qsize())
+total_files = q.qsize()
+logger.debug("Starting speaker name update. Files to be processed: %s", total_files)
 start_time = time.time()
 with Progress() as progress:
     task1 = progress.add_task("[blue]Enriching Speaker Data...", total=q.qsize())
@@ -260,7 +263,10 @@ with Progress() as progress:
 if config_error.is_set():
     logger.error(
         "Check AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT and "
-        "AZURE_OPENAI_MODEL_DEPLOYMENT_NAME. No speakers were saved."
+        "AZURE_OPENAI_MODEL_DEPLOYMENT_NAME. %d of %d files had their speakers "
+        "saved before the request was rejected, the rest were not updated.",
+        saved_counter.value,
+        total_files,
     )
     exit(1)
 
