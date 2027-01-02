@@ -12,7 +12,7 @@ import textwrap
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 
 import openai
 import pytest
@@ -509,3 +509,175 @@ def test_foundry_local_diagnostic_never_downloads_or_starts_server(monkeypatch, 
                 main("example-cached-alias")
         assert len(requests) == (1 if state in {"ready", "empty"} else 0)
         assert len(commands) == (1 if state == "stopped" else 2)
+
+
+SEARCH_SCRIPTS = ROOT / "08-building-search-applications" / "scripts"
+
+
+def run_enrich_script(monkeypatch, tmp_path, script_name, statuses, output=None):
+    """Run a lesson 08 enrich script against canned HTTP statuses, return the sends."""
+    sends = []
+    answers = iter(statuses)
+    output = output or [
+        {
+            "type": "message",
+            "id": "msg_1",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+                {"type": "output_text", "text": "generated summary", "annotations": []}
+            ],
+        }
+    ]
+
+    def reply(self, request, **kwargs):
+        sends.append(request.url.path)
+        status = next(answers, statuses[-1])
+        if status == 200:
+            body = {
+                "id": "resp_1",
+                "object": "response",
+                "created_at": 0,
+                "model": "test",
+                "status": "completed",
+                "parallel_tool_calls": False,
+                "tool_choice": "auto",
+                "tools": [],
+                "output": output,
+            }
+        else:
+            body = {"error": {"message": "test"}}
+        return httpx.Response(status, request=request, json=body)
+
+    monkeypatch.setenv("AZURE_OPENAI_API_KEY", "offline")
+    monkeypatch.setenv("AZURE_OPENAI_ENDPOINT", "https://example.invalid")
+    monkeypatch.setattr("dotenv.load_dotenv", lambda *args, **kwargs: False)
+    monkeypatch.setattr(sys, "argv", [script_name, "-f", str(tmp_path)])
+    monkeypatch.setattr(httpx.Client, "send", reply)
+    monkeypatch.setattr("time.sleep", lambda seconds: None)
+    return sends
+
+
+def write_summary_input(tmp_path):
+    output = tmp_path / "output"
+    output.mkdir()
+    row = {"videoId": "test", "start": "00:00:01", "text": "original transcript"}
+    (output / "master_transcriptions.json").write_text(json.dumps([row]))
+    return output
+
+
+@pytest.mark.parametrize("status", [401, 403, 404])
+def test_summary_script_stops_on_rejected_credentials(
+    monkeypatch, tmp_path, caplog, status
+):
+    output = write_summary_input(tmp_path)
+    script = SEARCH_SCRIPTS / "transcript_enrich_summaries.py"
+    sends = run_enrich_script(monkeypatch, tmp_path, script.name, [status])
+
+    with pytest.raises(SystemExit) as exit_info:
+        runpy.run_path(str(script), run_name="__main__")
+
+    assert exit_info.value.code != 0
+    assert len(sends) == 1
+    assert not (output / "master_enriched.json").exists()
+    assert "AZURE_OPENAI_API_KEY" in caplog.text
+    assert "AZURE_OPENAI_ENDPOINT" in caplog.text
+
+
+def test_summary_script_keeps_input_text_after_bad_request(
+    monkeypatch, tmp_path, caplog
+):
+    output = write_summary_input(tmp_path)
+    script = SEARCH_SCRIPTS / "transcript_enrich_summaries.py"
+    sends = run_enrich_script(monkeypatch, tmp_path, script.name, [400])
+
+    runpy.run_path(str(script), run_name="__main__")
+
+    saved = json.loads((output / "master_enriched.json").read_text())
+    assert len(sends) == 1
+    assert saved[0]["summary"] == "original transcript"
+    assert "1 of 1 segments have no generated summary" in caplog.text
+
+
+def test_summary_script_retries_transient_error(monkeypatch, tmp_path):
+    output = write_summary_input(tmp_path)
+    script = SEARCH_SCRIPTS / "transcript_enrich_summaries.py"
+    sends = run_enrich_script(monkeypatch, tmp_path, script.name, [503, 200])
+
+    runpy.run_path(str(script), run_name="__main__")
+
+    saved = json.loads((output / "master_enriched.json").read_text())
+    assert len(sends) == 2
+    assert saved[0]["summary"] == "generated summary"
+
+
+@pytest.mark.parametrize("status", [401, 403, 404])
+def test_embeddings_script_stops_on_rejected_credentials(
+    monkeypatch, tmp_path, caplog, status
+):
+    # the real tokenizer downloads its vocabulary, which these offline tests must not do
+    fake_tiktoken = ModuleType("tiktoken")
+    fake_tiktoken.get_encoding = lambda name: SimpleNamespace(
+        encode=lambda text: text.split()
+    )
+    monkeypatch.setitem(sys.modules, "tiktoken", fake_tiktoken)
+    output = tmp_path / "output"
+    output.mkdir()
+    row = {"videoId": "test", "start": "00:00:01", "title": "t", "text": "original transcript"}
+    enriched = output / "master_enriched.json"
+    enriched.write_text(json.dumps([row]))
+    script = SEARCH_SCRIPTS / "transcript_enrich_embeddings.py"
+    sends = run_enrich_script(monkeypatch, tmp_path, script.name, [status])
+
+    with pytest.raises(SystemExit) as exit_info:
+        runpy.run_path(str(script), run_name="__main__")
+
+    assert exit_info.value.code != 0
+    assert len(sends) == 1
+    assert json.loads(enriched.read_text()) == [row]
+    assert "AZURE_OPENAI_API_KEY" in caplog.text
+    assert "AZURE_OPENAI_ENDPOINT" in caplog.text
+
+
+@pytest.mark.parametrize("status", [401, 403, 404])
+def test_speaker_script_stops_on_rejected_credentials(
+    monkeypatch, tmp_path, caplog, status
+):
+    (tmp_path / "talk.json").write_text(json.dumps({"title": "t", "description": "d"}))
+    (tmp_path / "talk.json.vtt").write_text(json.dumps([{"start": 0, "text": "hi"}]))
+    script = SEARCH_SCRIPTS / "transcript_enrich_speaker.py"
+    sends = run_enrich_script(monkeypatch, tmp_path, script.name, [status])
+
+    with pytest.raises(SystemExit) as exit_info:
+        runpy.run_path(str(script), run_name="__main__")
+
+    assert exit_info.value.code != 0
+    assert len(sends) == 1
+    assert "AZURE_OPENAI_API_KEY" in caplog.text
+    assert "AZURE_OPENAI_ENDPOINT" in caplog.text
+
+
+def test_speaker_script_reports_partial_save_on_rejected_credentials(
+    monkeypatch, tmp_path, caplog
+):
+    for name in ("one", "two"):
+        (tmp_path / f"{name}.json").write_text(json.dumps({"title": "t", "description": "d"}))
+        (tmp_path / f"{name}.json.vtt").write_text(json.dumps([{"start": 0, "text": "hi"}]))
+    call = {
+        "type": "function_call",
+        "id": "fc_1",
+        "call_id": "call_1",
+        "name": "get_speaker_name",
+        "arguments": json.dumps({"speakers": "Ada"}),
+    }
+    script = SEARCH_SCRIPTS / "transcript_enrich_speaker.py"
+    sends = run_enrich_script(monkeypatch, tmp_path, script.name, [200, 401], [call])
+
+    with pytest.raises(SystemExit) as exit_info:
+        runpy.run_path(str(script), run_name="__main__")
+
+    saved = [json.loads((tmp_path / f"{name}.json").read_text()) for name in ("one", "two")]
+    assert exit_info.value.code != 0
+    assert len(sends) == 2
+    assert [row.get("speaker") for row in saved].count("Ada") == 1
+    assert "1 of 2 files had their speakers saved" in caplog.text

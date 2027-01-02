@@ -9,12 +9,19 @@ import queue
 import time
 import argparse
 import dotenv
-from openai import OpenAI, BadRequestError
+from openai import (
+    OpenAI,
+    AuthenticationError,
+    BadRequestError,
+    NotFoundError,
+    PermissionDeniedError,
+)
 from rich.progress import Progress
 from tenacity import (
     retry,
     wait_random_exponential,
     stop_after_attempt,
+    stop_when_event_set,
     retry_if_not_exception_type,
 )
 
@@ -83,6 +90,9 @@ q = queue.Queue()
 
 errors = 0
 
+# set when the credentials or endpoint are rejected, retrying will not help
+config_error = threading.Event()
+
 
 class Counter:
     """thread safe counter"""
@@ -100,12 +110,15 @@ class Counter:
 
 
 counter = Counter()
+saved_counter = Counter()
 
 
 @retry(
     wait=wait_random_exponential(min=6, max=10),
-    stop=stop_after_attempt(4),
-    retry=retry_if_not_exception_type(BadRequestError),
+    stop=stop_after_attempt(4) | stop_when_event_set(config_error),
+    retry=retry_if_not_exception_type(
+        (BadRequestError, AuthenticationError, PermissionDeniedError, NotFoundError)
+    ),
 )
 def get_speaker_info(text):
     """Gets the OpenAI functions from the text."""
@@ -183,7 +196,7 @@ def get_first_segment(file_name):
 
 def process_queue(progress, task):
     """process the queue"""
-    while not q.empty():
+    while not q.empty() and not config_error.is_set():
         filename = q.get()
         progress.update(task, advance=1)
         if errors > 100:
@@ -197,7 +210,12 @@ def process_queue(progress, task):
             # replace new line with empty string
             base_text = base_text.replace("\n", " ")
 
-            function_name, arguments = get_speaker_info(base_text)
+            try:
+                function_name, arguments = get_speaker_info(base_text)
+            except (AuthenticationError, PermissionDeniedError, NotFoundError) as e:
+                logger.error("Request rejected: %s", e)
+                config_error.set()
+                return
             speakers = arguments.get("speakers", "")
             if speakers == "":
                 print(f"From function call: {filename}\t---MISSING SPEAKER---")
@@ -209,6 +227,7 @@ def process_queue(progress, task):
             # SECURITY: Use context manager to properly close file handles
             with open(filename, "w", encoding="utf-8") as out_file:
                 json.dump(metadata, out_file)
+            saved_counter.increment()
 
         q.task_done()
         time.sleep(0.2)
@@ -225,7 +244,8 @@ for filename in glob.glob(folder):
     q.put(filename)
 
 
-logger.debug("Starting speaker name update. Files to be processed: %s", q.qsize())
+total_files = q.qsize()
+logger.debug("Starting speaker name update. Files to be processed: %s", total_files)
 start_time = time.time()
 with Progress() as progress:
     task1 = progress.add_task("[blue]Enriching Speaker Data...", total=q.qsize())
@@ -239,6 +259,16 @@ with Progress() as progress:
     # wait for all threads to finish
     for t in threads:
         t.join()
+
+if config_error.is_set():
+    logger.error(
+        "Check AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT and "
+        "AZURE_OPENAI_MODEL_DEPLOYMENT_NAME. %d of %d files had their speakers "
+        "saved before the request was rejected, the rest were not updated.",
+        saved_counter.value,
+        total_files,
+    )
+    exit(1)
 
 finish_time = time.time()
 logger.debug(

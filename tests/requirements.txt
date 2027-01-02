@@ -1,3 +1,5 @@
 -r ../requirements.txt
 pytest>=8.0.0
 faiss-cpu
+rich>=13.5.2,<14.0.0
+tenacity>=8.2.3
