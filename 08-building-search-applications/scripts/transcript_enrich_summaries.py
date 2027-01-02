@@ -7,7 +7,7 @@ import threading
 import logging
 import argparse
 import dotenv
-from openai import OpenAI, BadRequestError
+from openai import OpenAI, AuthenticationError, BadRequestError
 from tenacity import (
     retry,
     wait_random_exponential,
@@ -77,7 +77,7 @@ counter = Counter()
 @retry(
     wait=wait_random_exponential(min=10, max=45),
     stop=stop_after_attempt(20),
-    retry=retry_if_not_exception_type(BadRequestError),
+    retry=retry_if_not_exception_type((AuthenticationError, BadRequestError)),
 )
 def chatgpt_summary(text):
     """generate a summary using chatgpt"""
