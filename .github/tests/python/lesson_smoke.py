@@ -3,9 +3,13 @@
 import argparse
 import importlib
 import io
+import json
+import os
 import re
 import runpy
+import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -48,6 +52,36 @@ MODULES = {
 }
 
 
+def check_transcript_download(script):
+    from youtube_transcript_api import (
+        FetchedTranscript,
+        FetchedTranscriptSnippet,
+        YouTubeTranscriptApi,
+    )
+
+    transcript = FetchedTranscript(
+        snippets=[FetchedTranscriptSnippet(text="Hello\nlearner", start=0.0, duration=1.5)],
+        video_id="video",
+        language="English",
+        language_code="en",
+        is_generated=False,
+    )
+    with (
+        TemporaryDirectory() as folder,
+        patch("googleapiclient.discovery.build") as build,
+        patch.object(YouTubeTranscriptApi, "fetch", return_value=transcript),
+        patch.dict(os.environ, {"GOOGLE_DEVELOPER_API_KEY": "offline"}),
+        patch.object(sys, "argv", [str(script), "-f", folder, "-p", "playlist"]),
+    ):
+        # An empty playlist loads the script without starting any download.
+        request = build.return_value.playlistItems.return_value.list.return_value
+        request.execute.return_value = {"items": []}
+        namespace = runpy.run_path(str(script))
+        assert namespace["get_transcript"]({"snippet": {"resourceId": {"videoId": "video"}}}, 1)
+        saved = json.loads(Path(folder, "video.json.vtt").read_text(encoding="utf-8"))
+    assert saved == [{"text": "Hello learner", "start": 0.0, "duration": 1.5}]
+
+
 def check(lesson):
     for module in MODULES[lesson]:
         importlib.import_module(module)
@@ -81,9 +115,7 @@ def check(lesson):
         assert indices.tolist() == [[0]]
         assert distances.tolist() == [[0.0]]
         if lesson.endswith("scripts"):
-            from youtube_transcript_api import YouTubeTranscriptApi
-
-            assert callable(YouTubeTranscriptApi.get_transcript)
+            check_transcript_download(ROOT / lesson / "transcript_download.py")
     elif lesson.startswith("09-"):
         from PIL import Image
 

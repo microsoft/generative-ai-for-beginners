@@ -95,7 +95,7 @@ def get_transcript(playlist_item, counter_id):
         return False
 
     try:
-        transcript = YouTubeTranscriptApi.get_transcript(video_id)
+        transcript = YouTubeTranscriptApi().fetch(video_id).to_raw_data()
         # remove \n from the text
         for item in transcript:
             item["text"] = item["text"].replace("\n", " ")
