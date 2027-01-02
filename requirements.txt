@@ -3,7 +3,7 @@ numpy==2.5.5
 matplotlib==3.11.2
 pandas==3.1.2
 tqdm==4.70.1
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 openai>=1.66.0
 tiktoken
 scikit-learn
