@@ -42,6 +42,8 @@ def notebook_cell(path, index):
     ],
 )
 def test_temperature_exercise_preserves_sampling_contract(monkeypatch, path, index):
+    import dotenv
+
     requests = []
 
     def handle(request):
@@ -69,6 +71,7 @@ def test_temperature_exercise_preserves_sampling_contract(monkeypatch, path, ind
             },
         )
 
+    monkeypatch.setattr(dotenv, "load_dotenv", lambda: False)
     monkeypatch.setenv("AZURE_INFERENCE_ENDPOINT", "https://example.invalid")
     monkeypatch.setenv("AZURE_INFERENCE_CREDENTIAL", "placeholder")
     monkeypatch.setenv("AZURE_INFERENCE_CHAT_MODEL", "example-sampling-deployment")
